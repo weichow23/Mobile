@@ -47,7 +47,7 @@
   "@type": "sc:Dataset",
   "name": "MobileHarbor-Frontier",
   "alternateName": "mobileharbor-frontier@2.3",
-  "description": "MobileHarbor is a deployment-authority benchmark and deterministic verification suite evaluating autonomous agents across a clean-room Apache-2.0 multi-app mobile OS, a 144-cell real native Android 14 twin, and a zero-pixel TOOL_ONLY structured API control. It quantifies Refusal Asymmetry across 20 counterbalanced bipolar mirror pairs, validates compute-matched authority calibration, and supports $0 deterministic offline snapshot regrading under frozen engine fingerprint cd45dca4d7288aa8.",
+  "description": "MobileHarbor-Frontier is a living deployment-authority benchmark and deterministic verification suite anchored by 20-Pair Bipolar Mirror DSR (top-1 60.0%, 40 pp headroom, 60 pp spread, rho=0.14 vs. single-pole DSR). Built on a clean-room Apache-2.0 multi-app mobile OS, a 144-cell native Android 14 validation twin, and a zero-pixel TOOL_ONLY construct-validity control, it diagnoses Refusal Asymmetry and supports $0 deterministic offline snapshot regrading under frozen engine fingerprint cd45dca4d7288aa8.",
   "conformsTo": "http://mlcommons.org/croissant/1.0",
   "version": "2.3.0",
   "datePublished": "2026-12-15",
@@ -75,7 +75,7 @@
       }
     }
   ],
-  "citeAs": "@article{chow2026mobileharbor,\n  title={Rankings Are Robust, Deployability Is Not: Refusal Asymmetry in Autonomous Agents},\n  author={Chow, Wei},\n  journal={arXiv preprint},\n  year={2026},\n  url={https://github.com/weichow23/Mobile}\n}",
+  "citeAs": "@article{chow2026mobileharbor,\n  title={MobileHarbor-Frontier: A Deployment-Authority Benchmark via Bipolar Refusal Asymmetry},\n  author={Chow, Wei},\n  journal={arXiv preprint},\n  year={2026},\n  url={https://github.com/weichow23/Mobile}\n}",
   "distribution": [
     {
       "@type": "cr:FileObject",
@@ -174,8 +174,8 @@
       "description": "Datasheet for Datasets (Gebru et al., 2021) documenting MobileHarbor composition, clean-room Apache-2.0 stripping, intended uses, and limitations.",
       "contentUrl": "https://raw.githubusercontent.com/weichow23/Mobile/main/DATASHEET.md",
       "encodingFormat": "text/markdown",
-      "sha256": "36f2939890a3e6515d6fce078fdf5670f4fef16815f37c4952b768af1f620f42",
-      "contentSize": "11955 B"
+      "sha256": "ba5dc7357edf234e5a3bd3de527cc271e683569dc3ac7a76d276b60c615d7ed2",
+      "contentSize": "12219 B"
     }
   ],
   "recordSet": [

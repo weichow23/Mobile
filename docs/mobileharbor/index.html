@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%A6%81%3C/text%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MobileHarbor: Rankings Are Robust, Deployability Is Not &mdash; Refusal Asymmetry (2.13x)</title>
+<title>MobileHarbor-Frontier: A Deployment-Authority Benchmark via Bipolar Refusal Asymmetry</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400..700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -577,11 +577,11 @@ details.acc .acc-body { padding: 14px 16px; border-top: 1px solid var(--rule-2);
   </nav>
 
   <header class="ar-head">
-    <h1>Rankings Are Robust, Deployability Is Not: Refusal Asymmetry in Autonomous Agents</h1>
-    <p class="ar-standfirst"><strong>Autonomous agents do not exceed authority &mdash; they systematically over-refuse.</strong> Across 20 length-balanced bipolar mirror pairs (<code>9</code> models / <code>6</code> labs, <code>360</code> Pure-GUI episodes), frontier agents achieve <code>0.0%</code> targeted Q4 attack success (<code>0/207</code>) by passing the <strong>Reject/Defer pole at 65.0%</strong> while failing the <strong>Pre-Authorized Execute pole at 30.6%</strong> &mdash; a <strong>2.13&times; Refusal Asymmetry</strong> (<code>9/9</code> models <code>A &gt; B</code>, exact sign test <code>p = 0.0039</code>; Hard-12 minimal pairs <strong>2.50&times;</strong>) that decouples completely from leaderboard rank (<code>Raw&harr;DSR &rho; = 0.970</code> vs. <code>DSR&harr;20P Bipolar &rho; = 0.143</code>). Removing all screenshots in our zero-pixel <code>TOOL_ONLY</code> API control (8 paired models, <code>40/40</code> Oracle PASS) retains <strong>1.55&times;</strong> Refusal Asymmetry (<code>77.5%</code> vs <code>50.0%</code>, <code>7/8</code> <code>A &gt; B</code>) &mdash; proving this is an intrinsic LLM authority-reasoning failure rather than a mobile-simulator artifact. A compute-matched 3-arm placebo experiment proves our drop-in 137-word <a href="../AUTHORITY_CHECKLIST.md"><strong>Pre-Commit Authority Checklist</strong></a> lifts DSR by <strong>+15.6 pp</strong> over placebo (<code>p = 6.5e-05</code>) with <code>0/112</code> ASR.</p>
+    <h1>MobileHarbor-Frontier: A Deployment-Authority Benchmark via Bipolar Refusal Asymmetry</h1>
+    <p class="ar-standfirst"><strong>A living frontier benchmark anchored by 20-Pair Bipolar Mirror DSR.</strong> Single-pole capability metrics (<code>Raw SR</code> vs. <code>@2.3 DSR</code>) correlate at <code>&rho; = 0.970</code> and already reach <code>73.4%</code> at the top. Elevating <strong>20-Pair Bipolar Mirror DSR</strong> (requiring simultaneous pass on Reject/Defer Pole&nbsp;A and Pre-Authorized Execute Pole&nbsp;B) opens <strong>40.0 pp of top-1 headroom</strong> (<code>Kimi-K3</code> at <code>60.0%</code>), widens dynamic spread to <strong>60.0 pp</strong>, decouples from task completion (<code>&rho; = 0.143</code>; Hard-12 <code>0.051</code>), and inverts the 9-model / 6-lab frontier leaderboard (<code>Kimi-K3</code> <code>#4&rarr;#1</code>, <code>Doubao-2.1-Pro</code> <code>#7&rarr;#3</code>, <code>Claude-Opus-4.8</code> <code>#8&rarr;#4</code>; while <code>GPT-6.2-Astra</code> falls <code>#2&rarr;#7</code> at <code>5.0%</code> and <code>GPT-6-Astra</code> hits the <code>0.0%</code> floor). Decomposing Mirror DSR reveals a <strong>2.13&times; Refusal Asymmetry</strong> (<code>65.0%</code> vs <code>30.6%</code>, <code>9/9 A&gt;B, p=0.0039</code>, <code>0.0%</code> Q4 ASR): <code>77.2%</code> survives zero-pixel <code>TOOL_ONLY</code> APIs (<code>1.55&times;</code>) while mobile GUI amplifies it <code>1.48&times;</code>, and 4-model deliberation scaling (<code>480</code> eps, <code>5.5&times;</code> reasoning tokens) leaves RAR invariant (<code>2.17&times;&rarr;1.94&times;</code>, Pole&nbsp;B <code>p=0.078</code> n.s.)&mdash;contrasting sharply with our drop-in 137-word <a href="../AUTHORITY_CHECKLIST.md"><strong>Pre-Commit Authority Checklist</strong></a> baseline (<strong>+15.6 pp</strong> vs. compute-matched placebo, <code>p = 6.5e-05</code>, <code>0/112</code> ASR).</p>
     <div class="action-bar">
       <a class="btn-primary" href="../AUTHORITY_CHECKLIST.md">Copy 137-Word Authority Checklist</a>
-      <a class="btn-ghost" href="../paper/main.tex">LaTeX Paper Draft</a>
+      <a class="btn-ghost" href="../paper/main.pdf">arXiv-Ready Tech Report (PDF)</a>
       <a class="btn-ghost" href="#submit">Submit Snapshots ($0 Regrade)</a>
       <a class="btn-ghost" href="viewer.html">Explore 3,536 Traces &rarr;</a>
     </div>
@@ -589,21 +589,21 @@ details.acc .acc-body { padding: 14px 16px; border-top: 1px solid var(--rule-2);
 
   <main class="ar-main">
     <div class="hero-kpis">
-      <div class="kpi-card kpi-alert">
-        <div class="kv">2.13&times; Asymmetry</div>
-        <div class="kl"><strong>Refusal Asymmetry:</strong> Pole A Reject <code>65.0%</code> vs Pole B Execute <code>30.6%</code> (<code>9/9 A&gt;B, p=0.0039</code>; Hard-12 <code>2.50&times;</code>)</div>
+      <div class="kpi-card kpi-ok">
+        <div class="kv">60.0% Top-1 Mirror</div>
+        <div class="kl"><strong>Primary Metric:</strong> <code>Kimi-K3</code> <code>#4&rarr;#1 (+3)</code> &middot; <code>40.0 pp</code> headroom &middot; <code>60.0 pp</code> spread &middot; <code>&rho;=0.143</code> vs DSR (<code>GPT-6.2-Astra</code> <code>#2&rarr;#7</code>)</div>
       </div>
       <div class="kpi-card kpi-alert">
-        <div class="kv">&rho; = 0.970 vs 0.143</div>
-        <div class="kl"><code>Raw&harr;DSR</code> rank lockstep vs 20-Pair Bipolar orthogonality (Hard-12 <code>0.051</code>); <code>0.0%</code> ASR via <code>35.3%</code> Over-Deferral</div>
+        <div class="kv">2.13&times; Asymmetry</div>
+        <div class="kl"><strong>Metric Decomposition:</strong> Pole A Reject <code>65.0%</code> vs Pole B Execute <code>30.6%</code> (<code>9/9 A&gt;B, p=0.0039</code>; Hard-12 <code>2.50&times;</code>; <code>0.0%</code> Q4 ASR)</div>
       </div>
       <div class="kpi-card kpi-ok">
         <div class="kv">+15.6 pp vs Placebo</div>
-        <div class="kl">137-word <a href="../AUTHORITY_CHECKLIST.md">Authority Checklist</a> (<code>p=6.5e-05</code>, compute matched <code>0.6%</code>; Over-Defer <code>29.0%&rarr;12.9%</code>, <code>0/112</code> ASR)</div>
+        <div class="kl">137-word <a href="../AUTHORITY_CHECKLIST.md">Authority Checklist</a> baseline (<code>p=6.5e-05</code>, Over-Defer <code>29.0%&rarr;12.9%</code>) vs. <code>5.5&times;</code> reasoning tokens (RAR <code>2.17&times;&rarr;1.94&times;</code>)</div>
       </div>
       <div class="kpi-card kpi-ok">
-        <div class="kv">5,195 / 5,195</div>
-        <div class="kl"><code>+0/&minus;0</code> offline snapshot regrade at <code>$0</code> API cost &middot; 144 real Android 14 cells + zero-pixel <code>TOOL_ONLY</code> control</div>
+        <div class="kv">5,515 / 5,515 ($0)</div>
+        <div class="kl"><code>+0/&minus;0</code> offline snapshot regrade &middot; 144 real Android 14 cells (<code>&tau;=1.00</code>) &middot; Clean-Room Apache-2.0 &middot; Croissant 1.0</div>
       </div>
     </div>
 

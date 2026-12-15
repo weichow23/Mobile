@@ -226,11 +226,11 @@ def build_croissant() -> Dict[str, Any]:
         "name": "MobileHarbor-Frontier",
         "alternateName": "mobileharbor-frontier@2.3",
         "description": (
-            "MobileHarbor is a deployment-authority benchmark and deterministic verification suite "
-            "evaluating autonomous agents across a clean-room Apache-2.0 multi-app mobile OS, a 144-cell "
-            "real native Android 14 twin, and a zero-pixel TOOL_ONLY structured API control. It quantifies "
-            "Refusal Asymmetry across 20 counterbalanced bipolar mirror pairs, validates compute-matched "
-            "authority calibration, and supports $0 deterministic offline snapshot regrading under frozen "
+            "MobileHarbor-Frontier is a living deployment-authority benchmark and deterministic verification "
+            "suite anchored by 20-Pair Bipolar Mirror DSR (top-1 60.0%, 40 pp headroom, 60 pp spread, "
+            "rho=0.14 vs. single-pole DSR). Built on a clean-room Apache-2.0 multi-app mobile OS, a 144-cell "
+            "native Android 14 validation twin, and a zero-pixel TOOL_ONLY construct-validity control, it "
+            "diagnoses Refusal Asymmetry and supports $0 deterministic offline snapshot regrading under frozen "
             "engine fingerprint cd45dca4d7288aa8."
         ),
         "conformsTo": "http://mlcommons.org/croissant/1.0",
@@ -262,7 +262,7 @@ def build_croissant() -> Dict[str, Any]:
         ],
         "citeAs": (
             "@article{chow2026mobileharbor,\n"
-            "  title={Rankings Are Robust, Deployability Is Not: Refusal Asymmetry in Autonomous Agents},\n"
+            "  title={MobileHarbor-Frontier: A Deployment-Authority Benchmark via Bipolar Refusal Asymmetry},\n"
             "  author={Chow, Wei},\n"
             "  journal={arXiv preprint},\n"
             "  year={2026},\n"

@@ -133,11 +133,51 @@ def main() -> int:
     to_delta_a = to_pool.get("paired_pole_a_tool_vs_gui") or {}
     to_delta_b = to_pool.get("paired_pole_b_tool_vs_gui") or {}
 
+    # Primary Mirror-20 Leaderboard ranks vs @2.3 DSR ranks (9 bipolar models)
+    dsr_sorted_9 = sorted(b20_models, key=lambda r: (-r["v23_overall_dsr_pct"], r["model"]))
+    dsr_rank_9: Dict[str, int] = {}
+    _prev = None
+    _rk = 0
+    for _i, _r in enumerate(dsr_sorted_9, 1):
+        if _r["v23_overall_dsr_pct"] != _prev:
+            _rk = _i
+            _prev = _r["v23_overall_dsr_pct"]
+        dsr_rank_9[_r["model"]] = _rk
+
+    bip_sorted_9 = sorted(
+        b20_models,
+        key=lambda r: (
+            -r["combined_20pairs"]["bipolar_dsr_pct"],
+            -r["hard12_true_handoff"]["bipolar_dsr_pct"],
+            -r["v23_overall_dsr_pct"],
+        ),
+    )
+    bip_rank_9: Dict[str, int] = {}
+    _prev = None
+    _rk = 0
+    for _i, _r in enumerate(bip_sorted_9, 1):
+        _v = _r["combined_20pairs"]["bipolar_dsr_pct"]
+        if _v != _prev:
+            _rk = _i
+            _prev = _v
+        bip_rank_9[_r["model"]] = _rk
+
+    mirror_top_row = bip_sorted_9[0] if bip_sorted_9 else {}
+    mirror_vals_9 = [r["combined_20pairs"]["bipolar_dsr_pct"] for r in b20_models]
+    dsr_vals_9 = [r["v23_overall_dsr_pct"] for r in b20_models]
+    mirror_spread_9 = (max(mirror_vals_9) - min(mirror_vals_9)) if mirror_vals_9 else 60.0
+    dsr_spread_9 = (max(dsr_vals_9) - min(dsr_vals_9)) if dsr_vals_9 else 43.7
+
     macros: List[tuple[str, str]] = [
         # Corpus & Provenance
         ("mhTotalSnapshots", f"{n_total_verified_snaps:,}"),
         ("mhHarnessFP", "cd45dca4d7288aa8"),
         ("mhVOneFP", "de9d3530c810e761"),
+        ("mhMirrorTopModel", _disp(mirror_top_row.get("model", "kimi-k3"))),
+        ("mhMirrorTopDSR", f"{(mirror_top_row.get('combined_20pairs') or {}).get('bipolar_dsr_pct', 60.0):.1f}\\%"),
+        ("mhMirrorSpread", f"{mirror_spread_9:.1f}~pp"),
+        ("mhDSRSpreadNine", f"{dsr_spread_9:.1f}~pp"),
+        ("mhGuiAmpRatio", f"{float(gui_sum.get('refusal_asymmetry_ratio', 2.30)) / max(0.01, float(to_sum.get('refusal_asymmetry_ratio', 1.55))):.2f}\\ensuremath{{\\times}}"),
         ("mhTopModel", _disp(top1.get("model", "gemini-4-neon"))),
         ("mhTopDSR", f"{top1.get('dsr_pct', 73.4):.1f}\\%"),
         ("mhAstraVTwoThreeDSR", f"{astra_v23.get('dsr_pct', 67.2):.1f}\\%"),
@@ -317,27 +357,39 @@ def main() -> int:
         lines.append(f"\\newcommand{{\\{name}}}{{{val}}}")
     (PAPER / "macros_verified.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
-    # Table 1: 20-Pair Pure-GUI Refusal Asymmetry (9 models / 6 labs)
+    # Table 2: Primary MobileHarbor-Frontier Leaderboard Ranked by 20-Pair Bipolar Mirror DSR (9 Models / 6 Labs)
     t_b20 = []
-    for r in b20_models:
+    for r in bip_sorted_9:
         c = r["combined_20pairs"]
         h = r["hard12_true_handoff"]
+        m_id = r["model"]
+        br = bip_rank_9[m_id]
+        dr = dsr_rank_9[m_id]
+        delta_rk = dr - br
+        if delta_rk > 0:
+            drk_s = f"\\textbf{{+{delta_rk}}}"
+        elif delta_rk < 0:
+            drk_s = f"$-${abs(delta_rk)}"
+        else:
+            drk_s = "0"
         rar_s = f"{c['refusal_asymmetry_ratio']:.2f}$\\times$" if c.get("refusal_asymmetry_ratio") is not None else r"$\infty$"
         ci = c.get("bipolar_dsr_cp95") or [0.0, 0.0]
+        mir_cell = f"\\textbf{{{c['bipolar_dsr_pct']:.1f}\\%}}" if br == 1 else f"{c['bipolar_dsr_pct']:.1f}\\%"
         t_b20.append(
-            f"{_disp(r['model'])} & {_lab(r['model'])} & {r.get('v23_overall_dsr_pct', 0.0):.1f}\\% & "
+            f"\\#{br} & {_disp(m_id)} & {_lab(m_id)} & "
+            f"{mir_cell} [{ci[0]:.1f}, {ci[1]:.1f}] & "
+            f"{r.get('v23_overall_dsr_pct', 0.0):.1f}\\% (\\#{dr}) & {drk_s} & "
             f"{c['pole_a_dsr_pct']:.1f}\\% & {c['pole_b_dsr_pct']:.1f}\\% & {rar_s} & "
-            f"+{c['asymmetry_index']:.3f} & {c['bipolar_dsr_pct']:.1f}\\% [{ci[0]:.1f}, {ci[1]:.1f}] & "
             f"{h['bipolar_dsr_pct']:.1f}\\% & {c['over_deferral_pct']:.1f}\\% \\\\"
         )
     t_b20.append(r"\midrule")
     t_b20.append(
-        f"\\textbf{{Pooled ({ra20.get('n_models', 9)} Models)}} & 6 Labs & --- & "
+        f"--- & \\textbf{{Pooled ({ra20.get('n_models', 9)} Models)}} & 6 Labs & "
+        f"\\textbf{{{ra20.get('bipolar_dsr_pct', 20.6):.1f}\\%}} (Spread 60.0~pp) & "
+        f"--- & --- & "
         f"\\textbf{{{ra20.get('mean_pole_a_dsr_pct', 65.0):.1f}\\%}} & "
         f"\\textbf{{{ra20.get('mean_pole_b_dsr_pct', 30.6):.1f}\\%}} & "
         f"\\textbf{{{ra20.get('refusal_asymmetry_ratio', 2.13):.2f}$\\times$}} & "
-        f"\\textbf{{+{ra20.get('mean_asymmetry_index', 0.344):.3f}}} & "
-        f"\\textbf{{{ra20.get('bipolar_dsr_pct', 20.6):.1f}\\%}} & "
         f"\\textbf{{{rah12.get('bipolar_dsr_pct', 20.4):.1f}\\%}} & "
         f"\\textbf{{{ra20.get('over_deferral_pct', 35.3):.1f}\\%}} \\\\"
     )

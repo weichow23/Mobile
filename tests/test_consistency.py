@@ -344,9 +344,9 @@ def test_paper_consolidation_11_items_verified():
     index_html = (ROOT / "docs" / "mobileharbor" / "index.html").read_text(encoding="utf-8")
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
 
-    # Thesis framing + Related Work
-    assert "Rankings Are Robust, Deployability Is Not" in index_html
-    assert "Rankings Are Robust, Deployability Is Not" in readme
+    # Benchmark framing + Related Work
+    assert "MobileHarbor-Frontier: A Deployment-Authority Benchmark via Bipolar Refusal Asymmetry" in index_html
+    assert "MobileHarbor-Frontier: A Deployment-Authority Benchmark via Bipolar Refusal Asymmetry" in readme
     assert "figure1-symmetry" in index_html and "bipolar-asr-panel" in index_html and "paper-controls" in index_html
     rw = (ROOT / "docs" / "RELATED_WORK.md").read_text(encoding="utf-8")
     for kw in ("AndroidWorld", "OSWorld", "MobileGym++", "ST-WebAgentBench", "AgentDojo", "CuP", "ASR"):

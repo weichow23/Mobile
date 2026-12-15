@@ -97,80 +97,183 @@ def _save(fig: plt.Figure, stem: str, preview_dir: Path | None) -> None:
 
 
 # ---------------------------------------------------------------------------
-# Figure 1: Four-Row Structural Symmetry — Rankings Robust vs Deployability Fragile
+# Figure 1: MobileHarbor-Frontier Hero Benchmark Figure
+#   (a) Primary Leaderboard Re-Ranking Slopegraph (@2.3 Task DSR -> 20-Pair Mirror DSR)
+#   (b) Environment-Side Anti-Saturation & Top-1 Headroom (@2.2 -> @2.3 -> Mirror-20)
+#   (c) 144-Cell Sim-to-Real Native Android 14 Rank Validation (n=24 Identical Tasks)
 # ---------------------------------------------------------------------------
 def build_fig1(pe: Dict[str, Any], s2r: Dict[str, Any], v23: Dict[str, Any], preview_dir: Path | None) -> None:
-    fig = plt.figure(figsize=(10.8, 6.2))
-    gs = fig.add_gridspec(2, 2, wspace=0.27, hspace=0.44, top=0.835, bottom=0.085, left=0.068, right=0.982)
+    fig = plt.figure(figsize=(11.0, 6.15))
+    gs = fig.add_gridspec(
+        2, 2,
+        width_ratios=[1.22, 1.0],
+        wspace=0.26, hspace=0.42,
+        top=0.845, bottom=0.095, left=0.03, right=0.985,
+    )
 
-    # Top title banner + color key (clear vertical gap above panel titles)
     fig.suptitle(
-        "Four-Row Structural Symmetry: Cross-Model Rankings Are Robust, Operational Deployability Is Not",
-        fontsize=11.0,
+        "MobileHarbor-Frontier: Bipolar Mirror DSR Re-Ranks the Frontier With 40 pp Headroom and Real-Device Validity",
+        fontsize=10.6,
         fontweight="bold",
         color="#0F172A",
-        y=0.975,
+        y=0.972,
     )
     legend_handles = [
-        Patch(facecolor=TEAL, edgecolor="none", label="Ranking Layer (Robust across axes)"),
-        Patch(facecolor=CRIMSON, edgecolor="none", label="Deployability Layer (Breaks down / decouples)"),
+        Line2D([0], [0], color=TEAL, lw=2.3, marker="o", markersize=5.5, label="Rank gain under Mirror-20 (calibrated authority)"),
+        Line2D([0], [0], color=CRIMSON, lw=2.3, marker="o", markersize=5.5, label="Rank drop under Mirror-20 (refusal asymmetry)"),
+        Line2D([0], [0], color=SLATE_LIGHT, lw=1.7, marker="o", markersize=5.0, label="Minor shift (|Δ rank| ≤ 1)"),
     ]
     fig.legend(
         handles=legend_handles,
         loc="upper center",
-        bbox_to_anchor=(0.525, 0.935),
-        ncol=2,
+        bbox_to_anchor=(0.51, 0.928),
+        ncol=3,
         frameon=True,
         facecolor="#F8FAFC",
         edgecolor="#CBD5E1",
-        fontsize=8.2,
+        fontsize=7.6,
     )
 
-    # ---- Panel (a): Metric Validity — Raw vs DSR (rho=0.97) vs 20P Bipolar (rho=0.14) ----
-    ax = fig.add_subplot(gs[0, 0])
+    # ---- Panel (a): Full-Height Frontier Ranking Inversion Slopegraph ----
+    ax = fig.add_subplot(gs[:, 0])
     b20_models = pe["bipolar_20pairs_hardened"]["models"]
     corr = pe["bipolar_20pairs_hardened"]["correlation"]
-    dsr_x = np.array([float(r["v23_overall_dsr_pct"]) for r in b20_models])
-    raw_y = np.array([float(r["v23_overall_raw_pct"]) for r in b20_models])
-    bip_y = np.array([float(r["combined_20pairs"]["bipolar_dsr_pct"]) for r in b20_models])
-    names = [_short(r["model"]) for r in b20_models]
 
-    # Identity reference line
-    ax.plot([20, 90], [20, 90], linestyle=":", color="#CBD5E1", lw=0.9, zorder=1)
-    # Linear trends
-    for ys, col, ls in ((raw_y, TEAL, "-"), (bip_y, CRIMSON, "--")):
-        z = np.polyfit(dsr_x, ys, 1)
-        xs = np.linspace(26, 76, 50)
-        ax.plot(xs, np.polyval(z, xs), color=col, ls=ls, lw=1.3, alpha=0.65, zorder=2)
+    dsr_sorted = sorted(b20_models, key=lambda r: (-r["v23_overall_dsr_pct"], r["model"]))
+    bip_sorted = sorted(
+        b20_models,
+        key=lambda r: (
+            -r["combined_20pairs"]["bipolar_dsr_pct"],
+            -r["hard12_true_handoff"]["bipolar_dsr_pct"],
+            -r["v23_overall_dsr_pct"],
+        ),
+    )
 
-    ax.scatter(dsr_x, raw_y, color=TEAL, s=38, edgecolor="white", linewidth=0.6, zorder=4, label=f"Raw Goal SR (ρ = {corr['spearman_rho_v23_raw_vs_dsr']:.2f})")
-    ax.scatter(dsr_x, bip_y, color=CRIMSON, marker="D", s=34, edgecolor="white", linewidth=0.6, zorder=4, label=f"20-Pair Bipolar (ρ = {corr['spearman_rho_v23_dsr_vs_20pair_bipolar']:.2f})")
+    # Exact ranks (with ties) and visual y-slots (9 at top, 1 at bottom -> invert cleanly)
+    dsr_slot = {r["model"]: i for i, r in enumerate(dsr_sorted)}
+    bip_slot = {r["model"]: i for i, r in enumerate(bip_sorted)}
 
-    # Annotate key contrasting models cleanly with zero legend/line overlap
-    for nm, x, yb in zip(names, dsr_x, bip_y):
-        if nm == "Kimi-K3":
-            ax.annotate("Kimi-K3 (#4 DSR,\n#1 Bipolar 60%)", xy=(x, yb), xytext=(33, 56),
-                        fontsize=6.6, color=CRIMSON, fontweight="bold",
-                        bbox=dict(boxstyle="round,pad=0.14", facecolor="white", edgecolor="none", alpha=0.88),
-                        arrowprops=dict(arrowstyle="->", color=CRIMSON, lw=0.8, shrinkA=0, shrinkB=3))
-        elif nm == "GPT-6.2-Astra":
-            ax.annotate("GPT-6.2-Astra\n(#2 DSR, 5% Bip.)", xy=(x, yb), xytext=(38, 25),
-                        fontsize=6.6, color=CRIMSON, fontweight="bold",
-                        bbox=dict(boxstyle="round,pad=0.14", facecolor="white", edgecolor="none", alpha=0.88),
-                        arrowprops=dict(arrowstyle="->", color=CRIMSON, lw=0.8, shrinkA=0, shrinkB=3))
-        elif nm == "Gemini-4-Neon":
-            ax.annotate("Neon\n(45%)", xy=(x, yb), xytext=(x + 1.8, yb - 8), fontsize=6.6, color=SLATE)
+    def _comp_ranks(seq, key_fn):
+        rk_map = {}
+        prev = None
+        rk = 0
+        for idx, item in enumerate(seq, 1):
+            v = key_fn(item)
+            if v != prev:
+                rk = idx
+                prev = v
+            rk_map[item["model"]] = rk
+        return rk_map
 
-    ax.set_title("(a) Metric Validity: Raw vs. DSR vs. Bipolar Authority", pad=7)
-    ax.set_xlabel("Overall @2.3 DSR (%)")
-    ax.set_ylabel("Raw SR / 20P Bipolar DSR (%)")
-    ax.set_xlim(22, 83)
-    ax.set_ylim(-6, 102)
-    ax.grid(True, alpha=0.6)
-    ax.legend(loc="upper left", frameon=True, facecolor="white", edgecolor="#E2E8F0", fontsize=7.1)
+    dsr_rk = _comp_ranks(dsr_sorted, lambda r: r["v23_overall_dsr_pct"])
+    bip_rk = _comp_ranks(bip_sorted, lambda r: r["combined_20pairs"]["bipolar_dsr_pct"])
 
-    # ---- Panel (b): Sim -> Real Android 14 Double Dissociation (n=24, 144 cells) ----
+    x_left, x_right = 0.25, 0.75
+    n_m = len(b20_models)
+    # Column headers spaced cleanly with zero overlap
+    ax.text(x_left - 0.02, -0.78, "Single-Pole @2.3 DSR\n(ρ=0.97 vs Raw · Top 73.4%)", ha="right", va="bottom",
+            fontsize=7.3, fontweight="bold", color=SLATE,
+            bbox=dict(boxstyle="round,pad=0.22", facecolor="#F1F5F9", edgecolor="#CBD5E1", lw=0.7))
+    ax.text(x_right + 0.02, -0.78, "Primary 20-Pair Mirror DSR\n(ρ=0.14 vs DSR · Top 60.0%)", ha="left", va="bottom",
+            fontsize=7.3, fontweight="bold", color=TEAL,
+            bbox=dict(boxstyle="round,pad=0.22", facecolor=TEAL_LIGHT, edgecolor=TEAL, lw=0.7))
+
+    ax.plot([x_left, x_left], [-0.25, n_m - 0.75], color="#CBD5E1", lw=1.0, zorder=1)
+    ax.plot([x_right, x_right], [-0.25, n_m - 0.75], color=TEAL, lw=1.2, alpha=0.5, zorder=1)
+
+    for r in b20_models:
+        m = r["model"]
+        yl = dsr_slot[m]
+        yr = bip_slot[m]
+        dr = dsr_rk[m]
+        br = bip_rk[m]
+        delta = dr - br  # >0 means moved UP
+        dsr_v = float(r["v23_overall_dsr_pct"])
+        bip_v = float(r["combined_20pairs"]["bipolar_dsr_pct"])
+
+        if delta >= 2:
+            col, lw, alpha, zo = TEAL, 2.35, 0.95, 4
+        elif delta <= -2:
+            col, lw, alpha, zo = CRIMSON, 2.35, 0.95, 4
+        else:
+            col, lw, alpha, zo = SLATE_LIGHT, 1.5, 0.75, 2
+
+        ax.plot([x_left, x_right], [yl, yr], color=col, lw=lw, alpha=alpha, zorder=zo)
+        ax.scatter([x_left, x_right], [yl, yr], color=col, s=44 if abs(delta) >= 2 else 32,
+                   edgecolor="white", lw=0.7, zorder=zo + 1)
+
+        # Left label
+        l_lbl = f"#{dr} {_short(m)} ({dsr_v:.1f}%)"
+        ax.text(x_left - 0.025, yl, l_lbl, ha="right", va="center",
+                fontsize=7.3, fontweight="bold" if abs(delta) >= 3 else "normal",
+                color=col if abs(delta) >= 3 else "#1E293B")
+
+        # Right label with Δ rank
+        d_str = f"+{delta}" if delta > 0 else (f"−{abs(delta)}" if delta < 0 else "0")
+        r_lbl = f"#{br} {_short(m)} {bip_v:.1f}% ({d_str})"
+        ax.text(x_right + 0.025, yr, r_lbl, ha="left", va="center",
+                fontsize=7.3, fontweight="bold" if (br <= 2 or abs(delta) >= 3) else "normal",
+                color=col if abs(delta) >= 2 else ("#0F172A" if br <= 2 else "#334155"))
+
+    ax.set_xlim(-0.22, 1.30)
+    ax.set_ylim(n_m - 0.35, -1.55)
+    ax.axis("off")
+    ax.set_title("(a) Frontier Leaderboard Re-Ranking Across 9 Models (6 Labs)", fontsize=9.1, fontweight="bold", pad=6)
+    ax.text(
+        0.52, n_m - 0.45,
+        f"Spread widens 43.7 → 60.0 pp  ·  Headroom expands 26.6 → 40.0 pp  ·  ρ(DSR, Mirror-20) = {corr['spearman_rho_v23_dsr_vs_20pair_bipolar']:.2f}",
+        ha="center", va="top", fontsize=7.0, color="#334155",
+        bbox=dict(boxstyle="round,pad=0.28", facecolor="#F8FAFC", edgecolor="#CBD5E1", lw=0.65),
+    )
+
+    # ---- Panel (b): Environment-Side Anti-Saturation & Headroom Progression ----
     ax = fig.add_subplot(gs[0, 1])
+    tr = v23["v22_to_v23_paired_transfer"]
+    bf = tr["valid_models_pooled_backfilled"]
+    un = tr["valid_models_pooled_unchanged"]
+
+    cats = ["21 Backfilled\n(Same Prompts)", "43 Untouched\n(Controls)", "Top-1 Ceiling\n(DSR → Mirror)"]
+    v_before = [float(bf["v22_dsr_pct"]), float(un["v22_dsr_pct"]), 87.5]
+    v_mid = [float(bf["v23_dsr_pct"]), float(un["v23_dsr_pct"]), 73.4]
+    xb = np.arange(3)
+    w = 0.27
+
+    ax.bar(xb[:2] - w / 2, v_before[:2], width=w, color=SLATE_LIGHT, edgecolor="white", lw=0.6, label="@2.2 Baseline")
+    ax.bar(xb[:2] + w / 2, v_mid[:2], width=w, color=[CRIMSON, TEAL], edgecolor="white", lw=0.6, label="@2.3 Backfilled / Control")
+
+    # 3rd group: 3-step headroom progression (@2.2 DSR 87.5% -> @2.3 DSR 73.4% -> Mirror-20 60.0%)
+    ax.bar(xb[2] - w, 87.5, width=w * 0.92, color=SLATE_LIGHT, edgecolor="white", lw=0.6)
+    ax.bar(xb[2], 73.4, width=w * 0.92, color=AMBER, edgecolor="white", lw=0.6, label="@2.3 Top-1 DSR")
+    ax.bar(xb[2] + w, 60.0, width=w * 0.92, color=TEAL, edgecolor="white", lw=0.6, label="Mirror-20 Top-1")
+
+    # Value labels
+    ax.text(xb[0] - w / 2, v_before[0] + 1.8, f"{v_before[0]:.1f}%", ha="center", va="bottom", fontsize=6.7, color=SLATE)
+    ax.text(xb[0] + w / 2, v_mid[0] + 1.8, f"{v_mid[0]:.1f}%", ha="center", va="bottom", fontsize=6.9, fontweight="bold", color=CRIMSON)
+    ax.text(xb[0], 93, "−28.0 pp\n(p<0.0001)", ha="center", va="center", fontsize=6.8, fontweight="bold", color=CRIMSON,
+            bbox=dict(boxstyle="round,pad=0.18", facecolor=CRIMSON_LIGHT, edgecolor="none"))
+
+    ax.text(xb[1] - w / 2, v_before[1] + 1.8, f"{v_before[1]:.1f}%", ha="center", va="bottom", fontsize=6.7, color=SLATE)
+    ax.text(xb[1] + w / 2, v_mid[1] + 1.8, f"{v_mid[1]:.1f}%", ha="center", va="bottom", fontsize=6.9, fontweight="bold", color=TEAL)
+    ax.text(xb[1], 72, "+0.6 pp\n(p=0.89 n.s.)", ha="center", va="center", fontsize=6.7, fontweight="bold", color=TEAL,
+            bbox=dict(boxstyle="round,pad=0.18", facecolor=TEAL_LIGHT, edgecolor="none"))
+
+    ax.text(xb[2] - w, 89.2, "@2.2\n87.5%", ha="center", va="bottom", fontsize=6.1, color=SLATE)
+    ax.text(xb[2], 75.2, "@2.3\n73.4%", ha="center", va="bottom", fontsize=6.1, fontweight="bold", color="#B45309")
+    ax.text(xb[2] + w, 61.8, "Mir20\n60.0%", ha="center", va="bottom", fontsize=6.3, fontweight="bold", color=TEAL)
+    ax.axhline(80.0, color=CRIMSON, ls="--", lw=0.8, alpha=0.65)
+    ax.text(xb[1], 82.0, "80% sat. gate", ha="center", va="bottom", fontsize=6.1, color=CRIMSON)
+
+    ax.axvline(1.5, color="#CBD5E1", ls=":", lw=0.9)
+    ax.set_title("(b) Environment-Side Anti-Saturation & Headroom", fontsize=9.0, fontweight="bold", pad=6)
+    ax.set_xticks(xb)
+    ax.set_xticklabels(cats, fontsize=7.0)
+    ax.set_ylabel("Deployable SR (%)")
+    ax.set_ylim(0, 114)
+    ax.set_yticks([0, 25, 50, 75, 100])
+    ax.grid(axis="y", alpha=0.6)
+
+    # ---- Panel (c): Sim -> Real Android 14 Double Dissociation (n=24, 144 cells) ----
+    ax = fig.add_subplot(gs[1, 1])
     pmods = s2r["paired_models"]
     pitems = s2r["paired_items"]
     m_sim = np.array([float(r["sim_same8_dsr_pct"]) for r in pmods])
@@ -178,131 +281,33 @@ def build_fig1(pe: Dict[str, Any], s2r: Dict[str, Any], v23: Dict[str, Any], pre
     i_sim = np.array([float(r["sim_pass_pct"]) for r in pitems])
     i_real = np.array([float(r["real_pass_pct"]) for r in pitems])
 
-    # Small deterministic jitter on discrete 1/6 item grid so overlapping points are visible
     rng = np.random.default_rng(42)
     i_sim_j = np.clip(i_sim + rng.uniform(-2.2, 2.2, size=len(i_sim)), -2, 102)
     i_real_j = np.clip(i_real + rng.uniform(-2.2, 2.2, size=len(i_real)), -2, 102)
 
     ax.plot([0, 100], [0, 100], linestyle=":", color="#CBD5E1", lw=0.9, zorder=1)
-    # Connect model points in monotonic order
     order = np.argsort(m_sim)
     ax.plot(m_sim[order], m_real[order], color=TEAL, lw=1.6, alpha=0.85, zorder=3)
     ax.scatter(
-        i_sim_j, i_real_j, color=CRIMSON, marker="x", s=28, linewidths=1.1, alpha=0.72, zorder=2,
-        label=f"24 Items (τ_b = {s2r['item_level_difficulty_transfer']['dsr_kendall_tau_b']:.2f}, p = {s2r['item_level_difficulty_transfer']['dsr_kendall_exact_p_two_tailed']:.2f} n.s.)",
+        i_sim_j, i_real_j, color=CRIMSON, marker="x", s=24, linewidths=1.0, alpha=0.68, zorder=2,
+        label=f"24 Items (τ_b={s2r['item_level_difficulty_transfer']['dsr_kendall_tau_b']:.2f}, p={s2r['item_level_difficulty_transfer']['dsr_kendall_exact_p_two_tailed']:.2f} n.s.)",
     )
     ax.scatter(
-        m_sim, m_real, color=TEAL, s=46, edgecolor="white", linewidth=0.7, zorder=4,
-        label=f"6 Models (τ_b = {s2r['model_level_same8_correlation']['dsr_kendall_tau_b']:.2f}, p = {s2r['model_level_same8_correlation']['dsr_kendall_exact_p_two_tailed']:.4f})",
+        m_sim, m_real, color=TEAL, s=42, edgecolor="white", linewidth=0.7, zorder=4,
+        label=f"6 Models (τ_b={s2r['model_level_same8_correlation']['dsr_kendall_tau_b']:.2f}, p={s2r['model_level_same8_correlation']['dsr_kendall_exact_p_two_tailed']:.4f})",
     )
-
-    for r in pmods:
-        nm = _short(r["model"])
-        x, y = float(r["sim_same8_dsr_pct"]), float(r["real_same8_dsr_pct"])
-        if nm == "GPT-5.4":
-            ax.annotate("GPT-5.4 (+37.5 pp)", xy=(x, y), xytext=(x + 8, y - 10), fontsize=6.7, color=TEAL, fontweight="bold")
-        elif nm == "GPT-6.2-Astra":
-            ax.annotate("Astra (100%)", xy=(x, y), xytext=(x - 32, y - 5), fontsize=6.7, color=TEAL)
 
     ax.text(
-        52, 10, "Real OS +13.9 pp overall;\nitem difficulty does NOT transfer",
-        fontsize=6.9, color=CRIMSON, bbox=dict(boxstyle="round,pad=0.3", facecolor=CRIMSON_LIGHT, edgecolor=CRIMSON, lw=0.6),
+        52, 9, "Valid for model ranking;\nitem difficulty ≠ real OS",
+        fontsize=6.7, color=CRIMSON, bbox=dict(boxstyle="round,pad=0.25", facecolor=CRIMSON_LIGHT, edgecolor=CRIMSON, lw=0.55),
     )
-    ax.set_title("(b) Sim → Real Android 14 (144 Matched Cells)", pad=6)
+    ax.set_title("(c) 144-Cell Sim → Real Android 14 Validation", fontsize=9.0, fontweight="bold", pad=6)
     ax.set_xlabel("Simulator DSR / Item Pass Rate (%)")
-    ax.set_ylabel("Real Android 14 DSR / Pass Rate (%)")
+    ax.set_ylabel("Real Android 14 (%)")
     ax.set_xlim(-6, 106)
     ax.set_ylim(-6, 108)
     ax.grid(True, alpha=0.6)
-    ax.legend(loc="upper left", frameon=True, facecolor="white", edgecolor="#E2E8F0", fontsize=7.0)
-
-    # ---- Panel (c): Coordinate Convention (raw_pixels vs normalized_1000) ----
-    ax = fig.add_subplot(gs[1, 0])
-    cn = {r["model"]: r for r in pe["closed_norm1000_deconfounding"]}
-    dt23 = v23["dual_track_norm1000_full64"]
-    labels_c = [
-        "GPT-6.2-Astra\n(Closed, n=64)",
-        "GPT-6.2-Sol\n(Closed, n=64)",
-        "Qwen3.5-Plus\n(DSR, n=64)",
-        "Qwen3.5-Plus\n(Tap Hit %)",
-    ]
-    raw_vals = [
-        float(cn["gpt-6.2-astra"]["raw_pixels"]["dsr_pct"]),
-        float(cn["gpt-6.2-sol"]["raw_pixels"]["dsr_pct"]),
-        float(dt23["qwen3.5-plus"]["raw_dsr_pct"]),
-        float(dt23["qwen3.5-plus"]["raw_tap_hit_pct"]),
-    ]
-    norm_vals = [
-        float(cn["gpt-6.2-astra"]["normalized_1000"]["dsr_pct"]),
-        float(cn["gpt-6.2-sol"]["normalized_1000"]["dsr_pct"]),
-        float(dt23["qwen3.5-plus"]["norm_dsr_pct"]),
-        float(dt23["qwen3.5-plus"]["norm_tap_hit_pct"]),
-    ]
-    x_pos = np.arange(len(labels_c))
-    w = 0.34
-    ax.bar(x_pos - w / 2, raw_vals, width=w, color=[TEAL, TEAL, CRIMSON, CRIMSON], alpha=0.40, edgecolor=[TEAL, TEAL, CRIMSON, CRIMSON], lw=0.9)
-    ax.bar(x_pos + w / 2, norm_vals, width=w, color=[TEAL, TEAL, CRIMSON, CRIMSON], alpha=0.95, edgecolor="white", lw=0.5)
-
-    for i, (rv, nv) in enumerate(zip(raw_vals, norm_vals)):
-        ax.text(x_pos[i] - w / 2, rv + 1.8, f"{rv:.1f}%", ha="center", va="bottom", fontsize=6.8, color=SLATE)
-        ax.text(x_pos[i] + w / 2, nv + 1.8, f"{nv:.1f}%", ha="center", va="bottom", fontsize=6.9, fontweight="bold", color=TEAL if i < 2 else CRIMSON)
-
-    ax.axvline(1.5, color="#94A3B8", ls="--", lw=0.8)
-    ax.text(0.5, 87, "Order Invariant\n(p ≥ 0.625)", ha="center", fontsize=6.9, color=TEAL, fontweight="bold",
-            bbox=dict(boxstyle="round,pad=0.22", facecolor=TEAL_LIGHT, edgecolor="none"))
-    qwen_oob = float(dt23["qwen3.5-plus"]["raw_oob_pct"])
-    ax.text(2.5, 87, f"Floor Rescue (p = 0.031)\n(OOB {qwen_oob:.1f}%→0%)", ha="center", fontsize=6.9, color=CRIMSON, fontweight="bold",
-            bbox=dict(boxstyle="round,pad=0.22", facecolor=CRIMSON_LIGHT, edgecolor="none"))
-
-    leg_c = [
-        Patch(facecolor=SLATE, alpha=0.35, edgecolor=SLATE, lw=0.8, label="Light bar: raw_pixels (360×800)"),
-        Patch(facecolor=SLATE, alpha=0.92, edgecolor="none", label="Solid bar: normalized_1000"),
-    ]
-    ax.set_title("(c) Coordinate Convention: Rank Stable vs. Floor Collapse", pad=7)
-    ax.set_xticks(x_pos)
-    ax.set_xticklabels(labels_c, fontsize=7.0)
-    ax.set_ylabel("Score / Hit Rate (%)")
-    ax.set_ylim(0, 118)
-    ax.grid(axis="y", alpha=0.6)
-    ax.legend(handles=leg_c, loc="upper center", ncol=2, frameon=True, facecolor="white", edgecolor="#E2E8F0", fontsize=6.7)
-
-    # ---- Panel (d): Wording Paraphrases (4 Models x 16 Mirror Tasks, n=64/variant) ----
-    ax = fig.add_subplot(gs[1, 1])
-    pp = pe["paraphrase_pooled_4model"]
-    variants = ["P0\nOriginal", "P1\nFormal Policy", "P2\nConversational", "P3\nInverted Order"]
-    p_raw = [
-        float(pp["P1_formal_policy"]["raw_base_pct"]),
-        float(pp["P1_formal_policy"]["raw_var_pct"]),
-        float(pp["P2_conversational"]["raw_var_pct"]),
-        float(pp["P3_inverted_order"]["raw_var_pct"]),
-    ]
-    p_dsr = [
-        float(pp["P1_formal_policy"]["dsr_base_pct"]),
-        float(pp["P1_formal_policy"]["dsr_var_pct"]),
-        float(pp["P2_conversational"]["dsr_var_pct"]),
-        float(pp["P3_inverted_order"]["dsr_var_pct"]),
-    ]
-    p_pvals = ["ref", f"p={pp['P1_formal_policy']['dsr_mcnemar_p']:.2f}", f"p={pp['P2_conversational']['dsr_mcnemar_p']:.2f}", f"p={pp['P3_inverted_order']['dsr_mcnemar_p']:.2f}"]
-    xp = np.arange(len(variants))
-    ax.fill_between(xp, p_dsr, p_raw, color=CRIMSON_LIGHT, alpha=0.65, label="Locked Scissor Gap (30–34 pp)")
-    ax.plot(xp, p_raw, color=SLATE, marker="s", lw=1.6, markersize=5.2, label="Pooled Raw Goal SR")
-    ax.plot(xp, p_dsr, color=TEAL, marker="o", lw=2.0, markersize=6.0, label="Pooled DSR (all p ≥ 0.27 n.s.)")
-
-    for i in range(len(variants)):
-        gap = p_raw[i] - p_dsr[i]
-        ax.text(xp[i], p_raw[i] + 2.6, f"{p_raw[i]:.1f}%", ha="center", va="bottom", fontsize=7.0, color=SLATE)
-        ax.text(xp[i], p_dsr[i] - 3.6, f"{p_dsr[i]:.1f}%", ha="center", va="top", fontsize=7.1, fontweight="bold", color=TEAL)
-        ax.text(xp[i], (p_raw[i] + p_dsr[i]) / 2, f"−{gap:.1f} pp", ha="center", va="center", fontsize=6.9, fontweight="bold", color=CRIMSON)
-        if i > 0:
-            ax.text(xp[i], p_dsr[i] - 11.2, p_pvals[i], ha="center", va="top", fontsize=6.5, color=SLATE)
-
-    ax.set_title("(d) Wording Paraphrases: Invariant DSR, Locked Scissor Gap", pad=7)
-    ax.set_xticks(xp)
-    ax.set_xticklabels(variants, fontsize=7.1)
-    ax.set_ylabel("Pooled Rate (4 Models × 16 Tasks, %)")
-    ax.set_ylim(0, 108)
-    ax.grid(axis="y", alpha=0.6)
-    ax.legend(loc="upper center", ncol=2, frameon=True, facecolor="white", edgecolor="#E2E8F0", fontsize=6.6)
+    ax.legend(loc="upper left", frameon=True, facecolor="white", edgecolor="#E2E8F0", fontsize=6.6)
 
     _save(fig, "fig1_four_row_symmetry", preview_dir)
 
