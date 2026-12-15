@@ -1763,7 +1763,7 @@ async def main_async(args: argparse.Namespace) -> None:
             async with sem:
                 last_res: Dict[str, Any] = {}
                 for ep_try in range(4):
-                    salt = f"toolonly:{ep_try}:{int(time.time())}" if ep_try > 0 else "toolonly"
+                    salt = f"toolonly:{args.reasoning_effort}:{ep_try}:{int(time.time())}" if ep_try > 0 else f"toolonly:{args.reasoning_effort}"
                     res = await run_one_episode(
                         browser,
                         args.mgpp_url,

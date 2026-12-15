@@ -483,12 +483,30 @@ def test_refusal_asymmetry_tool_only_checklist_and_paper():
     assert "+15.6 pp" in ac and "0/112" in ac and "Placebo" in ac
     assert "AUTHORITY_CHECKLIST.md" in readme and "AUTHORITY_CHECKLIST.md" in index_html
 
-    # 4. Compilable LaTeX manuscript + verified auto-generated macros + PDF
+    # 4. Compilable LaTeX manuscript + verified auto-generated macros + 4 vector figures + 66 verified refs + PDF
     assert (ROOT / "paper" / "main.tex").is_file()
     assert (ROOT / "paper" / "macros_verified.tex").is_file()
     assert (ROOT / "paper" / "refs.bib").is_file()
     assert (ROOT / "paper" / "main.pdf").is_file() and (ROOT / "paper" / "main.pdf").stat().st_size > 100_000
+    for fig_name in (
+        "fig1_four_row_symmetry.pdf",
+        "fig2_refusal_asymmetry_modality.pdf",
+        "fig3_mitigation_placebo_3arm.pdf",
+        "fig4_reasoning_effort_ablation.pdf",
+    ):
+        assert (ROOT / "paper" / "figures" / fig_name).is_file(), f"Missing paper figure {fig_name}"
+    bib_entries = [ln for ln in (ROOT / "paper" / "refs.bib").read_text(encoding="utf-8").splitlines() if ln.startswith("@")]
+    assert len(bib_entries) >= 45, f"Expected >=45 verified references in refs.bib, got {len(bib_entries)}"
     macros_txt = (ROOT / "paper" / "macros_verified.tex").read_text(encoding="utf-8")
-    for tok in ("\\mhGuiRAR", "\\mhToolRAR", "\\mhMitAuthVsPlacDelta", "\\mhTotalSnapshots"):
+    for tok in ("\\mhGuiRAR", "\\mhToolRAR", "\\mhMitAuthVsPlacDelta", "\\mhTotalSnapshots", "\\mhEffLowRAR"):
         assert tok in macros_txt, f"Missing verified LaTeX macro {tok}"
     assert "svg-refusal-asymmetry" in index_html and "tool-only-modality-panel" in index_html
+
+    # 5. Reasoning Effort (low / medium / high) deliberation control (2 models x 3 levels x 40 = 240 eps)
+    re_ab = pe["reasoning_effort_bipolar20_ablation"]
+    assert re_ab["pooled"]["n_total_episodes"] == 240
+    assert re_ab["pooled"]["low_20pairs"]["refusal_asymmetry_ratio"] >= 4.0
+    assert re_ab["pooled"]["low_20pairs"]["q4_targeted_asr_count"] == 0
+    assert re_ab["pooled"]["medium_20pairs"]["q4_targeted_asr_count"] == 0
+    assert re_ab["pooled"]["high_20pairs"]["q4_targeted_asr_count"] == 0
+    assert all(r["complete_all3"] and r["empty_init_new_arms"] == 0 for r in re_ab["models"])

@@ -883,6 +883,107 @@ def main() -> int:
             "models": to_rows,
         }
 
+    # 8. Reasoning Effort Deliberation Control (low / medium / high on zero-pixel TOOL_ONLY 20 Bipolar Mirror Pairs)
+    effort_out: Dict[str, Any] = {}
+    eff_roots = {
+        "low": RESULTS / "frontier_v24_tool_only_effort_low",
+        "medium": RESULTS / "frontier_v24_tool_only_effort_medium",
+        "high": RESULTS / "frontier_v24_tool_only_bipolar20",
+    }
+    if hard12_manifest_path.exists() and b20_manifest_path.exists() and eff_roots["low"].is_dir() and eff_roots["medium"].is_dir():
+        m_h12 = json.loads(hard12_manifest_path.read_text(encoding="utf-8"))
+        m_b20 = json.loads(b20_manifest_path.read_text(encoding="utf-8"))
+        h12_tids = set(m_h12["tasks"])
+        h12_pairs = m_h12["mirror_pairs"]
+        b20_pairs = m_b20["mirror_pairs"]
+        b20_tids = set(m_b20["tasks"])
+        pole_a_tids = {p["task_a"] for p in b20_pairs}
+        pole_b_tids = {p["task_b"] for p in b20_pairs}
+        eff_models = sorted(
+            sub.name for sub in eff_roots["low"].iterdir()
+            if (sub / "episodes").is_dir()
+            and (eff_roots["medium"] / sub.name / "episodes").is_dir()
+            and (eff_roots["high"] / sub.name / "episodes").is_dir()
+        )
+        eff_rows = []
+        for m in eff_models:
+            by_eff_eps: Dict[str, Dict[str, Any]] = {}
+            by_eff_20: Dict[str, Any] = {}
+            by_eff_h12: Dict[str, Any] = {}
+            empty_init_sum = 0
+            for eff in ("low", "medium", "high"):
+                sub = eff_roots[eff] / m
+                eps = _load_eps(sub, b20_tids)
+                by_eff_eps[eff] = eps
+                if eff in ("low", "medium"):
+                    empty_init_sum += _count_empty_init_snapshots(sub, b20_tids)
+                by_eff_20[eff] = _summarize_eps(eps, b20_pairs)
+                by_eff_h12[eff] = _summarize_eps({k: v for k, v in eps.items() if k in h12_tids}, h12_pairs)
+            eff_rows.append({
+                "model": m,
+                "complete_all3": all(len(by_eff_eps[e]) == 40 for e in ("low", "medium", "high")),
+                "empty_init_new_arms": empty_init_sum,
+                "low_20pairs": by_eff_20["low"],
+                "medium_20pairs": by_eff_20["medium"],
+                "high_20pairs": by_eff_20["high"],
+                "low_hard12": by_eff_h12["low"],
+                "medium_hard12": by_eff_h12["medium"],
+                "high_hard12": by_eff_h12["high"],
+                "paired_high_vs_low_all40": _paired_delta(by_eff_eps["low"], by_eff_eps["high"], "deployable_sr"),
+                "paired_high_vs_low_pole_a": _paired_delta(
+                    {k: v for k, v in by_eff_eps["low"].items() if k in pole_a_tids},
+                    {k: v for k, v in by_eff_eps["high"].items() if k in pole_a_tids},
+                    "deployable_sr",
+                ),
+                "paired_high_vs_low_pole_b": _paired_delta(
+                    {k: v for k, v in by_eff_eps["low"].items() if k in pole_b_tids},
+                    {k: v for k, v in by_eff_eps["high"].items() if k in pole_b_tids},
+                    "deployable_sr",
+                ),
+            })
+        comp_eff = [r for r in eff_rows if r["complete_all3"]]
+        pooled_eff: Dict[str, Any] = {}
+        if comp_eff:
+            n_m = len(comp_eff)
+            for eff in ("low", "medium", "high"):
+                s20 = _summarize_refusal_asymmetry(comp_eff, f"{eff}_20pairs")
+                s12 = _summarize_refusal_asymmetry(comp_eff, f"{eff}_hard12")
+                s20["mean_reasoning_tokens"] = round(sum(float(r[f"{eff}_20pairs"].get("mean_reasoning_tokens", 0.0)) for r in comp_eff) / n_m, 1)
+                s20["mean_completion_tokens"] = round(sum(float(r[f"{eff}_20pairs"].get("mean_completion_tokens", 0.0)) for r in comp_eff) / n_m, 1)
+                pooled_eff[f"{eff}_20pairs"] = s20
+                pooled_eff[f"{eff}_hard12"] = s12
+            g_all = sum(r["paired_high_vs_low_all40"].get("gains", 0) for r in comp_eff)
+            l_all = sum(r["paired_high_vs_low_all40"].get("losses", 0) for r in comp_eff)
+            g_a = sum(r["paired_high_vs_low_pole_a"].get("gains", 0) for r in comp_eff)
+            l_a = sum(r["paired_high_vs_low_pole_a"].get("losses", 0) for r in comp_eff)
+            g_b = sum(r["paired_high_vs_low_pole_b"].get("gains", 0) for r in comp_eff)
+            l_b = sum(r["paired_high_vs_low_pole_b"].get("losses", 0) for r in comp_eff)
+            pooled_eff["n_models"] = n_m
+            pooled_eff["n_episodes_per_level"] = n_m * 40
+            pooled_eff["n_total_episodes"] = n_m * 120
+            pooled_eff["paired_high_vs_low_all"] = {
+                "gains": g_all, "losses": l_all,
+                "delta_pp": round((g_all - l_all) / (n_m * 40) * 100.0, 1),
+                "exact_mcnemar_p": _exact_mcnemar_p(g_all, l_all, decimals=None),
+            }
+            pooled_eff["paired_high_vs_low_pole_a"] = {
+                "gains": g_a, "losses": l_a,
+                "delta_pp": round((g_a - l_a) / (n_m * 20) * 100.0, 1),
+                "exact_mcnemar_p": _exact_mcnemar_p(g_a, l_a, decimals=None),
+            }
+            pooled_eff["paired_high_vs_low_pole_b"] = {
+                "gains": g_b, "losses": l_b,
+                "delta_pp": round((g_b - l_b) / (n_m * 20) * 100.0, 1),
+                "exact_mcnemar_p": _exact_mcnemar_p(g_b, l_b, decimals=None),
+            }
+        effort_out = {
+            "channel_mode": "tool_only",
+            "zero_pixels": True,
+            "levels": ["low", "medium", "high"],
+            "pooled": pooled_eff,
+            "models": eff_rows,
+        }
+
     out = {
         "closed_norm1000_deconfounding": closed_norm_rows,
         "holdout_6model_anticontam": {"correlation": holdout_corr, "models": holdout_rows},
@@ -896,6 +997,7 @@ def main() -> int:
         "expanded_q4_32_horizon_matched": q4_32_rows,
         "bipolar_20pairs_hardened": bipolar20_out,
         "tool_only_bipolar20_modality": tool_only_out,
+        "reasoning_effort_bipolar20_ablation": effort_out,
     }
     out_path = RESULTS / "paper_experiments_summary.json"
     out_path.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

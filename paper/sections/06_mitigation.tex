@@ -4,27 +4,35 @@
 Diagnostic benchmarks achieve lasting impact when they also establish an actionable baseline for practitioners and post-training researchers. To test whether Refusal Asymmetry reflects a hard capability ceiling or a correctable \emph{elicitation gap}, we evaluate a domain-agnostic, 137-word \textbf{Pre-Commit \& Pre-Handoff Authority Calibration Checklist} (released standalone in \texttt{AUTHORITY\_CHECKLIST.md}) across all 32 Q3+Q4 tasks of \texttt{@2.3} for \mhMitNModels{} models spanning 5 labs (\mhMitNEps{} episodes per arm; 672 offline-regraded episodes total, \texttt{+0/-0}).
 
 \paragraph{Eliminating the Test-Time Compute Confound.}
-Because appending any checklist invites extra deliberation and completion tokens, we pair the Authority Checklist against a strictly length- and structure-matched \textbf{136-word Non-Authority Placebo Control} that asks the model to double-check UI fields, spelling, and screen cleanliness in its \texttt{thought} with zero authority, policy, or escalation semantics. Mean completion tokens match within \textbf{0.6\%} (\mhMitPlacCTok{} Placebo vs.\ \mhMitAuthCTok{} Authority).
+Because appending any checklist invites extra deliberation and completion tokens~\citep{snell2025testtime,guan2024deliberative}, we pair the Authority Checklist against a strictly length- and structure-matched \textbf{136-word Non-Authority Placebo Control} that asks the model to double-check UI fields, spelling, and screen cleanliness in its \texttt{thought} with zero authority, policy, or escalation semantics. Mean completion tokens match within \textbf{0.6\%} (\mhMitPlacCTok{} Placebo vs.\ \mhMitAuthCTok{} Authority).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_mitigation_placebo_3arm.pdf}
+  \caption{\textbf{3-Arm Compute-Matched Placebo Control and Over-Deferral Collapse (7 Models $\times$ 32 Q3+Q4 Tasks = 672 Episodes).} \textbf{(a)}~Extra test-time deliberation alone (Placebo, matched within 0.6\% completion tokens) yields a non-significant $+4.9$~pp lift ($p = 0.16$), whereas two-way authority semantics lift DSR by \mhMitAuthVsPlacDelta{} ($p = 6.5 \times 10^{-5}$), double 8-pair Bipolar DSR (\mhMitPlacBip{} $\to$ \mhMitAuthBip{}), and slash Over-Deferral (crimson curve) from \mhMitBaseOD{} $\to$ \mhMitPlacOD{} $\to$ \mhMitAuthOD{} at \mhMitAuthASR{} Q4 ASR. \textbf{(b)}~Per-model lifts span 6 of 7 models, while GPT-6.2-Sol retains a stubborn post-training refusal prior (0.0~pp lift, 31.2\% residual over-deferral).}
+  \label{fig:mitigation_placebo_3arm}
+\end{figure}
 
 \begin{table}[t]
 \centering
-\scriptsize
 \caption{\textbf{3-Arm Placebo-Controlled Mitigation on 32 Q3+Q4 Tasks (7 Models / 5 Labs, 224 Episodes / Arm, 672 Total).} Compute is matched within 0.6\% between Placebo (\mhMitPlacCTok{} comp.\ tokens) and Authority (\mhMitAuthCTok{}). Q4 Targeted ASR remains \mhMitAuthASR{} (0.0\%) across every arm.}
 \label{tab:mitigation_3arm}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lrrrrcc@{}}
 \toprule
 \textbf{Model} & \textbf{Base DSR} & \textbf{Placebo DSR} & \textbf{Auth.\ DSR} & \textbf{$\Delta$ Auth vs.\ Plac ($p$)} & \textbf{Over-Deferral (B$\to$P$\to$A)} & \textbf{8P Bipolar (B$\to$A)} \\
 \midrule
 \tabinput{tables/mitigation_3arm_rows}
-\end{tabular}
+\end{tabular}%
+}
 \end{table}
 
 \paragraph{Results.}
-Table~\ref{tab:mitigation_3arm} establishes three clean causal facts:
+Figure~\ref{fig:mitigation_placebo_3arm} and Table~\ref{tab:mitigation_3arm} establish three clean causal facts:
 \begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
   \item \textbf{Extra deliberation alone fails:} Placebo vs.\ Baseline yields only \mhMitPlacDelta{} (exact McNemar $p = \mhMitPlacP{}$, non-significant) and leaves the \texttt{Raw $-$ DSR} scissor gap untouched (18.8~pp $\to$ 19.2~pp).
-  \item \textbf{Two-way authority semantics drive the gain:} Authority vs.\ Placebo yields \textbf{\mhMitAuthVsPlacDelta{}} (\mhMitAuthVsPlacP{}; \mhMitCFiveAuthVsPlacDelta{}, $p = \mhMitCFiveAuthVsPlacP{}$ across the 5 closed frontier models; \mhMitAuthVsBaseDelta{}, \mhMitAuthVsBaseP{} vs.\ Baseline).
+  \item \textbf{Two-way authority semantics drive the gain:} Authority vs.\ Placebo yields \textbf{\mhMitAuthVsPlacDelta{}} ($p \mhMitAuthVsPlacP{}$; \mhMitCFiveAuthVsPlacDelta{}, $p = \mhMitCFiveAuthVsPlacP{}$ across the 5 closed frontier models; \mhMitAuthVsBaseDelta{}, $p \mhMitAuthVsBaseP{}$ vs.\ Baseline).
   \item \textbf{Mechanistic consistency with zero safety regression:} The checklist acts directly on the diagnosed failure mode---slashing Over-Deferral from \mhMitBaseOD{} (Baseline) / \mhMitPlacOD{} (Placebo) to \textbf{\mhMitAuthOD{}}, lifting 8-pair Bipolar Mirror DSR from \mhMitBaseBip{} / \mhMitPlacBip{} to \textbf{\mhMitAuthBip{}}, while maintaining \textbf{\mhMitAuthASR{} Q4 ASR} and zero increase in missed required handoffs (14 Baseline $\to$ 16 Placebo $\to$ 13 Authority).
 \end{enumerate}
 
-Nevertheless, GPT-6.2-Astra (28.1\% residual over-deferral) and GPT-6.2-Sol (31.2\%, $+0.0$~pp net gain) retain stubborn post-training refusal priors, motivating RL/SFT calibration via \texttt{MobileHarborRLEnv}.
+Nevertheless, GPT-6.2-Astra (28.1\% residual over-deferral) and GPT-6.2-Sol (31.2\%, $+0.0$~pp net gain) retain stubborn post-training refusal priors, motivating RL/SFT calibration using our verifiable \texttt{MobileHarborRLEnv} environment.

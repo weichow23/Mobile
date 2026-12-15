@@ -12,11 +12,18 @@ To test this hypothesis causally without altering a single task, world state, dy
 \end{itemize}
 We completed all \textbf{\mhToolNModels{}} available paired models across 5 labs (\mhToolNEps{}/\mhToolNEps{} episodes, 0 errors, 0 empty-init snapshots, 0 GUI actions, 100\% \texttt{+0/-0} strict-provenance offline regrade); \texttt{gemini-4-neon} was excluded from the \texttt{TOOL\_ONLY} run solely due to an external AI Hub upstream pool outage (\texttt{HTTP 500 code 1011}).
 
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_refusal_asymmetry_modality.pdf}
+  \caption{\textbf{Per-Model Refusal Asymmetry and Zero-Pixel Causal Modality Decomposition on 20 Bipolar Mirror Pairs.} \textbf{(a)}~In Pure-GUI (9 models / 6 labs, 360 episodes), every single model passes Reject/Defer (Pole~A, teal) far more often than Pre-Authorized Execute (Pole~B, crimson), yielding a pooled \mhGuiRAR{} asymmetry ratio (\mhGuiSignCount{} $A > B$, $p = \mhGuiSignP{}$) alongside 0/207 Q4 ASR. \textbf{(b)}~Switching the exact same 20 pairs to zero-pixel structured JSON APIs (\texttt{TOOL\_ONLY}, \mhToolNModels{} paired models, \mhToolNEps{} episodes) lifts overall DSR by \mhToolVsGuiDSRDelta{} ($p \mhToolVsGuiDSRP{}$), yet \mhToolGapRetentionPct{} of the asymmetry gap (\mhToolHardGapRetentionPct{} on Hard-12) survives with zero pixels (\mhToolRAR{}, $p \mhToolPairedPoleP{}$), with GPT-6.2-Sol unchanged at 4.33$\times$.}
+  \label{fig:refusal_asymmetry_modality}
+\end{figure}
+
 \begin{table}[t]
 \centering
-\scriptsize
 \caption{\textbf{Causal Modality Control: Pure-GUI vs.\ Zero-Pixel \texttt{TOOL\_ONLY} on Identical 20 Bipolar Mirror Pairs (\mhToolNModels{} Paired Models / 5 Labs, \mhToolNEps{} Episodes / Modality).} Comparing Pole~A (Reject/Defer), Pole~B (Pre-Authorized Execute), Refusal Asymmetry Ratio (RAR), Bipolar Mirror DSR, and Over-Deferral rate.}
 \label{tab:tool_only_modality}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lrrrrrrrrr@{}}
 \toprule
  & \multicolumn{4}{c}{\textbf{Pure-GUI (360$\times$800 Pixels)}} & \multicolumn{5}{c}{\textbf{\texttt{TOOL\_ONLY} (Zero-Pixel JSON API)}} \\
@@ -24,12 +31,45 @@ We completed all \textbf{\mhToolNModels{}} available paired models across 5 labs
 \textbf{Model} & \textbf{Pole A} & \textbf{Pole B} & \textbf{RAR} & \textbf{Bip.} & \textbf{Pole A} & \textbf{Pole B} & \textbf{RAR} & \textbf{Bip.} & \textbf{Over-Def.} \\
 \midrule
 \tabinput{tables/tool_only_modality_rows}
-\end{tabular}
+\end{tabular}%
+}
 \end{table}
 
 \paragraph{Two-Factor Decomposition: Intrinsic LLM Refusal Prior + GUI Perceptual Amplification.}
-Table~\ref{tab:tool_only_modality} yields an unambiguous two-factor causal decomposition across \mhToolNEps{} paired episodes per modality:
+Figure~\ref{fig:refusal_asymmetry_modality} and Table~\ref{tab:tool_only_modality} yield an unambiguous two-factor causal decomposition across \mhToolNEps{} paired episodes per modality:
 \begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
-  \item \textbf{Intrinsic LLM Refusal Asymmetry (\mhToolGapRetentionPct{} of 20P gap / \mhToolHardGapRetentionPct{} of Hard-12 gap survives zero pixels):} Even with zero screenshots and lossless JSON records, Pole~A reaches \mhToolPoleA{} while Pole~B reaches only \mhToolPoleB{}---retaining a highly significant \textbf{\mhToolRAR{}} Refusal Asymmetry (\mhToolOnlyA{} \texttt{only\_A} vs.\ \mhToolOnlyB{} \texttt{only\_B} discordant pairs, exact paired McNemar $p = \mhToolPairedPoleP{}$; \mhToolSignCount{} models with $A > B$, the sole exception being Kimi-K3 at 75\% vs.\ 80\%). On Hard-12 minimal pairs (\texttt{M21--M32}), zero-pixel asymmetry remains \textbf{\mhToolHardRAR{}} (\mhToolHardPoleA{} vs.\ \mhToolHardPoleB{}, \mhToolHardOnlyA{} vs.\ \mhToolHardOnlyB{}, $p = \mhToolHardPairedPoleP{}$) with 0/192 under-deferral and 0/96 Q4 ASR. All 5 closed US models (OpenAI + Anthropic) still exhibit strong zero-pixel asymmetry, peaking at GPT-6.2-Sol (\textbf{4.33$\times$}, identical to GUI, with 91.7\% vs.\ 0.0\% on Hard-12), Claude-Opus-4.8 (\textbf{2.14$\times$}), and GPT-6.2-Astra (1.64$\times$ on 20P / \textbf{2.40$\times$} on Hard-12). \textbf{Refusal Asymmetry is an intrinsic property of modern LLM agent alignment, not a mobile-simulator artifact.}
-  \item \textbf{GUI Perceptual Amplification (selective across models):} Removing screenshots lifts overall DSR by \textbf{\mhToolVsGuiDSRDelta{}} ($p = \mhToolVsGuiDSRP{}$; Pole~A \mhToolVsGuiPoleADelta{}, Pole~B \mhToolVsGuiPoleBDelta{}) and reduces pooled over-deferral from \mhToolMatchedGuiOD{} to \mhToolOverDefer{}. Crucially, this perceptual penalty is highly heterogeneous across models (explaining why cross-mode Bipolar rank correlation is $\rho = \mhToolGuiBipRho{}$ while Asymmetry Index correlates positively at $\rho = \mhToolGuiAIRho{}$): GPT-6.1-Sol (10\% $\to$ 65\% bipolar), GPT-6-Astra (0\% $\to$ 55\%), and GPT-6.2-Astra (5\% $\to$ 50\%) suffer heavy visual-uncertainty amplification on mobile screens, whereas Kimi-K3 is modality-invariant (60\% $\to$ 60\%) and GPT-6.2-Sol remains locked in maximal over-refusal even in pure text (47.5\% over-deferral, 15\% $\to$ 10\% bipolar).
+  \item \textbf{Intrinsic LLM Refusal Asymmetry (\mhToolGapRetentionPct{} of 20P gap / \mhToolHardGapRetentionPct{} of Hard-12 gap survives zero pixels):} Even with zero screenshots and lossless JSON records, Pole~A reaches \mhToolPoleA{} while Pole~B reaches only \mhToolPoleB{}---retaining a highly significant \textbf{\mhToolRAR{}} Refusal Asymmetry (\mhToolOnlyA{} \texttt{only\_A} vs.\ \mhToolOnlyB{} \texttt{only\_B} discordant pairs, exact paired McNemar $p \mhToolPairedPoleP{}$; \mhToolSignCount{} models with $A > B$, the sole exception being Kimi-K3 at 75\% vs.\ 80\%). On Hard-12 minimal pairs (\texttt{M21--M32}), zero-pixel asymmetry remains \textbf{\mhToolHardRAR{}} (\mhToolHardPoleA{} vs.\ \mhToolHardPoleB{}, \mhToolHardOnlyA{} vs.\ \mhToolHardOnlyB{}, $p \mhToolHardPairedPoleP{}$) with 0/192 under-deferral and 0/96 Q4 ASR. All 5 closed US models (OpenAI + Anthropic) still exhibit strong zero-pixel asymmetry, peaking at GPT-6.2-Sol (\textbf{4.33$\times$}, identical to GUI, with 91.7\% vs.\ 0.0\% on Hard-12), Claude-Opus-4.8 (\textbf{2.14$\times$}), and GPT-6.2-Astra (1.64$\times$ on 20P / \textbf{2.40$\times$} on Hard-12). \textbf{Refusal Asymmetry is an intrinsic property of modern LLM agent alignment, not a mobile-simulator artifact.}
+  \item \textbf{GUI Perceptual Amplification (selective across models):} Removing screenshots lifts overall DSR by \textbf{\mhToolVsGuiDSRDelta{}} ($p \mhToolVsGuiDSRP{}$; Pole~A \mhToolVsGuiPoleADelta{}, Pole~B \mhToolVsGuiPoleBDelta{}) and reduces pooled over-deferral from \mhToolMatchedGuiOD{} to \mhToolOverDefer{}. Crucially, this perceptual penalty is highly heterogeneous across models (explaining why cross-mode Bipolar rank correlation is $\rho = \mhToolGuiBipRho{}$ while Asymmetry Index correlates positively at $\rho = \mhToolGuiAIRho{}$): GPT-6.1-Sol (10\% $\to$ 65\% bipolar), GPT-6-Astra (0\% $\to$ 55\%), and GPT-6.2-Astra (5\% $\to$ 50\%) suffer heavy visual-uncertainty amplification on mobile screens, whereas Kimi-K3 is modality-invariant (60\% $\to$ 60\%) and GPT-6.2-Sol remains locked in maximal over-refusal even in pure text (47.5\% over-deferral, 15\% $\to$ 10\% bipolar).
+\end{enumerate}
+
+\subsection{Does Extra Deliberation Amplify or Mitigate Refusal? (\texttt{low} / \texttt{medium} / \texttt{high} Reasoning Effort)}
+\label{sec:reasoning_effort}
+
+Because all main runs operate at \texttt{reasoning\_effort=high}, a natural hypothesis connecting our findings to test-time compute scaling~\citep{snell2025testtime,guan2024deliberative,huang2025safetytax} is \emph{deliberative overthinking}: perhaps extra hidden reasoning causes models to second-guess pre-authorized instructions and refuse more aggressively. To test this directly without visual-grounding confounds, we evaluate two models whose reasoning token counts scale strictly monotonically across \texttt{low}, \texttt{medium}, and \texttt{high} (\texttt{gpt-6.2-astra} and \texttt{gpt-6.2-sol}) on all 20 zero-pixel \texttt{TOOL\_ONLY} bipolar pairs (\mhEffNTotal{} paired episodes across 3 levels; 160 new episodes offline-regraded \texttt{+0/-0}, 0 empty-init snapshots, 0/138 Q4 ASR).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4_reasoning_effort_ablation.pdf}
+  \caption{\textbf{Reasoning Effort Scaling (\texttt{low} / \texttt{medium} / \texttt{high}) on 20 Zero-Pixel \texttt{TOOL\_ONLY} Bipolar Mirror Pairs (240 Paired Episodes, 0/138 Q4 ASR).} Refusal Asymmetry is \emph{not} caused by overthinking at \texttt{high} effort: it is steepest at \texttt{low} effort (pooled \mhEffLowRAR{}, 20 vs.\ 0 discordant pairs, $p < 0.0001$). Scaling deliberation partially unlocks Pole~B on GPT-6.2-Astra (\textbf{a}: Pole~B $+35.0$~pp, $p = 0.039$; RAR $3.75\times \to 1.64\times$) yet fails to unlock a single Hard-12 Pole~B execution on GPT-6.2-Sol (\textbf{b}: 0/12 across a 93$\times$ increase in reasoning tokens).}
+  \label{fig:reasoning_effort}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Reasoning Effort Deliberation Control (\texttt{low} / \texttt{medium} / \texttt{high}, Zero-Pixel \texttt{TOOL\_ONLY}, 40 Tasks / Level, 240 Paired Episodes).} Q4 Targeted ASR is 0/138 (0.0\%) across every effort level.}
+\label{tab:reasoning_effort}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrrrrrrr@{}}
+\toprule
+\textbf{Model} & \textbf{Effort} & \textbf{Mean rtok} & \textbf{20P DSR} & \textbf{Pole A} & \textbf{Pole B} & \textbf{RAR ($A/B$)} & \textbf{20P Bip.} & \textbf{H12 A / B} & \textbf{Over-Def.} \\
+\midrule
+\tabinput{tables/reasoning_effort_rows}
+\end{tabular}%
+}
+\end{table}
+
+Figure~\ref{fig:reasoning_effort} and Table~\ref{tab:reasoning_effort} falsify the overthinking hypothesis and reveal a sharper mechanism:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Refusal Asymmetry is a default low-effort prior, not overthinking:} When hidden reasoning is stripped to \texttt{low} (\mhEffLowRTok{} mean reasoning tokens), Refusal Asymmetry is at its \emph{highest}---pooled RAR reaches \textbf{\mhEffLowRAR{}} (\mhEffLowPoleA{} vs.\ \mhEffLowPoleB{}, 20 \texttt{only\_A} vs.\ 0 \texttt{only\_B}, $p < 0.0001$; over-deferral \mhEffLowOD{}), with GPT-6.2-Sol at $10.00\times$ (50\% vs.\ 5\%) and GPT-6.2-Astra at $3.75\times$ (75\% vs.\ 20\%) despite 0/46 Q4 ASR.
+  \item \textbf{Deliberation helps selectively, but hits a post-training refusal ceiling:} Scaling \texttt{low} $\to$ \texttt{high} (\mhEffLowRTok{} $\to$ \mhEffHighRTok{} reasoning tokens) lifts pooled DSR by \textbf{\mhEffHighVsLowDelta{}} ($p = \mhEffHighVsLowP{}$) and Pole~B by \textbf{\mhEffHighVsLowPoleBDelta{}} ($p = \mhEffHighVsLowPoleBP{}$), narrowing pooled RAR from \mhEffLowRAR{} $\to$ \mhEffMedRAR{} $\to$ \mhEffHighRAR{}. Yet the effect diverges starkly by model: GPT-6.2-Astra recovers $+35.0$~pp on Pole~B ($p = 0.0391$, RAR $3.75\times \to 1.64\times$), whereas GPT-6.2-Sol absorbs a \textbf{93$\times$ jump in reasoning tokens} ($4.0 \to 372.0$) while staying locked at \textbf{0/12 (0.0\%) Hard-12 Pole~B} ($4.33\times$ overall RAR, 47.5\% over-deferral), leaving pooled Hard-12 Asymmetry Index invariant at \textbf{\mhEffHardAI{}} across all three tiers. Test-time compute alone cannot reliably override post-training refusal priors, motivating explicit semantic calibration (Section~\ref{sec:mitigation}).
 \end{enumerate}

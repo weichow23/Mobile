@@ -1,6 +1,6 @@
 # MobileHarbor: Rankings Are Robust, Deployability Is Not — Refusal Asymmetry in Autonomous Agents
 
-**Agents Do Not Exceed Authority — They Systematically Over-Refuse (`2.13×` Refusal Asymmetry; `9/9` Models `A > B`, `p = 0.0039`; `77.2%` of the Gap Survives Zero-Pixel `TOOL_ONLY` APIs, `p = 1.65 × 10⁻⁷`). A Deployment-Authority Benchmark & Verification Suite on a Clean-Room Apache-2.0 Mobile OS + Real Android 14 Twin (`5,195/5,195` Verified Offline Snapshots `+0/-0` at `$0` Regrade Cost) and Verifiable RL Environment (`MobileHarborRLEnv`).**
+**Agents Do Not Exceed Authority — They Systematically Over-Refuse (`2.13×` Refusal Asymmetry; `9/9` Models `A > B`, `p = 0.0039`; `77.2%` of the Gap Survives Zero-Pixel `TOOL_ONLY` APIs, `p = 1.65 × 10⁻⁷`; Reasoning-Effort `low/med/high` Proves Default Prior `5.00× → 2.21×`, Not Overthinking). A Deployment-Authority Benchmark & Verification Suite on a Clean-Room Apache-2.0 Mobile OS + Real Android 14 Twin (`5,355/5,355` Verified Offline Snapshots `+0/-0` at `$0` Regrade Cost) and Verifiable RL Environment (`MobileHarborRLEnv`).**
 
 > **Unifying Methodological Thesis (Figure 1 — Four-Row Symmetry):** Across four independent measurement axes — **Metric Strictness (`Raw` vs `DSR`)**, **Environment Fidelity (`Sim` vs Real Native Android 14)**, **Action Grounding (`raw_pixels` vs `normalized_1000`)**, and **Wording Paraphrases (`P0–P3`)** — **cross-model rankings are remarkably robust, whereas every property required for real-world deployment breaks down**:
 

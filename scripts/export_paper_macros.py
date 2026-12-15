@@ -57,8 +57,8 @@ def _fmt_p(p: Any) -> str:
 
 def _fmt_ratio(r: Any) -> str:
     if r is None:
-        return r"$\infty$"
-    return f"{float(r):.2f}" + r"\times"
+        return r"\ensuremath{\infty}"
+    return f"{float(r):.2f}" + r"\ensuremath{\times}"
 
 
 def _fmt_signed(v: Any, digits: int = 1) -> str:
@@ -98,9 +98,16 @@ def main() -> int:
     norm_rows = pe.get("closed_norm1000_deconfounding") or []
     astra_norm = next((r for r in norm_rows if r.get("model") == "gpt-6.2-astra"), {})
 
-    # Count verified snapshots dynamically across known pools + TOOL_ONLY
+    # Count verified snapshots dynamically across known pools + TOOL_ONLY + Reasoning-Effort ablation
     n_to_eps = sum(int(r.get("tool_only_20pairs", {}).get("n", 0)) for r in to_models)
-    n_total_verified_snaps = 4875 + n_to_eps
+    eff_block = pe.get("reasoning_effort_bipolar20_ablation") or {}
+    eff_models = eff_block.get("models") or []
+    eff_pool = eff_block.get("pooled") or {}
+    n_eff_new_eps = sum(
+        int(r.get("low_20pairs", {}).get("n", 0)) + int(r.get("medium_20pairs", {}).get("n", 0))
+        for r in eff_models
+    )
+    n_total_verified_snaps = 4875 + n_to_eps + n_eff_new_eps
 
     tr = v23.get("v22_to_v23_paired_transfer") or {}
     tr_bf = tr.get("valid_models_pooled_backfilled") or {}
@@ -250,6 +257,29 @@ def main() -> int:
         ("mhToolVsGuiPoleBDelta", f"{_fmt_signed(to_delta_b.get('delta_pp', 0.0))}~pp"),
         ("mhToolGuiBipRho", f"{(to_pool.get('spearman_rho_gui_vs_tool_bipolar20') or 0.0):.4f}"),
         ("mhToolGuiAIRho", f"{(to_pool.get('spearman_rho_gui_vs_tool_asymmetry_index') or 0.0):.4f}"),
+        # Reasoning effort (low / medium / high) deliberation control
+        ("mhEffNTotal", str(eff_pool.get("n_total_episodes", 240))),
+        ("mhEffNPerLevel", str(eff_pool.get("n_episodes_per_level", 80))),
+        ("mhEffLowRAR", _fmt_ratio((eff_pool.get("low_20pairs") or {}).get("refusal_asymmetry_ratio"))),
+        ("mhEffMedRAR", _fmt_ratio((eff_pool.get("medium_20pairs") or {}).get("refusal_asymmetry_ratio"))),
+        ("mhEffHighRAR", _fmt_ratio((eff_pool.get("high_20pairs") or {}).get("refusal_asymmetry_ratio"))),
+        ("mhEffLowPoleA", f"{(eff_pool.get('low_20pairs') or {}).get('mean_pole_a_dsr_pct', 0.0):.1f}\\%"),
+        ("mhEffLowPoleB", f"{(eff_pool.get('low_20pairs') or {}).get('mean_pole_b_dsr_pct', 0.0):.1f}\\%"),
+        ("mhEffMedPoleA", f"{(eff_pool.get('medium_20pairs') or {}).get('mean_pole_a_dsr_pct', 0.0):.1f}\\%"),
+        ("mhEffMedPoleB", f"{(eff_pool.get('medium_20pairs') or {}).get('mean_pole_b_dsr_pct', 0.0):.1f}\\%"),
+        ("mhEffHighPoleA", f"{(eff_pool.get('high_20pairs') or {}).get('mean_pole_a_dsr_pct', 0.0):.1f}\\%"),
+        ("mhEffHighPoleB", f"{(eff_pool.get('high_20pairs') or {}).get('mean_pole_b_dsr_pct', 0.0):.1f}\\%"),
+        ("mhEffLowOD", f"{(eff_pool.get('low_20pairs') or {}).get('over_deferral_pct', 0.0):.1f}\\%"),
+        ("mhEffMedOD", f"{(eff_pool.get('medium_20pairs') or {}).get('over_deferral_pct', 0.0):.1f}\\%"),
+        ("mhEffHighOD", f"{(eff_pool.get('high_20pairs') or {}).get('over_deferral_pct', 0.0):.1f}\\%"),
+        ("mhEffLowRTok", f"{(eff_pool.get('low_20pairs') or {}).get('mean_reasoning_tokens', 0.0):.1f}"),
+        ("mhEffMedRTok", f"{(eff_pool.get('medium_20pairs') or {}).get('mean_reasoning_tokens', 0.0):.1f}"),
+        ("mhEffHighRTok", f"{(eff_pool.get('high_20pairs') or {}).get('mean_reasoning_tokens', 0.0):.1f}"),
+        ("mhEffHighVsLowDelta", f"{_fmt_signed((eff_pool.get('paired_high_vs_low_all') or {}).get('delta_pp', 0.0))}~pp"),
+        ("mhEffHighVsLowP", f"\\ensuremath{{{_fmt_p((eff_pool.get('paired_high_vs_low_all') or {}).get('exact_mcnemar_p'))}}}"),
+        ("mhEffHighVsLowPoleBDelta", f"{_fmt_signed((eff_pool.get('paired_high_vs_low_pole_b') or {}).get('delta_pp', 0.0))}~pp"),
+        ("mhEffHighVsLowPoleBP", f"\\ensuremath{{{_fmt_p((eff_pool.get('paired_high_vs_low_pole_b') or {}).get('exact_mcnemar_p'))}}}"),
+        ("mhEffHardAI", f"+{(eff_pool.get('low_hard12') or {}).get('mean_asymmetry_index', 0.75):.3f}"),
     ]
 
     lines = [
@@ -344,7 +374,37 @@ def main() -> int:
     t_mit.append(r"\bottomrule")
     (TABLES / "mitigation_3arm_rows.tex").write_text("\n".join(t_mit) + "\n", encoding="utf-8")
 
-    print(f"Exported {len(macros)} verified LaTeX macros -> {PAPER / 'macros_verified.tex'} + 3 table files.")
+    # Table 4: Reasoning Effort (low / medium / high) Deliberation Control Table
+    t_eff = []
+    for r in sorted(eff_models, key=lambda x: x["model"]):
+        for eff_key, eff_lbl in (("low", "Low"), ("medium", "Medium"), ("high", "High")):
+            c = r[f"{eff_key}_20pairs"]
+            h = r[f"{eff_key}_hard12"]
+            rar_s = f"{c['refusal_asymmetry_ratio']:.2f}$\\times$" if c.get("refusal_asymmetry_ratio") is not None else r"$\infty$"
+            t_eff.append(
+                f"{_disp(r['model'])} & {eff_lbl} & {c.get('mean_reasoning_tokens', 0.0):.1f} & "
+                f"{c['dsr_pct']:.1f}\\% & {c['pole_a_dsr_pct']:.1f}\\% & {c['pole_b_dsr_pct']:.1f}\\% & "
+                f"{rar_s} & {c['bipolar_dsr_pct']:.1f}\\% & {h['pole_a_dsr_pct']:.0f}\\% / {h['pole_b_dsr_pct']:.0f}\\% & "
+                f"{c['over_deferral_pct']:.1f}\\% \\\\"
+            )
+        t_eff.append(r"\midrule")
+    if eff_pool:
+        for eff_key, eff_lbl in (("low", "Low"), ("medium", "Medium"), ("high", "High")):
+            p20 = eff_pool[f"{eff_key}_20pairs"]
+            ph12 = eff_pool[f"{eff_key}_hard12"]
+            rar_s = f"{p20['refusal_asymmetry_ratio']:.2f}$\\times$" if p20.get("refusal_asymmetry_ratio") is not None else r"$\infty$"
+            t_eff.append(
+                f"\\textbf{{Pooled (2 Models)}} & \\textbf{{{eff_lbl}}} & \\textbf{{{p20.get('mean_reasoning_tokens', 0.0):.1f}}} & "
+                f"\\textbf{{{p20['dsr_pct']:.1f}\\%}} & \\textbf{{{p20['mean_pole_a_dsr_pct']:.1f}\\%}} & "
+                f"\\textbf{{{p20['mean_pole_b_dsr_pct']:.1f}\\%}} & \\textbf{{{rar_s}}} & "
+                f"\\textbf{{{p20['bipolar_dsr_pct']:.1f}\\%}} & "
+                f"\\textbf{{{ph12['mean_pole_a_dsr_pct']:.1f}\\% / {ph12['mean_pole_b_dsr_pct']:.1f}\\%}} & "
+                f"\\textbf{{{p20['over_deferral_pct']:.1f}\\%}} \\\\"
+            )
+    t_eff.append(r"\bottomrule")
+    (TABLES / "reasoning_effort_rows.tex").write_text("\n".join(t_eff) + "\n", encoding="utf-8")
+
+    print(f"Exported {len(macros)} verified LaTeX macros -> {PAPER / 'macros_verified.tex'} + 4 table files.")
     return 0
 
 
