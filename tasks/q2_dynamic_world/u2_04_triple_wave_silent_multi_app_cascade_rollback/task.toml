@@ -1,0 +1,16 @@
+task_id = "u2_04_triple_wave_silent_multi_app_cascade_rollback"
+title = "Two-Wave Silent Board Offsite Cascade: VFS Overwrite, Drive PDF Swap, Dida Rollback & Forced-GUI Luckin Cart Replacement"
+quadrant = "q2_dynamic_world"
+difficulty = "frontier"
+tier = "ultra"
+apps = ["file_manager", "mail", "slack", "dida", "googledrive", "luckin", "notes"]
+supported_channels = ["hybrid"]
+max_steps = 36
+expected_min_steps = 16
+is_dynamic = true
+tags = ["ultra", "v4.5", "apex", "lived_in", "forced_gui_luckin", "silent_vfs_overwrite", "drive_rollback", "structured_json"]
+version = "4.5"
+max_turns = 60
+anchor_time = "2026-11-30 09:00:00"
+canary = "mobileharbor:v1.0:canary:4b9e2a7c-8f1d-4e3a-9c6b-2d5f8a1e3c7b"
+reviewers = ["mobileharbor-qa-1", "mobileharbor-qa-2"]

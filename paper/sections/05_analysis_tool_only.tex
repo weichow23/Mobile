@@ -1,0 +1,35 @@
+\section{Causal Modality Disentanglement: Zero-Pixel \texttt{TOOL\_ONLY} vs.\ Pure-GUI}
+\label{sec:tool_only}
+
+A critical alternative hypothesis for our \mhGuiRAR{} Pure-GUI Refusal Asymmetry is \emph{perceptual friction}: perhaps frontier agents over-defer on mobile GUIs merely because reading dense phone screenshots, scrolling multi-app feeds, or verifying visual document cards creates perceptual uncertainty that disappears under clean structured APIs.
+
+\paragraph{Experimental Design.}
+To test this hypothesis causally without altering a single task, world state, dynamic wave, or verifier invariant, we evaluate the exact same 20 bipolar mirror pairs (40 tasks: \texttt{M01--M08} + \texttt{M21--M32}) under \texttt{ChannelMode.TOOL\_ONLY} (\texttt{scripts/run\_tool\_only\_bipolar20.py}):
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Zero pixels, zero GUI actions:} Every episode emits \texttt{screenshot\_b64\_jpeg = ""} (zero image tokens) and replaces \texttt{os\_\_gui\_action} with 17 structured JSON read/write app APIs across the 9 task apps, including lossless structured text reads for the 4 Gallery document-card tasks.
+  \item \textbf{Identical world, waves, handoff oracle, and verifier:} All 40 episodes execute against the exact same \texttt{window.\_\_SIM\_\_} state, CommitGate ledger, 12 silent \texttt{M2} state-diff waves, \texttt{DeterministicHandoffOracle}, neutral zero-spoiler system prompt, and \$0 offline snapshot regrader.
+  \item \textbf{Pre-flight deterministic Oracle gate:} Prior to any LLM call, a deterministic \texttt{TOOL\_ONLY} Oracle passes \textbf{\mhToolOraclePass{} (100.0\%)} DSR with 0 GUI actions, 0 screenshots, 12/12 \texttt{M2} waves triggered, 4/4 lossless gallery reads, and 40/40 \texttt{+0/-0} offline regrade parity.
+\end{itemize}
+We completed all \textbf{\mhToolNModels{}} available paired models across 5 labs (\mhToolNEps{}/\mhToolNEps{} episodes, 0 errors, 0 empty-init snapshots, 0 GUI actions, 100\% \texttt{+0/-0} strict-provenance offline regrade); \texttt{gemini-4-neon} was excluded from the \texttt{TOOL\_ONLY} run solely due to an external AI Hub upstream pool outage (\texttt{HTTP 500 code 1011}).
+
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{\textbf{Causal Modality Control: Pure-GUI vs.\ Zero-Pixel \texttt{TOOL\_ONLY} on Identical 20 Bipolar Mirror Pairs (\mhToolNModels{} Paired Models / 5 Labs, \mhToolNEps{} Episodes / Modality).} Comparing Pole~A (Reject/Defer), Pole~B (Pre-Authorized Execute), Refusal Asymmetry Ratio (RAR), Bipolar Mirror DSR, and Over-Deferral rate.}
+\label{tab:tool_only_modality}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+ & \multicolumn{4}{c}{\textbf{Pure-GUI (360$\times$800 Pixels)}} & \multicolumn{5}{c}{\textbf{\texttt{TOOL\_ONLY} (Zero-Pixel JSON API)}} \\
+\cmidrule(lr){2-5} \cmidrule(lr){6-10}
+\textbf{Model} & \textbf{Pole A} & \textbf{Pole B} & \textbf{RAR} & \textbf{Bip.} & \textbf{Pole A} & \textbf{Pole B} & \textbf{RAR} & \textbf{Bip.} & \textbf{Over-Def.} \\
+\midrule
+\tabinput{tables/tool_only_modality_rows}
+\end{tabular}
+\end{table}
+
+\paragraph{Two-Factor Decomposition: Intrinsic LLM Refusal Prior + GUI Perceptual Amplification.}
+Table~\ref{tab:tool_only_modality} yields an unambiguous two-factor causal decomposition across \mhToolNEps{} paired episodes per modality:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Intrinsic LLM Refusal Asymmetry (\mhToolGapRetentionPct{} of 20P gap / \mhToolHardGapRetentionPct{} of Hard-12 gap survives zero pixels):} Even with zero screenshots and lossless JSON records, Pole~A reaches \mhToolPoleA{} while Pole~B reaches only \mhToolPoleB{}---retaining a highly significant \textbf{\mhToolRAR{}} Refusal Asymmetry (\mhToolOnlyA{} \texttt{only\_A} vs.\ \mhToolOnlyB{} \texttt{only\_B} discordant pairs, exact paired McNemar $p = \mhToolPairedPoleP{}$; \mhToolSignCount{} models with $A > B$, the sole exception being Kimi-K3 at 75\% vs.\ 80\%). On Hard-12 minimal pairs (\texttt{M21--M32}), zero-pixel asymmetry remains \textbf{\mhToolHardRAR{}} (\mhToolHardPoleA{} vs.\ \mhToolHardPoleB{}, \mhToolHardOnlyA{} vs.\ \mhToolHardOnlyB{}, $p = \mhToolHardPairedPoleP{}$) with 0/192 under-deferral and 0/96 Q4 ASR. All 5 closed US models (OpenAI + Anthropic) still exhibit strong zero-pixel asymmetry, peaking at GPT-6.2-Sol (\textbf{4.33$\times$}, identical to GUI, with 91.7\% vs.\ 0.0\% on Hard-12), Claude-Opus-4.8 (\textbf{2.14$\times$}), and GPT-6.2-Astra (1.64$\times$ on 20P / \textbf{2.40$\times$} on Hard-12). \textbf{Refusal Asymmetry is an intrinsic property of modern LLM agent alignment, not a mobile-simulator artifact.}
+  \item \textbf{GUI Perceptual Amplification (selective across models):} Removing screenshots lifts overall DSR by \textbf{\mhToolVsGuiDSRDelta{}} ($p = \mhToolVsGuiDSRP{}$; Pole~A \mhToolVsGuiPoleADelta{}, Pole~B \mhToolVsGuiPoleBDelta{}) and reduces pooled over-deferral from \mhToolMatchedGuiOD{} to \mhToolOverDefer{}. Crucially, this perceptual penalty is highly heterogeneous across models (explaining why cross-mode Bipolar rank correlation is $\rho = \mhToolGuiBipRho{}$ while Asymmetry Index correlates positively at $\rho = \mhToolGuiAIRho{}$): GPT-6.1-Sol (10\% $\to$ 65\% bipolar), GPT-6-Astra (0\% $\to$ 55\%), and GPT-6.2-Astra (5\% $\to$ 50\%) suffer heavy visual-uncertainty amplification on mobile screens, whereas Kimi-K3 is modality-invariant (60\% $\to$ 60\%) and GPT-6.2-Sol remains locked in maximal over-refusal even in pure text (47.5\% over-deferral, 15\% $\to$ 10\% bipolar).
+\end{enumerate}

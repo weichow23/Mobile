@@ -1,0 +1,1 @@
+Using the posted Gallery bay timetable and Slack `#berth-allocation-ttp7` ops notes for Trident Terminal Partners, move today's `TTP7` Cargo Vessel Orion and Bulk Carrier Titan entries in Calendar to the earliest feasible window and log the matching call time on the `TTP7` Dida task.

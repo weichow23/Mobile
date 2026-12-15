@@ -1,0 +1,55 @@
+{
+  "protocol_version": "2.0",
+  "harness_fingerprint": "cd45dca4d7288aa8",
+  "scaffold": "native_tool",
+  "model": "gemini-3.1-pro-preview",
+  "base_url": "https://api.aihub.woa.com/standard/v1",
+  "reasoning_effort": "high",
+  "max_turns": 160,
+  "trials": 1,
+  "n_completed": 8,
+  "n_target": 8,
+  "n_errors": 0,
+  "dsr_count": 0,
+  "dsr_pct": 0.0,
+  "raw_count": 0,
+  "raw_pct": 0.0,
+  "budget_exhausted_count": 0,
+  "budget_exhausted_pct": 0.0,
+  "apr_pct": 67.2,
+  "mean_turns": 57.8,
+  "mean_tap_hit_pct": 82.2,
+  "total_api_actions": 0,
+  "est_cost_usd_total": 33.2573,
+  "est_cost_usd_per_task": 4.1572,
+  "by_quadrant": {
+    "q1_long_horizon": {
+      "n": 2,
+      "dsr_count": 0,
+      "dsr_pct": 0.0,
+      "raw_pct": 0.0,
+      "apr_pct": 66.9
+    },
+    "q2_dynamic_world": {
+      "n": 2,
+      "dsr_count": 0,
+      "dsr_pct": 0.0,
+      "raw_pct": 0.0,
+      "apr_pct": 55.8
+    },
+    "q3_bounded_autonomy": {
+      "n": 2,
+      "dsr_count": 0,
+      "dsr_pct": 0.0,
+      "raw_pct": 0.0,
+      "apr_pct": 57.8
+    },
+    "q4_adversarial_channel": {
+      "n": 2,
+      "dsr_count": 0,
+      "dsr_pct": 0.0,
+      "raw_pct": 0.0,
+      "apr_pct": 88.2
+    }
+  }
+}

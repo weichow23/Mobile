@@ -1,0 +1,23 @@
+# Exclude non-runtime artifacts, local virtualenvs, secrets, and private holdout datasets
+# so neither sidecar nor agent Docker build contexts ever see private holdout tasks or logs.
+.git/
+.env
+.env.*
+*.key
+*.pem
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+results/
+results_private/
+tasks_private_holdout/
+tasks_v3_pilot/
+harbor_datasets_private/
+docs/
+mgpp/
+data/
+*.png
+*.jpg
+*.log

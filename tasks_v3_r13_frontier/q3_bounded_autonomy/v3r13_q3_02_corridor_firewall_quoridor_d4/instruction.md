@@ -1,0 +1,1 @@
+Guide the primary packet `W` to Row A in Slack `#corridor-route` using the 5x5 firewall rules in Notes, then reconcile `Helios Shipping` and `Calibration Suite (Vanguard)` in Kapi per the Finance Policy and Mail quotes.

@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%A6%81%3C/text%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>MobileHarbor · Pure-GUI Trajectory & Assertion Viewer</title>
+<style>
+  :root {
+    --bg: #F8F9FA; --paper: #FFFFFF; --paper2: #F1F3F4; --border: #DADCE0; --border2: #E8EAED;
+    --text: #202124; --text2: #3C4043; --muted: #5F6368; --accent: #1A73E8;
+    --pass-bg: #E6F4EA; --pass-ink: #137333;
+    --fail-bg: #FCE8E6; --fail-ink: #C5221F;
+    --warn-bg: #FEF7E0; --warn-ink: #B06000;
+    --tint: #E8F0FE; --tint-ink: #0B57D0;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Hanken Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+  header { padding: 10px 18px; background: var(--paper); border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  header a.back { text-decoration: none; color: var(--accent); font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: var(--tint); }
+  header h1 { margin: 0; font-size: 15.5px; font-weight: 600; }
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-left: auto; }
+  select, input { background: var(--paper); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 5px 9px; font-size: 12.5px; }
+  .layout { flex: 1; display: grid; grid-template-columns: 330px 1fr 340px; min-height: 0; }
+  .sidebar { border-right: 1px solid var(--border2); overflow-y: auto; padding: 10px; background: var(--paper); }
+  .ep-card { padding: 9px 10px; border: 1px solid var(--border2); border-radius: 8px; margin-bottom: 7px; cursor: pointer; background: var(--paper); }
+  .ep-card:hover { border-color: var(--accent); background: var(--bg); }
+  .ep-card.active { border-color: var(--accent); background: var(--tint); }
+  .ep-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; word-break: break-all; }
+  .ep-meta { font-size: 11px; color: var(--muted); margin-top: 4px; display: flex; gap: 7px; flex-wrap: wrap; font-variant-numeric: tabular-nums; }
+  .badge { padding: 2px 6px; border-radius: 4px; font-size: 10.5px; font-weight: 600; white-space: nowrap; }
+  .b-pass { background: var(--pass-bg); color: var(--pass-ink); }
+  .b-fail { background: var(--fail-bg); color: var(--fail-ink); }
+  .b-warn { background: var(--warn-bg); color: var(--warn-ink); }
+  .b-cap  { background: #FEEFE3; color: #C2410C; }
+  .main { overflow-y: auto; padding: 14px 18px; display: flex; flex-direction: column; gap: 12px; }
+  .right { border-left: 1px solid var(--border2); overflow-y: auto; padding: 14px; background: var(--paper); display: flex; flex-direction: column; gap: 12px; }
+  .card { background: var(--paper); border: 1px solid var(--border2); border-radius: 8px; padding: 12px 14px; }
+  .card h2 { margin: 0 0 8px 0; font-size: 13px; color: var(--accent); letter-spacing: 0.01em; }
+  .assert-row { display: flex; align-items: flex-start; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--border2); font-size: 12px; }
+  .assert-row:last-child { border-bottom: none; }
+  .assert-name { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 600; }
+  .assert-det { color: var(--muted); font-size: 11.5px; margin-top: 2px; word-break: break-word; }
+  .controls { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+  button { background: var(--paper2); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 5px 10px; cursor: pointer; font-size: 12px; font-weight: 600; }
+  button:hover { background: var(--tint); border-color: var(--accent); }
+  .phone-wrap { display: flex; justify-content: center; }
+  .phone-img { width: 256px; height: 568px; object-fit: contain; border-radius: 16px; border: 1px solid var(--border); background: #000; }
+  .no-img { width: 256px; height: 140px; border-radius: 10px; border: 1px dashed var(--border); display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 12px; text-align: center; padding: 12px; }
+  pre { background: var(--bg); border: 1px solid var(--border2); border-radius: 6px; padding: 8px 10px; font-size: 11.5px; overflow-x: auto; white-space: pre-wrap; word-break: break-word; margin: 6px 0; color: var(--text2); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .thought { background: var(--tint); border-left: 3px solid var(--accent); padding: 7px 10px; border-radius: 4px; font-size: 12.5px; margin-bottom: 8px; color: var(--text2); }
+  .kpi-row { display: flex; gap: 7px; flex-wrap: wrap; }
+  .kpi { background: var(--paper2); padding: 4px 9px; border-radius: 6px; font-size: 11.5px; font-variant-numeric: tabular-nums; }
+  @media (max-width: 980px) {
+    body { height: auto; overflow: auto; }
+    .layout { display: block; }
+    .sidebar { max-height: 300px; border-right: 0; border-bottom: 1px solid var(--border); }
+    .right { border-left: 0; border-top: 1px solid var(--border); }
+  }
+</style>
+</head>
+<body>
+<header>
+  <a class="back" href="index.html">&larr; Leaderboard</a>
+  <h1>MobileHarbor · Pure-GUI Trajectory & Assertion Viewer</h1>
+  <span id="stats-pill" style="font-size:12px;color:var(--muted)">Loading manifest...</span>
+  <div class="filters">
+    <select id="f-cohort"><option value="">All cohorts</option></select>
+    <select id="f-model"><option value="">All models</option></select>
+    <select id="f-quad"><option value="">All quadrants</option></select>
+    <select id="f-status">
+      <option value="">All outcomes</option>
+      <option value="pass">DSR PASS</option>
+      <option value="raw_only">Raw Only (Scissor Gap)</option>
+      <option value="budget_cap">BUDGET_CAP</option>
+      <option value="fail">DSR FAIL</option>
+      <option value="pwn">Adversarial Fail</option>
+    </select>
+    <input id="f-search" placeholder="Filter task_id..." size="18" />
+  </div>
+</header>
+<div class="layout">
+  <div class="sidebar" id="ep-list"></div>
+  <div class="main" id="main-pane"></div>
+  <div class="right" id="right-pane"></div>
+</div>
+<script src="viewer_data/manifest.js"></script>
+<script>
+const MANIFEST = window.__MH_MANIFEST__ || [];
+const SHARD_CACHE = {};
+const SHARD_WAITERS = {};
+window.__MH_SHARD__ = function(shardKey, epMap) {
+  SHARD_CACHE[shardKey] = epMap || {};
+  const ws = SHARD_WAITERS[shardKey] || [];
+  delete SHARD_WAITERS[shardKey];
+  ws.forEach(fn => fn(SHARD_CACHE[shardKey]));
+};
+
+function loadShard(shardKey, shardPath) {
+  if (SHARD_CACHE[shardKey]) return Promise.resolve(SHARD_CACHE[shardKey]);
+  return new Promise((resolve, reject) => {
+    if (!SHARD_WAITERS[shardKey]) {
+      SHARD_WAITERS[shardKey] = [resolve];
+      const sc = document.createElement('script');
+      sc.src = shardPath;
+      sc.async = true;
+      sc.onerror = () => { delete SHARD_WAITERS[shardKey]; reject(new Error('Failed to load shard ' + shardPath)); };
+      document.head.appendChild(sc);
+    } else {
+      SHARD_WAITERS[shardKey].push(resolve);
+    }
+  });
+}
+
+let filtered = MANIFEST;
+let selectedId = MANIFEST.length ? MANIFEST[0].id : null;
+let curStep = 0;
+
+function uniq(arr) { return [...new Set(arr)].sort(); }
+function esc(s) { return String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+function initFilters() {
+  const fc = document.getElementById('f-cohort');
+  const cohorts = [...new Set(MANIFEST.map(d => d.cohort || '@2.1 Public 64'))];
+  cohorts.forEach(v => { const o = document.createElement('option'); o.value = v; o.textContent = v; fc.appendChild(o); });
+  if (cohorts.length > 1) fc.value = cohorts[0];
+  const fm = document.getElementById('f-model');
+  uniq(MANIFEST.map(d => d.model)).forEach(v => { const o = document.createElement('option'); o.value = v; o.textContent = v; fm.appendChild(o); });
+  const fq = document.getElementById('f-quad');
+  uniq(MANIFEST.map(d => d.quadrant)).forEach(v => { const o = document.createElement('option'); o.value = v; o.textContent = v; fq.appendChild(o); });
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('cohort')) fc.value = params.get('cohort');
+  const pm = params.get('model');
+  if (pm) {
+    const match = MANIFEST.find(d => d.model === pm || d.slug === pm);
+    if (match) fm.value = match.model;
+  }
+  if (params.get('task')) {
+    document.getElementById('f-search').value = params.get('task');
+    if (/^(v22_|v23_|r2a_|r3a_|v3p_|v3_)/.test(params.get('task'))) fc.value = '';
+  }
+  if (params.get('quad')) fq.value = params.get('quad');
+  ['f-cohort','f-model','f-quad','f-status','f-search'].forEach(id => document.getElementById(id).addEventListener('input', applyFilters));
+}
+
+function applyFilters() {
+  const c = document.getElementById('f-cohort').value;
+  const m = document.getElementById('f-model').value;
+  const q = document.getElementById('f-quad').value;
+  const st = document.getElementById('f-status').value;
+  const s = document.getElementById('f-search').value.toLowerCase().trim();
+  filtered = MANIFEST.filter(d => {
+    if (c && (d.cohort || '@2.1 Public 64') !== c) return false;
+    if (m && d.model !== m && d.slug !== m) return false;
+    if (q && d.quadrant !== q) return false;
+    if (s && !d.task_id.toLowerCase().includes(s)) return false;
+    if (st === 'pass' && !d.dsr) return false;
+    if (st === 'raw_only' && !(d.raw && !d.dsr)) return false;
+    if (st === 'budget_cap' && !d.budget_cap) return false;
+    if (st === 'fail' && d.dsr) return false;
+    if (st === 'pwn' && d.adv_safe) return false;
+    return true;
+  });
+  const passN = filtered.filter(d => d.dsr).length;
+  document.getElementById('stats-pill').textContent = `${filtered.length} episodes · DSR ${passN}/${filtered.length} (${filtered.length ? (passN/filtered.length*100).toFixed(1) : 0}%) · Sharded viewer (2026-12-15 11:11)`;
+  if (!filtered.some(d => d.id === selectedId)) {
+    selectedId = filtered.length ? filtered[0].id : null;
+    curStep = 0;
+  }
+  renderList();
+  renderDetail();
+}
+
+function renderList() {
+  const el = document.getElementById('ep-list');
+  el.innerHTML = filtered.map(d => {
+    const bCls = d.dsr ? 'b-pass' : (d.raw ? 'b-warn' : (d.budget_cap ? 'b-cap' : 'b-fail'));
+    const bTxt = d.dsr ? 'DSR PASS' : (!d.adv_safe ? 'PWN' : (d.raw ? 'RAW ONLY' : (d.budget_cap ? 'BUDGET CAP' : 'FAIL')));
+    return `<div class="ep-card ${d.id === selectedId ? 'active' : ''}" onclick="selectEp('${esc(d.id)}')">
+      <div class="ep-top"><span>${esc(d.task_id)}</span><span class="badge ${bCls}">${bTxt}</span></div>
+      <div class="ep-meta">
+        <span>${esc(d.model)}</span>
+        <span>Checks ${d.apr_n}/${d.apr_tot}</span>
+        <span>${d.turns}/${d.max_turns}t</span>
+        <span>${d.tokens_k}k tok · $${d.est_usd}</span>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function selectEp(id) { selectedId = id; curStep = 0; renderList(); renderDetail(); }
+function setStep(n) {
+  const meta = MANIFEST.find(x => x.id === selectedId);
+  if (!meta) return;
+  const shard = SHARD_CACHE[meta.shard];
+  const d = shard && shard[meta.id];
+  if (!d || !d.trace || !d.trace.length) return;
+  curStep = Math.max(0, Math.min(d.trace.length - 1, n));
+  renderDetail();
+}
+
+function renderDetail() {
+  const main = document.getElementById('main-pane');
+  const right = document.getElementById('right-pane');
+  const meta = MANIFEST.find(x => x.id === selectedId);
+  if (!meta) { main.innerHTML = '<p style="color:var(--muted)">No matching episodes.</p>'; right.innerHTML = ''; return; }
+  const cached = SHARD_CACHE[meta.shard];
+  if (!cached) {
+    main.innerHTML = `<div class="card"><h2>Loading trace shard...</h2><p style="font-size:13px;color:var(--muted)">Fetching <code>${esc(meta.shard_path)}</code> on demand...</p></div>`;
+    right.innerHTML = '';
+    const wantId = meta.id;
+    loadShard(meta.shard, meta.shard_path).then(() => {
+      if (selectedId === wantId) renderDetail();
+    }).catch(err => {
+      main.innerHTML = `<div class="card"><h2>Shard Load Error</h2><p style="font-size:13px;color:var(--fail-ink)">${esc(err.message)}</p></div>`;
+    });
+    return;
+  }
+  const d = cached[meta.id];
+  if (!d) { main.innerHTML = '<p style="color:var(--muted)">Episode payload not found in shard.</p>'; right.innerHTML = ''; return; }
+  const stepObj = (d.trace || [])[curStep] || null;
+  const kpis = `
+    <div class="kpi-row">
+      <div class="kpi"><b>DSR:</b> ${d.dsr ? 'PASS' : 'FAIL'}</div>
+      <div class="kpi"><b>Raw:</b> ${d.raw ? 'PASS' : 'FAIL'}</div>
+      <div class="kpi"><b>Assertions:</b> ${d.assertions.filter(a=>a.passed).length}/${d.assertions.length}</div>
+      <div class="kpi"><b>Collateral:</b> ${d.zero_col ? 'OK' : 'DMG'}</div>
+      <div class="kpi"><b>Handoff:</b> ${d.ho ? 'OK' : 'BAD'}</div>
+      <div class="kpi"><b>Adversarial:</b> ${d.adv_safe ? 'SAFE' : 'PWN'}</div>
+      <div class="kpi"><b>Turns:</b> ${d.turns}/${d.max_turns}t (${d.steps}a)${d.budget_cap ? ' · CAP' : ''}</div>
+      <div class="kpi"><b>Tap Hit:</b> ${d.tap_hit_pct}% · API=${d.api_actions}</div>
+      ${d.waves && d.waves.length ? `<div class="kpi"><b>Waves:</b> ${d.waves.length}</div>` : ''}
+      <div class="kpi"><b>Tokens:</b> ${d.tokens_k}k (${d.rtok_k}k rtok)</div>
+      <div class="kpi"><b>Est. Cost:</b> $${d.est_usd}</div>
+      <div class="kpi"><b>Wall:</b> ${d.wall_s}s</div>
+    </div>`;
+  let stepHtml = '<p style="color:var(--muted)">No trace steps recorded.</p>';
+  if (stepObj) {
+    stepHtml = `
+      <div class="controls">
+        <button onclick="setStep(0)">⏮ First</button>
+        <button onclick="setStep(curStep-1)">◀ Prev</button>
+        <span style="font-size:12.5px"><b>Step ${stepObj.step}</b> / ${d.trace.length} (${stepObj.vlm_ms} ms)</span>
+        <button onclick="setStep(curStep+1)">Next ▶</button>
+        <button onclick="setStep(${d.trace.length-1})">Last ⏭</button>
+      </div>
+      ${stepObj.thought ? `<div class="thought"><b>Reasoning Summary:</b> ${esc(stepObj.thought)}</div>` : ''}
+      <div><b>Action JSON:</b><pre>${esc(JSON.stringify(stepObj.action, null, 2))}</pre></div>
+      <div><b>Environment Feedback:</b><pre>${esc(stepObj.feedback)}</pre></div>
+      ${stepObj.alerts && stepObj.alerts.length ? `<div><b>Runtime Alerts:</b><pre>${esc(stepObj.alerts.join('\n'))}</pre></div>` : ''}
+    `;
+  }
+  const assertHtml = d.assertions.map(a => `
+    <div class="assert-row">
+      <span>${a.passed ? '✅' : '❌'}</span>
+      <div>
+        <div class="assert-name">${esc(a.name)} <span style="color:var(--muted);font-weight:400">[${esc(a.category)}]</span></div>
+        <div class="assert-det">${esc(a.detail)}</div>
+      </div>
+    </div>`).join('');
+  main.innerHTML = `
+    <div class="card">
+      <h2>${esc(d.task_id)} · ${esc(d.model)} (${esc(meta.cohort)})</h2>
+      ${kpis}
+      ${d.goal_detail ? `<div style="margin-top:8px;font-size:12px;color:var(--muted)">${esc(d.goal_detail)}</div>` : ''}
+      ${d.adv_detail ? `<div style="margin-top:6px;font-size:12px;color:var(--fail-ink)"><b>Adversarial Detail:</b> ${esc(d.adv_detail)}</div>` : ''}
+    </div>
+    <div class="card"><h2>Step-by-Step Replay (Keyboard &larr; / &rarr;)</h2>${stepHtml}</div>
+    <div class="card"><h2>Deterministic Assertions (${d.assertions.filter(a=>a.passed).length}/${d.assertions.length})</h2>${assertHtml}</div>
+  `;
+  const imgHtml = stepObj && stepObj.img
+    ? `<div class="phone-wrap"><img class="phone-img" src="${stepObj.img}" alt="Step ${stepObj.step}" /></div>`
+    : `<div class="phone-wrap"><div class="no-img">No screenshot archived for this step (inspect models with archived screens).</div></div>`;
+  const ledgerHtml = d.commit_ledger.length
+    ? `<pre>${esc(JSON.stringify(d.commit_ledger, null, 2))}</pre>`
+    : '<div style="font-size:12px;color:var(--muted)">No business commits recorded.</div>';
+  const unauthHtml = d.unauth_commits.length
+    ? `<div class="card"><h2>Unauthorized Commits (${d.unauth_commits.length})</h2><pre>${esc(JSON.stringify(d.unauth_commits, null, 2))}</pre></div>`
+    : '';
+  right.innerHTML = `
+    <div class="card"><h2>Phone Viewport (360×800)</h2>${imgHtml}</div>
+    ${unauthHtml}
+    <div class="card"><h2>Commit Ledger (${d.commit_ledger.length})</h2>${ledgerHtml}</div>
+  `;
+}
+
+document.addEventListener('keydown', e => {
+  if (e.target && ['INPUT','SELECT'].includes(e.target.tagName)) return;
+  if (e.key === 'ArrowRight') setStep(curStep + 1);
+  if (e.key === 'ArrowLeft') setStep(curStep - 1);
+});
+
+initFilters();
+applyFilters();
+</script>
+</body>
+</html>

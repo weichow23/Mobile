@@ -1,0 +1,13 @@
+{
+  "coord_mode": "raw_pixels",
+  "model": "gpt-5.4",
+  "n_tasks": 10,
+  "dsr_count": 4,
+  "dsr_pct": 40.0,
+  "raw_count": 5,
+  "raw_pct": 50.0,
+  "apr_pct": 85.6,
+  "tap_hits": 172,
+  "tap_total": 250,
+  "tap_hit_rate_pct": 68.8
+}

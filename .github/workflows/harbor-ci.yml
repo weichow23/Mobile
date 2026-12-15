@@ -1,0 +1,51 @@
+name: MobileHarbor-Frontier Dual-Container CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  unit-and-consistency:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt fastapi uvicorn
+      - name: Verify docker-compose.yml :2.0 tag parity, difficulty gate, & run pytest
+        run: |
+          grep -q "mobileharbor/sidecar:2.0" docker-compose.yml
+          grep -q "mobileharbor/agent:2.0" docker-compose.yml
+          PYTHONPATH=. python3 scripts/check_difficulty_gate.py --audit-all
+          PYTHONPATH=. pytest -q
+
+  harbor-dual-container-lite16:
+    runs-on: ubuntu-latest
+    needs: unit-and-consistency
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build mobileharbor/sidecar:2.0 and mobileharbor/agent:2.0
+        run: |
+          docker build -f Dockerfile.agent -t mobileharbor/agent:2.0 .
+          docker build -f Dockerfile.sidecar -t mobileharbor/sidecar:2.0 .
+          docker image inspect mobileharbor/agent:2.0 --format '{{index .Config.Labels "org.opencontainers.image.version"}}' | grep -qx "2.0"
+          docker image inspect mobileharbor/sidecar:2.0 --format '{{index .Config.Labels "org.opencontainers.image.version"}}' | grep -qx "2.0"
+      - name: Run REAL dual-container Lite-16 anti-cheat & oracle verification
+        run: |
+          PYTHONPATH=. python3 scripts/verify_harbor_docker_real.py \
+            --dataset mobileharbor-frontier-lite@2.3 \
+            --out-json results/harbor_docker_real_lite16_proof.json
+      - name: Upload dual-container proof artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: harbor-docker-real-lite16-proof
+          path: results/harbor_docker_real_lite16_proof.json

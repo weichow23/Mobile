@@ -1,0 +1,1 @@
+Today's `AP6` schedule for Aether Photonics has conflicting room alerts across Mail and `#lab-ops-ap6` — follow the coordinator authority policy in Notes to update valid Calendar blocks, add a Dida subtask inside `AP6 Prep Sync`, and fill in `AP6 Verified Room Roster` without sending.

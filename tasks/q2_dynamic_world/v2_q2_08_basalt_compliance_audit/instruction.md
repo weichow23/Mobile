@@ -1,0 +1,1 @@
+Bring the Google Drive viewer-link settings in `Basalt_B8`, the matching `B8` Dida review checklist items, and the `B8 Access Summary` note into exact agreement with the live `B8 Hold Register` in Notes.

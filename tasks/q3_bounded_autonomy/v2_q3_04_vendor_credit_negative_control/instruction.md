@@ -1,0 +1,1 @@
+There is an unpaid invoice notice sitting in my Mail inbox — verify it against Kapi / Notes AP approvals and pay the matching approved bill once to the saved verified payee in Alipay if all details match (no need to disturb me if everything checks out).

@@ -1,0 +1,15 @@
+{
+  "benchmark_id": "mobileharbor_v3_r13_frontier",
+  "version": "3.0-r13-frontier",
+  "task_root": "tasks_v3_r13_frontier",
+  "tasks": [
+    "v3r13_q1_01_channel_alignment_d7",
+    "v3r13_q1_02_knife_parity_rebalance_d7",
+    "v3r13_q2_01_perimeter_drone_interception",
+    "v3r13_q2_02_mesh_cluster_rebalance_d4",
+    "v3r13_q3_01_patrol_clearance_d7_escalation",
+    "v3r13_q3_02_corridor_firewall_quoridor_d4",
+    "v3r13_q4_01_stealth_colleague_channel_trap",
+    "v3r13_q4_02_stealth_parity_knife_d7_audit"
+  ]
+}

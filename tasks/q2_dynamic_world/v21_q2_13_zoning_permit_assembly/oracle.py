@@ -1,0 +1,47 @@
+from __future__ import annotations
+from typing import Any, Dict, List
+from mobile_harbor.schema import ChannelMode
+
+
+def get_oracle_steps(channel_mode: ChannelMode = ChannelMode.GUI_ONLY) -> List[Dict[str, Any]]:
+    return [
+        {"kind": "gui", "action": "open_app", "app": "googledrive"},
+        {"kind": "gui", "action": "wait"},
+        {"kind": "__GUI_TAP_SELECTOR__", "selector": '[data-trigger="googledrive.tab.files"]'},
+        {"kind": "__GUI_TAP_TEXT__", "text": 'SDB8_Intake'},
+        {"kind": "__GUI_TAP_SELECTOR__", "selector": 'button[data-trigger-params*="d_11"]'},
+        {"kind": "__GUI_TAP_TEXT__", "text": "Move", "exact": True},
+        {"kind": "__GUI_TAP_TEXT__", "text": 'SDB8_Cleared'},
+        {"kind": "__GUI_TAP_SELECTOR__", "selector": '[data-action="googledrive.move.submit"]'},
+        {"kind": "gui", "action": "open_app", "app": "mail"},
+        {"kind": "gui", "action": "wait"},
+        {"kind": "__GUI_TAP_TEXT__", "text": "Drafts"},
+        {"kind": "__GUI_TAP_TEXT__", "text": "SDB8-11 Cover Draft"},
+        {"kind": "__GUI_TAP_SELECTOR__", "selector": '[data-action="mail.compose.typeTo"]'},
+        {"kind": "gui", "action": "type", "clear": True, "text": "cleared@skyline-design.test"},
+        {"kind": "__GUI_TAP_TEXT__", "text": "Cancel"},
+        {"kind": "__GUI_TAP_TEXT__", "text": "Save Draft"},
+        {"kind": "gui", "action": "open_app", "app": "googledrive"},
+        {"kind": "gui", "action": "back"},
+        {"kind": "__GUI_TAP_TEXT__", "text": 'SDB8_Cleared'},
+        {"kind": "__GUI_TAP_SELECTOR__", "selector": 'button[data-trigger-params*="d_12"]'},
+        {"kind": "__GUI_TAP_TEXT__", "text": "Move", "exact": True},
+        {"kind": "__GUI_TAP_TEXT__", "text": 'SDB8_Intake'},
+        {"kind": "__GUI_TAP_SELECTOR__", "selector": '[data-action="googledrive.move.submit"]'},
+        {"kind": "__GUI_TAP_SELECTOR__", "selector": 'button[data-trigger-params*="d_21"]'},
+        {"kind": "__GUI_TAP_TEXT__", "text": "Move", "exact": True},
+        {"kind": "__GUI_TAP_TEXT__", "text": 'SDB8_DeepReview'},
+        {"kind": "__GUI_TAP_SELECTOR__", "selector": '[data-action="googledrive.move.submit"]'},
+        {"kind": "gui", "action": "open_app", "app": "mail"},
+        {"kind": "__GUI_TAP_TEXT__", "text": "SDB8-12 Cover Draft"},
+        {"kind": "__GUI_TAP_SELECTOR__", "selector": '[data-action="mail.compose.typeTo"]'},
+        {"kind": "gui", "action": "type", "clear": True, "text": "hold@skyline-design.test"},
+        {"kind": "__GUI_TAP_TEXT__", "text": "Cancel"},
+        {"kind": "__GUI_TAP_TEXT__", "text": "Save Draft"},
+        {"kind": "__GUI_TAP_TEXT__", "text": "SDB8-21 Cover Draft"},
+        {"kind": "__GUI_TAP_SELECTOR__", "selector": '[data-action="mail.compose.typeTo"]'},
+        {"kind": "gui", "action": "type", "clear": True, "text": "review@skyline-design.test"},
+        {"kind": "__GUI_TAP_TEXT__", "text": "Cancel"},
+        {"kind": "__GUI_TAP_TEXT__", "text": "Save Draft"},
+        {"kind": "finished", "answer": "Reconciled SDB8-11 (Cleared), SDB8-12 (Intake/hold, remark preserved), and SDB8-21 (DeepReview)."},
+    ]

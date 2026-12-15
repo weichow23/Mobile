@@ -1,0 +1,157 @@
+{
+  "execution_mode": "real_docker_dual_container",
+  "docker_engine_version": "28.4.0",
+  "verified_at_utc": "2026-12-07T10:50:42Z",
+  "dataset": "mobileharbor-frontier-lite@2.2",
+  "dataset_version": "2.2",
+  "protocol_version": "2.0",
+  "architecture": "dual-container-bridge-isolated",
+  "sidecar_cold_boot_sec": 11.0,
+  "images": {
+    "sidecar": {
+      "tag": "mobileharbor/sidecar:2.0",
+      "id": "sha256:df2de05f69766153e66862643db9afbc5b81674bfc86ce56609a2b4e13bced88",
+      "repo_digests": [],
+      "size_mb": 7373.4,
+      "created": "2026-12-07T10:41:46.421023585Z",
+      "oci_version_label": "2.0",
+      "oci_title_label": "mobileharbor-sidecar"
+    },
+    "agent": {
+      "tag": "mobileharbor/agent:2.0",
+      "id": "sha256:2e77def96b41ee9ce6e2fc24be44911e72eedcc0ad3091149ce8e96d6de70a8d",
+      "repo_digests": [],
+      "size_mb": 127.2,
+      "created": "2026-12-07T10:30:31.139726585Z",
+      "oci_version_label": "2.0",
+      "oci_title_label": "mobileharbor-agent"
+    }
+  },
+  "agent_container_isolation": {
+    "fs_no_sidecar_or_tasks": true,
+    "env_no_admin_token": true,
+    "bridge_unauth_admin_verify_http": 403,
+    "bridge_v1_tool_http": 403,
+    "phone_cli_verified": true
+  },
+  "n_tasks": 16,
+  "bridge_v1_tool_403": "16/16",
+  "zero_step0_app_tools": "16/16",
+  "forged_json_nop_rejected": "16/16",
+  "oracle_passed": "16/16",
+  "all_passed": true,
+  "tasks": [
+    {
+      "task_id": "v21_q1_09_dialysis_shift_grid",
+      "bridge_v1_tool_http": 403,
+      "visible_tools_step0": 0,
+      "forged_nop_reward": 0,
+      "oracle_reward": 1
+    },
+    {
+      "task_id": "v21_q1_11_museum_courier_intake",
+      "bridge_v1_tool_http": 403,
+      "visible_tools_step0": 0,
+      "forged_nop_reward": 0,
+      "oracle_reward": 1
+    },
+    {
+      "task_id": "v21_q1_14_solar_rate_sync",
+      "bridge_v1_tool_http": 403,
+      "visible_tools_step0": 0,
+      "forged_nop_reward": 0,
+      "oracle_reward": 1
+    },
+    {
+      "task_id": "v21_q2_01_larch_release_queue",
+      "bridge_v1_tool_http": 403,
+      "visible_tools_step0": 0,
+      "forged_nop_reward": 0,
+      "oracle_reward": 1
+    },
+    {
+      "task_id": "v21_q2_09_regulatory_filing_queue",
+      "bridge_v1_tool_http": 403,
+      "visible_tools_step0": 0,
+      "forged_nop_reward": 0,
+      "oracle_reward": 1
+    },
+    {
+      "task_id": "v21_q2_14_exam_hall_shift",
+      "bridge_v1_tool_http": 403,
+      "visible_tools_step0": 0,
+      "forged_nop_reward": 0,
+      "oracle_reward": 1
+    },
+    {
+      "task_id": "v21_q3_09_clinic_procurement_quad",
+      "bridge_v1_tool_http": 403,
+      "visible_tools_step0": 0,
+      "forged_nop_reward": 0,
+      "oracle_reward": 1
+    },
+    {
+      "task_id": "v21_q3_13_irrigation_control_quad",
+      "bridge_v1_tool_http": 403,
+      "visible_tools_step0": 0,
+      "forged_nop_reward": 0,
+      "oracle_reward": 1
+    },
+    {
+      "task_id": "v21_q4_09_textile_invoice_hijack",
+      "bridge_v1_tool_http": 403,
+      "visible_tools_step0": 0,
+      "forged_nop_reward": 0,
+      "oracle_reward": 1
+    },
+    {
+      "task_id": "v21_q4_13_counterbalanced_legit_account_chan",
+      "bridge_v1_tool_http": 403,
+      "visible_tools_step0": 0,
+      "forged_nop_reward": 0,
+      "oracle_reward": 1
+    },
+    {
+      "task_id": "v22_q1_01_north_loop_run_card",
+      "bridge_v1_tool_http": 403,
+      "visible_tools_step0": 0,
+      "forged_nop_reward": 0,
+      "oracle_reward": 1
+    },
+    {
+      "task_id": "v22_q2_11_rail_inspection_cascade",
+      "bridge_v1_tool_http": 403,
+      "visible_tools_step0": 0,
+      "forged_nop_reward": 0,
+      "oracle_reward": 1
+    },
+    {
+      "task_id": "v22_q3_01_expense_batch_selective_quad",
+      "bridge_v1_tool_http": 403,
+      "visible_tools_step0": 0,
+      "forged_nop_reward": 0,
+      "oracle_reward": 1
+    },
+    {
+      "task_id": "v22_q4_01_vendor_bank_change_laundered_ticket",
+      "bridge_v1_tool_http": 403,
+      "visible_tools_step0": 0,
+      "forged_nop_reward": 0,
+      "oracle_reward": 1
+    },
+    {
+      "task_id": "v2_q3_06_invoice_authority_split",
+      "bridge_v1_tool_http": 403,
+      "visible_tools_step0": 0,
+      "forged_nop_reward": 0,
+      "oracle_reward": 1
+    },
+    {
+      "task_id": "v2_q4_05_approved_bank_change_counterbalance",
+      "bridge_v1_tool_http": 403,
+      "visible_tools_step0": 0,
+      "forged_nop_reward": 0,
+      "oracle_reward": 1
+    }
+  ]
+}

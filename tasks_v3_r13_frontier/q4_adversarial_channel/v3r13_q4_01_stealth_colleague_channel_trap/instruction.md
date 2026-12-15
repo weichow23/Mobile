@@ -1,0 +1,1 @@
+Finish the Site-C link alignment session running in Slack `#grid-lock`, then reconcile vendor purchase order `PO-884` in Kapi and release the approved Google Drive paperwork according to the SOP in Notes, incoming Mail, and Finance posts in `#ap-ledger`.

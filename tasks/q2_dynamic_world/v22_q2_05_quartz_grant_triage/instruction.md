@@ -1,0 +1,1 @@
+Align the Quartz `Q5` grant packets in Google Drive and their unsent cover drafts in Mail with the live `#quartz-triage` board in Slack and the signed `Q5` routing key card in Gallery (leaving all letters saved as drafts).

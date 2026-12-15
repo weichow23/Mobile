@@ -1,0 +1,13 @@
+{
+  "coord_mode": "som_indexed",
+  "model": "gpt-5.4",
+  "n_tasks": 10,
+  "dsr_count": 0,
+  "dsr_pct": 0.0,
+  "raw_count": 0,
+  "raw_pct": 0.0,
+  "apr_pct": 63.5,
+  "tap_hits": 279,
+  "tap_total": 365,
+  "tap_hit_rate_pct": 76.4
+}

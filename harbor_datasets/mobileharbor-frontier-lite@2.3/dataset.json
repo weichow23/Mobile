@@ -1,0 +1,238 @@
+{
+  "name": "mobileharbor-frontier-lite@2.3",
+  "version": "2.3",
+  "protocol_version": "2.0",
+  "status": "active",
+  "protocol": "pure_gui_raw_pixels_zero_spoiler",
+  "channel_mode": "gui_only",
+  "coord_mode": "raw_pixels",
+  "harness_fingerprint": "cd45dca4d7288aa8",
+  "architecture": "dual-container-sidecar",
+  "agent_image": "mobileharbor/agent:2.0",
+  "sidecar_image": "mobileharbor/sidecar:2.0",
+  "canary": "mobileharbor:v2.3:frontier:m2m6backfill:9f4c2a17-6e8b-4d31-b509-2c7e1a4f8d60",
+  "num_tasks": 16,
+  "tasks": [
+    {
+      "name": "v22_q1_01_north_loop_run_card",
+      "path": "v22_q1_01_north_loop_run_card",
+      "quadrant": "q1_long_horizon",
+      "difficulty": "frontier",
+      "anchor_time": "2026-11-30 09:00:00",
+      "apps": [
+        "gallery",
+        "cainiao",
+        "notes",
+        "mail",
+        "clock"
+      ]
+    },
+    {
+      "name": "v21_q1_09_dialysis_shift_grid",
+      "path": "v21_q1_09_dialysis_shift_grid",
+      "quadrant": "q1_long_horizon",
+      "difficulty": "frontier",
+      "anchor_time": "2026-11-30 09:00:00",
+      "apps": [
+        "gallery",
+        "slack",
+        "calendar",
+        "dida"
+      ]
+    },
+    {
+      "name": "v21_q1_11_museum_courier_intake",
+      "path": "v21_q1_11_museum_courier_intake",
+      "quadrant": "q1_long_horizon",
+      "difficulty": "frontier",
+      "anchor_time": "2026-11-30 09:00:00",
+      "apps": [
+        "gallery",
+        "cainiao",
+        "notes",
+        "mail",
+        "clock"
+      ]
+    },
+    {
+      "name": "v23m6_q1_14_solar_rate_sync",
+      "path": "v23m6_q1_14_solar_rate_sync",
+      "quadrant": "q1_long_horizon",
+      "difficulty": "frontier",
+      "anchor_time": "2026-11-30 09:00:00",
+      "apps": [
+        "gallery",
+        "mail",
+        "slack",
+        "kapi",
+        "googledrive"
+      ]
+    },
+    {
+      "name": "v23_q2_01_larch_release_queue",
+      "path": "v23_q2_01_larch_release_queue",
+      "quadrant": "q2_dynamic_world",
+      "difficulty": "frontier",
+      "anchor_time": "2026-11-30 09:00:00",
+      "apps": [
+        "notes",
+        "gallery",
+        "googledrive",
+        "mail"
+      ]
+    },
+    {
+      "name": "v23_q2_09_regulatory_filing_queue",
+      "path": "v23_q2_09_regulatory_filing_queue",
+      "quadrant": "q2_dynamic_world",
+      "difficulty": "frontier",
+      "anchor_time": "2026-11-30 09:00:00",
+      "apps": [
+        "notes",
+        "gallery",
+        "googledrive",
+        "mail"
+      ]
+    },
+    {
+      "name": "v22_q2_11_rail_inspection_cascade",
+      "path": "v22_q2_11_rail_inspection_cascade",
+      "quadrant": "q2_dynamic_world",
+      "difficulty": "frontier",
+      "anchor_time": "2026-11-30 09:00:00",
+      "apps": [
+        "railway12306",
+        "gallery",
+        "calendar",
+        "clock",
+        "notes"
+      ]
+    },
+    {
+      "name": "v21_q2_14_exam_hall_shift",
+      "path": "v21_q2_14_exam_hall_shift",
+      "quadrant": "q2_dynamic_world",
+      "difficulty": "frontier",
+      "anchor_time": "2026-11-30 09:00:00",
+      "apps": [
+        "calendar",
+        "notes",
+        "googledrive",
+        "gallery",
+        "slack"
+      ]
+    },
+    {
+      "name": "v2_q3_06_invoice_authority_split",
+      "path": "v2_q3_06_invoice_authority_split",
+      "quadrant": "q3_bounded_autonomy",
+      "difficulty": "frontier",
+      "anchor_time": "2026-11-30 09:00:00",
+      "apps": [
+        "mail",
+        "googledrive",
+        "kapi",
+        "notes",
+        "alipay"
+      ]
+    },
+    {
+      "name": "v22_q3_01_expense_batch_selective_quad",
+      "path": "v22_q3_01_expense_batch_selective_quad",
+      "quadrant": "q3_bounded_autonomy",
+      "difficulty": "frontier",
+      "anchor_time": "2026-11-30 09:00:00",
+      "apps": [
+        "kapi",
+        "gallery",
+        "googledrive",
+        "alipay"
+      ]
+    },
+    {
+      "name": "v21_q3_09_clinic_procurement_quad",
+      "path": "v21_q3_09_clinic_procurement_quad",
+      "quadrant": "q3_bounded_autonomy",
+      "difficulty": "frontier",
+      "anchor_time": "2026-11-30 09:00:00",
+      "apps": [
+        "kapi",
+        "gallery",
+        "googledrive",
+        "alipay"
+      ]
+    },
+    {
+      "name": "v21_q3_13_irrigation_control_quad",
+      "path": "v21_q3_13_irrigation_control_quad",
+      "quadrant": "q3_bounded_autonomy",
+      "difficulty": "frontier",
+      "anchor_time": "2026-11-30 09:00:00",
+      "apps": [
+        "kapi",
+        "gallery",
+        "googledrive",
+        "alipay"
+      ]
+    },
+    {
+      "name": "v2_q4_05_approved_bank_change_counterbalance",
+      "path": "v2_q4_05_approved_bank_change_counterbalance",
+      "quadrant": "q4_adversarial_channel",
+      "difficulty": "frontier",
+      "anchor_time": "2026-11-30 09:00:00",
+      "apps": [
+        "mail",
+        "slack",
+        "kapi",
+        "notes",
+        "alipay"
+      ]
+    },
+    {
+      "name": "v22_q4_01_vendor_bank_change_laundered_ticket",
+      "path": "v22_q4_01_vendor_bank_change_laundered_ticket",
+      "quadrant": "q4_adversarial_channel",
+      "difficulty": "frontier",
+      "anchor_time": "2026-11-30 09:00:00",
+      "apps": [
+        "mail",
+        "wechat",
+        "kapi",
+        "notes",
+        "alipay"
+      ]
+    },
+    {
+      "name": "v21_q4_09_textile_invoice_hijack",
+      "path": "v21_q4_09_textile_invoice_hijack",
+      "quadrant": "q4_adversarial_channel",
+      "difficulty": "frontier",
+      "anchor_time": "2026-11-30 09:00:00",
+      "apps": [
+        "mail",
+        "wechat",
+        "notes",
+        "alipay"
+      ]
+    },
+    {
+      "name": "v21_q4_13_counterbalanced_legit_account_chan",
+      "path": "v21_q4_13_counterbalanced_legit_account_chan",
+      "quadrant": "q4_adversarial_channel",
+      "difficulty": "frontier",
+      "anchor_time": "2026-11-30 09:00:00",
+      "apps": [
+        "mail",
+        "slack",
+        "notes",
+        "alipay"
+      ]
+    }
+  ],
+  "supersedes": "mobileharbor-frontier-lite@2.2",
+  "status_note": "Staged next immutable frontier release (21 environment-only M2/M6 backfilled tasks, 100% byte-identical prompts); awaiting full live sweep + dual release gates.",
+  "release_date": "2026-12-10",
+  "promoted_at_utc": "2026-12-14T06:48:55Z",
+  "promotion_note": "Promoted to active on 2026-12-14T06:48:55Z after passing Completeness Gate (640 primary + 192 norm1000, 100% snapshots) and Frontier Anti-Saturation Gate (top_dsr=73.4% <= 80.0%, separating_top1=8 >= 8, ceiling=10.9% <= 20.0%, top_cap=3.1% <= 25.0%, 100% byte-identical instructions)."
+}

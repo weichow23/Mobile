@@ -1,0 +1,1 @@
+Update Calendar and Clock for Ironclad Audit Group's `IA3` round-trip rail itinerary using Railway 12306 orders, the Gallery lead-time chart, and Notes transit guidance, keeping only the two valid departure alarms enabled.

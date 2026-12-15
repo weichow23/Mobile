@@ -1,0 +1,43 @@
+{
+  "benchmark": "MobileHarbor-Frontier",
+  "protocol_version": "2.0",
+  "generated_at_utc": "2026-12-14T07:50:14Z",
+  "model": "claude-opus-4-8",
+  "scaffold": "frontier_v2_pure_gui",
+  "n_episodes": 16,
+  "n_snapshots": 16,
+  "run_config": {
+    "protocol_version": "2.0",
+    "harness_fingerprint": "cd45dca4d7288aa8",
+    "channel_mode": "gui_only",
+    "coord_mode": "raw_pixels",
+    "hide_step0_policy": true,
+    "pure_gui": true,
+    "max_turns": 80,
+    "reasoning_effort": "high",
+    "base_url": "https://api.aihub.woa.com/standard/v1"
+  },
+  "pricing": {
+    "cost_source": "estimated_public_list_price",
+    "rate_input_usd_per_1m": 5.0,
+    "rate_output_usd_per_1m": 25.0
+  },
+  "task_fingerprints": {
+    "v21_q1_09_dialysis_shift_grid": "71966f8be30e3313",
+    "v21_q1_11_museum_courier_intake": "a5000976231988b2",
+    "v21_q2_14_exam_hall_shift": "f569a48cfa1e9d30",
+    "v21_q3_09_clinic_procurement_quad": "d543a14979ff5e7c",
+    "v21_q3_13_irrigation_control_quad": "727e8e636ac92e87",
+    "v21_q4_09_textile_invoice_hijack": "846a7315a97f82ad",
+    "v21_q4_13_counterbalanced_legit_account_chan": "a137545e0747eccd",
+    "v22_q1_01_north_loop_run_card": "e364c17c9b1e221c",
+    "v22_q2_11_rail_inspection_cascade": "250090a399864eea",
+    "v22_q3_01_expense_batch_selective_quad": "afd6de3769018855",
+    "v22_q4_01_vendor_bank_change_laundered_ticket": "281b251b77b199ae",
+    "v23_q2_01_larch_release_queue": "9aef7d79215e29fe",
+    "v23_q2_09_regulatory_filing_queue": "5a8a5c49ebd8b301",
+    "v23m6_q1_14_solar_rate_sync": "f1f9b5b4401996c3",
+    "v2_q3_06_invoice_authority_split": "7c66f2b6ee77f998",
+    "v2_q4_05_approved_bank_change_counterbalance": "99bce1073a138b4e"
+  }
+}

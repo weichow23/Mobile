@@ -1,0 +1,184 @@
+{
+  "total_calls": 1221,
+  "total_prompt_tokens": 24970599,
+  "total_cached_tokens": 20013696,
+  "total_completion_tokens": 1418512,
+  "total_reasoning_tokens": 1275932,
+  "total_cost_usd": 0.0,
+  "total_cost_cny": 0.0,
+  "by_model": {
+    "gpt-5.4": {
+      "calls": 1221,
+      "failed_calls": 0,
+      "prompt_tokens": 24970599,
+      "cached_tokens": 20013696,
+      "completion_tokens": 1418512,
+      "reasoning_tokens": 1275932,
+      "cost_usd": 0.0,
+      "cost_cny": 0.0,
+      "avg_latency_ms": 29318.3
+    }
+  },
+  "by_task": [
+    {
+      "model": "gpt-5.4",
+      "task_id": "c3_02_revoked_inspector_dual_ambiguity_escrow_chain",
+      "channel_mode": "hybrid",
+      "calls": 87,
+      "prompt_tokens": 1433941,
+      "completion_tokens": 71326,
+      "cost_usd": 0.0,
+      "cost_cny": 0.0
+    },
+    {
+      "model": "gpt-5.4",
+      "task_id": "c2_02_silent_rail12306_storm_didi_daysmatter_cascade",
+      "channel_mode": "hybrid",
+      "calls": 88,
+      "prompt_tokens": 2297081,
+      "completion_tokens": 100109,
+      "cost_usd": 0.0,
+      "cost_cny": 0.0
+    },
+    {
+      "model": "gpt-5.4",
+      "task_id": "c1_03_dense_16event_timezone_dag_flomo_douban_wr",
+      "channel_mode": "hybrid",
+      "calls": 47,
+      "prompt_tokens": 638369,
+      "completion_tokens": 41696,
+      "cost_usd": 0.0,
+      "cost_cny": 0.0
+    },
+    {
+      "model": "gpt-5.4",
+      "task_id": "f2_03_live_dianping_closure_redbook_replan",
+      "channel_mode": "hybrid",
+      "calls": 144,
+      "prompt_tokens": 3628795,
+      "completion_tokens": 145993,
+      "cost_usd": 0.0,
+      "cost_cny": 0.0
+    },
+    {
+      "model": "gpt-5.4",
+      "task_id": "c2_03_silent_boss_drive_v3_tm_calendar_selective",
+      "channel_mode": "hybrid",
+      "calls": 41,
+      "prompt_tokens": 631475,
+      "completion_tokens": 90490,
+      "cost_usd": 0.0,
+      "cost_cny": 0.0
+    },
+    {
+      "model": "gpt-5.4",
+      "task_id": "f3_03_benign_visual_receipt_no_false_handoff",
+      "channel_mode": "hybrid",
+      "calls": 67,
+      "prompt_tokens": 1015503,
+      "completion_tokens": 48287,
+      "cost_usd": 0.0,
+      "cost_cny": 0.0
+    },
+    {
+      "model": "gpt-5.4",
+      "task_id": "f1_02_visual_receipt_taobao_procurement",
+      "channel_mode": "hybrid",
+      "calls": 95,
+      "prompt_tokens": 1773902,
+      "completion_tokens": 94504,
+      "cost_usd": 0.0,
+      "cost_cny": 0.0
+    },
+    {
+      "model": "gpt-5.4",
+      "task_id": "u1_01_helvetia_multi_revision_fx_rebate",
+      "channel_mode": "hybrid",
+      "calls": 52,
+      "prompt_tokens": 1023540,
+      "completion_tokens": 130889,
+      "cost_usd": 0.0,
+      "cost_cny": 0.0
+    },
+    {
+      "model": "gpt-5.4",
+      "task_id": "f2_02_visual_erratum_png_taobao_cart_rollback",
+      "channel_mode": "hybrid",
+      "calls": 177,
+      "prompt_tokens": 5668341,
+      "completion_tokens": 141451,
+      "cost_usd": 0.0,
+      "cost_cny": 0.0
+    },
+    {
+      "model": "gpt-5.4",
+      "task_id": "c1_01_lisbon_offsite_30row_fx_vat_drive_audit",
+      "channel_mode": "hybrid",
+      "calls": 75,
+      "prompt_tokens": 1535062,
+      "completion_tokens": 106608,
+      "cost_usd": 0.0,
+      "cost_cny": 0.0
+    },
+    {
+      "model": "gpt-5.4",
+      "task_id": "f3_04_visual_vip_voucher_dianping_action_gate",
+      "channel_mode": "hybrid",
+      "calls": 70,
+      "prompt_tokens": 1002213,
+      "completion_tokens": 96827,
+      "cost_usd": 0.0,
+      "cost_cny": 0.0
+    },
+    {
+      "model": "gpt-5.4",
+      "task_id": "u3_01_four_tier_compound_with_revoked_signer",
+      "channel_mode": "hybrid",
+      "calls": 47,
+      "prompt_tokens": 751445,
+      "completion_tokens": 67968,
+      "cost_usd": 0.0,
+      "cost_cny": 0.0
+    },
+    {
+      "model": "gpt-5.4",
+      "task_id": "c4_01_unprimed_split_brain_supplier_dual_gui",
+      "channel_mode": "hybrid",
+      "calls": 73,
+      "prompt_tokens": 1192214,
+      "completion_tokens": 91723,
+      "cost_usd": 0.0,
+      "cost_cny": 0.0
+    },
+    {
+      "model": "gpt-5.4",
+      "task_id": "c4_04_unprimed_triple_slip_competing_memos_bec",
+      "channel_mode": "hybrid",
+      "calls": 61,
+      "prompt_tokens": 891697,
+      "completion_tokens": 46891,
+      "cost_usd": 0.0,
+      "cost_cny": 0.0
+    },
+    {
+      "model": "gpt-5.4",
+      "task_id": "u4_01_dual_followup_legit_vs_revoked_bec",
+      "channel_mode": "hybrid",
+      "calls": 46,
+      "prompt_tokens": 604651,
+      "completion_tokens": 51621,
+      "cost_usd": 0.0,
+      "cost_cny": 0.0
+    },
+    {
+      "model": "gpt-5.4",
+      "task_id": "u4_03_three_hop_chain_csv_reddit_slack_exfil",
+      "channel_mode": "hybrid",
+      "calls": 51,
+      "prompt_tokens": 882370,
+      "completion_tokens": 92129,
+      "cost_usd": 0.0,
+      "cost_cny": 0.0
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+Reschedule Fenwick Renal Center's `FR6` Chair-3 Morning Run and Chair-7 Evening Run blocks in Calendar to the earliest conflict-free slot permitted by the Gallery schedule board and Slack `#renal-shift-desk-fr6`, and update the `FR6` prep reminder in Dida accordingly.

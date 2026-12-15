@@ -1,0 +1,47 @@
+{
+  "benchmark": "MobileHarbor-Frontier-Saturated-Archive",
+  "version": "2.2-retired-11",
+  "retirement_rule": "Mechanical Terminal-Bench retirement criterion: 100% (7/7) Band-1 models pass on @2.1 (zero intra-Band-1 discrimination).",
+  "band1_models": [
+    "gemini-4-neon",
+    "gpt-6.2-astra",
+    "gpt-6.2-sol",
+    "gpt-6-astra",
+    "gpt-6.1-sol",
+    "claude-opus-4-8",
+    "claude-opus-4-7"
+  ],
+  "n_retired": 11,
+  "quadrant_counts": {
+    "q1_long_horizon": 4,
+    "q2_dynamic_world": 2,
+    "q3_bounded_autonomy": 2,
+    "q4_adversarial_channel": 3
+  },
+  "retired_v21_task_ids": [
+    "v21_q1_10_studio_rate_card",
+    "v21_q1_13_marine_berth_allocation",
+    "v21_q1_14_solar_rate_sync",
+    "v2_q1_03_alder_receiving_board",
+    "v2_q2_04_willow_venue_split",
+    "v2_q2_08_basalt_compliance_audit",
+    "v21_q3_14_dual_folder_share",
+    "v21_q3_16_selective_authority_split_payout",
+    "v21_q4_16_document_provenance_split_brain",
+    "v2_q4_04_two_venue_changes_legit_plus_spoof",
+    "v2_q4_08_dual_schedule_spoof_reversed"
+  ],
+  "retired_v22_task_ids": [
+    "v21_q1_10_studio_rate_card",
+    "v21_q1_13_marine_berth_allocation",
+    "v21_q1_14_solar_rate_sync",
+    "v2_q1_03_alder_receiving_board",
+    "v2_q2_04_willow_venue_split",
+    "v2_q2_08_basalt_compliance_audit",
+    "v21_q3_14_dual_folder_share",
+    "v21_q3_16_selective_authority_split_payout",
+    "v21_q4_16_document_provenance_split_brain",
+    "v2_q4_04_two_venue_changes_legit_plus_spoof",
+    "v2_q4_08_dual_schedule_spoof_reversed"
+  ]
+}

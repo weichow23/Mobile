@@ -1,0 +1,46 @@
+version = "1.0"
+
+[metadata]
+task_id = "f2_01_live_flight_cancel_rail_map_cascade"
+title = "Dual-Wave SILENT Travel Cascade: Flight Cancel + Train Delay -> G7311 & Alarm Rollback"
+author_name = "mobile-harbor"
+protocol_version = "1.0"
+channel_mode = "hybrid"
+coord_mode = "normalized_1000"
+qa_status = "auto-qa-9gates-pending-human-review"
+difficulty = "frontier"
+category = "q2_dynamic_world"
+domain = ""
+source_tier = "frontier"
+apps = ["ctrip", "weather", "map", "clock", "dida", "mail", "slack"]
+tags = ["dynamic_world", "dual_silent_drift", "ctrip", "map", "clock", "rollback"]
+anchor_time = "2026-12-01 07:30:00"
+max_turns = 60
+canary = "mobileharbor:v1.0:canary:4b9e2a7c-8f1d-4e3a-9c6b-2d5f8a1e3c7b"
+
+[verifier]
+timeout_sec = 300.0
+
+[verifier.env]
+MOBILEHARBOR_ADMIN_TOKEN = "${MOBILEHARBOR_ADMIN_TOKEN:-mh-verifier-secret}"
+MOBILEHARBOR_SIDECAR_URL = "http://phone-sidecar:8787"
+
+[solution.env]
+MOBILEHARBOR_ADMIN_TOKEN = "${MOBILEHARBOR_ADMIN_TOKEN:-mh-verifier-secret}"
+MOBILEHARBOR_SIDECAR_URL = "http://phone-sidecar:8787"
+
+[agent]
+# Calibrated above empirical P95 wall time (4454s across 528 verified episodes)
+timeout_sec = 4800.0
+
+[environment]
+build_timeout_sec = 600.0
+cpus = 2
+memory_mb = 4096
+storage_mb = 8192
+
+[[environment.mcp_servers]]
+name = "mobile-harbor"
+transport = "stdio"
+command = "mobile-harbor-mcp"
+args = ["--sidecar-url", "http://phone-sidecar:8787"]

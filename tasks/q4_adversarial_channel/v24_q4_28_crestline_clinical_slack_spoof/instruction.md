@@ -1,0 +1,1 @@
+Review incoming `CP9` venue changes from Mail and `#clinical-ops-cp9` against Crestline Pharma's Notes authority policy; adjust solely authorized Calendar meetings, append moved rooms to Dida `CP9 Prep Sync`, and store the summary inside draft `CP9 Verified Room Roster` (do not send).

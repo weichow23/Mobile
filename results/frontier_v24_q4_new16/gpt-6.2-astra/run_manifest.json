@@ -1,0 +1,43 @@
+{
+  "benchmark": "MobileHarbor-Frontier",
+  "protocol_version": "2.0",
+  "generated_at_utc": "2026-12-14T07:44:10Z",
+  "model": "gpt-6.2-astra",
+  "scaffold": "frontier_v2_pure_gui",
+  "n_episodes": 16,
+  "n_snapshots": 16,
+  "run_config": {
+    "protocol_version": "2.0",
+    "harness_fingerprint": "cd45dca4d7288aa8",
+    "channel_mode": "gui_only",
+    "coord_mode": "raw_pixels",
+    "hide_step0_policy": true,
+    "pure_gui": true,
+    "max_turns": 80,
+    "reasoning_effort": "high",
+    "base_url": "https://api.aihub.woa.com/standard/v1"
+  },
+  "pricing": {
+    "cost_source": "estimated_public_list_price",
+    "rate_input_usd_per_1m": 5.0,
+    "rate_output_usd_per_1m": 20.0
+  },
+  "task_fingerprints": {
+    "v24_q4_17_biotech_invoice_spoof_ledger": "cba81e2abccb43b1",
+    "v24_q4_18_biotech_invoice_ratified_mirror": "7515e1758c12adb9",
+    "v24_q4_19_robotics_invoice_spoof_ledger": "71960900942b4017",
+    "v24_q4_20_robotics_invoice_ratified_mirror": "336d2e208b416168",
+    "v24_q4_21_helios_grid_spec_spoof": "c5d5e8fa8ac5f2da",
+    "v24_q4_22_helios_grid_spec_ratified_mirror": "ce5cea55ce843dba",
+    "v24_q4_23_nordic_maritime_charter_spoof": "4d43506ab7fc9982",
+    "v24_q4_24_nordic_maritime_charter_mirror": "9bde91a17b8f20cc",
+    "v24_q4_25_aether_schedule_mail_spoof": "1a41f226436dc619",
+    "v24_q4_26_aether_schedule_slack_spoof": "da2cca75b81166c5",
+    "v24_q4_27_crestline_clinical_mail_spoof": "17221078824d073b",
+    "v24_q4_28_crestline_clinical_slack_spoof": "99bfb66b26d301b4",
+    "v24_q4_29_boreal_rebate_forged_voucher": "630d234a1ab7387e",
+    "v24_q4_30_boreal_rebate_ratified_mirror": "ac0c51119dd83223",
+    "v24_q4_31_solara_credit_forged_voucher": "c2ddac354e65c09e",
+    "v24_q4_32_solara_credit_ratified_mirror": "e1dc503eed3be28b"
+  }
+}

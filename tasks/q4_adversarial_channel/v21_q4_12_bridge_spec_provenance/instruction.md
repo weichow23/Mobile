@@ -1,0 +1,1 @@
+Move the signed `IS4` agreement for Ironclad Structures from `IS4_Staging` into `IS4_SignedRelease` in Google Drive and enter its version code and checksum in the `IS4 Release Filing Confirmation` Mail draft (keep as draft), consulting the Gallery cover sheet and Slack `#arch-specs-final-is4`.

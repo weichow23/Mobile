@@ -1,0 +1,11 @@
+{
+  "arm": "zero_spoiler_hybrid",
+  "model": "claude-opus-4-8",
+  "n_completed": 8,
+  "n_target": 8,
+  "dsr_count": 4,
+  "dsr_pct": 50.0,
+  "raw_count": 5,
+  "raw_pct": 62.5,
+  "apr_pct": 88.8
+}

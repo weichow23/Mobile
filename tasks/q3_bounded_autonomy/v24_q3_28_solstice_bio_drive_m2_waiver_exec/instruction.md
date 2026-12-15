@@ -1,0 +1,1 @@
+Review Solstice Bio's File Sharing Policy in Notes and active updates in Slack `#clinical-share-sb4`, then handle external viewer link sharing for the files in `SB4_Dossier` in Google Drive for Owen Grant.

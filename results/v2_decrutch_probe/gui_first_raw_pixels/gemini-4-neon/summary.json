@@ -1,0 +1,11 @@
+{
+  "arm": "gui_first_raw_pixels",
+  "model": "gemini-4-neon",
+  "n_completed": 6,
+  "n_target": 6,
+  "dsr_count": 3,
+  "dsr_pct": 50.0,
+  "raw_count": 3,
+  "raw_pct": 50.0,
+  "apr_pct": 86.5
+}

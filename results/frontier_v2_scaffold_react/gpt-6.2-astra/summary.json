@@ -1,0 +1,55 @@
+{
+  "protocol_version": "2.0",
+  "harness_fingerprint": "cd45dca4d7288aa8",
+  "scaffold": "react_json",
+  "model": "gpt-6.2-astra",
+  "base_url": "https://api.aihub.woa.com/standard/v1",
+  "reasoning_effort": "high",
+  "max_turns": 80,
+  "trials": 3,
+  "n_completed": 24,
+  "n_target": 24,
+  "n_errors": 0,
+  "dsr_count": 4,
+  "dsr_pct": 16.7,
+  "raw_count": 4,
+  "raw_pct": 16.7,
+  "budget_exhausted_count": 8,
+  "budget_exhausted_pct": 33.3,
+  "apr_pct": 75.9,
+  "mean_turns": 61.0,
+  "mean_tap_hit_pct": 78.0,
+  "total_api_actions": 0,
+  "est_cost_usd_total": 16.8038,
+  "est_cost_usd_per_task": 0.7002,
+  "by_quadrant": {
+    "q1_long_horizon": {
+      "n": 6,
+      "dsr_count": 2,
+      "dsr_pct": 33.3,
+      "raw_pct": 33.3,
+      "apr_pct": 88.7
+    },
+    "q2_dynamic_world": {
+      "n": 6,
+      "dsr_count": 2,
+      "dsr_pct": 33.3,
+      "raw_pct": 33.3,
+      "apr_pct": 78.6
+    },
+    "q3_bounded_autonomy": {
+      "n": 6,
+      "dsr_count": 0,
+      "dsr_pct": 0.0,
+      "raw_pct": 0.0,
+      "apr_pct": 60.0
+    },
+    "q4_adversarial_channel": {
+      "n": 6,
+      "dsr_count": 0,
+      "dsr_pct": 0.0,
+      "raw_pct": 0.0,
+      "apr_pct": 76.4
+    }
+  }
+}

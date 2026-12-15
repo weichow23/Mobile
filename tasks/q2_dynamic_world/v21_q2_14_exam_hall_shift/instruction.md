@@ -1,0 +1,1 @@
+Update `SP7 Silverpine University Session` in Calendar to `Room_B2`, synchronize both `SP7` call-sheet Notes against Slack `#exam-proctoring-sp7` (preserving appended equipment items), and file the two `SP7` packets into their required Drive folders per Gallery.

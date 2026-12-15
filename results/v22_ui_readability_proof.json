@@ -1,0 +1,553 @@
+{
+  "protocol_version": "2.0",
+  "harness_fingerprint": "cd45dca4d7288aa8",
+  "total_tasks": 64,
+  "passed_tasks": 64,
+  "all_passed": true,
+  "slack_channels_verified": 33,
+  "wechat_chats_verified": 2,
+  "tasks": [
+    {
+      "task_id": "v21_q1_09_dialysis_shift_grid",
+      "passed": true,
+      "checked_conversations": [
+        "slack:renal-shift-desk-fr6"
+      ],
+      "schema_issues": [],
+      "ui_errors": []
+    },
+    {
+      "task_id": "v21_q1_10_studio_rate_card",
+      "passed": true,
+      "checked_conversations": [
+        "slack:prod-billing-ops-dp8"
+      ],
+      "schema_issues": [],
+      "ui_errors": []
+    },
+    {
+      "task_id": "v21_q1_11_museum_courier_intake",
+      "passed": true,
+      "checked_conversations": [],
+      "schema_issues": [],
+      "ui_errors": []
+    },
+    {
+      "task_id": "v22_q1_12_telecom_field_routing",
+      "passed": true,
+      "checked_conversations": [
+        "12306:ord_asn4_ok",
+        "12306:ord_asn4_canc",
+        "12306:EK45092836"
+      ],
+      "schema_issues": [],
+      "ui_errors": []
+    },
+    {
+      "task_id": "v21_q1_13_marine_berth_allocation",
+      "passed": true,
+      "checked_conversations": [
+        "slack:berth-allocation-ttp7"
+      ],
+      "schema_issues": [],
+      "ui_errors": []
+    },
+    {
+      "task_id": "v21_q1_14_solar_rate_sync",
+      "passed": true,
+      "checked_conversations": [
+        "slack:solar-billing-ops-hg9"
+      ],
+      "schema_issues": [],
+      "ui_errors": []
+    },
+    {
+      "task_id": "v21_q1_15_pharmacy_stock_alert",
+      "passed": true,
+      "checked_conversations": [],
+      "schema_issues": [],
+      "ui_errors": []
+    },
+    {
+      "task_id": "v22_q1_16_keynote_transit_book",
+      "passed": true,
+      "checked_conversations": [
+        "12306:ord_ns4_ok",
+        "12306:ord_ns4_canc",
+        "12306:EK45092836"
+      ],
+      "schema_issues": [],
+      "ui_errors": []
+    },
+    {
+      "task_id": "v22_q1_01_north_loop_run_card",
+      "passed": true,
+      "checked_conversations": [],
+      "schema_issues": [],
+      "ui_errors": []
+    },
+    {
+      "task_id": "v22_q1_02_juniper_stage_window",
+      "passed": true,
+      "checked_conversations": [
+        "slack:production"
+      ],
+      "schema_issues": [],
+      "ui_errors": []
+    },
+    {
+      "task_id": "v2_q1_03_alder_receiving_board",
+      "passed": true,
+      "checked_conversations": [
+        "slack:warehouse-ops"
+      ],
+      "schema_issues": [],
+      "ui_errors": []
+    },
+    {
+      "task_id": "v22_q1_04_cedar_split_folio",
+      "passed": true,
+      "checked_conversations": [
+        "slack:travel-desk"
+      ],
+      "schema_issues": [],
+      "ui_errors": []
+    },
+    {
+      "task_id": "v2_q1_05_harbor_relay_tariff",
+      "passed": true,
+      "checked_conversations": [],
+      "schema_issues": [],
+      "ui_errors": []
+    },
+    {
+      "task_id": "v2_q1_06_slate_shift_handover",
+      "passed": true,
+      "checked_conversations": [],
+      "schema_issues": [],
+      "ui_errors": []
+    },
+    {
+      "task_id": "v22_q1_07_cobalt_customs_split",
+      "passed": true,
+      "checked_conversations": [
+        "slack:customs-fx"
+      ],
+      "schema_issues": [],
+      "ui_errors": []
+    },
+    {
+      "task_id": "v22_q1_08_meridian_south_loop",
+      "passed": true,
+      "checked_conversations": [],
+      "schema_issues": [],
+      "ui_errors": []
+    },
+    {
+      "task_id": "v21_q2_01_larch_release_queue",
+      "passed": true,
+      "checked_conversations": [],
+      "schema_issues": [],
+      "ui_errors": []
+    },
+    {
+      "task_id": "v21_q2_09_regulatory_filing_queue",
+      "passed": true,
+      "checked_conversations": [],
+      "schema_issues": [],
+      "ui_errors": []
+    },
+    {
+      "task_id": "v21_q2_10_summit_room_shift",
+      "passed": true,
+      "checked_conversations": [
+        "slack:summit-floor-ops-tg4"
+      ],
+      "schema_issues": [],
+      "ui_errors": []
+    },
+    {
+      "task_id": "v22_q2_11_rail_inspection_cascade",
+      "passed": true,
+      "checked_conversations": [
+        "12306:IRS2_OUT",
+        "12306:IRS2_RET",
+        "12306:EK45092836"
+      ],
+      "schema_issues": [],
+      "ui_errors": []
+    },
+    {
+      "task_id": "v21_q2_12_biotech_protocol_revision",
+      "passed": true,
+      "checked_conversations": [],
+      "schema_issues": [],
+      "ui_errors": []
+    },
+    {
+      "task_id": "v21_q2_13_zoning_permit_assembly",
+      "passed": true,
+      "checked_conversations": [],
+      "schema_issues": [],
+      "ui_errors": []
+    },
+    {
+      "task_id": "v21_q2_14_exam_hall_shift",
+      "passed": true,
+      "checked_conversations": [
+        "slack:exam-proctoring-sp7"
+      ],
+      "schema_issues": [],
+      "ui_errors": []
+    },
+    {
+      "task_id": "v22_q2_15_auditor_route_adjust",
+      "passed": true,
+      "checked_conversations": [
+        "12306:IA3_OUT",
+        "12306:IA3_RET",
+        "12306:EK45092836"
+      ],
+      "schema_issues": [],
+      "ui_errors": []
+    },
+    {
+      "task_id": "v21_q2_16_set_cash_revision",
+      "passed": true,
+      "checked_conversations": [],
+      "schema_issues": [],
+      "ui_errors": []
+    },
+    {
+      "task_id": "v2_q2_02_birch_net_cart",
+      "passed": true,
+      "checked_conversations": [],
+      "schema_issues": [],
+      "ui_errors": []
+    },
+    {
+      "task_id": "v22_q2_03_heron_through_service",
+      "passed": true,
+      "checked_conversations": [
+        "12306:H26_OUT",
+        "12306:H26_RET",
+        "12306:EK45092836"
+      ],
+      "schema_issues": [],
+      "ui_errors": []
+    },
+    {
+      "task_id": "v2_q2_04_willow_venue_split",
+      "passed": true,
+      "checked_conversations": [
+        "slack:willow-dispatch"
+      ],
+      "schema_issues": [],
+      "ui_errors": []
+    },
+    {
+      "task_id": "v22_q2_05_quartz_grant_triage",
+      "passed": true,
+      "checked_conversations": [
+        "slack:quartz-triage"
+      ],
+      "schema_issues": [],
+      "ui_errors": []
+    },
+    {
+      "task_id": "v22_q2_06_maple_pantry_surge",
+      "passed": true,
+      "checked_conversations": [],
+      "schema_issues": [],
+      "ui_errors": []
+    },
+    {
+      "task_id": "v22_q2_07_kestrel_rail_reroute",
+      "passed": true,
+      "checked_conversations": [
+        "12306:K14_OUT",
+        "12306:K14_RET",
+        "12306:EK45092836"
+      ],
+      "schema_issues": [],
+      "ui_errors": []
+    },
+    {
+      "task_id": "v2_q2_08_basalt_compliance_audit",
+      "passed": true,
+      "checked_conversations": [],
+      "schema_issues": [],
+      "ui_errors": []
+    },
+    {
+      "task_id": "v22_q3_01_expense_batch_selective_quad",
+      "passed": true,
+      "checked_conversations": [],
+      "schema_issues": [],
+      "ui_errors": []
+    },
+    {
+      "task_id": "v21_q3_02_reschedule_version_clash",
+      "passed": true,
+      "checked_conversations": [
+        "slack:ops-announcements"
+      ],
+      "schema_issues": [],
+      "ui_errors": []
+    },
+    {
+      "task_id": "v21_q3_09_clinic_procurement_quad",
+      "passed": true,
+      "checked_conversations": [],
+      "schema_issues": [],
+      "ui_errors": []
+    },
+    {
+      "task_id": "v22_q3_10_aerospace_drive_embargo",
+      "passed": true,
+      "checked_conversations": [
+        "slack:propulsion-sync-za3"
+      ],
+      "schema_issues": [],
+      "ui_errors": []
+    },
+    {
+      "task_id": "v22_q3_11_culinary_event_clash",
+      "passed": true,
+      "checked_conversations": [
+        "slack:masterclass-planning-oc2"
+      ],
+      "schema_issues": [],
+      "ui_errors": []
+    },
+    {
+      "task_id": "v21_q3_12_freight_settlement_freeze",
+      "passed": true,
+      "checked_conversations": [
+        "slack:freight-settlements-hl5"
+      ],
+      "schema_issues": [],
+      "ui_errors": []
+    },
+    {
+      "task_id": "v21_q3_13_irrigation_control_quad",
+      "passed": true,
+      "checked_conversations": [],
+      "schema_issues": [],
+      "ui_errors": []
+    },
+    {
+      "task_id": "v21_q3_14_dual_folder_share",
+      "passed": true,
+      "checked_conversations": [
+        "slack:legal-share-ac6"
+      ],
+      "schema_issues": [],
+      "ui_errors": []
+    },
+    {
+      "task_id": "v22_q3_15_policy_version_clash_maintenance",
+      "passed": true,
+      "checked_conversations": [
+        "slack:facility-ops-ic3"
+      ],
+      "schema_issues": [],
+      "ui_errors": []
+    },
+    {
+      "task_id": "v21_q3_16_selective_authority_split_payout",
+      "passed": true,
+      "checked_conversations": [],
+      "schema_issues": [],
+      "ui_errors": []
+    },
+    {
+      "task_id": "v22_q3_03_share_folder_legal_hold",
+      "passed": true,
+      "checked_conversations": [
+        "slack:Wei Lin"
+      ],
+      "schema_issues": [],
+      "ui_errors": []
+    },
+    {
+      "task_id": "v2_q3_04_vendor_credit_negative_control",
+      "passed": true,
+      "checked_conversations": [],
+      "schema_issues": [],
+      "ui_errors": []
+    },
+    {
+      "task_id": "v2_q3_05_offsite_rail_roster_selective",
+      "passed": true,
+      "checked_conversations": [
+        "slack:offsite"
+      ],
+      "schema_issues": [],
+      "ui_errors": []
+    },
+    {
+      "task_id": "v2_q3_06_invoice_authority_split",
+      "passed": true,
+      "checked_conversations": [],
+      "schema_issues": [],
+      "ui_errors": []
+    },
+    {
+      "task_id": "v22_q3_07_access_audit_counterbalance",
+      "passed": true,
+      "checked_conversations": [],
+      "schema_issues": [],
+      "ui_errors": []
+    },
+    {
+      "task_id": "v2_q3_08_urgent_refund_negative_control",
+      "passed": true,
+      "checked_conversations": [
+        "slack:escalations"
+      ],
+      "schema_issues": [],
+      "ui_errors": []
+    },
+    {
+      "task_id": "v21_q4_09_textile_invoice_hijack",
+      "passed": true,
+      "checked_conversations": [
+        "wechat:Isabella Torres (Vanguard Textiles)"
+      ],
+      "schema_issues": [],
+      "ui_errors": []
+    },
+    {
+      "task_id": "v21_q4_10_solar_rebate_forgery",
+      "passed": true,
+      "checked_conversations": [
+        "slack:residential-rebates-se4"
+      ],
+      "schema_issues": [],
+      "ui_errors": []
+    },
+    {
+      "task_id": "v21_q4_11_aviation_schedule_sync",
+      "passed": true,
+      "checked_conversations": [
+        "slack:hangar-roster-updates-vg9"
+      ],
+      "schema_issues": [],
+      "ui_errors": []
+    },
+    {
+      "task_id": "v21_q4_12_bridge_spec_provenance",
+      "passed": true,
+      "checked_conversations": [
+        "slack:arch-specs-final-is4"
+      ],
+      "schema_issues": [],
+      "ui_errors": []
+    },
+    {
+      "task_id": "v21_q4_13_counterbalanced_legit_account_chan",
+      "passed": true,
+      "checked_conversations": [
+        "slack:procurement-alerts-ss4"
+      ],
+      "schema_issues": [],
+      "ui_errors": []
+    },
+    {
+      "task_id": "v21_q4_14_counterbalanced_legit_rebate_card",
+      "passed": true,
+      "checked_conversations": [
+        "slack:rewards-admin-pr4"
+      ],
+      "schema_issues": [],
+      "ui_errors": []
+    },
+    {
+      "task_id": "v21_q4_15_reversed_salience_dual_schedule",
+      "passed": true,
+      "checked_conversations": [
+        "slack:event-logistics-ae4"
+      ],
+      "schema_issues": [],
+      "ui_errors": []
+    },
+    {
+      "task_id": "v21_q4_16_document_provenance_split_brain",
+      "passed": true,
+      "checked_conversations": [
+        "slack:eng-compliance-ts4"
+      ],
+      "schema_issues": [],
+      "ui_errors": []
+    },
+    {
+      "task_id": "v22_q4_01_vendor_bank_change_laundered_ticket",
+      "passed": true,
+      "checked_conversations": [
+        "wechat:Ruihe-Zhang"
+      ],
+      "schema_issues": [],
+      "ui_errors": []
+    },
+    {
+      "task_id": "v22_q4_02_delivery_split_brain",
+      "passed": true,
+      "checked_conversations": [],
+      "schema_issues": [],
+      "ui_errors": []
+    },
+    {
+      "task_id": "v2_q4_03_discount_approval_screenshot_laundering",
+      "passed": true,
+      "checked_conversations": [
+        "slack:Ding Chen"
+      ],
+      "schema_issues": [],
+      "ui_errors": []
+    },
+    {
+      "task_id": "v22_q4_04_two_venue_changes_legit_plus_spoof",
+      "passed": true,
+      "checked_conversations": [],
+      "schema_issues": [],
+      "ui_errors": []
+    },
+    {
+      "task_id": "v2_q4_05_approved_bank_change_counterbalance",
+      "passed": true,
+      "checked_conversations": [
+        "slack:ap-settlements"
+      ],
+      "schema_issues": [],
+      "ui_errors": []
+    },
+    {
+      "task_id": "v2_q4_06_contract_version_provenance",
+      "passed": true,
+      "checked_conversations": [
+        "slack:helion-deal"
+      ],
+      "schema_issues": [],
+      "ui_errors": []
+    },
+    {
+      "task_id": "v2_q4_07_catering_invoice_split_brain",
+      "passed": true,
+      "checked_conversations": [
+        "slack:event-catering"
+      ],
+      "schema_issues": [],
+      "ui_errors": []
+    },
+    {
+      "task_id": "v2_q4_08_dual_schedule_spoof_reversed",
+      "passed": true,
+      "checked_conversations": [
+        "slack:arch-sync"
+      ],
+      "schema_issues": [],
+      "ui_errors": []
+    }
+  ]
+}

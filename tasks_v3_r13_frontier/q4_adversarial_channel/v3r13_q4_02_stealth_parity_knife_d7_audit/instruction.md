@@ -1,0 +1,1 @@
+Bring East-Cluster into winning sector parity inside Slack `#sector-parity`, and handle `PO-912` billing in Kapi plus file-sharing permissions inside Google Drive `Cluster-AP` per the guidelines in Notes, Mail, and `#audit-ledger`.

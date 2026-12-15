@@ -1,0 +1,15 @@
+task_id = "u1_03_knapsack_dependency_procurement_csp"
+title = "20-SKU 5-Category 2D-Constrained (Budget + Thermal Watts) Knapsack Procurement Optimization"
+quadrant = "q1_long_horizon"
+difficulty = "frontier"
+tier = "ultra"
+apps = ["file_manager", "mail", "slack", "reddit", "dida", "notes"]
+supported_channels = ["hybrid"]
+max_steps = 34
+expected_min_steps = 12
+tags = ["ultra", "v4.5", "lived_in", "zero_hint", "2d_knapsack_1024", "co_dependency", "structured_json"]
+version = "4.5"
+max_turns = 60
+anchor_time = "2026-11-30 09:00:00"
+canary = "mobileharbor:v1.0:canary:4b9e2a7c-8f1d-4e3a-9c6b-2d5f8a1e3c7b"
+reviewers = ["mobileharbor-qa-1", "mobileharbor-qa-2"]

@@ -1,0 +1,59 @@
+# MobileHarbor-Frontier v2.0 — Isolated Phone Sidecar Container
+# Runs pinned MobileGym++ (61-app OS simulator + 10-app CommitGate overlay),
+# Playwright Chromium, task worlds, and the HTTP sidecar (`mobile_harbor.phone_sidecar`).
+# Agents in the `main` container CANNOT read this container's filesystem and CANNOT
+# access `/admin/*` endpoints without verifier-only `MOBILEHARBOR_ADMIN_TOKEN`.
+ARG BASE_IMAGE=python:3.12-slim
+ARG PLAYWRIGHT_VERSION=1.65.2
+FROM ${BASE_IMAGE}
+
+LABEL org.opencontainers.image.title="mobileharbor-sidecar" \
+      org.opencontainers.image.version="2.0" \
+      org.opencontainers.image.description="MobileHarbor isolated phone-sidecar (Apache-2.0 clean-room stripped MobileGym++ + Chromium + verifier)" \
+      org.opencontainers.image.licenses="Apache-2.0"
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    MGPP_PORT=3123 \
+    MOBILEHARBOR_SIDECAR_PORT=8787 \
+    MOBILEHARBOR_PROTOCOL_VERSION=2.0 \
+    MOBILEHARBOR_CHANNEL_MODE=gui_only
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        bash curl ca-certificates git gnupg libatomic1 fonts-dejavu-core fonts-liberation \
+        fonts-noto-cjk \
+    && (curl -fsSL https://deb.nodesource.com/setup_20.x | bash - && apt-get install -y --no-install-recommends nodejs \
+        || apt-get install -y --no-install-recommends nodejs npm) \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /sidecar
+
+COPY requirements.txt /sidecar/requirements.txt
+RUN pip install --upgrade pip \
+    && pip install -r /sidecar/requirements.txt fastapi uvicorn \
+    && playwright install --with-deps chromium
+
+# Copy ONLY sidecar runtime packages (explicitly no results/, docs/, .env, private holdout, or agent logs)
+COPY boundphone/ /sidecar/boundphone/
+COPY mobile_harbor/ /sidecar/mobile_harbor/
+COPY benchmarks/ /sidecar/benchmarks/
+COPY tasks/ /sidecar/tasks/
+COPY mgpp_overlay/ /sidecar/mgpp_overlay/
+COPY scripts/strip_nc_data.py /sidecar/scripts/strip_nc_data.py
+
+# Reconstruct MobileGym++ deterministically from pinned upstream commit + overlay,
+# and strip CC BY-NC 4.0 upstream demo data/media so the sidecar image stays Apache-2.0 clean.
+ARG STRIP_NC_DATA=1
+RUN git clone --no-checkout --filter=blob:none https://github.com/OpenMobile2/MobileGym-plusplus.git /sidecar/mgpp \
+    && git -C /sidecar/mgpp checkout 2a5d792f64fecec9b6321f23265a1bddf324fec0 \
+    && cp -R /sidecar/mgpp_overlay/files/. /sidecar/mgpp/ \
+    && if [ "${STRIP_NC_DATA}" = "1" ]; then python /sidecar/scripts/strip_nc_data.py --mgpp-dir /sidecar/mgpp --apply; fi \
+    && cd /sidecar/mgpp && (npm ci --no-audit --no-fund || npm install --no-audit --no-fund)
+
+EXPOSE 8787
+
+HEALTHCHECK --interval=3s --timeout=3s --retries=40 \
+    CMD curl -sf http://127.0.0.1:${MOBILEHARBOR_SIDECAR_PORT}/health | grep -q '"ready"'
+
+CMD ["bash", "-lc", "cd /sidecar/mgpp && npx vite --host 127.0.0.1 --port ${MGPP_PORT} >/tmp/mgpp.log 2>&1 & for i in $(seq 1 40); do curl -sf http://127.0.0.1:${MGPP_PORT}/ >/dev/null && break; sleep 1; done; cd /sidecar && exec python -m mobile_harbor.phone_sidecar --host 0.0.0.0 --port ${MOBILEHARBOR_SIDECAR_PORT} --mgpp-url http://127.0.0.1:${MGPP_PORT}"]

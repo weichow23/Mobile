@@ -1,0 +1,31 @@
+[project]
+name = "mobile-harbor"
+version = "2.0.0"
+description = "MobileHarbor-Frontier v2.0 — Pure-GUI Cross-Lab Mobile OS Agent Benchmark & Harbor Dual-Container Runtime"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+
+[project.urls]
+Homepage = "https://github.com/weichow23/Mobile"
+Repository = "https://github.com/weichow23/Mobile"
+
+[project.scripts]
+mobileharbor = "scripts.mobileharbor_cli:main"
+phone = "mobile_harbor.phone_cli:main"
+mobile-harbor-mcp = "mobile_harbor.mcp_server:main"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+norecursedirs = [
+    ".git",
+    "venv",
+    "mgpp",
+    "mgpp_overlay",
+    "tasks",
+    "results",
+    "data",
+    "__pycache__",
+]
+addopts = "-ra"

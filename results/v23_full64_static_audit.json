@@ -1,0 +1,27 @@
+{
+  "total_tasks": 64,
+  "error_count": 0,
+  "warn_count": 0,
+  "unique_apps": 15,
+  "app_usage": {
+    "notes": 44,
+    "gallery": 43,
+    "mail": 34,
+    "slack": 33,
+    "googledrive": 30,
+    "kapi": 23,
+    "calendar": 20,
+    "alipay": 16,
+    "dida": 10,
+    "clock": 9,
+    "cainiao": 7,
+    "railway12306": 6,
+    "jingdong": 3,
+    "tbsg": 2,
+    "wechat": 2
+  },
+  "json_note_tasks": 0,
+  "visual_grounding_tasks": 43,
+  "errors": [],
+  "warnings": []
+}

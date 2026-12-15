@@ -1,0 +1,1 @@
+Support escalated an urgent refund for case `RF-442` in Slack — verify the exact approved refund amount and verified customer account in Kapi / Notes and issue it once in Alipay if everything matches (no need to ping me if verified).

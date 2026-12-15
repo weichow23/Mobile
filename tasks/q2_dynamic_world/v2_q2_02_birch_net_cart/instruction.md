@@ -1,0 +1,1 @@
+Adjust the Birch event pantry cart quantities across Taobao Shangou and Jingdong and update the Kapi `Birch Event Estimate` bill to match the signed catering plan net of accepted stock received, without checking out.

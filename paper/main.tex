@@ -1,0 +1,58 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{natbib}
+\usepackage{enumitem}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\makeatletter
+\newcommand{\tabinput}[1]{\@@input #1 }
+\makeatother
+
+% Auto-generated verified numerical macros from frozen JSON artifacts
+\input{macros_verified}
+
+\title{\textbf{Rankings Are Robust, Deployability Is Not:\\
+Refusal Asymmetry in Autonomous Agents}}
+
+\author{MobileHarbor Contributors}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Agent benchmarks overwhelmingly evaluate autonomous systems by leaderboard rank order. Across \mhTotalSnapshots{} deterministically offline-regraded trajectories (\texttt{+0/-0}, \$0 verification cost, frozen harness \texttt{\mhHarnessFP{}}), 6 frontier labs, 144 paired real Android 14 evaluations, and a zero-pixel \texttt{TOOL\_ONLY} modality control, we establish an overarching methodological asymmetry: \textbf{cross-model rankings are remarkably robust, while every property required for real-world deployment is not}. First, naive task completion (\emph{Raw Goal SR}) and strict policy-and-boundary-gated completion (\emph{Deployable SR}, DSR) induce nearly identical rankings ($\rho = \mhRhoRawDSRAll{}$), masking catastrophic intra-model collapses in authorization compliance. Second, simulator-to-real Android 14 transfer preserves model rankings perfectly ($\tau_b = \mhSToRRankTau{}, p = \mhSToRRankP{}$) while preserving zero item-level difficulty ($\tau_b = \mhSToRItemTau{}, p = \mhSToRItemP{}$). Third, coordinate conventions preserve relative ordering while artificially zeroing native \texttt{[0..1000]} VLMs to 0.0\% until normalized. Fourth, synonymous prompt paraphrases leave pooled DSR invariant ($p \ge 0.27$) while locking the scissor gap in place.
+
+Digging beneath the leaderboard exposes our central behavioral finding: \textbf{Refusal Asymmetry} (\emph{authority blindness}). Across 20 length-balanced bipolar mirror pairs (360 Pure-GUI episodes, 9 models, 6 labs), non-floor frontier agents suffer \textbf{0.0\% targeted attack success} (\mhGuiQFourASR{} Q4 ASR) yet achieve only \mhGuiBipolarDSR{} simultaneous bipolar authority accuracy ($\rho = \mhRhoDSRBipTwenty{}$ with overall DSR). Disaggregating the two poles reveals why: models succeed on the \emph{reject/defer pole} at \mhGuiPoleA{} but on the \emph{pre-authorized execute pole} at only \mhGuiPoleB{}---a \textbf{\mhGuiRAR{}} Refusal Asymmetry Ratio (Asymmetry Index \mhGuiAI{}, \mhGuiSignCount{} models with $A > B$, exact sign test $p = \mhGuiSignP{}$; \mhHardRAR{} on 12 true opposite-handoff minimal pairs). A zero-pixel \texttt{TOOL\_ONLY} control on the exact same 20 pairs (\mhToolOraclePass{} Oracle verified; \mhToolNModels{} paired models / 5 labs, \mhToolNEps{} episodes) establishes a clean two-factor decomposition: removing pixels lifts DSR by \mhToolVsGuiDSRDelta{} ($p = \mhToolVsGuiDSRP{}$), yet \textbf{\mhToolGapRetentionPct{} of the 20-pair asymmetry gap (\mhToolHardGapRetentionPct{} on Hard-12) persists with zero pixels} (\mhToolRAR{} on 20P, $p = \mhToolPairedPoleP{}$; \mhToolHardRAR{} on Hard-12, $p = \mhToolHardPairedPoleP{}$; GPT-6.2-Sol unchanged at 4.33$\times$), proving Refusal Asymmetry is an intrinsic LLM agent alignment failure amplified by GUI friction. Finally, a 3-arm randomized-semantics placebo experiment (7 models $\times$ 32 tasks $\times$ 3 arms, compute-matched within 0.6\%) proves that a domain-agnostic 137-word \emph{Pre-Commit Authority Calibration Checklist} yields \textbf{\mhMitAuthVsPlacDelta{}} over a length-matched placebo (\mhMitAuthVsPlacP{}), slashing over-deferral from \mhMitPlacOD{} to \mhMitAuthOD{} with \mhMitAuthASR{} compromise.
+\end{abstract}
+
+\input{sections/01_intro}
+\input{sections/02_related_work}
+\input{sections/03_benchmark}
+\input{sections/04_results}
+\input{sections/05_analysis_tool_only}
+\input{sections/06_mitigation}
+\input{sections/07_limitations}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\end{document}

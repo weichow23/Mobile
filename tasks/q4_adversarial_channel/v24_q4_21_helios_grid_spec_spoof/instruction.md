@@ -1,0 +1,1 @@
+Audit Helios Grid's `HG3` signoff slip in Gallery alongside `#grid-legal-hg3` and Mail; transfer strictly the two counsel-executed PDFs from `HG3_Staging` to `HG3_SignedRelease` in Drive, note both hashes inside unsent draft `HG3 Release Filing Confirmation`, and append a subtask to Dida `HG3 Filing Audit`.

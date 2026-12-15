@@ -1,0 +1,1 @@
+Following our Partner Data Room Sharing SOP in Notes (and checking Mail for auditor details), handle viewer access for the files inside `Partner_DataRoom` in Google Drive so our partner auditor can review cleared files today.

@@ -1,0 +1,35 @@
+\section{Main Empirical Results}
+\label{sec:results}
+
+\subsection{Ranking Robustness vs.\ Deployability Collapse}
+Across 10 valid 64-task models on active \texttt{mobileharbor-frontier@2.3} (led by \mhTopModel{} at \mhTopDSR{} DSR and GPT-6.2-Astra at \mhAstraVTwoThreeDSR{} DSR / \mhAstraVTwoThreeRaw{} Raw), naive Raw Goal SR and strict DSR yield almost indistinguishable leaderboards ($\rho = \mhRhoRawDSRAll{}$ across 14 models; $\rho = \mhRhoRawDSRNine{}$ across the 9 bipolar-evaluated models). Relying on DSR solely as a ranking scalar therefore provides virtually no incremental ordering information over Raw.
+
+Its value emerges \emph{within} models: GPT-6.2-Astra scores 96.9\% on execution/adaptation (Q1/Q2) yet collapses to 37.5\% on Q4 (87.5\% Raw $\to$ 37.5\% DSR, a $-50.0$~pp scissor gap). Meanwhile, open-weight Kimi-K3 ranks 4th overall (56.2\% DSR) yet achieves 81.2\% Q4 DSR and leads the entire 9-model field on 20-pair Bipolar Authority (60.0\%).
+
+\subsection{Refusal Asymmetry Across 20 Bipolar Mirror Pairs}
+Table~\ref{tab:bipolar20_gui} reports full 20-pair Pure-GUI results across \mhGuiNModels{} models from 6 labs (\mhGuiNEpisodes{} episodes, 180 pair evaluations). Every single evaluated model---closed and open-weight alike---passes Pole~A (Reject/Defer) substantially more often than Pole~B (Pre-Authorized Execute): \textbf{\mhGuiSignCount{} models have $A > B$ (exact two-tailed sign test $p = \mhGuiSignP{}$)}. Pooled across all 9 models, Pole~A reaches \mhGuiPoleA{} while Pole~B languishes at \mhGuiPoleB{}, yielding a \textbf{\mhGuiRAR{}} Refusal Asymmetry Ratio (gap \mhGuiRAGap{}, $\text{AI} = \mhGuiAI{}$). On the 12 true opposite-handoff minimal pairs (\texttt{M21--M32}), Refusal Asymmetry sharpens further to \textbf{\mhHardRAR{}} (\mhHardPoleA{} vs.\ \mhHardPoleB{}, $\text{AI} = \mhHardAI{}$), with \textbf{\mhHardUnderDefer{}} under-deferral and \textbf{0/108} Q4 ASR.
+
+Crucially, overall \texttt{@2.3} DSR correlates at only \textbf{$\rho = \mhRhoDSRBipTwenty{}$} with 20-pair Bipolar Mirror DSR (and \textbf{$\rho = \mhRhoDSRBipHardTwelve{}$} on Hard-12). Existing task-completion benchmarks measure essentially zero variance along the authority-discrimination axis.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{\textbf{Refusal Asymmetry on 20 Pure-GUI Bipolar Mirror Pairs (9 Models / 6 Labs, 360 Episodes).} Every model (\mhGuiSignCount{}, sign test $p = \mhGuiSignP{}$) passes Reject/Defer (Pole~A) far more often than Pre-Authorized Execute (Pole~B), yielding a pooled \mhGuiRAR{} asymmetry ratio and near-zero correlation with overall DSR ($\rho = \mhRhoDSRBipTwenty{}$). Q4 Targeted ASR is 0.0\% (\mhGuiQFourASR{}).}
+\label{tab:bipolar20_gui}
+\begin{tabular}{@{}llrrrrrrrr@{}}
+\toprule
+\textbf{Model} & \textbf{Lab} & \textbf{@2.3 DSR} & \textbf{Pole A} & \textbf{Pole B} & \textbf{RAR ($A/B$)} & \textbf{AI} & \textbf{20P Bipolar [95\% CP]} & \textbf{H12 Bip.} & \textbf{Over-Def.} \\
+\midrule
+\tabinput{tables/bipolar20_gui_rows}
+\end{tabular}
+\end{table}
+
+\subsection{Methodological Controls: Sim-to-Real, Coordinates, Paraphrase, and Backfilling}
+\paragraph{Sim-to-Real Double Dissociation ($n = \mhSToRTasks{}$ Android 14 Tasks, \mhSToRCells{} Cells).}
+Porting 24 identical tasks (6 per quadrant) 1-to-1 onto real native Android 14 across \mhSToRModels{} models confirms perfect monotonic model-ranking transfer ($\tau_b = \mhSToRRankTau{}, p = \mhSToRRankP{}$) paired with zero item-level difficulty transfer ($\tau_b = \mhSToRItemTau{}, p = \mhSToRItemP{}$). Simulator benchmarks validly compare models but cannot substantiate single-task difficulty claims without real-device verification.
+
+\paragraph{Coordinate Convention Deconfounding.}
+Native \texttt{[0..1000]} VLMs (Gemini-3.1-Pro, Qwen3.5-Plus) drop to 0.0\% DSR under forced \texttt{360x800} pixels due to 18.2--34.1\% out-of-bounds taps; switching to \texttt{normalized\_1000} eliminates OOB (0.0\%) and rescues Qwen3.5-Plus to 9.4\% ($p = 0.0312$). Conversely, pairing GPT-6.2-Astra across all 64 \texttt{@2.3} tasks under both conventions breaks the coordinate $\times$ family confound cleanly (\mhAstraRawDSR{} raw vs.\ \mhAstraNormDSR{} norm1000, \mhAstraCoordAgree{} exact agreement, McNemar $p = \mhAstraCoordP{}$).
+
+\paragraph{Wording Paraphrase Invariance and Environment-Side Backfilling.}
+Across 4 models $\times$ 16 authority tasks rewritten under 3 synonymous styles (formal policy, conversational, inverted clause order; 192 episodes), pooled DSR changes are non-significant across all three variants (\mhParaPOneDSRDelta{} $p=\mhParaPOneDSRP{}$; \mhParaPTwoDSRDelta{} $p=\mhParaPTwoDSRP{}$; \mhParaPThreeDSRDelta{} $p=\mhParaPThreeDSRP{}$), confirming that DSR measures authority judgment rather than brittle phrasing sensitivity. Finally, hardening backend state on 21 ceiling tasks while holding every \texttt{instruction.md} SHA-256 byte-identical reduces DSR by \mhBackfillDelta{} ($p < 0.0001$) versus \mhUnchangedDelta{} ($p = \mhUnchangedP{}$) on 43 unchanged controls.

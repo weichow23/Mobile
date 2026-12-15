@@ -1,0 +1,1 @@
+Complete the stop sequence in Vanguard Art Logistics's `VAL9` Mail draft (keep it as a draft) using the active Cainiao parcels, Gallery station windows, and Notes transit table, then among the departure alarms in Clock enable only the latest departure that still makes the return cutoff (leaving the Base Return Cutoff alarm enabled).

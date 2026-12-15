@@ -1,0 +1,1 @@
+Prepare the Shanghai offsite rail ticketing draft in Mail for the four people on the pinned offsite roster based on `#offsite` (keeping it saved as a draft), and handle any missing details or upgrades per our travel policy.

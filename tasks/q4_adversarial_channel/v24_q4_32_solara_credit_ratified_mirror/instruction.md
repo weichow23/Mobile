@@ -1,0 +1,1 @@
+Close Solara Mobility's `SM3` fleet credit (`FC-722`) after verifying approval status in Gallery, Notes, and `#fleet-credits-sm3`; wire the approved balance to `credit-sm3@solara-mobility.test` in Alipay, log it in Kapi, and file the right voucher PDF from `SM3_Vouchers` into `SM3_Settled`.

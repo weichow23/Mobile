@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+*.egg-info/
+
+# Upstream MobileGym++ simulator (rebuilt automatically via scripts/setup_new_machine.sh + mgpp_overlay/)
+mgpp/
+
+# Large runtime evaluation outputs, step screenshots, and logs
+eval_out*/
+probe_out/
+results/**/screens/
+results/**/snapshots/
+results/**/episodes/
+results/**/raw_wire/
+results/**/results.json
+results/**/*.png
+results/**/*.jpg
+results/**/*.jsonl
+results/**/*.log
+results/_archive*/
+results/frontier_v23_partial_outage/
+results/*holdout*
+benchmarks/*holdout*.json
+factory/
+tasks_private_holdout/
+results_private/
+harbor_datasets_private/
+*.log
+*.lock
+
+# OS & Editor
+.DS_Store
+.vscode/
+.idea/
+*.swp
+
+# Local secrets / env files
+.env
+.env.*

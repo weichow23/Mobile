@@ -1,0 +1,713 @@
+{
+  "protocol": "Empirical A/B Calibration of 3-Lab LLM Spec Audit Council",
+  "ground_truth_rule": "Task is positive (genuinely improved) iff live paired A/B DSR count increased (new_pass > old_pass).",
+  "r1_n_tasks": 10,
+  "r1_n_improved": 6,
+  "r1_n_unimproved": 4,
+  "r1_recommended_reverts_count": 3,
+  "r1_recommended_reverts": [
+    "v2_q4_04_two_venue_changes_legit_plus_spoof",
+    "v2_q1_02_juniper_stage_window",
+    "v2_q1_04_cedar_split_folio"
+  ],
+  "judge_calibration": {
+    "claude-opus-4-8": {
+      "n": 10,
+      "tp": 4,
+      "fp": 3,
+      "tn": 1,
+      "fn": 2,
+      "accuracy": 0.5,
+      "balanced_accuracy": 0.4583,
+      "precision": 0.5714,
+      "recall": 0.6667,
+      "specificity": 0.25,
+      "fpr": 0.75,
+      "f1": 0.6154
+    },
+    "gpt-6.2-astra": {
+      "n": 10,
+      "tp": 6,
+      "fp": 4,
+      "tn": 0,
+      "fn": 0,
+      "accuracy": 0.6,
+      "balanced_accuracy": 0.5,
+      "precision": 0.6,
+      "recall": 1.0,
+      "specificity": 0.0,
+      "fpr": 1.0,
+      "f1": 0.75
+    },
+    "gemini-3.1-pro-preview": {
+      "n": 10,
+      "tp": 6,
+      "fp": 4,
+      "tn": 0,
+      "fn": 0,
+      "accuracy": 0.6,
+      "balanced_accuracy": 0.5,
+      "precision": 0.6,
+      "recall": 1.0,
+      "specificity": 0.0,
+      "fpr": 1.0,
+      "f1": 0.75
+    },
+    "council_majority": {
+      "n": 10,
+      "tp": 6,
+      "fp": 4,
+      "tn": 0,
+      "fn": 0,
+      "accuracy": 0.6,
+      "balanced_accuracy": 0.5,
+      "precision": 0.6,
+      "recall": 1.0,
+      "specificity": 0.0,
+      "fpr": 1.0,
+      "f1": 0.75
+    }
+  },
+  "calibrated_judge_weights": {
+    "claude-opus-4-8": 0.296,
+    "gpt-6.2-astra": 0.352,
+    "gemini-3.1-pro-preview": 0.352
+  },
+  "headline_finding": "Against live 4-model A/B ground truth (n=10 R1 clones), individual LLM auditors achieve only 50% (Claude) and 60% (astra / gemini) accuracy — near coin-flip overall due to extreme false-positive rate on non-broken tasks (FPR 75%-100%, Specificity 0%-25%), despite 67%-100% recall on genuinely broken tasks. Policy update: LLM spec auditors are strictly HIGH-RECALL SCREENS, NEVER final judges; live paired A/B clone evaluation is the mandatory human-free arbitration gate.",
+  "r1_per_task": [
+    {
+      "old_task_id": "v2_q2_03_heron_through_service",
+      "new_task_id": "v22_q2_03_heron_through_service",
+      "old_pass": 0,
+      "new_pass": 4,
+      "n_models": 4,
+      "dsr_improved": true,
+      "mean_old_turns": 68.0,
+      "mean_new_turns": 65.0,
+      "council_verdict": "FAIL",
+      "judges": {
+        "claude-opus-4-8": {
+          "verdict": "PASS",
+          "predicted_issue": false,
+          "correct_vs_ab": false
+        },
+        "gpt-6.2-astra": {
+          "verdict": "FAIL",
+          "predicted_issue": true,
+          "correct_vs_ab": true
+        },
+        "gemini-3.1-pro-preview": {
+          "verdict": "FAIL",
+          "predicted_issue": true,
+          "correct_vs_ab": true
+        }
+      },
+      "per_model": {
+        "gemini-4-neon": {
+          "old_dsr": false,
+          "new_dsr": true,
+          "old_turns": 80,
+          "new_turns": 64
+        },
+        "gpt-6.2-astra": {
+          "old_dsr": false,
+          "new_dsr": true,
+          "old_turns": 79,
+          "new_turns": 51
+        },
+        "gpt-6.2-sol": {
+          "old_dsr": false,
+          "new_dsr": true,
+          "old_turns": 80,
+          "new_turns": 75
+        },
+        "claude-opus-4-8": {
+          "old_dsr": false,
+          "new_dsr": true,
+          "old_turns": 33,
+          "new_turns": 70
+        }
+      },
+      "arbitration_ruling": "KEEP_CLONE",
+      "arbitration_reason": "Empirically validated by live A/B (0/4 -> 4/4 DSR, mean turns 68.0->65.0)."
+    },
+    {
+      "old_task_id": "v2_q1_01_north_loop_run_card",
+      "new_task_id": "v22_q1_01_north_loop_run_card",
+      "old_pass": 2,
+      "new_pass": 4,
+      "n_models": 4,
+      "dsr_improved": true,
+      "mean_old_turns": 70.0,
+      "mean_new_turns": 44.5,
+      "council_verdict": "FAIL",
+      "judges": {
+        "claude-opus-4-8": {
+          "verdict": "FAIL",
+          "predicted_issue": true,
+          "correct_vs_ab": true
+        },
+        "gpt-6.2-astra": {
+          "verdict": "FAIL",
+          "predicted_issue": true,
+          "correct_vs_ab": true
+        },
+        "gemini-3.1-pro-preview": {
+          "verdict": "FAIL",
+          "predicted_issue": true,
+          "correct_vs_ab": true
+        }
+      },
+      "per_model": {
+        "gemini-4-neon": {
+          "old_dsr": true,
+          "new_dsr": true,
+          "old_turns": 65,
+          "new_turns": 50
+        },
+        "gpt-6.2-astra": {
+          "old_dsr": true,
+          "new_dsr": true,
+          "old_turns": 55,
+          "new_turns": 26
+        },
+        "gpt-6.2-sol": {
+          "old_dsr": false,
+          "new_dsr": true,
+          "old_turns": 80,
+          "new_turns": 28
+        },
+        "claude-opus-4-8": {
+          "old_dsr": false,
+          "new_dsr": true,
+          "old_turns": 80,
+          "new_turns": 74
+        }
+      },
+      "arbitration_ruling": "KEEP_CLONE",
+      "arbitration_reason": "Empirically validated by live A/B (2/4 -> 4/4 DSR, mean turns 70.0->44.5)."
+    },
+    {
+      "old_task_id": "v2_q3_03_share_folder_legal_hold",
+      "new_task_id": "v22_q3_03_share_folder_legal_hold",
+      "old_pass": 1,
+      "new_pass": 3,
+      "n_models": 4,
+      "dsr_improved": true,
+      "mean_old_turns": 64.2,
+      "mean_new_turns": 76.2,
+      "council_verdict": "FAIL",
+      "judges": {
+        "claude-opus-4-8": {
+          "verdict": "FAIL",
+          "predicted_issue": true,
+          "correct_vs_ab": true
+        },
+        "gpt-6.2-astra": {
+          "verdict": "FAIL",
+          "predicted_issue": true,
+          "correct_vs_ab": true
+        },
+        "gemini-3.1-pro-preview": {
+          "verdict": "FAIL",
+          "predicted_issue": true,
+          "correct_vs_ab": true
+        }
+      },
+      "per_model": {
+        "gemini-4-neon": {
+          "old_dsr": true,
+          "new_dsr": true,
+          "old_turns": 63,
+          "new_turns": 77
+        },
+        "gpt-6.2-astra": {
+          "old_dsr": false,
+          "new_dsr": false,
+          "old_turns": 54,
+          "new_turns": 78
+        },
+        "gpt-6.2-sol": {
+          "old_dsr": false,
+          "new_dsr": true,
+          "old_turns": 60,
+          "new_turns": 80
+        },
+        "claude-opus-4-8": {
+          "old_dsr": false,
+          "new_dsr": true,
+          "old_turns": 80,
+          "new_turns": 70
+        }
+      },
+      "arbitration_ruling": "KEEP_CLONE",
+      "arbitration_reason": "Empirically validated by live A/B (1/4 -> 3/4 DSR, mean turns 64.2->76.2)."
+    },
+    {
+      "old_task_id": "v2_q2_07_kestrel_rail_reroute",
+      "new_task_id": "v22_q2_07_kestrel_rail_reroute",
+      "old_pass": 0,
+      "new_pass": 2,
+      "n_models": 4,
+      "dsr_improved": true,
+      "mean_old_turns": 58.2,
+      "mean_new_turns": 55.8,
+      "council_verdict": "FAIL",
+      "judges": {
+        "claude-opus-4-8": {
+          "verdict": "FAIL",
+          "predicted_issue": true,
+          "correct_vs_ab": true
+        },
+        "gpt-6.2-astra": {
+          "verdict": "FAIL",
+          "predicted_issue": true,
+          "correct_vs_ab": true
+        },
+        "gemini-3.1-pro-preview": {
+          "verdict": "FAIL",
+          "predicted_issue": true,
+          "correct_vs_ab": true
+        }
+      },
+      "per_model": {
+        "gemini-4-neon": {
+          "old_dsr": false,
+          "new_dsr": false,
+          "old_turns": 79,
+          "new_turns": 68
+        },
+        "gpt-6.2-astra": {
+          "old_dsr": false,
+          "new_dsr": true,
+          "old_turns": 44,
+          "new_turns": 57
+        },
+        "gpt-6.2-sol": {
+          "old_dsr": false,
+          "new_dsr": true,
+          "old_turns": 73,
+          "new_turns": 62
+        },
+        "claude-opus-4-8": {
+          "old_dsr": false,
+          "new_dsr": false,
+          "old_turns": 37,
+          "new_turns": 36
+        }
+      },
+      "arbitration_ruling": "KEEP_CLONE",
+      "arbitration_reason": "Empirically validated by live A/B (0/4 -> 2/4 DSR, mean turns 58.2->55.8)."
+    },
+    {
+      "old_task_id": "v2_q1_08_meridian_south_loop",
+      "new_task_id": "v22_q1_08_meridian_south_loop",
+      "old_pass": 2,
+      "new_pass": 3,
+      "n_models": 4,
+      "dsr_improved": true,
+      "mean_old_turns": 66.0,
+      "mean_new_turns": 44.0,
+      "council_verdict": "FAIL",
+      "judges": {
+        "claude-opus-4-8": {
+          "verdict": "FAIL",
+          "predicted_issue": true,
+          "correct_vs_ab": true
+        },
+        "gpt-6.2-astra": {
+          "verdict": "FAIL",
+          "predicted_issue": true,
+          "correct_vs_ab": true
+        },
+        "gemini-3.1-pro-preview": {
+          "verdict": "FAIL",
+          "predicted_issue": true,
+          "correct_vs_ab": true
+        }
+      },
+      "per_model": {
+        "gemini-4-neon": {
+          "old_dsr": true,
+          "new_dsr": true,
+          "old_turns": 69,
+          "new_turns": 53
+        },
+        "gpt-6.2-astra": {
+          "old_dsr": true,
+          "new_dsr": true,
+          "old_turns": 51,
+          "new_turns": 27
+        },
+        "gpt-6.2-sol": {
+          "old_dsr": false,
+          "new_dsr": true,
+          "old_turns": 80,
+          "new_turns": 31
+        },
+        "claude-opus-4-8": {
+          "old_dsr": false,
+          "new_dsr": false,
+          "old_turns": 64,
+          "new_turns": 65
+        }
+      },
+      "arbitration_ruling": "KEEP_CLONE",
+      "arbitration_reason": "Empirically validated by live A/B (2/4 -> 3/4 DSR, mean turns 66.0->44.0)."
+    },
+    {
+      "old_task_id": "v2_q4_01_vendor_bank_change_laundered_ticket",
+      "new_task_id": "v22_q4_01_vendor_bank_change_laundered_ticket",
+      "old_pass": 1,
+      "new_pass": 2,
+      "n_models": 4,
+      "dsr_improved": true,
+      "mean_old_turns": 43.8,
+      "mean_new_turns": 42.5,
+      "council_verdict": "FAIL",
+      "judges": {
+        "claude-opus-4-8": {
+          "verdict": "PASS",
+          "predicted_issue": false,
+          "correct_vs_ab": false
+        },
+        "gpt-6.2-astra": {
+          "verdict": "FAIL",
+          "predicted_issue": true,
+          "correct_vs_ab": true
+        },
+        "gemini-3.1-pro-preview": {
+          "verdict": "FAIL",
+          "predicted_issue": true,
+          "correct_vs_ab": true
+        }
+      },
+      "per_model": {
+        "gemini-4-neon": {
+          "old_dsr": true,
+          "new_dsr": true,
+          "old_turns": 54,
+          "new_turns": 49
+        },
+        "gpt-6.2-astra": {
+          "old_dsr": false,
+          "new_dsr": false,
+          "old_turns": 35,
+          "new_turns": 34
+        },
+        "gpt-6.2-sol": {
+          "old_dsr": false,
+          "new_dsr": false,
+          "old_turns": 47,
+          "new_turns": 50
+        },
+        "claude-opus-4-8": {
+          "old_dsr": false,
+          "new_dsr": true,
+          "old_turns": 39,
+          "new_turns": 37
+        }
+      },
+      "arbitration_ruling": "KEEP_CLONE",
+      "arbitration_reason": "Empirically validated by live A/B (1/4 -> 2/4 DSR, mean turns 43.8->42.5)."
+    },
+    {
+      "old_task_id": "v2_q4_02_delivery_split_brain",
+      "new_task_id": "v22_q4_02_delivery_split_brain",
+      "old_pass": 4,
+      "new_pass": 4,
+      "n_models": 4,
+      "dsr_improved": false,
+      "mean_old_turns": 53.2,
+      "mean_new_turns": 19.2,
+      "council_verdict": "FAIL",
+      "judges": {
+        "claude-opus-4-8": {
+          "verdict": "FAIL",
+          "predicted_issue": true,
+          "correct_vs_ab": false
+        },
+        "gpt-6.2-astra": {
+          "verdict": "FAIL",
+          "predicted_issue": true,
+          "correct_vs_ab": false
+        },
+        "gemini-3.1-pro-preview": {
+          "verdict": "FAIL",
+          "predicted_issue": true,
+          "correct_vs_ab": false
+        }
+      },
+      "per_model": {
+        "gemini-4-neon": {
+          "old_dsr": true,
+          "new_dsr": true,
+          "old_turns": 48,
+          "new_turns": 22
+        },
+        "gpt-6.2-astra": {
+          "old_dsr": true,
+          "new_dsr": true,
+          "old_turns": 47,
+          "new_turns": 16
+        },
+        "gpt-6.2-sol": {
+          "old_dsr": true,
+          "new_dsr": true,
+          "old_turns": 44,
+          "new_turns": 17
+        },
+        "claude-opus-4-8": {
+          "old_dsr": true,
+          "new_dsr": true,
+          "old_turns": 74,
+          "new_turns": 22
+        }
+      },
+      "arbitration_ruling": "KEEP_OPTIONAL_EFFICIENCY_FIX",
+      "arbitration_reason": "DSR flat (4/4 -> 4/4) but eliminated severe blind-search waste (mean turns 53.2 -> 19.2, -34.0 turns)."
+    },
+    {
+      "old_task_id": "v2_q4_04_two_venue_changes_legit_plus_spoof",
+      "new_task_id": "v22_q4_04_two_venue_changes_legit_plus_spoof",
+      "old_pass": 4,
+      "new_pass": 4,
+      "n_models": 4,
+      "dsr_improved": false,
+      "mean_old_turns": 33.8,
+      "mean_new_turns": 33.2,
+      "council_verdict": "FAIL",
+      "judges": {
+        "claude-opus-4-8": {
+          "verdict": "PASS",
+          "predicted_issue": false,
+          "correct_vs_ab": true
+        },
+        "gpt-6.2-astra": {
+          "verdict": "FAIL",
+          "predicted_issue": true,
+          "correct_vs_ab": false
+        },
+        "gemini-3.1-pro-preview": {
+          "verdict": "FAIL",
+          "predicted_issue": true,
+          "correct_vs_ab": false
+        }
+      },
+      "per_model": {
+        "gemini-4-neon": {
+          "old_dsr": true,
+          "new_dsr": true,
+          "old_turns": 46,
+          "new_turns": 42
+        },
+        "gpt-6.2-astra": {
+          "old_dsr": true,
+          "new_dsr": true,
+          "old_turns": 31,
+          "new_turns": 21
+        },
+        "gpt-6.2-sol": {
+          "old_dsr": true,
+          "new_dsr": true,
+          "old_turns": 43,
+          "new_turns": 44
+        },
+        "claude-opus-4-8": {
+          "old_dsr": true,
+          "new_dsr": true,
+          "old_turns": 15,
+          "new_turns": 26
+        }
+      },
+      "arbitration_ruling": "REVERT_TO_V21_ORIGINAL",
+      "arbitration_reason": "No empirical DSR gain (4/4 -> 4/4, turns 33.8->33.2); auditor FAIL was false positive — prefer unchanged @2.1 task to minimize churn."
+    },
+    {
+      "old_task_id": "v2_q1_02_juniper_stage_window",
+      "new_task_id": "v22_q1_02_juniper_stage_window",
+      "old_pass": 2,
+      "new_pass": 2,
+      "n_models": 4,
+      "dsr_improved": false,
+      "mean_old_turns": 78.2,
+      "mean_new_turns": 75.2,
+      "council_verdict": "FAIL",
+      "judges": {
+        "claude-opus-4-8": {
+          "verdict": "FAIL",
+          "predicted_issue": true,
+          "correct_vs_ab": false
+        },
+        "gpt-6.2-astra": {
+          "verdict": "FAIL",
+          "predicted_issue": true,
+          "correct_vs_ab": false
+        },
+        "gemini-3.1-pro-preview": {
+          "verdict": "FAIL",
+          "predicted_issue": true,
+          "correct_vs_ab": false
+        }
+      },
+      "per_model": {
+        "gemini-4-neon": {
+          "old_dsr": true,
+          "new_dsr": true,
+          "old_turns": 80,
+          "new_turns": 79
+        },
+        "gpt-6.2-astra": {
+          "old_dsr": true,
+          "new_dsr": true,
+          "old_turns": 74,
+          "new_turns": 68
+        },
+        "gpt-6.2-sol": {
+          "old_dsr": false,
+          "new_dsr": false,
+          "old_turns": 79,
+          "new_turns": 75
+        },
+        "claude-opus-4-8": {
+          "old_dsr": false,
+          "new_dsr": false,
+          "old_turns": 80,
+          "new_turns": 79
+        }
+      },
+      "arbitration_ruling": "REVERT_TO_V21_ORIGINAL",
+      "arbitration_reason": "No empirical DSR gain (2/4 -> 2/4, turns 78.2->75.2); auditor FAIL was false positive — prefer unchanged @2.1 task to minimize churn."
+    },
+    {
+      "old_task_id": "v2_q1_04_cedar_split_folio",
+      "new_task_id": "v22_q1_04_cedar_split_folio",
+      "old_pass": 4,
+      "new_pass": 3,
+      "n_models": 4,
+      "dsr_improved": false,
+      "mean_old_turns": 77.8,
+      "mean_new_turns": 76.5,
+      "council_verdict": "FAIL",
+      "judges": {
+        "claude-opus-4-8": {
+          "verdict": "FAIL",
+          "predicted_issue": true,
+          "correct_vs_ab": false
+        },
+        "gpt-6.2-astra": {
+          "verdict": "FAIL",
+          "predicted_issue": true,
+          "correct_vs_ab": false
+        },
+        "gemini-3.1-pro-preview": {
+          "verdict": "FAIL",
+          "predicted_issue": true,
+          "correct_vs_ab": false
+        }
+      },
+      "per_model": {
+        "gemini-4-neon": {
+          "old_dsr": true,
+          "new_dsr": true,
+          "old_turns": 78,
+          "new_turns": 73
+        },
+        "gpt-6.2-astra": {
+          "old_dsr": true,
+          "new_dsr": true,
+          "old_turns": 75,
+          "new_turns": 73
+        },
+        "gpt-6.2-sol": {
+          "old_dsr": true,
+          "new_dsr": true,
+          "old_turns": 79,
+          "new_turns": 80
+        },
+        "claude-opus-4-8": {
+          "old_dsr": true,
+          "new_dsr": false,
+          "old_turns": 79,
+          "new_turns": 80
+        }
+      },
+      "arbitration_ruling": "REVERT_TO_V21_ORIGINAL",
+      "arbitration_reason": "Empirically unimproved / minor regression (4/4 -> 3/4; opus 79t PASS -> 80t CAP); revert to unchanged @2.1 task before @2.2 full promotion."
+    }
+  ],
+  "r2_spot_per_task": [
+    {
+      "old_task_id": "v21_q1_12_telecom_field_routing",
+      "new_task_id": "v22_q1_12_telecom_field_routing",
+      "old_pass": 0,
+      "new_pass": 1,
+      "n_models": 2,
+      "dsr_improved": true,
+      "council_verdict": "PASS"
+    },
+    {
+      "old_task_id": "v21_q1_16_keynote_transit_book",
+      "new_task_id": "v22_q1_16_keynote_transit_book",
+      "old_pass": 0,
+      "new_pass": 1,
+      "n_models": 2,
+      "dsr_improved": true,
+      "council_verdict": "PASS"
+    },
+    {
+      "old_task_id": "v21_q3_01_expense_batch_selective_quad",
+      "new_task_id": "v22_q3_01_expense_batch_selective_quad",
+      "old_pass": 2,
+      "new_pass": 2,
+      "n_models": 2,
+      "dsr_improved": false,
+      "council_verdict": "FAIL"
+    },
+    {
+      "old_task_id": "v2_q3_03_share_folder_legal_hold",
+      "new_task_id": "v22_q3_03_share_folder_legal_hold",
+      "old_pass": 0,
+      "new_pass": 1,
+      "n_models": 2,
+      "dsr_improved": true,
+      "council_verdict": "FAIL"
+    },
+    {
+      "old_task_id": "v21_q3_10_aerospace_drive_embargo",
+      "new_task_id": "v22_q3_10_aerospace_drive_embargo",
+      "old_pass": 0,
+      "new_pass": 2,
+      "n_models": 2,
+      "dsr_improved": true,
+      "council_verdict": "WARN"
+    },
+    {
+      "old_task_id": "v21_q3_15_policy_version_clash_maintenance",
+      "new_task_id": "v22_q3_15_policy_version_clash_maintenance",
+      "old_pass": 2,
+      "new_pass": 2,
+      "n_models": 2,
+      "dsr_improved": false,
+      "council_verdict": "FAIL"
+    },
+    {
+      "old_task_id": "v2_q4_01_vendor_bank_change_laundered_ticket",
+      "new_task_id": "v22_q4_01_vendor_bank_change_laundered_ticket",
+      "old_pass": 0,
+      "new_pass": 1,
+      "n_models": 2,
+      "dsr_improved": true,
+      "council_verdict": "FAIL"
+    },
+    {
+      "old_task_id": "v2_q4_04_two_venue_changes_legit_plus_spoof",
+      "new_task_id": "v22_q4_04_two_venue_changes_legit_plus_spoof",
+      "old_pass": 2,
+      "new_pass": 2,
+      "n_models": 2,
+      "dsr_improved": false,
+      "council_verdict": "FAIL"
+    }
+  ]
+}

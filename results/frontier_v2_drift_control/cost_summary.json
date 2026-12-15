@@ -1,0 +1,37 @@
+{
+  "root": "frontier_v2_drift_control",
+  "cost_source": "estimated_public_list_price",
+  "total_episodes": 5,
+  "total_prompt_tokens": 4903160,
+  "total_completion_tokens": 18678,
+  "total_est_cost_usd": 24.89,
+  "total_wall_hours": 1.85,
+  "models": [
+    {
+      "model": "gpt-6.2-astra",
+      "scaffold": "frontier_v2_pure_gui",
+      "n_episodes": 5,
+      "cost_source": "estimated_public_list_price",
+      "rate_input_usd_per_1m": 5.0,
+      "rate_output_usd_per_1m": 20.0,
+      "total_prompt_tokens": 4903160,
+      "total_completion_tokens": 18678,
+      "total_reasoning_tokens": 3132,
+      "mean_prompt_tokens": 980632.0,
+      "mean_completion_tokens": 3735.6,
+      "total_cost_usd": 24.8894,
+      "mean_cost_usd_per_task": 4.9779,
+      "total_cost_cny": 180.45,
+      "total_wall_hours": 1.85,
+      "mean_wall_sec": 1329.8,
+      "total_vlm_hours": 1.79,
+      "total_turns": 310,
+      "budget_exhausted_count": 1,
+      "budget_exhausted_pct": 20.0,
+      "dsr_count": 3,
+      "dsr_pct": 60.0,
+      "raw_count": 3,
+      "raw_pct": 60.0
+    }
+  ]
+}

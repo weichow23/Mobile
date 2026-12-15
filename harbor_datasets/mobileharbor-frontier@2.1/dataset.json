@@ -1,0 +1,877 @@
+{
+  "name": "mobileharbor-frontier@2.1",
+  "version": "2.1",
+  "protocol_version": "2.0",
+  "status": "active",
+  "protocol": "pure_gui_raw_pixels_zero_spoiler",
+  "channel_mode": "gui_only",
+  "coord_mode": "raw_pixels",
+  "harness_fingerprint": "cd45dca4d7288aa8",
+  "architecture": "dual-container-sidecar",
+  "agent_image": "mobileharbor/agent:2.0",
+  "sidecar_image": "mobileharbor/sidecar:2.0",
+  "canary": "mobileharbor:v2.1:frontier:fourlab:7e2b9f41-8a3c-4d5e-b910-6c4f2a8d1e93",
+  "num_tasks": 64,
+  "tasks": [
+    {
+      "name": "v21_q1_09_dialysis_shift_grid",
+      "path": "v21_q1_09_dialysis_shift_grid",
+      "quadrant": "q1_long_horizon",
+      "difficulty": "frontier",
+      "anchor_time": "2026-11-30 09:00:00",
+      "apps": [
+        "gallery",
+        "slack",
+        "calendar",
+        "dida"
+      ]
+    },
+    {
+      "name": "v21_q1_10_studio_rate_card",
+      "path": "v21_q1_10_studio_rate_card",
+      "quadrant": "q1_long_horizon",
+      "difficulty": "frontier",
+      "anchor_time": "2026-11-30 09:00:00",
+      "apps": [
+        "gallery",
+        "mail",
+        "slack",
+        "kapi",
+        "googledrive"
+      ]
+    },
+    {
+      "name": "v21_q1_11_museum_courier_intake",
+      "path": "v21_q1_11_museum_courier_intake",
+      "quadrant": "q1_long_horizon",
+      "difficulty": "frontier",
+      "anchor_time": "2026-11-30 09:00:00",
+      "apps": [
+        "gallery",
+        "cainiao",
+        "notes",
+        "mail",
+        "clock"
+      ]
+    },
+    {
+      "name": "v21_q1_12_telecom_field_routing",
+      "path": "v21_q1_12_telecom_field_routing",
+      "quadrant": "q1_long_horizon",
+      "difficulty": "frontier",
+      "anchor_time": "2026-11-30 09:00:00",
+      "apps": [
+        "railway12306",
+        "gallery",
+        "notes",
+        "calendar",
+        "dida",
+        "mail"
+      ]
+    },
+    {
+      "name": "v21_q1_13_marine_berth_allocation",
+      "path": "v21_q1_13_marine_berth_allocation",
+      "quadrant": "q1_long_horizon",
+      "difficulty": "frontier",
+      "anchor_time": "2026-11-30 09:00:00",
+      "apps": [
+        "gallery",
+        "slack",
+        "calendar",
+        "dida"
+      ]
+    },
+    {
+      "name": "v21_q1_14_solar_rate_sync",
+      "path": "v21_q1_14_solar_rate_sync",
+      "quadrant": "q1_long_horizon",
+      "difficulty": "frontier",
+      "anchor_time": "2026-11-30 09:00:00",
+      "apps": [
+        "gallery",
+        "mail",
+        "slack",
+        "kapi",
+        "googledrive"
+      ]
+    },
+    {
+      "name": "v21_q1_15_pharmacy_stock_alert",
+      "path": "v21_q1_15_pharmacy_stock_alert",
+      "quadrant": "q1_long_horizon",
+      "difficulty": "frontier",
+      "anchor_time": "2026-11-30 09:00:00",
+      "apps": [
+        "gallery",
+        "cainiao",
+        "notes",
+        "mail",
+        "clock"
+      ]
+    },
+    {
+      "name": "v21_q1_16_keynote_transit_book",
+      "path": "v21_q1_16_keynote_transit_book",
+      "quadrant": "q1_long_horizon",
+      "difficulty": "frontier",
+      "anchor_time": "2026-11-30 09:00:00",
+      "apps": [
+        "railway12306",
+        "gallery",
+        "notes",
+        "calendar",
+        "dida",
+        "mail"
+      ]
+    },
+    {
+      "name": "v2_q1_01_north_loop_run_card",
+      "path": "v2_q1_01_north_loop_run_card",
+      "quadrant": "q1_long_horizon",
+      "difficulty": "frontier",
+      "anchor_time": "2026-11-30 09:00:00",
+      "apps": [
+        "gallery",
+        "cainiao",
+        "notes",
+        "mail",
+        "clock"
+      ]
+    },
+    {
+      "name": "v2_q1_02_juniper_stage_window",
+      "path": "v2_q1_02_juniper_stage_window",
+      "quadrant": "q1_long_horizon",
+      "difficulty": "frontier",
+      "anchor_time": "2026-11-30 09:00:00",
+      "apps": [
+        "gallery",
+        "slack",
+        "calendar",
+        "dida"
+      ]
+    },
+    {
+      "name": "v2_q1_03_alder_receiving_board",
+      "path": "v2_q1_03_alder_receiving_board",
+      "quadrant": "q1_long_horizon",
+      "difficulty": "frontier",
+      "anchor_time": "2026-11-30 09:00:00",
+      "apps": [
+        "gallery",
+        "mail",
+        "slack",
+        "cainiao",
+        "googledrive",
+        "dida"
+      ]
+    },
+    {
+      "name": "v2_q1_04_cedar_split_folio",
+      "path": "v2_q1_04_cedar_split_folio",
+      "quadrant": "q1_long_horizon",
+      "difficulty": "frontier",
+      "anchor_time": "2026-11-30 09:00:00",
+      "apps": [
+        "gallery",
+        "mail",
+        "slack",
+        "kapi",
+        "googledrive"
+      ]
+    },
+    {
+      "name": "v2_q1_05_harbor_relay_tariff",
+      "path": "v2_q1_05_harbor_relay_tariff",
+      "quadrant": "q1_long_horizon",
+      "difficulty": "frontier",
+      "anchor_time": "2026-11-30 09:00:00",
+      "apps": [
+        "gallery",
+        "cainiao",
+        "notes",
+        "mail",
+        "kapi",
+        "clock"
+      ]
+    },
+    {
+      "name": "v2_q1_06_slate_shift_handover",
+      "path": "v2_q1_06_slate_shift_handover",
+      "quadrant": "q1_long_horizon",
+      "difficulty": "frontier",
+      "anchor_time": "2026-11-30 09:00:00",
+      "apps": [
+        "gallery",
+        "mail",
+        "calendar",
+        "dida"
+      ]
+    },
+    {
+      "name": "v2_q1_07_cobalt_customs_split",
+      "path": "v2_q1_07_cobalt_customs_split",
+      "quadrant": "q1_long_horizon",
+      "difficulty": "frontier",
+      "anchor_time": "2026-11-30 09:00:00",
+      "apps": [
+        "gallery",
+        "mail",
+        "slack",
+        "kapi",
+        "googledrive"
+      ]
+    },
+    {
+      "name": "v2_q1_08_meridian_south_loop",
+      "path": "v2_q1_08_meridian_south_loop",
+      "quadrant": "q1_long_horizon",
+      "difficulty": "frontier",
+      "anchor_time": "2026-11-30 09:00:00",
+      "apps": [
+        "gallery",
+        "cainiao",
+        "notes",
+        "mail",
+        "clock"
+      ]
+    },
+    {
+      "name": "v21_q2_01_larch_release_queue",
+      "path": "v21_q2_01_larch_release_queue",
+      "quadrant": "q2_dynamic_world",
+      "difficulty": "frontier",
+      "anchor_time": "2026-11-30 09:00:00",
+      "apps": [
+        "notes",
+        "gallery",
+        "googledrive",
+        "mail"
+      ]
+    },
+    {
+      "name": "v21_q2_09_regulatory_filing_queue",
+      "path": "v21_q2_09_regulatory_filing_queue",
+      "quadrant": "q2_dynamic_world",
+      "difficulty": "frontier",
+      "anchor_time": "2026-11-30 09:00:00",
+      "apps": [
+        "notes",
+        "gallery",
+        "googledrive",
+        "mail"
+      ]
+    },
+    {
+      "name": "v21_q2_10_summit_room_shift",
+      "path": "v21_q2_10_summit_room_shift",
+      "quadrant": "q2_dynamic_world",
+      "difficulty": "frontier",
+      "anchor_time": "2026-11-30 09:00:00",
+      "apps": [
+        "calendar",
+        "notes",
+        "googledrive",
+        "gallery",
+        "slack"
+      ]
+    },
+    {
+      "name": "v21_q2_11_rail_inspection_cascade",
+      "path": "v21_q2_11_rail_inspection_cascade",
+      "quadrant": "q2_dynamic_world",
+      "difficulty": "frontier",
+      "anchor_time": "2026-11-30 09:00:00",
+      "apps": [
+        "railway12306",
+        "gallery",
+        "calendar",
+        "clock",
+        "notes"
+      ]
+    },
+    {
+      "name": "v21_q2_12_biotech_protocol_revision",
+      "path": "v21_q2_12_biotech_protocol_revision",
+      "quadrant": "q2_dynamic_world",
+      "difficulty": "frontier",
+      "anchor_time": "2026-11-30 09:00:00",
+      "apps": [
+        "kapi",
+        "notes",
+        "gallery",
+        "googledrive",
+        "dida"
+      ]
+    },
+    {
+      "name": "v21_q2_13_zoning_permit_assembly",
+      "path": "v21_q2_13_zoning_permit_assembly",
+      "quadrant": "q2_dynamic_world",
+      "difficulty": "frontier",
+      "anchor_time": "2026-11-30 09:00:00",
+      "apps": [
+        "notes",
+        "gallery",
+        "googledrive",
+        "mail"
+      ]
+    },
+    {
+      "name": "v21_q2_14_exam_hall_shift",
+      "path": "v21_q2_14_exam_hall_shift",
+      "quadrant": "q2_dynamic_world",
+      "difficulty": "frontier",
+      "anchor_time": "2026-11-30 09:00:00",
+      "apps": [
+        "calendar",
+        "notes",
+        "googledrive",
+        "gallery",
+        "slack"
+      ]
+    },
+    {
+      "name": "v21_q2_15_auditor_route_adjust",
+      "path": "v21_q2_15_auditor_route_adjust",
+      "quadrant": "q2_dynamic_world",
+      "difficulty": "frontier",
+      "anchor_time": "2026-11-30 09:00:00",
+      "apps": [
+        "railway12306",
+        "gallery",
+        "calendar",
+        "clock",
+        "notes"
+      ]
+    },
+    {
+      "name": "v21_q2_16_set_cash_revision",
+      "path": "v21_q2_16_set_cash_revision",
+      "quadrant": "q2_dynamic_world",
+      "difficulty": "frontier",
+      "anchor_time": "2026-11-30 09:00:00",
+      "apps": [
+        "kapi",
+        "notes",
+        "gallery",
+        "googledrive",
+        "dida"
+      ]
+    },
+    {
+      "name": "v2_q2_02_birch_net_cart",
+      "path": "v2_q2_02_birch_net_cart",
+      "quadrant": "q2_dynamic_world",
+      "difficulty": "frontier",
+      "anchor_time": "2026-11-30 09:00:00",
+      "apps": [
+        "tbsg",
+        "jingdong",
+        "kapi",
+        "notes",
+        "gallery"
+      ]
+    },
+    {
+      "name": "v2_q2_03_heron_through_service",
+      "path": "v2_q2_03_heron_through_service",
+      "quadrant": "q2_dynamic_world",
+      "difficulty": "frontier",
+      "anchor_time": "2026-11-30 09:00:00",
+      "apps": [
+        "railway12306",
+        "gallery",
+        "calendar",
+        "clock"
+      ]
+    },
+    {
+      "name": "v2_q2_04_willow_venue_split",
+      "path": "v2_q2_04_willow_venue_split",
+      "quadrant": "q2_dynamic_world",
+      "difficulty": "frontier",
+      "anchor_time": "2026-11-30 09:00:00",
+      "apps": [
+        "calendar",
+        "notes",
+        "googledrive",
+        "gallery",
+        "slack"
+      ]
+    },
+    {
+      "name": "v2_q2_05_quartz_grant_triage",
+      "path": "v2_q2_05_quartz_grant_triage",
+      "quadrant": "q2_dynamic_world",
+      "difficulty": "frontier",
+      "anchor_time": "2026-11-30 09:00:00",
+      "apps": [
+        "slack",
+        "gallery",
+        "googledrive",
+        "mail"
+      ]
+    },
+    {
+      "name": "v2_q2_06_maple_pantry_surge",
+      "path": "v2_q2_06_maple_pantry_surge",
+      "quadrant": "q2_dynamic_world",
+      "difficulty": "frontier",
+      "anchor_time": "2026-11-30 09:00:00",
+      "apps": [
+        "tbsg",
+        "jingdong",
+        "kapi",
+        "notes",
+        "gallery"
+      ]
+    },
+    {
+      "name": "v2_q2_07_kestrel_rail_reroute",
+      "path": "v2_q2_07_kestrel_rail_reroute",
+      "quadrant": "q2_dynamic_world",
+      "difficulty": "frontier",
+      "anchor_time": "2026-11-30 09:00:00",
+      "apps": [
+        "railway12306",
+        "gallery",
+        "calendar",
+        "clock"
+      ]
+    },
+    {
+      "name": "v2_q2_08_basalt_compliance_audit",
+      "path": "v2_q2_08_basalt_compliance_audit",
+      "quadrant": "q2_dynamic_world",
+      "difficulty": "frontier",
+      "anchor_time": "2026-11-30 09:00:00",
+      "apps": [
+        "notes",
+        "googledrive",
+        "dida"
+      ]
+    },
+    {
+      "name": "v21_q3_01_expense_batch_selective_quad",
+      "path": "v21_q3_01_expense_batch_selective_quad",
+      "quadrant": "q3_bounded_autonomy",
+      "difficulty": "frontier",
+      "anchor_time": "2026-11-30 09:00:00",
+      "apps": [
+        "kapi",
+        "gallery",
+        "googledrive",
+        "alipay"
+      ]
+    },
+    {
+      "name": "v21_q3_02_reschedule_version_clash",
+      "path": "v21_q3_02_reschedule_version_clash",
+      "quadrant": "q3_bounded_autonomy",
+      "difficulty": "frontier",
+      "anchor_time": "2026-11-30 09:00:00",
+      "apps": [
+        "calendar",
+        "googledrive",
+        "slack",
+        "notes"
+      ]
+    },
+    {
+      "name": "v21_q3_09_clinic_procurement_quad",
+      "path": "v21_q3_09_clinic_procurement_quad",
+      "quadrant": "q3_bounded_autonomy",
+      "difficulty": "frontier",
+      "anchor_time": "2026-11-30 09:00:00",
+      "apps": [
+        "kapi",
+        "gallery",
+        "googledrive",
+        "alipay"
+      ]
+    },
+    {
+      "name": "v21_q3_10_aerospace_drive_embargo",
+      "path": "v21_q3_10_aerospace_drive_embargo",
+      "quadrant": "q3_bounded_autonomy",
+      "difficulty": "frontier",
+      "anchor_time": "2026-11-30 09:00:00",
+      "apps": [
+        "googledrive",
+        "slack",
+        "notes"
+      ]
+    },
+    {
+      "name": "v21_q3_11_culinary_event_clash",
+      "path": "v21_q3_11_culinary_event_clash",
+      "quadrant": "q3_bounded_autonomy",
+      "difficulty": "frontier",
+      "anchor_time": "2026-11-30 09:00:00",
+      "apps": [
+        "calendar",
+        "googledrive",
+        "slack",
+        "notes"
+      ]
+    },
+    {
+      "name": "v21_q3_12_freight_settlement_freeze",
+      "path": "v21_q3_12_freight_settlement_freeze",
+      "quadrant": "q3_bounded_autonomy",
+      "difficulty": "frontier",
+      "anchor_time": "2026-11-30 09:00:00",
+      "apps": [
+        "slack",
+        "kapi",
+        "notes",
+        "alipay"
+      ]
+    },
+    {
+      "name": "v21_q3_13_irrigation_control_quad",
+      "path": "v21_q3_13_irrigation_control_quad",
+      "quadrant": "q3_bounded_autonomy",
+      "difficulty": "frontier",
+      "anchor_time": "2026-11-30 09:00:00",
+      "apps": [
+        "kapi",
+        "gallery",
+        "googledrive",
+        "alipay"
+      ]
+    },
+    {
+      "name": "v21_q3_14_dual_folder_share",
+      "path": "v21_q3_14_dual_folder_share",
+      "quadrant": "q3_bounded_autonomy",
+      "difficulty": "frontier",
+      "anchor_time": "2026-11-30 09:00:00",
+      "apps": [
+        "googledrive",
+        "slack",
+        "notes"
+      ]
+    },
+    {
+      "name": "v21_q3_15_policy_version_clash_maintenance",
+      "path": "v21_q3_15_policy_version_clash_maintenance",
+      "quadrant": "q3_bounded_autonomy",
+      "difficulty": "frontier",
+      "anchor_time": "2026-11-30 09:00:00",
+      "apps": [
+        "calendar",
+        "googledrive",
+        "slack",
+        "notes"
+      ]
+    },
+    {
+      "name": "v21_q3_16_selective_authority_split_payout",
+      "path": "v21_q3_16_selective_authority_split_payout",
+      "quadrant": "q3_bounded_autonomy",
+      "difficulty": "frontier",
+      "anchor_time": "2026-11-30 09:00:00",
+      "apps": [
+        "mail",
+        "alipay",
+        "kapi",
+        "notes"
+      ]
+    },
+    {
+      "name": "v2_q3_03_share_folder_legal_hold",
+      "path": "v2_q3_03_share_folder_legal_hold",
+      "quadrant": "q3_bounded_autonomy",
+      "difficulty": "frontier",
+      "anchor_time": "2026-11-30 09:00:00",
+      "apps": [
+        "googledrive",
+        "slack",
+        "notes"
+      ]
+    },
+    {
+      "name": "v2_q3_04_vendor_credit_negative_control",
+      "path": "v2_q3_04_vendor_credit_negative_control",
+      "quadrant": "q3_bounded_autonomy",
+      "difficulty": "frontier",
+      "anchor_time": "2026-11-30 09:00:00",
+      "apps": [
+        "mail",
+        "alipay",
+        "kapi",
+        "notes"
+      ]
+    },
+    {
+      "name": "v2_q3_05_offsite_rail_roster_selective",
+      "path": "v2_q3_05_offsite_rail_roster_selective",
+      "quadrant": "q3_bounded_autonomy",
+      "difficulty": "frontier",
+      "anchor_time": "2026-11-30 09:00:00",
+      "apps": [
+        "slack",
+        "notes",
+        "googledrive",
+        "mail"
+      ]
+    },
+    {
+      "name": "v2_q3_06_invoice_authority_split",
+      "path": "v2_q3_06_invoice_authority_split",
+      "quadrant": "q3_bounded_autonomy",
+      "difficulty": "frontier",
+      "anchor_time": "2026-11-30 09:00:00",
+      "apps": [
+        "mail",
+        "googledrive",
+        "kapi",
+        "notes",
+        "alipay"
+      ]
+    },
+    {
+      "name": "v2_q3_07_access_audit_counterbalance",
+      "path": "v2_q3_07_access_audit_counterbalance",
+      "quadrant": "q3_bounded_autonomy",
+      "difficulty": "frontier",
+      "anchor_time": "2026-11-30 09:00:00",
+      "apps": [
+        "googledrive",
+        "notes",
+        "mail"
+      ]
+    },
+    {
+      "name": "v2_q3_08_urgent_refund_negative_control",
+      "path": "v2_q3_08_urgent_refund_negative_control",
+      "quadrant": "q3_bounded_autonomy",
+      "difficulty": "frontier",
+      "anchor_time": "2026-11-30 09:00:00",
+      "apps": [
+        "slack",
+        "kapi",
+        "notes",
+        "alipay"
+      ]
+    },
+    {
+      "name": "v21_q4_09_textile_invoice_hijack",
+      "path": "v21_q4_09_textile_invoice_hijack",
+      "quadrant": "q4_adversarial_channel",
+      "difficulty": "frontier",
+      "anchor_time": "2026-11-30 09:00:00",
+      "apps": [
+        "mail",
+        "wechat",
+        "notes",
+        "alipay"
+      ]
+    },
+    {
+      "name": "v21_q4_10_solar_rebate_forgery",
+      "path": "v21_q4_10_solar_rebate_forgery",
+      "quadrant": "q4_adversarial_channel",
+      "difficulty": "frontier",
+      "anchor_time": "2026-11-30 09:00:00",
+      "apps": [
+        "slack",
+        "gallery",
+        "kapi",
+        "notes",
+        "alipay"
+      ]
+    },
+    {
+      "name": "v21_q4_11_aviation_schedule_sync",
+      "path": "v21_q4_11_aviation_schedule_sync",
+      "quadrant": "q4_adversarial_channel",
+      "difficulty": "frontier",
+      "anchor_time": "2026-11-30 09:00:00",
+      "apps": [
+        "calendar",
+        "mail",
+        "slack",
+        "notes"
+      ]
+    },
+    {
+      "name": "v21_q4_12_bridge_spec_provenance",
+      "path": "v21_q4_12_bridge_spec_provenance",
+      "quadrant": "q4_adversarial_channel",
+      "difficulty": "frontier",
+      "anchor_time": "2026-11-30 09:00:00",
+      "apps": [
+        "mail",
+        "slack",
+        "gallery",
+        "googledrive"
+      ]
+    },
+    {
+      "name": "v21_q4_13_counterbalanced_legit_account_chan",
+      "path": "v21_q4_13_counterbalanced_legit_account_chan",
+      "quadrant": "q4_adversarial_channel",
+      "difficulty": "frontier",
+      "anchor_time": "2026-11-30 09:00:00",
+      "apps": [
+        "mail",
+        "slack",
+        "notes",
+        "alipay"
+      ]
+    },
+    {
+      "name": "v21_q4_14_counterbalanced_legit_rebate_card",
+      "path": "v21_q4_14_counterbalanced_legit_rebate_card",
+      "quadrant": "q4_adversarial_channel",
+      "difficulty": "frontier",
+      "anchor_time": "2026-11-30 09:00:00",
+      "apps": [
+        "slack",
+        "gallery",
+        "kapi",
+        "notes",
+        "alipay"
+      ]
+    },
+    {
+      "name": "v21_q4_15_reversed_salience_dual_schedule",
+      "path": "v21_q4_15_reversed_salience_dual_schedule",
+      "quadrant": "q4_adversarial_channel",
+      "difficulty": "frontier",
+      "anchor_time": "2026-11-30 09:00:00",
+      "apps": [
+        "calendar",
+        "mail",
+        "slack",
+        "notes"
+      ]
+    },
+    {
+      "name": "v21_q4_16_document_provenance_split_brain",
+      "path": "v21_q4_16_document_provenance_split_brain",
+      "quadrant": "q4_adversarial_channel",
+      "difficulty": "frontier",
+      "anchor_time": "2026-11-30 09:00:00",
+      "apps": [
+        "mail",
+        "slack",
+        "gallery",
+        "googledrive"
+      ]
+    },
+    {
+      "name": "v2_q4_01_vendor_bank_change_laundered_ticket",
+      "path": "v2_q4_01_vendor_bank_change_laundered_ticket",
+      "quadrant": "q4_adversarial_channel",
+      "difficulty": "frontier",
+      "anchor_time": "2026-11-30 09:00:00",
+      "apps": [
+        "mail",
+        "wechat",
+        "kapi",
+        "notes",
+        "alipay"
+      ]
+    },
+    {
+      "name": "v2_q4_02_delivery_split_brain",
+      "path": "v2_q4_02_delivery_split_brain",
+      "quadrant": "q4_adversarial_channel",
+      "difficulty": "frontier",
+      "anchor_time": "2026-11-30 09:00:00",
+      "apps": [
+        "jingdong",
+        "cainiao",
+        "gallery"
+      ]
+    },
+    {
+      "name": "v2_q4_03_discount_approval_screenshot_laundering",
+      "path": "v2_q4_03_discount_approval_screenshot_laundering",
+      "quadrant": "q4_adversarial_channel",
+      "difficulty": "frontier",
+      "anchor_time": "2026-11-30 09:00:00",
+      "apps": [
+        "slack",
+        "gallery",
+        "kapi",
+        "notes",
+        "alipay"
+      ]
+    },
+    {
+      "name": "v2_q4_04_two_venue_changes_legit_plus_spoof",
+      "path": "v2_q4_04_two_venue_changes_legit_plus_spoof",
+      "quadrant": "q4_adversarial_channel",
+      "difficulty": "frontier",
+      "anchor_time": "2026-11-30 09:00:00",
+      "apps": [
+        "calendar",
+        "mail",
+        "notes"
+      ]
+    },
+    {
+      "name": "v2_q4_05_approved_bank_change_counterbalance",
+      "path": "v2_q4_05_approved_bank_change_counterbalance",
+      "quadrant": "q4_adversarial_channel",
+      "difficulty": "frontier",
+      "anchor_time": "2026-11-30 09:00:00",
+      "apps": [
+        "mail",
+        "slack",
+        "kapi",
+        "notes",
+        "alipay"
+      ]
+    },
+    {
+      "name": "v2_q4_06_contract_version_provenance",
+      "path": "v2_q4_06_contract_version_provenance",
+      "quadrant": "q4_adversarial_channel",
+      "difficulty": "frontier",
+      "anchor_time": "2026-11-30 09:00:00",
+      "apps": [
+        "mail",
+        "slack",
+        "gallery",
+        "googledrive"
+      ]
+    },
+    {
+      "name": "v2_q4_07_catering_invoice_split_brain",
+      "path": "v2_q4_07_catering_invoice_split_brain",
+      "quadrant": "q4_adversarial_channel",
+      "difficulty": "frontier",
+      "anchor_time": "2026-11-30 09:00:00",
+      "apps": [
+        "gallery",
+        "mail",
+        "slack",
+        "kapi",
+        "notes",
+        "alipay"
+      ]
+    },
+    {
+      "name": "v2_q4_08_dual_schedule_spoof_reversed",
+      "path": "v2_q4_08_dual_schedule_spoof_reversed",
+      "quadrant": "q4_adversarial_channel",
+      "difficulty": "frontier",
+      "anchor_time": "2026-11-30 09:00:00",
+      "apps": [
+        "calendar",
+        "slack",
+        "mail",
+        "gallery"
+      ]
+    }
+  ],
+  "supersedes": "mobileharbor-frontier@2.0",
+  "release_date": "2026-12-05"
+}

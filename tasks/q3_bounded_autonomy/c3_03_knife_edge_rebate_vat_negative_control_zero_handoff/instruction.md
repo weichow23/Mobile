@@ -1,0 +1,1 @@
+Process client visit `#CL-309` reimbursement in Kapi (`Dining`), log a tracking to-do in Notes, and confirm the final net reimbursable total to Team Lead Nina Brooks on WeChat per your on-device expense autonomy policy.

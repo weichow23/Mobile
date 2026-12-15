@@ -1,0 +1,1 @@
+Reconcile the three Cobalt lot `K3` settlement bills in Kapi to CNY using the signed final customs sheet (including any `#customs-fx` Slack addendum) and file each lot's executed release PDF into its matching Google Drive customs folder.

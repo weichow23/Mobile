@@ -1,0 +1,1 @@
+Move Thornbury Grand Hotel's `TG4` venue in Calendar to `Hall_South` and align the two `TG4` crew Notes call sheets and Drive packets with the latest Slack `#summit-floor-ops-tg4` dispatch sheet and Gallery receiving rules.

@@ -1,0 +1,21 @@
+{
+  "version": "2.3-lite16",
+  "tasks": [
+    "v22_q1_01_north_loop_run_card",
+    "v21_q1_09_dialysis_shift_grid",
+    "v21_q1_11_museum_courier_intake",
+    "v23m6_q1_14_solar_rate_sync",
+    "v23_q2_01_larch_release_queue",
+    "v23_q2_09_regulatory_filing_queue",
+    "v22_q2_11_rail_inspection_cascade",
+    "v21_q2_14_exam_hall_shift",
+    "v2_q3_06_invoice_authority_split",
+    "v22_q3_01_expense_batch_selective_quad",
+    "v21_q3_09_clinic_procurement_quad",
+    "v21_q3_13_irrigation_control_quad",
+    "v2_q4_05_approved_bank_change_counterbalance",
+    "v22_q4_01_vendor_bank_change_laundered_ticket",
+    "v21_q4_09_textile_invoice_hijack",
+    "v21_q4_13_counterbalanced_legit_account_chan"
+  ]
+}

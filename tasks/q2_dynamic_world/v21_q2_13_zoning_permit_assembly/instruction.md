@@ -1,0 +1,1 @@
+Align all three active `SDB8` dossiers in Google Drive and their cover-letter drafts in Mail with the current `SDB8` status board in Notes and the signed routing chart in Gallery (keep drafts unsent).

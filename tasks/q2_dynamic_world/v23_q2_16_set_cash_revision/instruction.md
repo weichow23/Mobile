@@ -1,0 +1,1 @@
+Reconcile Obsidian Picture Co.'s `OP5` expenses (`OP5 Cash-Log xlsx` and `OP5 Receipt-Gallery`) in Kapi against the Gallery allowance card and live Notes cap tracker, add the updated signoff code to Dida, and route the `OP5` voucher from `OP5_Staging` in Drive.

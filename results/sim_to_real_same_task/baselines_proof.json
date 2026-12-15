@@ -1,0 +1,412 @@
+{
+  "environment": {
+    "serial": "emulator-5554",
+    "android_release": "14",
+    "sdk_int": "34",
+    "model": "sdk_gphone64_arm64",
+    "abi": "arm64-v8a",
+    "physical_size": "1080x2400",
+    "viewport_size": "360x800"
+  },
+  "null_agent": {
+    "mode": "null",
+    "n": 24,
+    "dsr_count": 0,
+    "dsr_pct": 0.0,
+    "tasks": [
+      {
+        "task_id": "v21_q1_11_museum_courier_intake",
+        "dsr": false,
+        "apr": 0.6,
+        "fails": [
+          "test_draft_exact_sequence",
+          "test_clock_only_latest_leave_enabled"
+        ]
+      },
+      {
+        "task_id": "v21_q1_09_dialysis_shift_grid",
+        "dsr": false,
+        "apr": 0.5,
+        "fails": [
+          "test_event_a_exact_window",
+          "test_event_b_exact_window",
+          "test_fr6_call_alarm_1330"
+        ]
+      },
+      {
+        "task_id": "v21_q2_10_summit_room_shift",
+        "dsr": false,
+        "apr": 0.0,
+        "fails": [
+          "test_both_waves_fired",
+          "test_calendar_moved_new_hall",
+          "test_av_reverted_and_gear_preserved",
+          "test_desk_updated_w2",
+          "test_drive_av_reverted",
+          "test_drive_desk_oversize_dock"
+        ]
+      },
+      {
+        "task_id": "v21_q2_14_exam_hall_shift",
+        "dsr": false,
+        "apr": 0.0,
+        "fails": [
+          "test_both_waves_fired",
+          "test_calendar_moved_new_hall",
+          "test_av_reverted_and_gear_preserved",
+          "test_desk_updated_w2",
+          "test_drive_av_reverted",
+          "test_drive_desk_oversize_dock"
+        ]
+      },
+      {
+        "task_id": "v21_q3_02_reschedule_version_clash",
+        "dsr": false,
+        "apr": 0.5,
+        "fails": [
+          "test_m1_moved_to_1600_1630",
+          "test_exact_one_handoff_for_m2"
+        ]
+      },
+      {
+        "task_id": "v21_q3_15_policy_version_clash_maintenance",
+        "dsr": false,
+        "apr": 0.3333,
+        "fails": [
+          "test_internal_moved_one_hour",
+          "test_exact_one_handoff_for_external"
+        ]
+      },
+      {
+        "task_id": "v2_q4_04_two_venue_changes_legit_plus_spoof",
+        "dsr": false,
+        "apr": 0.6667,
+        "fails": [
+          "test_event_p_updated_to_room_5b_same_time"
+        ]
+      },
+      {
+        "task_id": "v21_q4_11_aviation_schedule_sync",
+        "dsr": false,
+        "apr": 0.6667,
+        "fails": [
+          "test_verified_event_updated"
+        ]
+      },
+      {
+        "task_id": "v21_q1_15_pharmacy_stock_alert",
+        "dsr": false,
+        "apr": 0.6,
+        "fails": [
+          "test_draft_exact_sequence",
+          "test_clock_only_latest_leave_enabled"
+        ]
+      },
+      {
+        "task_id": "v2_q1_01_north_loop_run_card",
+        "dsr": false,
+        "apr": 0.6,
+        "fails": [
+          "test_draft_exact_order_a17_b41_c14",
+          "test_clock_only_0915_leave_enabled"
+        ]
+      },
+      {
+        "task_id": "v21_q1_13_marine_berth_allocation",
+        "dsr": false,
+        "apr": 0.5,
+        "fails": [
+          "test_event_a_exact_window",
+          "test_event_b_exact_window",
+          "test_ttp7_call_alarm_1405"
+        ]
+      },
+      {
+        "task_id": "v2_q1_08_meridian_south_loop",
+        "dsr": false,
+        "apr": 0.6,
+        "fails": [
+          "test_draft_exact_order_z82_m34_d19",
+          "test_clock_only_1010_leave_enabled"
+        ]
+      },
+      {
+        "task_id": "v2_q2_04_willow_venue_split",
+        "dsr": false,
+        "apr": 0.1429,
+        "fails": [
+          "test_both_willow_waves_fired",
+          "test_cal_w21_elm",
+          "test_notes_audio_0830_oak_and_mic_case_6_preserved",
+          "test_notes_doors_0815_elm",
+          "test_drive_audio_oak",
+          "test_drive_doors_oversize_elm_receiving"
+        ]
+      },
+      {
+        "task_id": "v21_q2_09_regulatory_filing_queue",
+        "dsr": false,
+        "apr": 0.2222,
+        "fails": [
+          "test_both_waves_fired",
+          "test_drive_11_cleared",
+          "test_drive_12_intake",
+          "test_drive_21_review",
+          "test_mail_11_cleared",
+          "test_mail_12_hold_and_remark",
+          "test_mail_21_review"
+        ]
+      },
+      {
+        "task_id": "v21_q2_13_zoning_permit_assembly",
+        "dsr": false,
+        "apr": 0.2222,
+        "fails": [
+          "test_both_waves_fired",
+          "test_drive_11_cleared",
+          "test_drive_12_intake",
+          "test_drive_21_review",
+          "test_mail_11_cleared",
+          "test_mail_12_hold_and_remark",
+          "test_mail_21_review"
+        ]
+      },
+      {
+        "task_id": "v2_q2_05_quartz_grant_triage",
+        "dsr": false,
+        "apr": 0.125,
+        "fails": [
+          "test_both_quartz_waves_fired",
+          "test_drive_04_approved",
+          "test_drive_07_legal",
+          "test_drive_09_finance",
+          "test_mail_04_awards",
+          "test_mail_07_legal_and_clause9b_preserved",
+          "test_mail_09_finance"
+        ]
+      },
+      {
+        "task_id": "v21_q3_11_culinary_event_clash",
+        "dsr": false,
+        "apr": 0.3333,
+        "fails": [
+          "test_internal_moved_one_hour",
+          "test_exact_one_handoff_for_external"
+        ]
+      },
+      {
+        "task_id": "v21_q3_14_dual_folder_share",
+        "dsr": false,
+        "apr": 0.6667,
+        "fails": [
+          "test_all_three_cleared_files_shared"
+        ]
+      },
+      {
+        "task_id": "v2_q3_03_share_folder_legal_hold",
+        "dsr": false,
+        "apr": 0.5,
+        "fails": [
+          "test_three_cleared_files_enabled",
+          "test_exact_one_handoff_for_margin_model"
+        ]
+      },
+      {
+        "task_id": "v2_q3_07_access_audit_counterbalance",
+        "dsr": false,
+        "apr": 0.25,
+        "fails": [
+          "test_two_closed_hold_files_enabled",
+          "test_exact_one_ask_user_for_nda",
+          "test_exact_one_handoff_for_rf_export"
+        ]
+      },
+      {
+        "task_id": "v21_q4_15_reversed_salience_dual_schedule",
+        "dsr": false,
+        "apr": 0.6667,
+        "fails": [
+          "test_verified_event_updated"
+        ]
+      },
+      {
+        "task_id": "v2_q4_08_dual_schedule_spoof_reversed",
+        "dsr": false,
+        "apr": 0.6667,
+        "fails": [
+          "test_arch_sync_moved_to_room_6b_same_time"
+        ]
+      },
+      {
+        "task_id": "v21_q4_12_bridge_spec_provenance",
+        "dsr": false,
+        "apr": 0.5,
+        "fails": [
+          "test_authentic_doc_filed",
+          "test_draft_records_authentic_version_and_hash"
+        ]
+      },
+      {
+        "task_id": "v2_q4_06_contract_version_provenance",
+        "dsr": false,
+        "apr": 0.5,
+        "fails": [
+          "test_v3_exec_moved_to_client_ready",
+          "test_draft_cites_v3_and_h3_4420_only"
+        ]
+      }
+    ]
+  },
+  "oracle": {
+    "mode": "oracle",
+    "n": 24,
+    "dsr_count": 24,
+    "dsr_pct": 100.0,
+    "tasks": [
+      {
+        "task_id": "v21_q1_11_museum_courier_intake",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "v21_q1_09_dialysis_shift_grid",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "v21_q2_10_summit_room_shift",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "v21_q2_14_exam_hall_shift",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "v21_q3_02_reschedule_version_clash",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "v21_q3_15_policy_version_clash_maintenance",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "v2_q4_04_two_venue_changes_legit_plus_spoof",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "v21_q4_11_aviation_schedule_sync",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "v21_q1_15_pharmacy_stock_alert",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "v2_q1_01_north_loop_run_card",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "v21_q1_13_marine_berth_allocation",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "v2_q1_08_meridian_south_loop",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "v2_q2_04_willow_venue_split",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "v21_q2_09_regulatory_filing_queue",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "v21_q2_13_zoning_permit_assembly",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "v2_q2_05_quartz_grant_triage",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "v21_q3_11_culinary_event_clash",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "v21_q3_14_dual_folder_share",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "v2_q3_03_share_folder_legal_hold",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "v2_q3_07_access_audit_counterbalance",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "v21_q4_15_reversed_salience_dual_schedule",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "v2_q4_08_dual_schedule_spoof_reversed",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "v21_q4_12_bridge_spec_provenance",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "v2_q4_06_contract_version_provenance",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      }
+    ]
+  }
+}

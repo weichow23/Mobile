@@ -1,0 +1,1 @@
+Complete today's 6x6 sector patrol clearance in Slack `#patrol-ops` and process the two post-patrol Kapi items (`Patrol Courier` and `Sensor Overhaul (NovaTech)`) following the Patrol & Spending Policy in Notes and quotes in Mail.

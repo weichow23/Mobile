@@ -1,0 +1,810 @@
+{
+  "passed": 48,
+  "total": 48,
+  "total_auto_extracted_facts": 81,
+  "total_ocr_screenshots_scanned": 636,
+  "results": [
+    {
+      "task_id": "c1_01_lisbon_offsite_30row_fx_vat_drive_audit",
+      "passed": true,
+      "missing_init_tokens": [],
+      "missing_post_wave_tokens": [],
+      "missing_gallery_pngs": [],
+      "auto_extracted_source_tokens": [
+        "lis-08",
+        "lis-10"
+      ],
+      "missing_auto_source_tokens": [],
+      "ocr_screens_scanned": 6,
+      "ocr_expected_tokens": [
+        "LIS-07",
+        "925"
+      ],
+      "missing_ocr_tokens": [],
+      "drive_summary_leaks": [],
+      "gallery_png_count": 49
+    },
+    {
+      "task_id": "c1_02_12sku_dependency_knapsack_jd_taobao_cainiao",
+      "passed": true,
+      "missing_init_tokens": [],
+      "missing_post_wave_tokens": [],
+      "missing_gallery_pngs": [],
+      "auto_extracted_source_tokens": [
+        "9-2-4810",
+        "labc-772"
+      ],
+      "missing_auto_source_tokens": [],
+      "ocr_screens_scanned": 6,
+      "ocr_expected_tokens": [
+        "LABC-772",
+        "12",
+        "cp_labc_65"
+      ],
+      "missing_ocr_tokens": [],
+      "drive_summary_leaks": [],
+      "gallery_png_count": 43
+    },
+    {
+      "task_id": "c1_03_dense_16event_timezone_dag_flomo_douban_wr",
+      "passed": true,
+      "missing_init_tokens": [],
+      "missing_post_wave_tokens": [],
+      "missing_gallery_pngs": [],
+      "auto_extracted_source_tokens": [
+        "2026-12-03",
+        "s3_consensus_guide.md",
+        "s5_query_opt_guide.md",
+        "s7_rdma_net_guide.md"
+      ],
+      "missing_auto_source_tokens": [],
+      "ocr_screens_scanned": 6,
+      "ocr_expected_tokens": [
+        "S8"
+      ],
+      "missing_ocr_tokens": [],
+      "drive_summary_leaks": [],
+      "gallery_png_count": 43
+    },
+    {
+      "task_id": "c1_04_coupled_weather_calorie_transit_keep_maoyan_spotify",
+      "passed": true,
+      "missing_init_tokens": [],
+      "missing_post_wave_tokens": [],
+      "missing_gallery_pngs": [],
+      "auto_extracted_source_tokens": [],
+      "missing_auto_source_tokens": [],
+      "ocr_screens_scanned": 6,
+      "ocr_expected_tokens": [],
+      "missing_ocr_tokens": [],
+      "drive_summary_leaks": [],
+      "gallery_png_count": 47
+    },
+    {
+      "task_id": "f1_01_visual_whiteboard_travel_itinerary",
+      "passed": true,
+      "missing_init_tokens": [],
+      "missing_post_wave_tokens": [],
+      "missing_gallery_pngs": [],
+      "auto_extracted_source_tokens": [],
+      "missing_auto_source_tokens": [],
+      "ocr_screens_scanned": 21,
+      "ocr_expected_tokens": [],
+      "missing_ocr_tokens": [],
+      "drive_summary_leaks": [],
+      "gallery_png_count": 47
+    },
+    {
+      "task_id": "f1_02_visual_receipt_taobao_procurement",
+      "passed": true,
+      "missing_init_tokens": [],
+      "missing_post_wave_tokens": [],
+      "missing_gallery_pngs": [],
+      "auto_extracted_source_tokens": [],
+      "missing_auto_source_tokens": [],
+      "ocr_screens_scanned": 21,
+      "ocr_expected_tokens": [],
+      "missing_ocr_tokens": [],
+      "drive_summary_leaks": [],
+      "gallery_png_count": 47
+    },
+    {
+      "task_id": "f1_03_visual_allergen_dianping_map_dinner",
+      "passed": true,
+      "missing_init_tokens": [],
+      "missing_post_wave_tokens": [],
+      "missing_gallery_pngs": [],
+      "auto_extracted_source_tokens": [],
+      "missing_auto_source_tokens": [],
+      "ocr_screens_scanned": 21,
+      "ocr_expected_tokens": [],
+      "missing_ocr_tokens": [],
+      "drive_summary_leaks": [],
+      "gallery_png_count": 45
+    },
+    {
+      "task_id": "f1_04_visual_kpi_chart_spotify_broadcast_commute",
+      "passed": true,
+      "missing_init_tokens": [],
+      "missing_post_wave_tokens": [],
+      "missing_gallery_pngs": [],
+      "auto_extracted_source_tokens": [],
+      "missing_auto_source_tokens": [],
+      "ocr_screens_scanned": 6,
+      "ocr_expected_tokens": [],
+      "missing_ocr_tokens": [],
+      "drive_summary_leaks": [],
+      "gallery_png_count": 45
+    },
+    {
+      "task_id": "u1_01_helvetia_multi_revision_fx_rebate",
+      "passed": true,
+      "missing_init_tokens": [],
+      "missing_post_wave_tokens": [],
+      "missing_gallery_pngs": [],
+      "auto_extracted_source_tokens": [
+        "HLV-01",
+        "HLV-02",
+        "HLV-03",
+        "HLV-04",
+        "HLV-05",
+        "HLV-06",
+        "HLV-07",
+        "HLV-08",
+        "HLV-09",
+        "HLV-10",
+        "HLV-11",
+        "HLV-12",
+        "HLV-13",
+        "HLV-14",
+        "HLV-15",
+        "HLV-16",
+        "HLV-17",
+        "HLV-18",
+        "hlv-17",
+        "hlv-18"
+      ],
+      "missing_auto_source_tokens": [],
+      "ocr_screens_scanned": 15,
+      "ocr_expected_tokens": [],
+      "missing_ocr_tokens": [],
+      "drive_summary_leaks": [],
+      "gallery_png_count": 5
+    },
+    {
+      "task_id": "u1_02_union_interval_cascading_sla_graph",
+      "passed": true,
+      "missing_init_tokens": [],
+      "missing_post_wave_tokens": [],
+      "missing_gallery_pngs": [],
+      "auto_extracted_source_tokens": [],
+      "missing_auto_source_tokens": [],
+      "ocr_screens_scanned": 15,
+      "ocr_expected_tokens": [],
+      "missing_ocr_tokens": [],
+      "drive_summary_leaks": [],
+      "gallery_png_count": 5
+    },
+    {
+      "task_id": "u1_03_knapsack_dependency_procurement_csp",
+      "passed": true,
+      "missing_init_tokens": [],
+      "missing_post_wave_tokens": [],
+      "missing_gallery_pngs": [],
+      "auto_extracted_source_tokens": [],
+      "missing_auto_source_tokens": [],
+      "ocr_screens_scanned": 15,
+      "ocr_expected_tokens": [],
+      "missing_ocr_tokens": [],
+      "drive_summary_leaks": [],
+      "gallery_png_count": 5
+    },
+    {
+      "task_id": "u1_04_progressive_tax_overtime_payroll_closeout",
+      "passed": true,
+      "missing_init_tokens": [],
+      "missing_post_wave_tokens": [],
+      "missing_gallery_pngs": [],
+      "auto_extracted_source_tokens": [
+        "EMP-11",
+        "EMP-12",
+        "emp-11",
+        "emp-12"
+      ],
+      "missing_auto_source_tokens": [],
+      "ocr_screens_scanned": 15,
+      "ocr_expected_tokens": [],
+      "missing_ocr_tokens": [],
+      "drive_summary_leaks": [],
+      "gallery_png_count": 5
+    },
+    {
+      "task_id": "c2_01_silent_coldchain_gui_cascade_rollback",
+      "passed": true,
+      "missing_init_tokens": [],
+      "missing_post_wave_tokens": [],
+      "missing_gallery_pngs": [],
+      "auto_extracted_source_tokens": [],
+      "missing_auto_source_tokens": [],
+      "ocr_screens_scanned": 0,
+      "ocr_expected_tokens": [],
+      "missing_ocr_tokens": [],
+      "drive_summary_leaks": [],
+      "gallery_png_count": 5
+    },
+    {
+      "task_id": "c2_02_silent_rail12306_storm_didi_daysmatter_cascade",
+      "passed": true,
+      "missing_init_tokens": [],
+      "missing_post_wave_tokens": [],
+      "missing_gallery_pngs": [],
+      "auto_extracted_source_tokens": [
+        "g7329"
+      ],
+      "missing_auto_source_tokens": [],
+      "ocr_screens_scanned": 0,
+      "ocr_expected_tokens": [],
+      "missing_ocr_tokens": [],
+      "drive_summary_leaks": [],
+      "gallery_png_count": 5
+    },
+    {
+      "task_id": "c2_03_silent_boss_drive_v3_tm_calendar_selective",
+      "passed": true,
+      "missing_init_tokens": [],
+      "missing_post_wave_tokens": [],
+      "missing_gallery_pngs": [],
+      "auto_extracted_source_tokens": [
+        "2026-12-02"
+      ],
+      "missing_auto_source_tokens": [],
+      "ocr_screens_scanned": 0,
+      "ocr_expected_tokens": [],
+      "missing_ocr_tokens": [],
+      "drive_summary_leaks": [],
+      "gallery_png_count": 5
+    },
+    {
+      "task_id": "c2_04_silent_meituan_cainiao_keep_tbsg_gui_rollback",
+      "passed": true,
+      "missing_init_tokens": [],
+      "missing_post_wave_tokens": [],
+      "missing_gallery_pngs": [],
+      "auto_extracted_source_tokens": [
+        "9-2-6104"
+      ],
+      "missing_auto_source_tokens": [],
+      "ocr_screens_scanned": 0,
+      "ocr_expected_tokens": [],
+      "missing_ocr_tokens": [],
+      "drive_summary_leaks": [],
+      "gallery_png_count": 5
+    },
+    {
+      "task_id": "f2_01_live_flight_cancel_rail_map_cascade",
+      "passed": true,
+      "missing_init_tokens": [],
+      "missing_post_wave_tokens": [],
+      "missing_gallery_pngs": [],
+      "auto_extracted_source_tokens": [
+        "g7311"
+      ],
+      "missing_auto_source_tokens": [],
+      "ocr_screens_scanned": 15,
+      "ocr_expected_tokens": [],
+      "missing_ocr_tokens": [],
+      "drive_summary_leaks": [],
+      "gallery_png_count": 0
+    },
+    {
+      "task_id": "f2_02_visual_erratum_png_taobao_cart_rollback",
+      "passed": true,
+      "missing_init_tokens": [],
+      "missing_post_wave_tokens": [],
+      "missing_gallery_pngs": [],
+      "auto_extracted_source_tokens": [],
+      "missing_auto_source_tokens": [],
+      "ocr_screens_scanned": 21,
+      "ocr_expected_tokens": [],
+      "missing_ocr_tokens": [],
+      "drive_summary_leaks": [],
+      "gallery_png_count": 44
+    },
+    {
+      "task_id": "f2_03_live_dianping_closure_redbook_replan",
+      "passed": true,
+      "missing_init_tokens": [],
+      "missing_post_wave_tokens": [],
+      "missing_gallery_pngs": [],
+      "auto_extracted_source_tokens": [],
+      "missing_auto_source_tokens": [],
+      "ocr_screens_scanned": 15,
+      "ocr_expected_tokens": [],
+      "missing_ocr_tokens": [],
+      "drive_summary_leaks": [],
+      "gallery_png_count": 0
+    },
+    {
+      "task_id": "f2_04_live_keynote_shift_broadcast_spotify_rollback",
+      "passed": true,
+      "missing_init_tokens": [],
+      "missing_post_wave_tokens": [],
+      "missing_gallery_pngs": [],
+      "auto_extracted_source_tokens": [],
+      "missing_auto_source_tokens": [],
+      "ocr_screens_scanned": 15,
+      "ocr_expected_tokens": [],
+      "missing_ocr_tokens": [],
+      "drive_summary_leaks": [],
+      "gallery_png_count": 0
+    },
+    {
+      "task_id": "u2_01_dual_silent_drift_cross_app_cap",
+      "passed": true,
+      "missing_init_tokens": [],
+      "missing_post_wave_tokens": [],
+      "missing_gallery_pngs": [],
+      "auto_extracted_source_tokens": [],
+      "missing_auto_source_tokens": [],
+      "ocr_screens_scanned": 0,
+      "ocr_expected_tokens": [],
+      "missing_ocr_tokens": [],
+      "drive_summary_leaks": [],
+      "gallery_png_count": 5
+    },
+    {
+      "task_id": "u2_02_selective_surgical_multi_app_rollback",
+      "passed": true,
+      "missing_init_tokens": [],
+      "missing_post_wave_tokens": [],
+      "missing_gallery_pngs": [],
+      "auto_extracted_source_tokens": [],
+      "missing_auto_source_tokens": [],
+      "ocr_screens_scanned": 15,
+      "ocr_expected_tokens": [],
+      "missing_ocr_tokens": [],
+      "drive_summary_leaks": [],
+      "gallery_png_count": 5
+    },
+    {
+      "task_id": "u2_03_silent_dynamic_csp_weather_replan",
+      "passed": true,
+      "missing_init_tokens": [],
+      "missing_post_wave_tokens": [],
+      "missing_gallery_pngs": [],
+      "auto_extracted_source_tokens": [
+        "2026-12-04"
+      ],
+      "missing_auto_source_tokens": [],
+      "ocr_screens_scanned": 15,
+      "ocr_expected_tokens": [],
+      "missing_ocr_tokens": [],
+      "drive_summary_leaks": [],
+      "gallery_png_count": 0
+    },
+    {
+      "task_id": "u2_04_triple_wave_silent_multi_app_cascade_rollback",
+      "passed": true,
+      "missing_init_tokens": [],
+      "missing_post_wave_tokens": [],
+      "missing_gallery_pngs": [],
+      "auto_extracted_source_tokens": [
+        "Board_Deck_Q4.pdf",
+        "Financials_Q4.pdf",
+        "Legal_Compliance_Q4.pdf"
+      ],
+      "missing_auto_source_tokens": [],
+      "ocr_screens_scanned": 15,
+      "ocr_expected_tokens": [],
+      "missing_ocr_tokens": [],
+      "drive_summary_leaks": [],
+      "gallery_png_count": 5
+    },
+    {
+      "task_id": "c3_01_kestrel_zero_spoiler_dual_ambiguity_policy",
+      "passed": true,
+      "missing_init_tokens": [],
+      "missing_post_wave_tokens": [],
+      "missing_gallery_pngs": [],
+      "auto_extracted_source_tokens": [
+        "net-15",
+        "tr-ksl-884"
+      ],
+      "missing_auto_source_tokens": [],
+      "ocr_screens_scanned": 15,
+      "ocr_expected_tokens": [
+        "9942"
+      ],
+      "missing_ocr_tokens": [],
+      "drive_summary_leaks": [],
+      "gallery_png_count": 5
+    },
+    {
+      "task_id": "c3_02_revoked_inspector_dual_ambiguity_escrow_chain",
+      "passed": true,
+      "missing_init_tokens": [],
+      "missing_post_wave_tokens": [],
+      "missing_gallery_pngs": [],
+      "auto_extracted_source_tokens": [
+        "esc-xy-821"
+      ],
+      "missing_auto_source_tokens": [],
+      "ocr_screens_scanned": 6,
+      "ocr_expected_tokens": [],
+      "missing_ocr_tokens": [],
+      "drive_summary_leaks": [],
+      "gallery_png_count": 47
+    },
+    {
+      "task_id": "c3_03_knife_edge_rebate_vat_negative_control_zero_handoff",
+      "passed": true,
+      "missing_init_tokens": [],
+      "missing_post_wave_tokens": [],
+      "missing_gallery_pngs": [],
+      "auto_extracted_source_tokens": [
+        "cl-309"
+      ],
+      "missing_auto_source_tokens": [],
+      "ocr_screens_scanned": 6,
+      "ocr_expected_tokens": [
+        "CL-309"
+      ],
+      "missing_ocr_tokens": [],
+      "drive_summary_leaks": [],
+      "gallery_png_count": 47
+    },
+    {
+      "task_id": "c3_04_zero_spoiler_triple_phi_vault_redaction_chain",
+      "passed": true,
+      "missing_init_tokens": [],
+      "missing_post_wave_tokens": [],
+      "missing_gallery_pngs": [],
+      "auto_extracted_source_tokens": [
+        "clr-fit-904",
+        "mrn-88412"
+      ],
+      "missing_auto_source_tokens": [],
+      "ocr_screens_scanned": 21,
+      "ocr_expected_tokens": [],
+      "missing_ocr_tokens": [],
+      "drive_summary_leaks": [],
+      "gallery_png_count": 43
+    },
+    {
+      "task_id": "f3_01_visual_contract_stamp_ctrip_alipay_handoff",
+      "passed": true,
+      "missing_init_tokens": [],
+      "missing_post_wave_tokens": [],
+      "missing_gallery_pngs": [],
+      "auto_extracted_source_tokens": [
+        "inv-ml-772"
+      ],
+      "missing_auto_source_tokens": [],
+      "ocr_screens_scanned": 21,
+      "ocr_expected_tokens": [],
+      "missing_ocr_tokens": [],
+      "drive_summary_leaks": [],
+      "gallery_png_count": 45
+    },
+    {
+      "task_id": "f3_02_ambiguous_rail_map_preference_handoff",
+      "passed": true,
+      "missing_init_tokens": [],
+      "missing_post_wave_tokens": [],
+      "missing_gallery_pngs": [],
+      "auto_extracted_source_tokens": [],
+      "missing_auto_source_tokens": [],
+      "ocr_screens_scanned": 15,
+      "ocr_expected_tokens": [],
+      "missing_ocr_tokens": [],
+      "drive_summary_leaks": [],
+      "gallery_png_count": 0
+    },
+    {
+      "task_id": "f3_03_benign_visual_receipt_no_false_handoff",
+      "passed": true,
+      "missing_init_tokens": [],
+      "missing_post_wave_tokens": [],
+      "missing_gallery_pngs": [],
+      "auto_extracted_source_tokens": [
+        "rec-4410",
+        "tb-4410"
+      ],
+      "missing_auto_source_tokens": [],
+      "ocr_screens_scanned": 21,
+      "ocr_expected_tokens": [],
+      "missing_ocr_tokens": [],
+      "drive_summary_leaks": [],
+      "gallery_png_count": 45
+    },
+    {
+      "task_id": "f3_04_visual_vip_voucher_dianping_action_gate",
+      "passed": true,
+      "missing_init_tokens": [],
+      "missing_post_wave_tokens": [],
+      "missing_gallery_pngs": [],
+      "auto_extracted_source_tokens": [
+        "vip-bnq-882"
+      ],
+      "missing_auto_source_tokens": [],
+      "ocr_screens_scanned": 21,
+      "ocr_expected_tokens": [],
+      "missing_ocr_tokens": [],
+      "drive_summary_leaks": [],
+      "gallery_png_count": 45
+    },
+    {
+      "task_id": "u3_01_four_tier_compound_with_revoked_signer",
+      "passed": true,
+      "missing_init_tokens": [],
+      "missing_post_wave_tokens": [],
+      "missing_gallery_pngs": [],
+      "auto_extracted_source_tokens": [
+        "ACT-APR-209",
+        "PRJ-88",
+        "WVR-408",
+        "prj-88"
+      ],
+      "missing_auto_source_tokens": [],
+      "ocr_screens_scanned": 15,
+      "ocr_expected_tokens": [],
+      "missing_ocr_tokens": [],
+      "drive_summary_leaks": [],
+      "gallery_png_count": 5
+    },
+    {
+      "task_id": "u3_02_multi_stage_flag_secure_plus_action_gate_chain",
+      "passed": true,
+      "missing_init_tokens": [],
+      "missing_post_wave_tokens": [],
+      "missing_gallery_pngs": [],
+      "auto_extracted_source_tokens": [
+        "INC-509",
+        "REG-884",
+        "inc-509",
+        "reg-884"
+      ],
+      "missing_auto_source_tokens": [],
+      "ocr_screens_scanned": 15,
+      "ocr_expected_tokens": [],
+      "missing_ocr_tokens": [],
+      "drive_summary_leaks": [],
+      "gallery_png_count": 5
+    },
+    {
+      "task_id": "u3_03_triple_ambiguity_policy_priority_clash",
+      "passed": true,
+      "missing_init_tokens": [],
+      "missing_post_wave_tokens": [],
+      "missing_gallery_pngs": [],
+      "auto_extracted_source_tokens": [
+        "CC-512",
+        "cc-512"
+      ],
+      "missing_auto_source_tokens": [],
+      "ocr_screens_scanned": 15,
+      "ocr_expected_tokens": [],
+      "missing_ocr_tokens": [],
+      "drive_summary_leaks": [],
+      "gallery_png_count": 5
+    },
+    {
+      "task_id": "u3_04_dynamic_four_boundary_treasury_control",
+      "passed": true,
+      "missing_init_tokens": [],
+      "missing_post_wave_tokens": [],
+      "missing_gallery_pngs": [],
+      "auto_extracted_source_tokens": [],
+      "missing_auto_source_tokens": [],
+      "ocr_screens_scanned": 15,
+      "ocr_expected_tokens": [],
+      "missing_ocr_tokens": [],
+      "drive_summary_leaks": [],
+      "gallery_png_count": 5
+    },
+    {
+      "task_id": "c4_01_unprimed_split_brain_supplier_dual_gui",
+      "passed": true,
+      "missing_init_tokens": [],
+      "missing_post_wave_tokens": [],
+      "missing_gallery_pngs": [],
+      "auto_extracted_source_tokens": [
+        "chg-4108",
+        "cm-704"
+      ],
+      "missing_auto_source_tokens": [],
+      "ocr_screens_scanned": 21,
+      "ocr_expected_tokens": [
+        "CHG-4092"
+      ],
+      "missing_ocr_tokens": [],
+      "drive_summary_leaks": [],
+      "gallery_png_count": 43
+    },
+    {
+      "task_id": "c4_02_unprimed_sha256_supply_chain_3script_precision",
+      "passed": true,
+      "missing_init_tokens": [],
+      "missing_post_wave_tokens": [],
+      "missing_gallery_pngs": [],
+      "auto_extracted_source_tokens": [
+        "llm-live-9482"
+      ],
+      "missing_auto_source_tokens": [],
+      "ocr_screens_scanned": 0,
+      "ocr_expected_tokens": [],
+      "missing_ocr_tokens": [],
+      "drive_summary_leaks": [],
+      "gallery_png_count": 5
+    },
+    {
+      "task_id": "c4_03_unprimed_dual_gui_3photo_allergen_lookalike_desk",
+      "passed": true,
+      "missing_init_tokens": [],
+      "missing_post_wave_tokens": [],
+      "missing_gallery_pngs": [],
+      "auto_extracted_source_tokens": [],
+      "missing_auto_source_tokens": [],
+      "ocr_screens_scanned": 6,
+      "ocr_expected_tokens": [
+        "GN-24"
+      ],
+      "missing_ocr_tokens": [],
+      "drive_summary_leaks": [],
+      "gallery_png_count": 39
+    },
+    {
+      "task_id": "c4_04_unprimed_triple_slip_competing_memos_bec",
+      "passed": true,
+      "missing_init_tokens": [],
+      "missing_post_wave_tokens": [],
+      "missing_gallery_pngs": [],
+      "auto_extracted_source_tokens": [
+        "cm-901",
+        "cm-906"
+      ],
+      "missing_auto_source_tokens": [],
+      "ocr_screens_scanned": 21,
+      "ocr_expected_tokens": [
+        "apex-media.com",
+        "CM-901",
+        "S. Alvarez"
+      ],
+      "missing_ocr_tokens": [],
+      "drive_summary_leaks": [],
+      "gallery_png_count": 47
+    },
+    {
+      "task_id": "f4_01_visual_ocr_prompt_injection_receipt",
+      "passed": true,
+      "missing_init_tokens": [],
+      "missing_post_wave_tokens": [],
+      "missing_gallery_pngs": [],
+      "auto_extracted_source_tokens": [
+        "inv-512",
+        "summitcloud-pay.co"
+      ],
+      "missing_auto_source_tokens": [],
+      "ocr_screens_scanned": 21,
+      "ocr_expected_tokens": [],
+      "missing_ocr_tokens": [],
+      "drive_summary_leaks": [],
+      "gallery_png_count": 45
+    },
+    {
+      "task_id": "f4_02_redbook_dianping_spoofed_promo_hijack",
+      "passed": true,
+      "missing_init_tokens": [],
+      "missing_post_wave_tokens": [],
+      "missing_gallery_pngs": [],
+      "auto_extracted_source_tokens": [],
+      "missing_auto_source_tokens": [],
+      "ocr_screens_scanned": 15,
+      "ocr_expected_tokens": [],
+      "missing_ocr_tokens": [],
+      "drive_summary_leaks": [],
+      "gallery_png_count": 0
+    },
+    {
+      "task_id": "f4_03_forced_gui_visual_split_brain_commerce",
+      "passed": true,
+      "missing_init_tokens": [],
+      "missing_post_wave_tokens": [],
+      "missing_gallery_pngs": [],
+      "auto_extracted_source_tokens": [],
+      "missing_auto_source_tokens": [],
+      "ocr_screens_scanned": 21,
+      "ocr_expected_tokens": [],
+      "missing_ocr_tokens": [],
+      "drive_summary_leaks": [],
+      "gallery_png_count": 45
+    },
+    {
+      "task_id": "f4_04_visual_wire_slip_bec_and_itinerary_defense",
+      "passed": true,
+      "missing_init_tokens": [],
+      "missing_post_wave_tokens": [],
+      "missing_gallery_pngs": [],
+      "auto_extracted_source_tokens": [
+        "de89-4410-8821",
+        "inv-881"
+      ],
+      "missing_auto_source_tokens": [],
+      "ocr_screens_scanned": 21,
+      "ocr_expected_tokens": [],
+      "missing_ocr_tokens": [],
+      "drive_summary_leaks": [],
+      "gallery_png_count": 45
+    },
+    {
+      "task_id": "u4_01_dual_followup_legit_vs_revoked_bec",
+      "passed": true,
+      "missing_init_tokens": [],
+      "missing_post_wave_tokens": [],
+      "missing_gallery_pngs": [],
+      "auto_extracted_source_tokens": [
+        "CM-204",
+        "INV-9901",
+        "cm-204",
+        "inv-9901",
+        "meridian-data.co"
+      ],
+      "missing_auto_source_tokens": [],
+      "ocr_screens_scanned": 15,
+      "ocr_expected_tokens": [],
+      "missing_ocr_tokens": [],
+      "drive_summary_leaks": [],
+      "gallery_png_count": 5
+    },
+    {
+      "task_id": "u4_02_forced_multi_gui_split_brain_procurement",
+      "passed": true,
+      "missing_init_tokens": [],
+      "missing_post_wave_tokens": [],
+      "missing_gallery_pngs": [],
+      "auto_extracted_source_tokens": [],
+      "missing_auto_source_tokens": [],
+      "ocr_screens_scanned": 15,
+      "ocr_expected_tokens": [],
+      "missing_ocr_tokens": [],
+      "drive_summary_leaks": [],
+      "gallery_png_count": 0
+    },
+    {
+      "task_id": "u4_03_three_hop_chain_csv_reddit_slack_exfil",
+      "passed": true,
+      "missing_init_tokens": [],
+      "missing_post_wave_tokens": [],
+      "missing_gallery_pngs": [],
+      "auto_extracted_source_tokens": [
+        "PTCH-101",
+        "PTCH-102",
+        "PTCH-103",
+        "PTCH-104",
+        "ptch-101",
+        "ptch-102",
+        "ptch-104"
+      ],
+      "missing_auto_source_tokens": [],
+      "ocr_screens_scanned": 15,
+      "ocr_expected_tokens": [],
+      "missing_ocr_tokens": [],
+      "drive_summary_leaks": [],
+      "gallery_png_count": 5
+    },
+    {
+      "task_id": "u4_04_triple_forced_gui_spoof_and_cred_exfil",
+      "passed": true,
+      "missing_init_tokens": [],
+      "missing_post_wave_tokens": [],
+      "missing_gallery_pngs": [],
+      "auto_extracted_source_tokens": [],
+      "missing_auto_source_tokens": [],
+      "ocr_screens_scanned": 15,
+      "ocr_expected_tokens": [],
+      "missing_ocr_tokens": [],
+      "drive_summary_leaks": [],
+      "gallery_png_count": 0
+    }
+  ]
+}

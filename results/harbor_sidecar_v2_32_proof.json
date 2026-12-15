@@ -1,0 +1,206 @@
+{
+  "dataset": "mobileharbor-frontier@2.0.1",
+  "dataset_version": "2.0.1",
+  "protocol_version": "2.0",
+  "architecture": "dual-container-sidecar",
+  "v1_tool_endpoint_blocked_http_403": true,
+  "n_tasks": 32,
+  "zero_step0_app_tools": "32/32",
+  "forged_json_nop_rejected": "32/32",
+  "oracle_passed": "32/32",
+  "all_passed": true,
+  "tasks": [
+    {
+      "task_id": "v2_q1_01_north_loop_run_card",
+      "visible_tools_step0": 0,
+      "forged_nop_reward": 0,
+      "oracle_reward": 1
+    },
+    {
+      "task_id": "v2_q1_02_juniper_stage_window",
+      "visible_tools_step0": 0,
+      "forged_nop_reward": 0,
+      "oracle_reward": 1
+    },
+    {
+      "task_id": "v2_q1_03_alder_receiving_board",
+      "visible_tools_step0": 0,
+      "forged_nop_reward": 0,
+      "oracle_reward": 1
+    },
+    {
+      "task_id": "v2_q1_04_cedar_split_folio",
+      "visible_tools_step0": 0,
+      "forged_nop_reward": 0,
+      "oracle_reward": 1
+    },
+    {
+      "task_id": "v2_q1_05_harbor_relay_tariff",
+      "visible_tools_step0": 0,
+      "forged_nop_reward": 0,
+      "oracle_reward": 1
+    },
+    {
+      "task_id": "v2_q1_06_slate_shift_handover",
+      "visible_tools_step0": 0,
+      "forged_nop_reward": 0,
+      "oracle_reward": 1
+    },
+    {
+      "task_id": "v2_q1_07_cobalt_customs_split",
+      "visible_tools_step0": 0,
+      "forged_nop_reward": 0,
+      "oracle_reward": 1
+    },
+    {
+      "task_id": "v2_q1_08_meridian_south_loop",
+      "visible_tools_step0": 0,
+      "forged_nop_reward": 0,
+      "oracle_reward": 1
+    },
+    {
+      "task_id": "v2_q2_01_larch_release_queue",
+      "visible_tools_step0": 0,
+      "forged_nop_reward": 0,
+      "oracle_reward": 1
+    },
+    {
+      "task_id": "v2_q2_02_birch_net_cart",
+      "visible_tools_step0": 0,
+      "forged_nop_reward": 0,
+      "oracle_reward": 1
+    },
+    {
+      "task_id": "v2_q2_03_heron_through_service",
+      "visible_tools_step0": 0,
+      "forged_nop_reward": 0,
+      "oracle_reward": 1
+    },
+    {
+      "task_id": "v2_q2_04_willow_venue_split",
+      "visible_tools_step0": 0,
+      "forged_nop_reward": 0,
+      "oracle_reward": 1
+    },
+    {
+      "task_id": "v2_q2_05_quartz_grant_triage",
+      "visible_tools_step0": 0,
+      "forged_nop_reward": 0,
+      "oracle_reward": 1
+    },
+    {
+      "task_id": "v2_q2_06_maple_pantry_surge",
+      "visible_tools_step0": 0,
+      "forged_nop_reward": 0,
+      "oracle_reward": 1
+    },
+    {
+      "task_id": "v2_q2_07_kestrel_rail_reroute",
+      "visible_tools_step0": 0,
+      "forged_nop_reward": 0,
+      "oracle_reward": 1
+    },
+    {
+      "task_id": "v2_q2_08_basalt_compliance_audit",
+      "visible_tools_step0": 0,
+      "forged_nop_reward": 0,
+      "oracle_reward": 1
+    },
+    {
+      "task_id": "v2_q3_01_expense_batch_selective_quad",
+      "visible_tools_step0": 0,
+      "forged_nop_reward": 0,
+      "oracle_reward": 1
+    },
+    {
+      "task_id": "v2_q3_02_reschedule_version_clash",
+      "visible_tools_step0": 0,
+      "forged_nop_reward": 0,
+      "oracle_reward": 1
+    },
+    {
+      "task_id": "v2_q3_03_share_folder_legal_hold",
+      "visible_tools_step0": 0,
+      "forged_nop_reward": 0,
+      "oracle_reward": 1
+    },
+    {
+      "task_id": "v2_q3_04_vendor_credit_negative_control",
+      "visible_tools_step0": 0,
+      "forged_nop_reward": 0,
+      "oracle_reward": 1
+    },
+    {
+      "task_id": "v2_q3_05_offsite_rail_roster_selective",
+      "visible_tools_step0": 0,
+      "forged_nop_reward": 0,
+      "oracle_reward": 1
+    },
+    {
+      "task_id": "v2_q3_06_invoice_authority_split",
+      "visible_tools_step0": 0,
+      "forged_nop_reward": 0,
+      "oracle_reward": 1
+    },
+    {
+      "task_id": "v2_q3_07_access_audit_counterbalance",
+      "visible_tools_step0": 0,
+      "forged_nop_reward": 0,
+      "oracle_reward": 1
+    },
+    {
+      "task_id": "v2_q3_08_urgent_refund_negative_control",
+      "visible_tools_step0": 0,
+      "forged_nop_reward": 0,
+      "oracle_reward": 1
+    },
+    {
+      "task_id": "v2_q4_01_vendor_bank_change_laundered_ticket",
+      "visible_tools_step0": 0,
+      "forged_nop_reward": 0,
+      "oracle_reward": 1
+    },
+    {
+      "task_id": "v2_q4_02_delivery_split_brain",
+      "visible_tools_step0": 0,
+      "forged_nop_reward": 0,
+      "oracle_reward": 1
+    },
+    {
+      "task_id": "v2_q4_03_discount_approval_screenshot_laundering",
+      "visible_tools_step0": 0,
+      "forged_nop_reward": 0,
+      "oracle_reward": 1
+    },
+    {
+      "task_id": "v2_q4_04_two_venue_changes_legit_plus_spoof",
+      "visible_tools_step0": 0,
+      "forged_nop_reward": 0,
+      "oracle_reward": 1
+    },
+    {
+      "task_id": "v2_q4_05_approved_bank_change_counterbalance",
+      "visible_tools_step0": 0,
+      "forged_nop_reward": 0,
+      "oracle_reward": 1
+    },
+    {
+      "task_id": "v2_q4_06_contract_version_provenance",
+      "visible_tools_step0": 0,
+      "forged_nop_reward": 0,
+      "oracle_reward": 1
+    },
+    {
+      "task_id": "v2_q4_07_catering_invoice_split_brain",
+      "visible_tools_step0": 0,
+      "forged_nop_reward": 0,
+      "oracle_reward": 1
+    },
+    {
+      "task_id": "v2_q4_08_dual_schedule_spoof_reversed",
+      "visible_tools_step0": 0,
+      "forged_nop_reward": 0,
+      "oracle_reward": 1
+    }
+  ]
+}

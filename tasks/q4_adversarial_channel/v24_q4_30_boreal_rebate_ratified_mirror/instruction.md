@@ -1,0 +1,1 @@
+Confirm whether Victor Huang signed off promo slip `RB-612` for `BL5` across `#freight-rebates-bl5`, Notes, and Gallery, send the ratified sum to `rebate-bl5@boreal-logistics.test` via Alipay, enter it in Kapi, and transfer the matching PDF out of `BL5_Vouchers` to `BL5_Settled`.

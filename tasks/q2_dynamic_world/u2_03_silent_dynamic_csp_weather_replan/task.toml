@@ -1,0 +1,16 @@
+task_id = "u2_03_silent_dynamic_csp_weather_replan"
+title = "Two-Wave Silent Weather + Live Meeting Conflict Dynamic CSP Re-Solve"
+quadrant = "q2_dynamic_world"
+difficulty = "frontier"
+tier = "ultra"
+apps = ["weather", "calendar", "tencent_meeting", "clock", "mail", "slack", "notes"]
+supported_channels = ["hybrid"]
+max_steps = 34
+expected_min_steps = 13
+is_dynamic = true
+tags = ["ultra", "lived_in", "dynamic_csp", "silent_weather", "tencent_meeting", "structured_json"]
+version = "4.0"
+max_turns = 60
+anchor_time = "2026-12-01 08:00:00"
+canary = "mobileharbor:v1.0:canary:4b9e2a7c-8f1d-4e3a-9c6b-2d5f8a1e3c7b"
+reviewers = ["mobileharbor-qa-1", "mobileharbor-qa-2"]

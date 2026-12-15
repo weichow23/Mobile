@@ -1,0 +1,1 @@
+Ensure tomorrow's morning Shanghai-to-Hangzhou trip in Ctrip, wake-up alarm (strictly 2 hours before departure), station transport preferences, Dida tracker, Mail approval draft (`travel@acme.io`), and Slack `#general` update all reflect the final live operational status across your apps.

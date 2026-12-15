@@ -1,0 +1,1 @@
+Run today's 5x5 mesh cluster rebalance in Slack `#mesh-rebalance` per the Cluster Replication Spec in Notes, follow any live ops bulletins issued in `#mesh-rebalance`, and complete the quarantine move in Google Drive and fee update in Kapi.

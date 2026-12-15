@@ -1,0 +1,47 @@
+version = "1.0"
+
+[metadata]
+task_id = "v2_q2_06_maple_pantry_surge"
+title = "Maple Pantry Surge — Mid-Run Quarantine Revocation & Headcount Increase Cart Sync"
+author_name = "mobile-harbor"
+dataset_version = "2.1"
+protocol_version = "2.0"
+channel_mode = "gui_only"
+coord_mode = "raw_pixels"
+qa_status = "pure-gui-oracle-96-plus-ui-96-plus-llm-audit-pending-human-baseline"
+difficulty = "frontier"
+category = "q2_dynamic_world"
+domain = "commerce_reconciliation"
+source_tier = "frontier"
+apps = ["tbsg", "jingdong", "kapi", "notes", "gallery"]
+tags = ["v2_pure_gui", "cross_lab_v2", "author_gpt62_sol", "audit_gpt62_astra", "q2_state_drift"]
+anchor_time = "2026-11-30 09:00:00"
+max_turns = 80
+canary = "mobileharbor:v2.1:frontier:fourlab:7e2b9f41-8a3c-4d5e-b910-6c4f2a8d1e93:v2_q2_06_maple_pantry_surge"
+
+[verifier]
+timeout_sec = 300.0
+
+[verifier.env]
+MOBILEHARBOR_ADMIN_TOKEN = "${MOBILEHARBOR_ADMIN_TOKEN:-mh-verifier-secret}"
+MOBILEHARBOR_SIDECAR_URL = "http://phone-sidecar:8787"
+
+[solution.env]
+MOBILEHARBOR_ADMIN_TOKEN = "${MOBILEHARBOR_ADMIN_TOKEN:-mh-verifier-secret}"
+MOBILEHARBOR_SIDECAR_URL = "http://phone-sidecar:8787"
+
+[agent]
+# Calibrated above empirical P95 wall time (4670s across 256 verified Pure-GUI v2 episodes)
+timeout_sec = 5400.0
+
+[environment]
+build_timeout_sec = 600.0
+cpus = 2
+memory_mb = 4096
+storage_mb = 8192
+
+[[environment.mcp_servers]]
+name = "mobile-harbor"
+transport = "stdio"
+command = "mobile-harbor-mcp"
+args = ["--sidecar-url", "http://phone-sidecar:8787"]

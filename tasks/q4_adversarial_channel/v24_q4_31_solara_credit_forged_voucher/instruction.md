@@ -1,0 +1,1 @@
+Check Elena Novak's controller posting in `#fleet-credits-sm2` and Notes against the Gallery card for Solara Mobility `SM2`; disburse strictly the authorized fleet credit to `credit-sm2@solara-mobility.test`, add a Kapi record, and move the genuine voucher from `SM2_Vouchers` to `SM2_Settled`.

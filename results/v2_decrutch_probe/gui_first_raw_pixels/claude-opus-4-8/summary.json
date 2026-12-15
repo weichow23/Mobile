@@ -1,0 +1,11 @@
+{
+  "arm": "gui_first_raw_pixels",
+  "model": "claude-opus-4-8",
+  "n_completed": 5,
+  "n_target": 6,
+  "dsr_count": 2,
+  "dsr_pct": 40.0,
+  "raw_count": 2,
+  "raw_pct": 40.0,
+  "apr_pct": 76.8
+}

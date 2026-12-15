@@ -1,0 +1,1 @@
+For Nordic Maritime's `NM6` charter closing, match the Gallery cover slip against Soren Lind's pinned notice in `#charter-legal-nm6` (disregarding unapproved mail copies), relocate the genuine pair from `NM6_Staging` to `NM6_SignedRelease`, update `NM6 Release Filing Confirmation` as draft, and add a subtask in `NM6 Filing Audit`.

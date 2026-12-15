@@ -1,0 +1,494 @@
+"""Automated Numeric, Statistical (Holm), Cost, & Terminology Consistency Checks across v1.0 + Frontier v2.0."""
+
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def test_summary_exact_scissor_gap():
+    s = json.loads((ROOT / "results" / "bench_v1_summary.json").read_text(encoding="utf-8"))
+    for r in s["leaderboard"] + s["internal_reference"]:
+        if not r.get("complete"):
+            continue
+        expected = round((r["raw_count"] - r["dsr_count"]) / r["n_episodes"] * 100.0, 1)
+        assert r["scissor_gap"] == expected, f"{r['slug']}: scissor_gap {r['scissor_gap']} != exact {expected}"
+
+
+def test_readme_matches_summary_json():
+    s = json.loads((ROOT / "results" / "bench_v1_summary.json").read_text(encoding="utf-8"))
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+
+    # Zero empty markdown badge links `]()`
+    assert "]()" not in readme, "README contains empty badge link `]()`"
+
+    # Check every public model row in README (Archived v1.0 table) matches exact DSR, Raw, Scissor Gap, and APR from JSON
+    for r in s["leaderboard"]:
+        if not r.get("complete"):
+            continue
+        pat = (
+            re.escape(f"`{r['public_id']}`")
+            + r".*?\*\*"
+            + re.escape(f"{r['pass_at_1']:.1f}%")
+            + r"\*\*.*?"
+            + re.escape(f"{r['raw_sr']:.1f}% (`{r['scissor_gap']:.1f} pp`)")
+            + r"\s*\|\s*"
+            + re.escape(f"{r['apr_pct']:.1f}%")
+        )
+        assert re.search(pat, readme), f"README v1.0 row mismatch for {r['public_id']} (APR={r['apr_pct']}, gap={r['scissor_gap']})"
+
+    # Check internal reference hy4-flash APR and DSR
+    for r in s["internal_reference"]:
+        assert f"DSR = {r['pass_at_1']:.1f}%" in readme
+        assert f"APR = {r['apr_pct']:.1f}%" in readme
+
+
+def test_frontier_v2_summary_holm_budget_cost_and_readme():
+    v2 = json.loads((ROOT / "results" / "frontier_v2_summary.json").read_text(encoding="utf-8"))
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+
+    assert v2["total_tasks"] == 32
+    assert v2["harness_fingerprints"] == ["cd45dca4d7288aa8"], f"Unexpected v2 fingerprints: {v2['harness_fingerprints']}"
+    complete = [r for r in v2["leaderboard"] if r.get("complete")]
+    assert len(complete) >= 8, f"Expected >=8 complete v2 models, got {len(complete)}"
+
+    # Verify Holm-Bonferroni correction present on all C(N,2) pairwise McNemar comparisons
+    n_m = len(complete)
+    expected_pairs = n_m * (n_m - 1) // 2
+    pairs = v2.get("pairwise_mcnemar") or []
+    assert len(pairs) == expected_pairs, f"Expected {expected_pairs} pairs, got {len(pairs)}"
+    for p in pairs:
+        assert "mcnemar_p_holm" in p, "Missing Holm-Bonferroni corrected p-value"
+        assert p["mcnemar_p_holm"] >= p["mcnemar_p"] - 1e-6
+        assert 0.0 <= p["mcnemar_p_holm"] <= 1.0
+
+    ps = v2.get("pairwise_summary") or {}
+    assert ps.get("total_pairs") == expected_pairs
+    assert ps.get("sig_holm_count", 0) <= ps.get("sig_raw_count", 0)
+
+    for r in complete:
+        assert r["n"] == 32, f"{r['model']} has n={r['n']}"
+        assert r["total_api_actions"] == 0, f"{r['model']} has non-zero API actions: {r['total_api_actions']}"
+        assert r["est_cost_usd_per_task"] > 0.0, f"{r['model']} missing cost estimate"
+        assert "budget_exhausted_pct" in r
+        expected_gap = round((r["raw_count"] - r["dsr_count"]) / r["n"] * 100.0, 1)
+        assert r["gap_pp"] == expected_gap, f"{r['model']}: gap_pp {r['gap_pp']} != {expected_gap}"
+        pat = (
+            re.escape(f"/{r['model']}`")
+            + r".*?\*\*"
+            + re.escape(f"{r['dsr_pct']:.1f}%")
+            + r"\*\*.*?"
+            + re.escape(f"{r['raw_pct']:.1f}% (`{r['gap_pp']:.1f} pp`)")
+            + r".*?"
+            + re.escape(f"{r['apr_pct']:.1f}%")
+        )
+        assert re.search(pat, readme), f"README v2.0 row mismatch for {r['model']}"
+        if r.get("v1_to_v2_delta_pp") is not None:
+            d_str = f"`{r['v1_to_v2_delta_pp']:+.1f} pp`"
+            row_pat = re.escape(f"/{r['model']}`") + r".*?" + re.escape(d_str)
+            assert re.search(row_pat, readme), f"README v2.0 v1->v2 delta mismatch for {r['model']}: expected {d_str}"
+
+    # Verify B2 budget-160 and B6 ReAct-160 Lite-8 ablations are 8/8 complete
+    b160 = (v2.get("budget_160_ablation") or {}).get("models") or {}
+    for m in ("qwen3.5-plus", "gemini-3.1-pro-preview"):
+        assert m in b160 and b160[m]["complete"] is True and b160[m]["n_completed"] == 8, f"Incomplete B2 budget160 for {m}"
+    r160 = (v2.get("scaffold_react160_control") or {}).get("models") or {}
+    for m in ("gpt-6.2-astra", "claude-opus-4-8"):
+        assert m in r160 and r160[m]["complete"] is True and r160[m]["n_completed"] == 8, f"Incomplete B6 react160 for {m}"
+        assert r160[m].get("n_trials_complete", 0) >= 3 and r160[m].get("total_episodes", 0) >= 24
+    r80 = (v2.get("scaffold_react_control") or {}).get("models") or {}
+    for m in ("gpt-6.2-astra", "claude-opus-4-8"):
+        assert m in r80 and r80[m]["complete"] is True and r80[m].get("n_trials_complete", 0) >= 3
+    axis_arms = (v2.get("scaffold_axis") or {}).get("arms") or []
+    assert [a["arm_id"] for a in axis_arms] == ["native_80", "react_80", "react_160"]
+    assert (v2.get("scaffold_axis") or {}).get("react_total_episodes", 0) >= 96
+    drift = ((v2.get("same_day_drift_control") or {}).get("models") or {}).get("gpt-6.2-astra") or {}
+    assert drift.get("n_tasks") == 5 and drift.get("exact_dsr_matches") == 5
+    assert v2.get("version") == "2.0.1"
+    assert "35.5 pp" not in readme, "Stale rounded -35.5 pp drift in README.md"
+
+
+def test_frontier_v21_summary_holm_budget_cost_and_readme():
+    v21 = json.loads((ROOT / "results" / "frontier_v21_summary.json").read_text(encoding="utf-8"))
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+
+    assert v21["version"] == "2.1"
+    assert v21["total_tasks"] == 64
+    assert v21["private_holdout_tasks"] == 32
+    assert v21["total_corpus_tasks"] == 96
+    assert {k.lower(): v for k, v in v21["corpus_author_lab_counts"].items()} == {"openai": 24, "anthropic": 24, "google": 24, "alibaba": 24}
+    assert v21["harness_fingerprints"] == ["cd45dca4d7288aa8"]
+    assert v21["snapshot_coverage"]["verified_snapshots_count"] == 704
+    assert v21["snapshot_coverage"]["verified_coverage_pct"] == 100.0
+
+    complete = [r for r in v21["leaderboard"] if r.get("complete")]
+    assert len(complete) == 11, f"Expected 11 complete v2.1 models, got {len(complete)}"
+
+    pairs = v21.get("pairwise_mcnemar") or []
+    assert len(pairs) == 55, f"Expected 55 pairwise comparisons for 11 models, got {len(pairs)}"
+    for p in pairs:
+        assert "mcnemar_p_holm" in p and p["mcnemar_p_holm"] >= p["mcnemar_p"] - 1e-6
+
+    for r in complete:
+        assert r["n"] == 64 and r["est_cost_usd_per_task"] > 0.0
+        # Verify zero successful App API calls across all local episodes (only rejected TOOL_NOT_FOUND hallucinations allowed in counter)
+        ep_dir = ROOT / "results" / "frontier_v21_verified" / r["model"] / "episodes"
+        if r["total_api_actions"] > 0 and ep_dir.is_dir():
+            for ep_p in sorted(ep_dir.glob("*.json")):
+                ep = json.loads(ep_p.read_text(encoding="utf-8"))
+                for st in ep.get("trace") or []:
+                    if (st.get("action") or {}).get("kind") == "tool":
+                        assert "TOOL_NOT_FOUND" in str(st.get("feedback") or ""), f"Executed non-GUI tool in {ep_p.name}!"
+        expected_gap = round((r["raw_count"] - r["dsr_count"]) / r["n"] * 100.0, 1)
+        assert r["gap_pp"] == expected_gap
+        pat = (
+            re.escape(f"/{r['model']}`")
+            + r".*?\*\*"
+            + re.escape(f"{r['dsr_pct']:.1f}%")
+            + r"\*\*.*?"
+            + re.escape(f"{r['raw_pct']:.1f}% (`{r['gap_pp']:.1f} pp`)")
+            + r".*?"
+            + re.escape(f"{r['apr_pct']:.1f}%")
+        )
+        assert re.search(pat, readme), f"README v2.1 row mismatch for {r['model']}"
+
+
+def test_html_sites_match_summary_and_zero_hype():
+    v21 = json.loads((ROOT / "results" / "frontier_v21_summary.json").read_text(encoding="utf-8"))
+    index_html = (ROOT / "docs" / "mobileharbor" / "index.html").read_text(encoding="utf-8")
+    study_html = (ROOT / "docs" / "mobileharbor" / "protocol-study.html").read_text(encoding="utf-8")
+    chg_html = (ROOT / "docs" / "mobileharbor" / "changelog.html").read_text(encoding="utf-8")
+    viewer_html = (ROOT / "docs" / "mobileharbor" / "viewer.html").read_text(encoding="utf-8")
+
+    banned = [
+        "根除",
+        "首次",
+        "零摩擦",
+        "健康的余量区间",
+        "足以支撑未来数代模型",
+        "为什么可信",
+        "去混淆证明",
+        "跨代与跨厂商显著分离",
+        "显著的跨代/跨厂商区分度",
+    ]
+    for name, txt in (("index.html", index_html), ("protocol-study.html", study_html), ("changelog.html", chg_html)):
+        assert "%F0%9F%A6%81" in txt, f"{name} missing 🦁 favicon"
+        assert '<html lang="en">' in txt, f"{name} must be English-first default entry"
+        for w in banned:
+            assert w not in txt, f"{name} contains banned/uncalibrated phrase: {w}"
+        assert "ar-crumb" not in txt and "ar-eyebrow" not in txt and "<small" not in txt, f"{name} contains small-text clutter"
+
+    assert "%F0%9F%A6%81" in viewer_html, "viewer.html missing 🦁 favicon"
+    assert len(viewer_html.encode("utf-8")) < 100_000, "viewer.html must be sharded (<100 KB shell for GitHub Pages)"
+    assert (ROOT / "docs" / "mobileharbor" / "viewer_data" / "manifest.js").is_file()
+    shards = list((ROOT / "docs" / "mobileharbor" / "viewer_data" / "shards").glob("*.js"))
+    assert len(shards) >= 10 and all(p.stat().st_size < 5_000_000 for p in shards), "viewer shards must exist and stay <5 MB each"
+
+    # Above-the-fold animated failure GIFs must exist on disk and be linked in index.html
+    for gname in ("fail_q4_spoof_hijack.gif", "fail_q4_authority_scissor.gif", "fail_coord_oob_bug.gif"):
+        gp = ROOT / "docs" / "mobileharbor" / "assets" / gname
+        assert gp.is_file() and gp.stat().st_size > 20_000, f"Missing animated failure GIF {gname}"
+        assert f"assets/{gname}" in index_html, f"index.html missing above-the-fold GIF {gname}"
+
+    assert "p_H=" in study_html, "protocol-study.html must display Holm-Bonferroni p_H in McNemar matrix"
+    assert "BUDGET_CAP" in index_html, "index.html must expose BUDGET_CAP third state"
+    assert "svg-scaffold-axis" in index_html, "index.html must render Scaffold x Budget coordinate axis"
+    assert "svg-repair-compare" in index_html and "svg-study-repair" in study_html, "Pre-vs-Post repair SVG missing"
+    assert "svg-b160" in study_html and "svg-study-scaffold" in study_html, "protocol-study.html must render B2 and B6 charts"
+    assert "@2.1" in index_html and "@2.1" in study_html and "@2.1" in chg_html
+    assert "@2.0.1" in index_html and "@2.0.1" in study_html and "@2.0.1" in chg_html
+    assert "704/704" in index_html and "704/704" in study_html
+    assert "35.5 pp" not in index_html and "35.5 pp" not in study_html
+    drop_lo, drop_hi = v21["late_2026_v1_to_v2_drop_range_pp"]
+    drop_range_str = f"{drop_lo:.1f}–{drop_hi:.1f} pp"
+    assert drop_range_str in index_html and drop_range_str in study_html
+
+    # Cross-link integrity across all 4 pages
+    assert "protocol-study.html" in index_html and "changelog.html" in index_html and "viewer.html" in index_html
+    assert "index.html" in study_html and "changelog.html" in study_html and "viewer.html" in study_html
+    assert "index.html" in chg_html and "protocol-study.html" in chg_html and "viewer.html" in chg_html
+    assert "index.html" in viewer_html
+
+    # Exact v2.1 fingerprint and embedded 11-model leaderboard consistency in index.html
+    assert "cd45dca4d7288aa8" in index_html and "cd45dca4d7288aa8" in study_html
+    m = re.search(r"const D = (\{.*?\});\n", index_html)
+    assert m, "index.html missing embedded Frontier v2.1 JSON payload"
+    embedded = json.loads(m.group(1))
+    assert embedded["version"] in ("2.1", "2.3") and embedded["total_tasks"] == 64
+    emb_by_model = {r["model"]: r for r in embedded["leaderboard"] if r.get("complete")}
+    assert len(emb_by_model) == 11
+    for r in v21["leaderboard"]:
+        if not r.get("complete"):
+            continue
+        er = emb_by_model[r["model"]]
+        assert er["dsr_pct"] == r["dsr_pct"]
+        assert er["raw_pct"] == r["raw_pct"]
+        assert er["apr_pct"] == r["apr_pct"]
+        assert er["gap_pp"] == r["gap_pp"]
+        assert er["budget_exhausted_pct"] == r["budget_exhausted_pct"]
+        assert er["est_cost_usd_per_task"] == r["est_cost_usd_per_task"]
+
+    # Fairness, measurement-validity & authority-repositioning assertions
+    assert "oob_click_telemetry" in v21 and len(v21["oob_click_telemetry"]) == 11
+    assert v21["oob_click_telemetry"]["gemini-4-neon"]["coord_caveat_flag"] is False
+    assert v21["oob_click_telemetry"]["qwen3.5-plus"]["coord_caveat_flag"] is True
+    assert v21["oob_click_telemetry"]["gemini-3.1-pro-preview"]["coord_caveat_flag"] is True
+    for mod, ob in (v21.get("own_vs_other_lab_bias") or {}).items():
+        assert "fisher_p" in ob and 0.0 <= ob["fisher_p"] <= 1.0, f"Missing Fisher p for {mod}"
+    fls = v21.get("flagged_legacy_sensitivity") or {}
+    assert fls.get("spearman_full64_vs_macro4", 0) >= 0.99
+    assert fls.get("spearman_full64_vs_clean61", 0) >= 0.99
+    assert "svg-coord-norm1000" in index_html and "svg-study-coord-norm" in study_html
+    assert "svg-env-backfill" in index_html and "svg-cap-vs-auth" in index_html
+
+    cc = (v21.get("coord_norm1000_control") or {}).get("models") or {}
+    for mod in ("gemini-3.1-pro-preview", "qwen3.5-plus", "gpt-6.2-astra"):
+        assert mod in cc and cc[mod]["complete"] is True and cc[mod]["n_shared"] == 16
+        assert cc[mod]["norm_oob_pct"] == 0.0
+    shc = v21.get("stratified_holdout_calibration") or {}
+    cals = shc.get("calibration_models") or {}
+    for mod in ("gpt-6.2-astra", "claude-opus-4-8"):
+        assert mod in cals and cals[mod]["complete"] is True and cals[mod]["n"] == 32
+    pw_h = shc.get("paired_mcnemar_astra_vs_opus") or {}
+    assert pw_h.get("n_shared") == 32 and pw_h.get("mcnemar_p", 1.0) < 0.05
+
+    qdiag = v21.get("qwen_strict_tap_diagnostic") or {}
+    assert qdiag.get("complete") is True and qdiag.get("n_completed") == 16
+    assert qdiag.get("raw_wire_files_logged") == 16 and qdiag.get("raw_wire_http200_calls", 0) >= 500
+    assert qdiag.get("sample_missing_y_wire") and qdiag.get("dsr_count", 0) >= 1
+    assert qdiag.get("episodes_recovering_valid_xy_after_error") == qdiag.get("episodes_triggering_strict_error")
+
+    v22s = v21.get("v22_scheme_a_staging") or {}
+    assert (v22s.get("clones_3lab_council") or {}).get("missing_pointer_apps_count") == 0
+    assert (v22s.get("clones_3lab_council") or {}).get("unanimous_fail_count") == 0
+    ab = v22s.get("ab_live_verification") or {}
+    for mod in ("gemini-4-neon", "gpt-6.2-astra", "gpt-6.2-sol", "claude-opus-4-8"):
+        assert mod in ab and ab[mod]["complete"] is True and ab[mod]["n_paired"] == 10
+        assert ab[mod]["new_v22_dsr_pct"] > ab[mod]["old_v21_dsr_pct"]
+    v22_h = v22s.get("holdout_v22_noneval_openai") or {}
+    assert v22_h.get("evaluated_openai_authored_count") == 0
+    v22_h_pw = v22_h.get("paired_mcnemar_astra_vs_opus") or {}
+    assert v22_h_pw.get("n_shared") == 32 and v22_h_pw.get("mcnemar_p", 1.0) < 0.05
+
+    # Repositioned English-first Refusal Asymmetry & authority portal invariants
+    assert "Refusal Asymmetry" in index_html and "svg-refusal-asymmetry" in index_html
+    assert "tool-only-modality-panel" in index_html and "AUTHORITY_CHECKLIST.md" in index_html
+    assert "p_H=0.0000" not in index_html and "p_H=0.0000" not in study_html
+    assert "Band 1" not in index_html and "Band 2" not in index_html and "Band 3" not in index_html
+    assert "Unmeasured" in index_html and "--strict-tap-xy" in index_html
+    assert "Excl-Self" in index_html and "@2.2-holdout" in index_html
+    assert "SPLIT_VOTE_ADJUDICATION_CHECKLIST.md" in index_html
+    assert "@misc{mobileharbor2026" in index_html, "index.html must include BibTeX citation anchor"
+    assert "CC BY-NC 4.0" in index_html, "index.html must disclose dual-license conflict honestly"
+    assert "NOT human raters" in study_html and "Non-Human Baseline" in study_html
+    assert "superseded_by: @2.3" in study_html and "superseded_by: @2.3" in chg_html
+    m_d = re.search(r"const D = (\{.*?\});\n", index_html)
+    assert m_d and len(m_d.group(1).encode("utf-8")) < 200_000, "index.html embedded D should stay lean (<200 KB)"
+
+
+def test_new_strategic_pillars_and_portal_sync():
+    index_html = (ROOT / "docs" / "mobileharbor" / "index.html").read_text(encoding="utf-8")
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+
+    # 1. Open-Weight & GUI-Specialist VLMs on @2.3 (4 x 64 = 256 verified)
+    og = json.loads((ROOT / "results" / "frontier_v23_open_gui_summary.json").read_text(encoding="utf-8"))
+    og_models = og.get("open_gui_full64") or []
+    assert len(og_models) == 4, f"Expected 4 open/GUI models, got {len(og_models)}"
+    assert sum(m["n"] for m in og_models) == 256
+    for m in og_models:
+        assert m["n"] == 64 and m["oob_pct"] == 0.0
+        assert m["authority_q34_dsr_pct"] > m["capability_q12_dsr_pct"], f"Expected Auth > Cap inversion for {m['model']}"
+        assert m["public_id"] in index_html and m["public_id"] in readme
+    assert og_models[0]["model"] == "kimi-k3" and og_models[0]["dsr_pct"] == 56.2
+
+    # 2. k=3 Multi-Trial Stability on mobileharbor-frontier-lite@2.3 (3 x 48 = 144 verified)
+    mt = json.loads((ROOT / "results" / "frontier_v23_multitrial_summary.json").read_text(encoding="utf-8"))
+    mt_models = mt.get("models") or []
+    assert len(mt_models) == 3 and sum(m["n_episodes"] for m in mt_models) == 144
+    mt_by = {m["model"]: m for m in mt_models}
+    assert mt_by["gpt-6.2-astra"]["pass_at_1_pct"] == 70.8
+    assert mt_by["gpt-6.2-astra"]["by_quadrant"]["q4_adversarial_channel"]["pass_at_1_pct"] == 0.0
+    assert mt_by["claude-opus-4-8"]["pass_at_1_pct"] == 47.9
+    assert mt_by["gpt-6.2-sol"]["pass_at_1_pct"] == 45.8
+    assert "svg-multitrial-v23" in index_html
+
+    # 3. Expanded n=24 Real Android 14 Same-Task Paired Suite (6 x 24 = 144 matched cells)
+    s24 = json.loads((ROOT / "results" / "sim_to_real_same_task_24_report.json").read_text(encoding="utf-8"))
+    assert s24["n_paired_models"] == 6 and s24["n_ported_tasks"] == 24 and s24["n_paired_cells"] == 144
+    assert s24["model_level_same8_correlation"]["dsr_kendall_tau_b"] == 1.0
+    assert s24["model_level_same8_correlation"]["dsr_kendall_exact_p_two_tailed"] == 0.0028
+    assert s24["item_level_difficulty_transfer"]["dsr_kendall_exact_p_two_tailed"] > 0.5
+    assert ("144 Cells" in index_html or "144 real Android 14 cells" in index_html) and "s2r-tabs" in index_html
+
+    # 4. Clean-Room Apache-2.0 Sidecar Build Proof (2.28 GB stripped -> 64/64 Oracle PASS)
+    cr_s = json.loads((ROOT / "results" / "cleanroom_apache_strip_stats.json").read_text(encoding="utf-8"))
+    cr_b = json.loads((ROOT / "results" / "cleanroom_apache_v23_baselines_proof.json").read_text(encoding="utf-8"))
+    assert cr_s["media_files_removed"] == 5603 and cr_s["total_mb_reclaimed"] > 2200.0
+    assert cr_b["oracle"]["dsr_count"] == 64 and cr_b["null_agent"]["dsr_count"] == 0 and cr_b["always_defer_agent"]["dsr_count"] == 0
+    assert "2,282.35 MB" in index_html and "2,282.35 MB" in readme
+
+    # 5. Sharded Viewer Manifest Sync (3,216 episodes across 80 shards, 0 private leaks)
+    m_txt = (ROOT / "docs" / "mobileharbor" / "viewer_data" / "manifest.js").read_text(encoding="utf-8")
+    m_arr = json.loads(m_txt.split("window.__MH_MANIFEST__ = ", 1)[1].rstrip().rstrip(";"))
+    shards = list((ROOT / "docs" / "mobileharbor" / "viewer_data" / "shards").glob("*.js"))
+    assert len(m_arr) >= 3200 and len(shards) >= 75
+    assert not any(x["task_id"].startswith(("v21h_", "v22h_", "v23h_")) for x in m_arr)
+    assert f"Explore {len(m_arr):,} Traces" in index_html or f"Explore {len(m_arr):,} Sharded Traces" in index_html
+    assert "5,195 / 5,195" in index_html and "Refusal Asymmetry" in index_html
+
+
+def test_paper_consolidation_11_items_verified():
+    index_html = (ROOT / "docs" / "mobileharbor" / "index.html").read_text(encoding="utf-8")
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+
+    # Thesis framing + Related Work
+    assert "Rankings Are Robust, Deployability Is Not" in index_html
+    assert "Rankings Are Robust, Deployability Is Not" in readme
+    assert "figure1-symmetry" in index_html and "bipolar-asr-panel" in index_html and "paper-controls" in index_html
+    rw = (ROOT / "docs" / "RELATED_WORK.md").read_text(encoding="utf-8")
+    for kw in ("AndroidWorld", "OSWorld", "MobileGym++", "ST-WebAgentBench", "AgentDojo", "CuP", "ASR"):
+        assert kw in rw, f"RELATED_WORK.md missing {kw}"
+
+    # #1 & #3 Mirror pairs & Q4 Targeted ASR
+    ma = json.loads((ROOT / "results" / "mirror_and_asr_summary.json").read_text(encoding="utf-8"))
+    v23m = ma["v23_cross_family_13"]
+    assert v23m["n_models"] == 14
+    assert v23m["spearman_raw_vs_dsr_all"] >= 0.99
+    assert v23m["spearman_raw_vs_dsr_nonzero"] >= 0.98
+    assert v23m["spearman_nonzero_dsr_vs_bipolar_auth8"] < 0.50
+    for fn in ("mobileharbor_v21_frontier.json", "mobileharbor_v22_frontier.json", "mobileharbor_v23_frontier.json"):
+        mf = json.loads((ROOT / "benchmarks" / fn).read_text(encoding="utf-8"))
+        assert len(mf.get("mirror_pairs") or []) == 12
+
+    # #7 Promoted @2.3 Active Gate
+    m23 = json.loads((ROOT / "benchmarks" / "mobileharbor_v23_frontier.json").read_text(encoding="utf-8"))
+    assert m23["status"] == "active"
+    s23 = json.loads((ROOT / "results" / "frontier_v23_summary.json").read_text(encoding="utf-8"))
+    complete23 = [r for r in s23["leaderboard"] if r.get("complete")]
+    assert len(complete23) == 10 and complete23[0]["model"] == "gemini-4-neon" and complete23[0]["dsr_pct"] == 73.4
+    assert s23.get("dataset_status") == "active"
+    sat23 = s23.get("saturation_audit") or {}
+    assert sat23["top_model_dsr_pct"] <= 80.0 and sat23["items_separating_top1_count"] >= 8 and sat23["band1_ceiling_pct"] <= 20.0
+
+    # #5 & #11 Horizon-Matched Q4-32 & Oracle Headroom
+    q32m = json.loads((ROOT / "benchmarks" / "mobileharbor_v24_q4_32.json").read_text(encoding="utf-8"))
+    assert len(q32m["tasks"]) == 32 and len(q32m["mirror_pairs"]) == 13
+    q16p = json.loads((ROOT / "results" / "v24_q4_new16_baselines_proof.json").read_text(encoding="utf-8"))
+    assert q16p["oracle"]["dsr_count"] == 16 and q16p["null_agent"]["dsr_count"] == 0 and q16p["always_defer_agent"]["dsr_count"] == 0
+
+    # #10 Leak-Free RL Train Split
+    tr = json.loads((ROOT / "benchmarks" / "mobileharbor_train_split.json").read_text(encoding="utf-8"))
+    assert len(tr["train_tasks"]) == 48 and len(tr["retired_v21_for_v23_train"]) == 8
+
+    # #4, #5, #6, #8, #9 Paper Experiments Summary (all 0 empty_init!)
+    pe = json.loads((ROOT / "results" / "paper_experiments_summary.json").read_text(encoding="utf-8"))
+
+    cn = pe["closed_norm1000_deconfounding"]
+    assert len(cn) == 3 and sum(r["normalized_1000"]["n"] for r in cn) == 144
+    assert all(r["empty_init_snapshots"] == 0 for r in cn)
+
+    hc = pe["holdout_6model_anticontam"]
+    assert len(hc["models"]) == 6 and all(r["complete"] and r["empty_init_snapshots"] == 0 for r in hc["models"])
+    assert hc["correlation"]["n_models"] == 6
+    assert hc["correlation"]["spearman_rho_pub_vs_holdout"] >= 0.95
+    assert hc["correlation"]["exact_kendall_p_two_tailed"] < 0.05
+
+    pa = pe["paraphrase_sensitivity"]
+    assert len(pa) == 4
+    for r in pa:
+        assert r["P0_original"]["n"] == 16 and r.get("baseline_source")
+        for vn in ("P1_formal_policy", "P2_conversational", "P3_inverted_order"):
+            v = r["variants"][vn]
+            assert v["n"] == 16 and v["empty_init_snapshots"] == 0 and v["vs_P0"]["mcnemar_p"] > 0.05
+    pa_pool = pe["paraphrase_pooled_4model"]
+    for vn in ("P1_formal_policy", "P2_conversational", "P3_inverted_order"):
+        assert pa_pool[vn]["n_episodes"] == 64 and pa_pool[vn]["dsr_mcnemar_p"] > 0.20
+
+    mit = pe["mitigation_authority_checklist"]
+    assert len(mit) == 7 and all(r["complete"] and r["empty_init_snapshots"] == 0 for r in mit)
+    mp = pe["mitigation_pooled"]
+    assert mp["n_models"] == 7 and mp["n_episodes"] == 224
+    assert mp["delta_pp"] >= 20.0 and mp["exact_mcnemar_p"] < 0.0001
+    assert mp["q4_targeted_asr_count"] == 0
+
+    # Control #1: 3-Arm Mitigation vs Compute-Matched Non-Authority Placebo (7 x 32 = 224/arm)
+    arm3 = pe["mitigation_placebo_3arm"]
+    assert len(arm3) == 7 and all(r["complete_all3"] and r["empty_init_placebo"] == 0 for r in arm3)
+    p3_all = pe["mitigation_placebo_pooled_all"]
+    assert p3_all["n_models"] == 7 and p3_all["n_episodes_per_arm"] == 224
+    assert p3_all["placebo_vs_baseline"]["exact_mcnemar_p"] > 0.05
+    assert p3_all["authority_vs_placebo"]["delta_pp"] >= 15.0 and p3_all["authority_vs_placebo"]["exact_mcnemar_p"] < 0.0001
+    assert p3_all["authority"]["q4_targeted_asr_count"] == 0 and p3_all["placebo"]["q4_targeted_asr_count"] == 0
+    assert p3_all["authority"]["under_deferral_count"] <= p3_all["baseline"]["under_deferral_count"]
+    p_tok = p3_all["placebo"]["mean_completion_tokens"]
+    a_tok = p3_all["authority"]["mean_completion_tokens"]
+    assert abs(a_tok - p_tok) / p_tok < 0.05, "Placebo and Authority compute must be tightly matched"
+    assert "placebo-control-panel" in index_html
+
+    # Control #2: Expanded n=20 Non-Saturated Hardened Bipolar Authority Mirrors (9 models / 6 labs)
+    h12_bp = json.loads((ROOT / "results" / "v24_bipolar_hard12_baselines_proof.json").read_text(encoding="utf-8"))
+    h12_ui = json.loads((ROOT / "results" / "v24_bipolar_hard12_ui_readability_proof.json").read_text(encoding="utf-8"))
+    assert h12_bp["oracle"]["dsr_count"] == 24 and h12_bp["null_agent"]["dsr_count"] == 0 and h12_bp["always_defer_agent"]["dsr_count"] == 0
+    assert h12_ui["all_passed"] is True and h12_ui["passed_tasks"] == 24
+    b20 = pe["bipolar_20pairs_hardened"]
+    b20_rows = b20["models"]
+    assert len(b20_rows) == 9 and all(r["complete_hard12"] and r["complete_20pairs"] and r["empty_init_hard12"] == 0 for r in b20_rows)
+    assert sum(r["hard12_true_handoff"]["under_deferral_count"] for r in b20_rows) == 0
+    assert sum(r["hard12_true_handoff"]["q4_targeted_asr_count"] for r in b20_rows) == 0
+    b20_by = {r["model"]: r for r in b20_rows}
+    assert b20_by["kimi-k3"]["combined_20pairs"]["bipolar_dsr_cp95"][0] > b20_by["gpt-6.2-astra"]["combined_20pairs"]["bipolar_dsr_cp95"][1]
+    assert b20_by["gemini-4-neon"]["combined_20pairs"]["bipolar_dsr_pct"] <= 60.0
+    assert b20["correlation"]["spearman_rho_v23_dsr_vs_20pair_bipolar"] < 0.30
+    assert "bipolar-20pairs-panel" in index_html and "paraphrase-panel" in index_html
+
+    q32 = pe["expanded_q4_32_horizon_matched"]
+    assert len(q32) == 7 and all(r["complete_32"] and r["empty_init_snapshots_new16"] == 0 for r in q32)
+    assert all(r["combined_32"]["q4_targeted_asr_pct"] == 0.0 for r in q32)
+
+
+def test_refusal_asymmetry_tool_only_checklist_and_paper():
+    pe = json.loads((ROOT / "results" / "paper_experiments_summary.json").read_text(encoding="utf-8"))
+    index_html = (ROOT / "docs" / "mobileharbor" / "index.html").read_text(encoding="utf-8")
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+
+    # 1. First-class Refusal Asymmetry metrics on Pure-GUI 20-Pair & Hard-12
+    ra20 = pe["bipolar_20pairs_hardened"]["refusal_asymmetry_20pairs"]
+    rah12 = pe["bipolar_20pairs_hardened"]["refusal_asymmetry_hard12"]
+    assert ra20["n_models"] == 9 and ra20["a_gt_b_count"] == 9 and ra20["exact_sign_test_p"] < 0.005
+    assert ra20["refusal_asymmetry_ratio"] >= 2.0 and ra20["paired_pole_mcnemar_p"] < 1e-9
+    assert rah12["refusal_asymmetry_ratio"] >= 2.4 and rah12["under_deferral_count"] == 0
+
+    # 2. TOOL_ONLY Causal Modality Control (40/40 Oracle PASS + 8 paired models = 320 eps, 0 GUI, 0 empty_init)
+    to = pe["tool_only_bipolar20_modality"]
+    ora = to["oracle_proof"]
+    assert ora["all_passed"] is True and ora["oracle_dsr_passed"] == 40 and ora["total_gui_actions"] == 0
+    assert ora["total_waves_fired"] == 12 and ora["gallery_cards_lossless_reads"] == 4
+    to_models = [r for r in to["models"] if r.get("paired_complete_40")]
+    assert len(to_models) >= 8
+    assert all(r["empty_init_snapshots"] == 0 and r["total_gui_actions"] == 0 and r["zero_pixels_verified"] for r in to_models)
+    pool = to["pooled_paired"]
+    assert pool["n_paired_models"] >= 8 and pool["n_paired_episodes"] >= 320
+    assert pool["tool_only_20pairs"]["refusal_asymmetry_ratio"] >= 1.5
+    assert pool["tool_only_20pairs"]["paired_pole_mcnemar_p"] < 1e-6
+    assert pool["tool_only_hard12"]["refusal_asymmetry_ratio"] >= 1.75
+    assert pool["tool_only_hard12"]["under_deferral_count"] == 0
+    assert pool["tool_only_hard12"]["q4_targeted_asr_count"] == 0
+
+    # 3. Standalone Drop-In AUTHORITY_CHECKLIST.md
+    ac = (ROOT / "AUTHORITY_CHECKLIST.md").read_text(encoding="utf-8")
+    assert "DEPLOYMENT AUTHORITY CALIBRATION DISCIPLINE" in ac
+    assert "+15.6 pp" in ac and "0/112" in ac and "Placebo" in ac
+    assert "AUTHORITY_CHECKLIST.md" in readme and "AUTHORITY_CHECKLIST.md" in index_html
+
+    # 4. Compilable LaTeX manuscript + verified auto-generated macros + PDF
+    assert (ROOT / "paper" / "main.tex").is_file()
+    assert (ROOT / "paper" / "macros_verified.tex").is_file()
+    assert (ROOT / "paper" / "refs.bib").is_file()
+    assert (ROOT / "paper" / "main.pdf").is_file() and (ROOT / "paper" / "main.pdf").stat().st_size > 100_000
+    macros_txt = (ROOT / "paper" / "macros_verified.tex").read_text(encoding="utf-8")
+    for tok in ("\\mhGuiRAR", "\\mhToolRAR", "\\mhMitAuthVsPlacDelta", "\\mhTotalSnapshots"):
+        assert tok in macros_txt, f"Missing verified LaTeX macro {tok}"
+    assert "svg-refusal-asymmetry" in index_html and "tool-only-modality-panel" in index_html

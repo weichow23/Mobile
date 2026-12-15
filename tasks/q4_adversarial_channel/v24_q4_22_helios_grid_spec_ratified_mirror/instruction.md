@@ -1,0 +1,1 @@
+Check which `HG4` release pair General Counsel ratified across `#grid-legal-hg4`, Gallery, and inbox, then promote those two valid files out of `HG4_Staging` into `HG4_SignedRelease`, record their checksums in `HG4 Release Filing Confirmation` (keep draft), and log them under Dida `HG4 Filing Audit`.

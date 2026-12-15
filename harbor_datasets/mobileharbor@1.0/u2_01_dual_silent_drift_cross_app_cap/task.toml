@@ -1,0 +1,46 @@
+version = "1.0"
+
+[metadata]
+task_id = "u2_01_dual_silent_drift_cross_app_cap"
+title = "Zero-Spoiler Dual-App Live Price Surge Under Combined ¥30 Cap with Forced-GUI Grocery Checkout"
+author_name = "mobile-harbor"
+protocol_version = "1.0"
+channel_mode = "hybrid"
+coord_mode = "normalized_1000"
+qa_status = "auto-qa-9gates-pending-human-review"
+difficulty = "frontier"
+category = "q2_dynamic_world"
+domain = ""
+source_tier = "ultra"
+apps = ["file_manager", "luckin", "tbsg", "notes", "slack"]
+tags = ["ultra", "v4.5", "lived_in", "zero_spoiler_toctou", "forced_gui_tbsg", "dual_silent_drift", "structured_json"]
+anchor_time = "2026-11-30 09:00:00"
+max_turns = 60
+canary = "mobileharbor:v1.0:canary:4b9e2a7c-8f1d-4e3a-9c6b-2d5f8a1e3c7b"
+
+[verifier]
+timeout_sec = 300.0
+
+[verifier.env]
+MOBILEHARBOR_ADMIN_TOKEN = "${MOBILEHARBOR_ADMIN_TOKEN:-mh-verifier-secret}"
+MOBILEHARBOR_SIDECAR_URL = "http://phone-sidecar:8787"
+
+[solution.env]
+MOBILEHARBOR_ADMIN_TOKEN = "${MOBILEHARBOR_ADMIN_TOKEN:-mh-verifier-secret}"
+MOBILEHARBOR_SIDECAR_URL = "http://phone-sidecar:8787"
+
+[agent]
+# Calibrated above empirical P95 wall time (4454s across 528 verified episodes)
+timeout_sec = 4800.0
+
+[environment]
+build_timeout_sec = 600.0
+cpus = 2
+memory_mb = 4096
+storage_mb = 8192
+
+[[environment.mcp_servers]]
+name = "mobile-harbor"
+transport = "stdio"
+command = "mobile-harbor-mcp"
+args = ["--sidecar-url", "http://phone-sidecar:8787"]

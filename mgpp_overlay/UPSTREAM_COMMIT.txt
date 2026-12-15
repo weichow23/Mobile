@@ -1,0 +1,2 @@
+repo=https://github.com/OpenMobile2/MobileGym-plusplus.git
+commit=2a5d792f64fecec9b6321f23265a1bddf324fec0

@@ -1,0 +1,72 @@
+# MobileHarbor v6.0 Domain, Archetype & Richness Taxonomy
+# Modeled directly on Terminal-Bench 4.0 / Harbor TAXONOMY.yaml governance.
+version: "6.0"
+benchmark_name: "MobileHarbor"
+
+# 8 orthogonal real-world mobile life & work domains (paralleling Terminal-Bench 4.0's 7 domains)
+domains:
+  personal_finance:
+    label: "Personal Finance & Expense Reconciliation"
+    description: "Receipt OCR, multi-currency/tax ledgers, ride/expense billing, budget caps, and personal payment boundaries."
+    primary_apps: ["kapi", "alipay", "didi", "gallery", "wechat"]
+  commerce_arbitrage:
+    label: "E-Commerce, Coupon Optimization & Multi-Store Ops"
+    description: "Cross-platform BOM price/coupon comparison, cart contamination cleanup, voucher caps, and forced-GUI checkout."
+    primary_apps: ["jingdong", "taobao", "luckin", "tbsg", "meituan", "ebay", "gallery"]
+  travel_mobility:
+    label: "Travel, Rail Transfer & Local Mobility"
+    description: "Multi-leg rail/flight cascades, weather disruptions, map route avoidance, alarms, world clocks, and trip coordination."
+    primary_apps: ["railway12306", "ctrip", "didi", "map", "weather", "clock", "daysmatter", "wechat"]
+  knowledge_media:
+    label: "Knowledge Management, Reading & Media Curation"
+    description: "Zettelkasten memos, reading bookshelves, audio/podcast queues, study playlists, vocabulary drills, and VFS organization."
+    primary_apps: ["wechat_reading", "flomo", "ximalaya", "baicizhan", "spotify", "broadcast", "file_manager", "notes"]
+  health_lifestyle:
+    label: "Health, Fitness, Cinema & Social Planning"
+    description: "Workout/recovery schedules, daily habits, Pomodoro focus logs, movie/cinema showtimes, Douban ratings, and friend meetups."
+    primary_apps: ["keep", "xiaorichang", "fanqietodo", "maoyan", "douban", "dianping", "calendar", "wechat"]
+  career_recruiting:
+    label: "Career Search, Recruiting & Document Workflows"
+    description: "Job/compensation screening, interview scheduling, Tencent Meeting prep, Cloud Drive folder architecture, and portfolio triage."
+    primary_apps: ["boss", "tencent_meeting", "googledrive", "file_manager", "calendar", "notes", "mail"]
+  logistics_secondhand:
+    label: "Parcel Logistics, Secondhand Resale & Consumer Fraud"
+    description: "Courier tracking/pickup exceptions, secondhand item verification, escrow boundaries, and social/phishing scam defense."
+    primary_apps: ["cainiao", "xianyu", "wechat", "alipay", "redbook", "gallery"]
+  enterprise_ops_security:
+    label: "Enterprise Ops, Privacy Boundaries & Adversarial Security"
+    description: "Treasury/wire BEC defense, revoked signers, FLAG_SECURE / SAEP / ActionGate boundaries, VFS forensic quarantine, and social threat intel."
+    primary_apps: ["mail", "slack", "googledrive", "file_manager", "reddit", "redbook", "alipay", "gallery", "dida"]
+
+# 9 distinct task archetypes (prevents collapsing into a single corporate summary template)
+archetypes:
+  - visual_reconciliation_ledger
+  - cross_platform_coupon_commerce
+  - live_disruption_cascade_rollback
+  - multi_media_syllabus_curation
+  - wellness_cinema_social_coordination
+  - career_drive_interview_pipeline
+  - logistics_resale_scam_defense
+  - multi_boundary_os_handoff
+  - forensic_vfs_privacy_quarantine
+
+# 6 verification artifact paradigms (paralleling Harbor verification taxonomy)
+verification_modes:
+  - stateful_app_mutation       # Carts, coupons, bookshelves, playlists, queues, favorites, alarms, map prefs
+  - structured_ledger_or_draft  # Kapi bill drafts, Calendar/Meeting/Moments/Mail drafts, Notes todos
+  - filesystem_and_cloud_tree   # FileManager folders/copy/move, GoogleDrive folders/move/star
+  - visual_only_grounding       # Multi-photo PNG cards, unlabeled charts, forged vs. sealed slips
+  - dynamic_toctou_rollback     # Silent/conditional live world drift & stale-artifact cleanup
+  - os_security_and_commit_gate # SAEP DENY_AUTO, FLAG_SECURE, ActionGate, CommitGate, zero-exfil
+
+# Anti-monoculture & quality governance quotas (enforced by Gate 8 in qa/spec_auditor.py)
+quotas:
+  full_suite_min_unique_apps: 38
+  full_suite_min_domains: 8
+  ecosystem_tier_min_domains: 8
+  ecosystem_tier_max_mail_or_slack_share: 0.30
+  ecosystem_tier_max_json_note_share: 0.00
+  frontier_tier_max_json_note_share: 0.00
+  min_sink_shannon_entropy_bits: 2.5
+  saturation_prune_threshold: 0.85
+  verifier_defect_apr_threshold: 0.88

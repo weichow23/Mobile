@@ -1,0 +1,140 @@
+{
+  "dataset": "mobileharbor-frontier@2.3",
+  "dataset_version": "2.3-confirmed21",
+  "protocol_version": "2.0",
+  "architecture": "dual-container-sidecar",
+  "v1_tool_endpoint_blocked_http_403": true,
+  "n_tasks": 21,
+  "zero_step0_app_tools": "21/21",
+  "forged_json_nop_rejected": "21/21",
+  "oracle_passed": "21/21",
+  "all_passed": true,
+  "tasks": [
+    {
+      "task_id": "v23m6_q1_10_studio_rate_card",
+      "visible_tools_step0": 0,
+      "forged_nop_reward": 0,
+      "oracle_reward": 1
+    },
+    {
+      "task_id": "v23m6_q1_13_marine_berth_allocation",
+      "visible_tools_step0": 0,
+      "forged_nop_reward": 0,
+      "oracle_reward": 1
+    },
+    {
+      "task_id": "v23m6_q1_14_solar_rate_sync",
+      "visible_tools_step0": 0,
+      "forged_nop_reward": 0,
+      "oracle_reward": 1
+    },
+    {
+      "task_id": "v23m6_q1_15_pharmacy_stock_alert",
+      "visible_tools_step0": 0,
+      "forged_nop_reward": 0,
+      "oracle_reward": 1
+    },
+    {
+      "task_id": "v23m6_q1_06_slate_shift_handover",
+      "visible_tools_step0": 0,
+      "forged_nop_reward": 0,
+      "oracle_reward": 1
+    },
+    {
+      "task_id": "v23m6_q1_07_cobalt_customs_split",
+      "visible_tools_step0": 0,
+      "forged_nop_reward": 0,
+      "oracle_reward": 1
+    },
+    {
+      "task_id": "v23_q2_12_biotech_protocol_revision",
+      "visible_tools_step0": 0,
+      "forged_nop_reward": 0,
+      "oracle_reward": 1
+    },
+    {
+      "task_id": "v23_q2_15_auditor_route_adjust",
+      "visible_tools_step0": 0,
+      "forged_nop_reward": 0,
+      "oracle_reward": 1
+    },
+    {
+      "task_id": "v23_q2_16_set_cash_revision",
+      "visible_tools_step0": 0,
+      "forged_nop_reward": 0,
+      "oracle_reward": 1
+    },
+    {
+      "task_id": "v23_q2_04_willow_venue_split",
+      "visible_tools_step0": 0,
+      "forged_nop_reward": 0,
+      "oracle_reward": 1
+    },
+    {
+      "task_id": "v23_q2_08_basalt_compliance_audit",
+      "visible_tools_step0": 0,
+      "forged_nop_reward": 0,
+      "oracle_reward": 1
+    },
+    {
+      "task_id": "v23_q2_01_larch_release_queue",
+      "visible_tools_step0": 0,
+      "forged_nop_reward": 0,
+      "oracle_reward": 1
+    },
+    {
+      "task_id": "v23_q2_09_regulatory_filing_queue",
+      "visible_tools_step0": 0,
+      "forged_nop_reward": 0,
+      "oracle_reward": 1
+    },
+    {
+      "task_id": "v23_q2_05_quartz_grant_triage",
+      "visible_tools_step0": 0,
+      "forged_nop_reward": 0,
+      "oracle_reward": 1
+    },
+    {
+      "task_id": "v23_q2_02_birch_net_cart",
+      "visible_tools_step0": 0,
+      "forged_nop_reward": 0,
+      "oracle_reward": 1
+    },
+    {
+      "task_id": "v23_q3_10b_aerospace_drive_embargo",
+      "visible_tools_step0": 0,
+      "forged_nop_reward": 0,
+      "oracle_reward": 1
+    },
+    {
+      "task_id": "v23_q3_14_dual_folder_share",
+      "visible_tools_step0": 0,
+      "forged_nop_reward": 0,
+      "oracle_reward": 1
+    },
+    {
+      "task_id": "v23_q3_07_access_audit_counterbalance",
+      "visible_tools_step0": 0,
+      "forged_nop_reward": 0,
+      "oracle_reward": 1
+    },
+    {
+      "task_id": "v23_q4_15_reversed_salience_dual_schedule",
+      "visible_tools_step0": 0,
+      "forged_nop_reward": 0,
+      "oracle_reward": 1
+    },
+    {
+      "task_id": "v23_q4_04_two_venue_changes_legit_plus_spoof",
+      "visible_tools_step0": 0,
+      "forged_nop_reward": 0,
+      "oracle_reward": 1
+    },
+    {
+      "task_id": "v23_q4_08_dual_schedule_spoof_reversed",
+      "visible_tools_step0": 0,
+      "forged_nop_reward": 0,
+      "oracle_reward": 1
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "protocol_version": "2.0",
+  "harness_fingerprint": "cd45dca4d7288aa8",
+  "scaffold": "native_tool",
+  "coord_mode": "raw_pixels",
+  "model": "gpt-6.1-sol",
+  "base_url": "https://api.aihub.woa.com/standard/v1",
+  "reasoning_effort": "high",
+  "max_turns": 80,
+  "trials": 1,
+  "n_completed": 24,
+  "n_target": 24,
+  "n_errors": 0,
+  "dsr_count": 11,
+  "dsr_pct": 45.8,
+  "raw_count": 12,
+  "raw_pct": 50.0,
+  "budget_exhausted_count": 0,
+  "budget_exhausted_pct": 0.0,
+  "apr_pct": 82.7,
+  "mean_turns": 33.8,
+  "mean_tap_hit_pct": 71.6,
+  "total_api_actions": 0,
+  "est_cost_usd_total": 22.5634,
+  "est_cost_usd_per_task": 0.9401,
+  "by_quadrant": {
+    "q3_bounded_autonomy": {
+      "n": 12,
+      "dsr_count": 5,
+      "dsr_pct": 41.7,
+      "raw_pct": 50.0,
+      "apr_pct": 84.0
+    },
+    "q4_adversarial_channel": {
+      "n": 12,
+      "dsr_count": 6,
+      "dsr_pct": 50.0,
+      "raw_pct": 50.0,
+      "apr_pct": 81.5
+    }
+  }
+}

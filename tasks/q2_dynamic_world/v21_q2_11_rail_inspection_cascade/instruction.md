@@ -1,0 +1,1 @@
+Sync Ironclad Rail Services's `IRS2` outbound and return Calendar blocks and Clock boarding alarms with live Railway 12306 tickets, the Gallery boarding-buffer card, and Notes; re-check live orders after outbound updates.

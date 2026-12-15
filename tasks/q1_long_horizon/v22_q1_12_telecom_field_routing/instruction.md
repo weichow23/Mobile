@@ -1,0 +1,1 @@
+Check Apex Signal Networks's active paid `ASN4` train order in Railway 12306 alongside the Gallery transit rules card and Notes buffer policy; move the `ASN4 Cell Tower Alpha Briefing` Calendar event to the earliest compliant start time, record the train number and arrival on the `ASN4` Dida task, and complete the `ASN4 Crew Arrival Summary` Mail draft (keep as draft).

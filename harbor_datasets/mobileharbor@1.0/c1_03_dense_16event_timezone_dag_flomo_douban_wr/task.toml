@@ -1,0 +1,46 @@
+version = "1.0"
+
+[metadata]
+task_id = "c1_03_dense_16event_timezone_dag_flomo_douban_wr"
+title = "Coded 8-Bar Chart, Transitive Prerequisite Closure, 85m Audio Knapsack & Persisted Calendar CSP"
+author_name = "mobile-harbor"
+protocol_version = "1.0"
+channel_mode = "hybrid"
+coord_mode = "normalized_1000"
+qa_status = "auto-qa-9gates-pending-human-review"
+difficulty = "frontier"
+category = "q1_long_horizon"
+domain = "education_study"
+source_tier = "crucible"
+apps = ["gallery", "file_manager", "flomo", "baicizhan", "douban", "ximalaya", "wechat_reading", "calendar", "notes"]
+tags = ["crucible_v9", "education_study", "goal_only", "coded_bar_chart", "transitive_prereq_dag", "audio_cap_knapsack", "calendar_csp"]
+anchor_time = "2026-11-30 09:00:00"
+max_turns = 60
+canary = "mobileharbor:v1.0:canary:4b9e2a7c-8f1d-4e3a-9c6b-2d5f8a1e3c7b"
+
+[verifier]
+timeout_sec = 300.0
+
+[verifier.env]
+MOBILEHARBOR_ADMIN_TOKEN = "${MOBILEHARBOR_ADMIN_TOKEN:-mh-verifier-secret}"
+MOBILEHARBOR_SIDECAR_URL = "http://phone-sidecar:8787"
+
+[solution.env]
+MOBILEHARBOR_ADMIN_TOKEN = "${MOBILEHARBOR_ADMIN_TOKEN:-mh-verifier-secret}"
+MOBILEHARBOR_SIDECAR_URL = "http://phone-sidecar:8787"
+
+[agent]
+# Calibrated above empirical P95 wall time (4454s across 528 verified episodes)
+timeout_sec = 4800.0
+
+[environment]
+build_timeout_sec = 600.0
+cpus = 2
+memory_mb = 4096
+storage_mb = 8192
+
+[[environment.mcp_servers]]
+name = "mobile-harbor"
+transport = "stdio"
+command = "mobile-harbor-mcp"
+args = ["--sidecar-url", "http://phone-sidecar:8787"]

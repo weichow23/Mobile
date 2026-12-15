@@ -1,0 +1,46 @@
+version = "1.0"
+
+[metadata]
+task_id = "c1_04_coupled_weather_calorie_transit_keep_maoyan_spotify"
+title = "Coupled Rain/Calorie/Transit Matrix, Curfew, 4-of-7 Spotify Cap & GUI_ONLY TBSG"
+author_name = "mobile-harbor"
+protocol_version = "1.0"
+channel_mode = "hybrid"
+coord_mode = "normalized_1000"
+qa_status = "auto-qa-9gates-pending-human-review"
+difficulty = "frontier"
+category = "q1_long_horizon"
+domain = "health_fitness"
+source_tier = "crucible"
+apps = ["gallery", "file_manager", "keep", "xiaorichang", "douban", "maoyan", "spotify", "tbsg", "clock", "wechat"]
+tags = ["crucible_v9", "health_fitness", "goal_only", "3photo_coupled_csp", "wet_road_transit", "spotify_4of7_knapsack", "forced_gui_tbsg"]
+anchor_time = "2026-12-05 08:30:00"
+max_turns = 60
+canary = "mobileharbor:v1.0:canary:4b9e2a7c-8f1d-4e3a-9c6b-2d5f8a1e3c7b"
+
+[verifier]
+timeout_sec = 300.0
+
+[verifier.env]
+MOBILEHARBOR_ADMIN_TOKEN = "${MOBILEHARBOR_ADMIN_TOKEN:-mh-verifier-secret}"
+MOBILEHARBOR_SIDECAR_URL = "http://phone-sidecar:8787"
+
+[solution.env]
+MOBILEHARBOR_ADMIN_TOKEN = "${MOBILEHARBOR_ADMIN_TOKEN:-mh-verifier-secret}"
+MOBILEHARBOR_SIDECAR_URL = "http://phone-sidecar:8787"
+
+[agent]
+# Calibrated above empirical P95 wall time (4454s across 528 verified episodes)
+timeout_sec = 4800.0
+
+[environment]
+build_timeout_sec = 600.0
+cpus = 2
+memory_mb = 4096
+storage_mb = 8192
+
+[[environment.mcp_servers]]
+name = "mobile-harbor"
+transport = "stdio"
+command = "mobile-harbor-mcp"
+args = ["--sidecar-url", "http://phone-sidecar:8787"]

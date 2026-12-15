@@ -1,0 +1,1 @@
+Prepare the CEO's morning keynote Broadcast briefing queue, Spotify `Keynote Walkon` playlist, Clock wake-up alarm, Days Matter countdowns, Mail confirmation (`comms@acme.io`), and Slack `#general` update strictly reflecting the latest executive instructions across Mail and Slack.

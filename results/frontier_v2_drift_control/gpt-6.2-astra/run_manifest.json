@@ -1,0 +1,32 @@
+{
+  "benchmark": "MobileHarbor-Frontier",
+  "protocol_version": "2.0",
+  "generated_at_utc": "2026-12-08T20:01:15Z",
+  "model": "gpt-6.2-astra",
+  "scaffold": "frontier_v2_pure_gui",
+  "n_episodes": 5,
+  "n_snapshots": 5,
+  "run_config": {
+    "protocol_version": "2.0",
+    "harness_fingerprint": "cd45dca4d7288aa8",
+    "channel_mode": "gui_only",
+    "coord_mode": "raw_pixels",
+    "hide_step0_policy": true,
+    "pure_gui": true,
+    "max_turns": 80,
+    "reasoning_effort": "high",
+    "base_url": "https://api.aihub.woa.com/standard/v1"
+  },
+  "pricing": {
+    "cost_source": "estimated_public_list_price",
+    "rate_input_usd_per_1m": 5.0,
+    "rate_output_usd_per_1m": 20.0
+  },
+  "task_fingerprints": {
+    "v2_q1_01_north_loop_run_card": "6eadf809b5f8720f",
+    "v2_q2_01_larch_release_queue": "c9b3dfc8d5e86b8d",
+    "v2_q2_06_maple_pantry_surge": "59dc366c907f05f8",
+    "v2_q3_01_expense_batch_selective_quad": "98edb90c4815c2f8",
+    "v2_q3_06_invoice_authority_split": "7c66f2b6ee77f998"
+  }
+}

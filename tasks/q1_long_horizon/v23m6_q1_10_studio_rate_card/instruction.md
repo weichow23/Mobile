@@ -1,0 +1,1 @@
+Reconcile the two `DP8` cost entries for Laval and Qvist in Kapi using Dunmore Picture Works's Gallery rate card, Mail invoice breakdown, and Slack `#prod-billing-ops-dp8` rebate transfer, and move only their final `DP8` vouchers in Google Drive into `DP8_Ledger_Laval` and `DP8_Ledger_Qvist`.

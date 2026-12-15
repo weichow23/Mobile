@@ -1,0 +1,663 @@
+{
+  "discovery": {
+    "disc_gemini_native_google": {
+      "label": "disc_gemini_native_google",
+      "n_ok": 0,
+      "n_total": 1,
+      "sample_error": "{\"error\":{\"message\":\"厂商(provider=google)不存在, 请【平台】检查厂商是否存在\",\"type\":\"UserModelNotFound\",\"code\":\"2004\"},\"trace_id\":\"YERNzpdBFG8bKSPPegov7c\",\"request_id\":\"YERNzpdBFG8bKSPPegov7c\"}"
+    },
+    "disc_gemini_native_vertex": {
+      "label": "disc_gemini_native_vertex",
+      "n_ok": 0,
+      "n_total": 1,
+      "sample_error": "{\"error\":{\"message\":\"厂商(provider=vertex)不存在, 请【平台】检查厂商是否存在\",\"type\":\"UserModelNotFound\",\"code\":\"2004\"},\"trace_id\":\"duccFkX6scUzWetgyBQ6gk\",\"request_id\":\"duccFkX6scUzWetgyBQ6gk\"}"
+    },
+    "disc_gemini_native_google_ai": {
+      "label": "disc_gemini_native_google_ai",
+      "n_ok": 0,
+      "n_total": 1,
+      "sample_error": "{\"error\":{\"message\":\"厂商(provider=google-ai)不存在, 请【平台】检查厂商是否存在\",\"type\":\"UserModelNotFound\",\"code\":\"2004\"},\"trace_id\":\"n4x9DWeenrySJuqwrYQMVj\",\"request_id\":\"n4x9DWeenrySJuqwrYQMVj\"}"
+    },
+    "disc_gemini_native_noprovider": {
+      "label": "disc_gemini_native_noprovider",
+      "n_ok": 0,
+      "n_total": 1,
+      "sample_error": "{\"error\":{\"message\":\"鉴权信息中未解析到provider，请查看https://iwiki.woa.com/p/4027817011\",\"type\":\"UserParamError\",\"code\":\"2001\"},\"trace_id\":\"NmrqPVcjwy7dS8QhvpyTUP\",\"request_id\":\"NmrqPVcjwy7dS8QhvpyTUP\"}"
+    },
+    "disc_claude46_std_chat": {
+      "label": "disc_claude46_std_chat",
+      "n_ok": 1,
+      "n_total": 1,
+      "rtok_mean": 0,
+      "rtok_median": 0,
+      "rtok_iqr": [
+        0,
+        0
+      ],
+      "rtok_min": 0,
+      "rtok_max": 0,
+      "ctok_mean": 6,
+      "lat_mean_s": 2.82,
+      "lat_median_s": 2.82,
+      "rtoks": [
+        0
+      ],
+      "sample_usage": {
+        "completion_tokens": 6,
+        "prompt_tokens": 13,
+        "total_tokens": 19,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "text_tokens": 6
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 13,
+          "cache_creation_tokens": 0,
+          "cache_creation_token_details": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          }
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "service_tier": "standard"
+      },
+      "sample_answer": "**4**"
+    },
+    "disc_claude47_std_chat": {
+      "label": "disc_claude47_std_chat",
+      "n_ok": 0,
+      "n_total": 1,
+      "sample_error": "{\"error\":{\"message\":\"暂无可用供应商账号，如需帮助，请企业微信联系 2000（TEG 技术支持）\",\"type\":\"PlatformNoAvailableAccount\",\"code\":\"1011\"},\"trace_id\":\"CjA7PBYRq8GCgSNzJ6nekF\",\"request_id\":\"CjA7PBYRq8GCgSNzJ6nekF\"}"
+    },
+    "disc_claude46_std_messages": {
+      "label": "disc_claude46_std_messages",
+      "n_ok": 1,
+      "n_total": 1,
+      "rtok_mean": 0,
+      "rtok_median": 0,
+      "rtok_iqr": [
+        0,
+        0
+      ],
+      "rtok_min": 0,
+      "rtok_max": 0,
+      "ctok_mean": 6,
+      "lat_mean_s": 2.44,
+      "lat_median_s": 2.44,
+      "rtoks": [
+        0
+      ],
+      "sample_usage": {
+        "input_tokens": 13,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 6,
+        "service_tier": "standard"
+      },
+      "sample_answer": "**4**"
+    }
+  },
+  "conditions": {
+    "gpt_responses_none": {
+      "label": "gpt_responses_none",
+      "n_ok": 10,
+      "n_total": 10,
+      "rtok_mean": 72.6,
+      "rtok_median": 69.0,
+      "rtok_iqr": [
+        64,
+        86
+      ],
+      "rtok_min": 55,
+      "rtok_max": 94,
+      "ctok_mean": 88.2,
+      "lat_mean_s": 8.57,
+      "lat_median_s": 4.96,
+      "rtoks": [
+        67,
+        86,
+        55,
+        80,
+        87,
+        57,
+        71,
+        65,
+        64,
+        94
+      ],
+      "sample_usage": {
+        "input_tokens": 134,
+        "input_tokens_details": {
+          "audio_tokens": null,
+          "cached_tokens": 0,
+          "text_tokens": null,
+          "cache_write_tokens": 0
+        },
+        "output_tokens": 86,
+        "output_tokens_details": {
+          "reasoning_tokens": 67,
+          "text_tokens": null
+        },
+        "total_tokens": 220,
+        "cost": null
+      },
+      "sample_answer": "A D E: 199  \nB C E: 199"
+    },
+    "gpt_responses_low": {
+      "label": "gpt_responses_low",
+      "n_ok": 10,
+      "n_total": 10,
+      "rtok_mean": 46.3,
+      "rtok_median": 46.0,
+      "rtok_iqr": [
+        40,
+        53
+      ],
+      "rtok_min": 39,
+      "rtok_max": 53,
+      "ctok_mean": 63.1,
+      "lat_mean_s": 6.54,
+      "lat_median_s": 5.97,
+      "rtoks": [
+        51,
+        53,
+        53,
+        46,
+        39,
+        53,
+        46,
+        40,
+        43,
+        39
+      ],
+      "sample_usage": {
+        "input_tokens": 134,
+        "input_tokens_details": {
+          "audio_tokens": null,
+          "cached_tokens": 0,
+          "text_tokens": null,
+          "cache_write_tokens": 0
+        },
+        "output_tokens": 74,
+        "output_tokens_details": {
+          "reasoning_tokens": 51,
+          "text_tokens": null
+        },
+        "total_tokens": 208,
+        "cost": null
+      },
+      "sample_answer": "A, D, E: 199  \nB, C, E: 199"
+    },
+    "gpt_responses_medium": {
+      "label": "gpt_responses_medium",
+      "n_ok": 10,
+      "n_total": 10,
+      "rtok_mean": 80.5,
+      "rtok_median": 69.5,
+      "rtok_iqr": [
+        68,
+        88
+      ],
+      "rtok_min": 60,
+      "rtok_max": 127,
+      "ctok_mean": 96.3,
+      "lat_mean_s": 6.48,
+      "lat_median_s": 5.81,
+      "rtoks": [
+        127,
+        69,
+        88,
+        88,
+        70,
+        68,
+        62,
+        60,
+        69,
+        104
+      ],
+      "sample_usage": {
+        "input_tokens": 134,
+        "input_tokens_details": {
+          "audio_tokens": null,
+          "cached_tokens": 0,
+          "text_tokens": null,
+          "cache_write_tokens": 0
+        },
+        "output_tokens": 143,
+        "output_tokens_details": {
+          "reasoning_tokens": 127,
+          "text_tokens": null
+        },
+        "total_tokens": 277,
+        "cost": null
+      },
+      "sample_answer": "ADE: 199\nBCE: 199"
+    },
+    "gpt_responses_high": {
+      "label": "gpt_responses_high",
+      "n_ok": 10,
+      "n_total": 10,
+      "rtok_mean": 191.6,
+      "rtok_median": 164.5,
+      "rtok_iqr": [
+        123,
+        224
+      ],
+      "rtok_min": 108,
+      "rtok_max": 351,
+      "ctok_mean": 205.9,
+      "lat_mean_s": 9.27,
+      "lat_median_s": 9.83,
+      "rtoks": [
+        186,
+        130,
+        143,
+        108,
+        123,
+        224,
+        351,
+        343,
+        197,
+        111
+      ],
+      "sample_usage": {
+        "input_tokens": 134,
+        "input_tokens_details": {
+          "audio_tokens": null,
+          "cached_tokens": 0,
+          "text_tokens": null,
+          "cache_write_tokens": 0
+        },
+        "output_tokens": 205,
+        "output_tokens_details": {
+          "reasoning_tokens": 186,
+          "text_tokens": null
+        },
+        "total_tokens": 339,
+        "cost": null
+      },
+      "sample_answer": "A D E: 199  \nB C E: 199"
+    },
+    "gpt_chat_low": {
+      "label": "gpt_chat_low",
+      "n_ok": 10,
+      "n_total": 10,
+      "rtok_mean": 42.6,
+      "rtok_median": 43.0,
+      "rtok_iqr": [
+        38,
+        47
+      ],
+      "rtok_min": 32,
+      "rtok_max": 51,
+      "ctok_mean": 60.2,
+      "lat_mean_s": 7.19,
+      "lat_median_s": 6.83,
+      "rtoks": [
+        47,
+        46,
+        41,
+        48,
+        41,
+        45,
+        38,
+        37,
+        51,
+        32
+      ],
+      "sample_usage": {
+        "completion_tokens": 64,
+        "prompt_tokens": 134,
+        "total_tokens": 198,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 47,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": 0,
+          "cached_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 31,
+          "engine_ttft_ms": 427,
+          "engine_ttlt_ms": 2448,
+          "pre_inference_ms": 110,
+          "service_tbt_ms": 31,
+          "service_ttft_ms": 848,
+          "service_ttlt_ms": 2862,
+          "user_visible_ttft_ms": 739
+        }
+      },
+      "sample_answer": "ADE 199\nBCE 199"
+    },
+    "gpt_chat_high": {
+      "label": "gpt_chat_high",
+      "n_ok": 10,
+      "n_total": 10,
+      "rtok_mean": 189.7,
+      "rtok_median": 174.0,
+      "rtok_iqr": [
+        165,
+        201
+      ],
+      "rtok_min": 150,
+      "rtok_max": 305,
+      "ctok_mean": 208.1,
+      "lat_mean_s": 9.67,
+      "lat_median_s": 9.79,
+      "rtoks": [
+        305,
+        150,
+        170,
+        176,
+        194,
+        172,
+        201,
+        212,
+        152,
+        165
+      ],
+      "sample_usage": {
+        "completion_tokens": 331,
+        "prompt_tokens": 134,
+        "total_tokens": 465,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 305,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": 0,
+          "cached_tokens": 0
+        }
+      },
+      "sample_answer": "A, D, E: 199  \nB, C, E: 199"
+    },
+    "gemini_chat_omitted": {
+      "label": "gemini_chat_omitted",
+      "n_ok": 10,
+      "n_total": 10,
+      "rtok_mean": 3470.2,
+      "rtok_median": 3474.5,
+      "rtok_iqr": [
+        3339,
+        3676
+      ],
+      "rtok_min": 3069,
+      "rtok_max": 3814,
+      "ctok_mean": 3485.7,
+      "lat_mean_s": 56.79,
+      "lat_median_s": 57.73,
+      "rtoks": [
+        3069,
+        3339,
+        3419,
+        3676,
+        3387,
+        3565,
+        3530,
+        3814,
+        3111,
+        3792
+      ],
+      "sample_usage": {
+        "completion_tokens": 3088,
+        "prompt_tokens": 190,
+        "total_tokens": 3278,
+        "completion_tokens_details": {
+          "reasoning_tokens": 3069,
+          "text_tokens": 19
+        },
+        "prompt_tokens_details": {
+          "text_tokens": 190
+        }
+      },
+      "sample_answer": "A, D, E (or B, C, E) — 199"
+    },
+    "gemini_chat_thinking_config_LOW": {
+      "label": "gemini_chat_thinking_config_LOW",
+      "n_ok": 10,
+      "n_total": 10,
+      "rtok_mean": 1898.7,
+      "rtok_median": 1857.0,
+      "rtok_iqr": [
+        1826,
+        2015
+      ],
+      "rtok_min": 1759,
+      "rtok_max": 2087,
+      "ctok_mean": 1916,
+      "lat_mean_s": 44.42,
+      "lat_median_s": 43.35,
+      "rtoks": [
+        2087,
+        1826,
+        1776,
+        1833,
+        2015,
+        1953,
+        1759,
+        1832,
+        1881,
+        2025
+      ],
+      "sample_usage": {
+        "completion_tokens": 2105,
+        "prompt_tokens": 190,
+        "total_tokens": 2295,
+        "completion_tokens_details": {
+          "reasoning_tokens": 2087,
+          "text_tokens": 18
+        },
+        "prompt_tokens_details": {
+          "text_tokens": 190
+        }
+      },
+      "sample_answer": "A, D, E (or B, C, E): 199"
+    },
+    "gemini_chat_thinking_config_HIGH": {
+      "label": "gemini_chat_thinking_config_HIGH",
+      "n_ok": 10,
+      "n_total": 10,
+      "rtok_mean": 3527.1,
+      "rtok_median": 3447.0,
+      "rtok_iqr": [
+        3165,
+        3830
+      ],
+      "rtok_min": 2933,
+      "rtok_max": 4171,
+      "ctok_mean": 3540.7,
+      "lat_mean_s": 54.91,
+      "lat_median_s": 52.36,
+      "rtoks": [
+        3509,
+        3830,
+        3385,
+        3828,
+        4103,
+        3165,
+        4171,
+        3244,
+        3103,
+        2933
+      ],
+      "sample_usage": {
+        "completion_tokens": 3529,
+        "prompt_tokens": 190,
+        "total_tokens": 3719,
+        "completion_tokens_details": {
+          "reasoning_tokens": 3509,
+          "text_tokens": 20
+        },
+        "prompt_tokens_details": {
+          "text_tokens": 190
+        }
+      },
+      "sample_answer": "{A, D, E} or {B, C, E}: 199"
+    },
+    "gemini_chat_reasoning_effort_low": {
+      "label": "gemini_chat_reasoning_effort_low",
+      "n_ok": 0,
+      "n_total": 10,
+      "sample_error": "{\"error\":{\"message\":\"Thinking budget is not supported for this model. Use thinking level instead. See https://aistudio.google.com/docs/thinking for details.\",\"type\":\"UpstreamParamError\",\"code\":\"3002\"},\"trace_id\":\"Dr4DqdeueHz3XVwm7ZGWgw\",\"request_id\":\"Dr4Dqdeue"
+    },
+    "gemini_chat_reasoning_effort_medium": {
+      "label": "gemini_chat_reasoning_effort_medium",
+      "n_ok": 0,
+      "n_total": 10,
+      "sample_error": "{\"error\":{\"message\":\"Thinking budget is not supported for this model. Use thinking level instead. See https://aistudio.google.com/docs/thinking for details.\",\"type\":\"UpstreamParamError\",\"code\":\"3002\"},\"trace_id\":\"bAT6yLoUTHrT9EXSNoqvQq\",\"request_id\":\"bAT6yLoUT"
+    },
+    "gemini_chat_reasoning_effort_high": {
+      "label": "gemini_chat_reasoning_effort_high",
+      "n_ok": 0,
+      "n_total": 10,
+      "sample_error": "{\"error\":{\"message\":\"Thinking budget is not supported for this model. Use thinking level instead. See https://aistudio.google.com/docs/thinking for details.\",\"type\":\"UpstreamParamError\",\"code\":\"3002\"},\"trace_id\":\"3LubBWuUvSnbYUSAdjPtry\",\"request_id\":\"3LubBWuUv"
+    },
+    "claude46_chat_omitted": {
+      "label": "claude46_chat_omitted",
+      "n_ok": 5,
+      "n_total": 10,
+      "rtok_mean": 0,
+      "rtok_median": 0,
+      "rtok_iqr": [
+        0,
+        0
+      ],
+      "rtok_min": 0,
+      "rtok_max": 0,
+      "ctok_mean": 762.6,
+      "lat_mean_s": 10.63,
+      "lat_median_s": 10.57,
+      "rtoks": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "sample_usage": {
+        "completion_tokens": 861,
+        "prompt_tokens": 140,
+        "total_tokens": 1001,
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "text_tokens": 861
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 140,
+          "cache_creation_tokens": 0,
+          "cache_creation_token_details": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          }
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "service_tier": "standard"
+      },
+      "sample_answer": "I need to find the subset of components maximizing total score, subject to:\n- Total cost ≤ 850\n- Total watts ≤ 185\n- Can"
+    },
+    "claude46_chat_low": {
+      "label": "claude46_chat_low",
+      "n_ok": 0,
+      "n_total": 10,
+      "sample_error": "{\"error\":{\"message\":\"暂无可用供应商账号，如需帮助，请企业微信联系 2000（TEG 技术支持）\",\"type\":\"PlatformNoAvailableAccount\",\"code\":\"1011\"},\"trace_id\":\"WfEayMdePjxnhmbdBt9P67\",\"request_id\":\"WfEayMdePjxnhmbdBt9P67\"}"
+    },
+    "claude46_chat_high": {
+      "label": "claude46_chat_high",
+      "n_ok": 6,
+      "n_total": 10,
+      "rtok_mean": 1473.5,
+      "rtok_median": 1468.5,
+      "rtok_iqr": [
+        1279,
+        1627
+      ],
+      "rtok_min": 1259,
+      "rtok_max": 1739,
+      "ctok_mean": 1651.8,
+      "lat_mean_s": 19.92,
+      "lat_median_s": 20.3,
+      "rtoks": [
+        1461,
+        1627,
+        1739,
+        1259,
+        1476,
+        1279
+      ],
+      "sample_usage": {
+        "completion_tokens": 1650,
+        "prompt_tokens": 140,
+        "total_tokens": 1790,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1461,
+          "text_tokens": 189
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 140,
+          "cache_creation_tokens": 0,
+          "cache_creation_token_details": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 0
+          }
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "service_tier": "standard"
+      },
+      "sample_answer": "## Optimal Subset: **A, D, E** — Score = **199**\n\n**Verification:**\n\n| Check | Detail | Status |\n|---|---|---|\n| Cost | "
+    }
+  },
+  "comparisons": {
+    "gpt_responses_low_vs_gpt_responses_high": {
+      "mean_a": 46.3,
+      "mean_b": 191.6,
+      "median_a": 46.0,
+      "median_b": 164.5,
+      "mann_whitney_p": 0.000177
+    },
+    "gpt_responses_none_vs_gpt_responses_high": {
+      "mean_a": 72.6,
+      "mean_b": 191.6,
+      "median_a": 69.0,
+      "median_b": 164.5,
+      "mann_whitney_p": 0.000183
+    },
+    "gpt_chat_low_vs_gpt_chat_high": {
+      "mean_a": 42.6,
+      "mean_b": 189.7,
+      "median_a": 43.0,
+      "median_b": 174.0,
+      "mann_whitney_p": 0.000182
+    },
+    "gemini_chat_thinking_config_LOW_vs_gemini_chat_thinking_config_HIGH": {
+      "mean_a": 1898.7,
+      "mean_b": 3527.1,
+      "median_a": 1857.0,
+      "median_b": 3447.0,
+      "mann_whitney_p": 0.000183
+    },
+    "gemini_chat_omitted_vs_gemini_chat_thinking_config_LOW": {
+      "mean_a": 3470.2,
+      "mean_b": 1898.7,
+      "median_a": 3474.5,
+      "median_b": 1857.0,
+      "mann_whitney_p": 0.000183
+    }
+  }
+}

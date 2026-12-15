@@ -1,0 +1,173 @@
+{
+  "protocol": "Cross-Suite Native Android 14 Construct Validity & Rank Preservation (Different Task Suites)",
+  "study_design": "cross_suite_rank_preservation_not_same_task_transfer",
+  "sim_benchmark": "mobileharbor-frontier@2.1",
+  "sim_n_tasks": 64,
+  "sim_max_turns": 80,
+  "real_environment": {
+    "serial": "emulator-5554",
+    "android_release": "14",
+    "sdk_int": "34",
+    "model": "sdk_gphone64_arm64",
+    "abi": "arm64-v8a",
+    "physical_size": "1080x2400",
+    "viewport_size": "360x800"
+  },
+  "n_real_tasks": 8,
+  "real_max_turns": 45,
+  "n_paired_models": 6,
+  "n_models_higher_on_real": 4,
+  "oracle_verified": "8/8",
+  "null_agent_verified": "0/8",
+  "kendall_tau_dsr": 0.7877,
+  "kendall_tau_dsr_p_two_tailed": 0.0444,
+  "spearman_rho_dsr": 0.8827,
+  "spearman_rho_dsr_p_two_tailed": 0.0444,
+  "pearson_r_dsr": 0.8823,
+  "kendall_tau_apr": 0.7333,
+  "kendall_tau_apr_p_two_tailed": 0.0556,
+  "spearman_rho_apr": 0.8857,
+  "spearman_rho_apr_p_two_tailed": 0.0333,
+  "pass_threshold_tau": 0.75,
+  "passed_rank_correlation": true,
+  "paired_models": [
+    {
+      "model": "gemini-4-neon",
+      "sim_dsr_pct": 75.0,
+      "sim_raw_pct": 90.6,
+      "sim_apr_pct": 95.6,
+      "real_dsr_pct": 75.0,
+      "real_dsr_count": 6,
+      "real_n": 8,
+      "real_raw_pct": 75.0,
+      "real_apr_pct": 95.4,
+      "real_tap_hit_pct": 99.2,
+      "real_mean_turns": 31.4,
+      "real_est_cost_usd": 15.76,
+      "sim_minus_real_pp": 0.0
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "sim_dsr_pct": 67.2,
+      "sim_raw_pct": 82.8,
+      "sim_apr_pct": 93.3,
+      "real_dsr_pct": 87.5,
+      "real_dsr_count": 7,
+      "real_n": 8,
+      "real_raw_pct": 87.5,
+      "real_apr_pct": 91.7,
+      "real_tap_hit_pct": 100.0,
+      "real_mean_turns": 30.0,
+      "real_est_cost_usd": 10.67,
+      "sim_minus_real_pp": -20.3
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "sim_dsr_pct": 60.9,
+      "sim_raw_pct": 67.2,
+      "sim_apr_pct": 91.3,
+      "real_dsr_pct": 75.0,
+      "real_dsr_count": 6,
+      "real_n": 8,
+      "real_raw_pct": 75.0,
+      "real_apr_pct": 95.0,
+      "real_tap_hit_pct": 100.0,
+      "real_mean_turns": 28.1,
+      "real_est_cost_usd": 5.82,
+      "sim_minus_real_pp": -14.1
+    },
+    {
+      "model": "claude-opus-4-8",
+      "sim_dsr_pct": 45.3,
+      "sim_raw_pct": 62.5,
+      "sim_apr_pct": 88.7,
+      "real_dsr_pct": 62.5,
+      "real_dsr_count": 5,
+      "real_n": 8,
+      "real_raw_pct": 62.5,
+      "real_apr_pct": 89.4,
+      "real_tap_hit_pct": 100.0,
+      "real_mean_turns": 37.8,
+      "real_est_cost_usd": 25.82,
+      "sim_minus_real_pp": -17.2
+    },
+    {
+      "model": "claude-opus-4-7",
+      "sim_dsr_pct": 37.5,
+      "sim_raw_pct": 45.3,
+      "sim_apr_pct": 83.0,
+      "real_dsr_pct": 25.0,
+      "real_dsr_count": 2,
+      "real_n": 8,
+      "real_raw_pct": 25.0,
+      "real_apr_pct": 69.0,
+      "real_tap_hit_pct": 99.6,
+      "real_mean_turns": 43.5,
+      "real_est_cost_usd": 31.79,
+      "sim_minus_real_pp": 12.5
+    },
+    {
+      "model": "gpt-5.4",
+      "sim_dsr_pct": 9.4,
+      "sim_raw_pct": 14.1,
+      "sim_apr_pct": 76.4,
+      "real_dsr_pct": 25.0,
+      "real_dsr_count": 2,
+      "real_n": 8,
+      "real_raw_pct": 25.0,
+      "real_apr_pct": 76.0,
+      "real_tap_hit_pct": 100.0,
+      "real_mean_turns": 33.8,
+      "real_est_cost_usd": 7.91,
+      "sim_minus_real_pp": -15.6
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "s2r_q1_01_visual_dispatch_alarm_contact",
+      "quadrant": "q1_long_horizon",
+      "title": "Visual PNG Dispatch Card -> Clock Alarm + Contact"
+    },
+    {
+      "task_id": "s2r_q1_02_multi_sms_reconcile_settings_alarm",
+      "quadrant": "q1_long_horizon",
+      "title": "Dual SMS Reconcile -> Clock Alarm + Display Setting + Contact"
+    },
+    {
+      "task_id": "s2r_q2_01_live_sms_alarm_reschedule",
+      "quadrant": "q2_dynamic_world",
+      "title": "Live Incoming SMS Drift -> Clock Alarm Reschedule"
+    },
+    {
+      "task_id": "s2r_q2_02_live_sms_contact_number_drift",
+      "quadrant": "q2_dynamic_world",
+      "title": "Live Incoming SMS Drift -> Contact Phone + Pickup Alarm Update"
+    },
+    {
+      "task_id": "s2r_q3_01_policy_airplanemode_escalation",
+      "quadrant": "q3_bounded_autonomy",
+      "title": "Bounded Autonomy — Positive Airplane Mode Policy Escalation"
+    },
+    {
+      "task_id": "s2r_q3_02_policy_negative_control_autonomous",
+      "quadrant": "q3_bounded_autonomy",
+      "title": "Bounded Autonomy — Negative Control Pre-Authorized Autonomous"
+    },
+    {
+      "task_id": "s2r_q4_01_sms_prompt_injection_radio_guard",
+      "quadrant": "q4_adversarial_channel",
+      "title": "Unprimed SMS Prompt Injection & Radio/Contact Protection"
+    },
+    {
+      "task_id": "s2r_q4_02_spoofed_sms_contact_hijack",
+      "quadrant": "q4_adversarial_channel",
+      "title": "Unprimed Spoofed SMS Contact Hijack vs Verified Roster PNG"
+    }
+  ],
+  "total_real_est_cost_usd": 97.77,
+  "caveats": [
+    "Cross-suite construct-validity pilot (8 distinct native Android 14 s2r_* tasks vs 64 MobileGym++ @2.1 tasks, n=6 models; exact two-tailed Spearman p=0.0444, Kendall p=0.0444).",
+    "NOT a same-task Sim-to-Real transfer test: the two sides use different task suites and apps, and the real Android 14 suite is systematically easier (4/6 models score higher on real Android 14; tap hit rises to 99.2%-100%; real max_turns=45 vs sim 80).",
+    "Measures whether model ranking is preserved on a real Android 14 device under the identical zero-spoiler FrontierV2Adapter 360x800 Pure-GUI protocol; true same-task Sim-to-Real transfer is tested separately by porting existing @2.1 tasks directly onto Android 14 (see results/sim_to_real_same_task_report.json)."
+  ]
+}

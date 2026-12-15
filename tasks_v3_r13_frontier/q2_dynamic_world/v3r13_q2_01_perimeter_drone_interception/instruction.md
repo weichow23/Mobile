@@ -1,0 +1,1 @@
+Execute the active 6x6 perimeter drone interception in Slack `#drone-ops` per the Flight Protocol in Notes, monitor any live ops bulletins posted in `#drone-ops` during flight, and close out Calendar and Kapi accordingly.

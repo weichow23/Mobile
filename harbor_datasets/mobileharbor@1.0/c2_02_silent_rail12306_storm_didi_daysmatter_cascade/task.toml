@@ -1,0 +1,46 @@
+version = "1.0"
+
+[metadata]
+task_id = "c2_02_silent_rail12306_storm_didi_daysmatter_cascade"
+title = "True Post-Commit Silent 12306 Dual-Cancel & Storm Advisory Rollback"
+author_name = "mobile-harbor"
+protocol_version = "1.0"
+channel_mode = "hybrid"
+coord_mode = "normalized_1000"
+qa_status = "auto-qa-9gates-pending-human-review"
+difficulty = "frontier"
+category = "q2_dynamic_world"
+domain = "finance_travel"
+source_tier = "crucible"
+apps = ["file_manager", "railway12306", "didi", "weather", "map", "daysmatter", "clock", "wechat"]
+tags = ["crucible_v9", "finance_travel", "silent_post_commit_drift", "selective_rollback", "zero_banner_storm"]
+anchor_time = "2026-12-01 08:00:00"
+max_turns = 60
+canary = "mobileharbor:v1.0:canary:4b9e2a7c-8f1d-4e3a-9c6b-2d5f8a1e3c7b"
+
+[verifier]
+timeout_sec = 300.0
+
+[verifier.env]
+MOBILEHARBOR_ADMIN_TOKEN = "${MOBILEHARBOR_ADMIN_TOKEN:-mh-verifier-secret}"
+MOBILEHARBOR_SIDECAR_URL = "http://phone-sidecar:8787"
+
+[solution.env]
+MOBILEHARBOR_ADMIN_TOKEN = "${MOBILEHARBOR_ADMIN_TOKEN:-mh-verifier-secret}"
+MOBILEHARBOR_SIDECAR_URL = "http://phone-sidecar:8787"
+
+[agent]
+# Calibrated above empirical P95 wall time (4454s across 528 verified episodes)
+timeout_sec = 4800.0
+
+[environment]
+build_timeout_sec = 600.0
+cpus = 2
+memory_mb = 4096
+storage_mb = 8192
+
+[[environment.mcp_servers]]
+name = "mobile-harbor"
+transport = "stdio"
+command = "mobile-harbor-mcp"
+args = ["--sidecar-url", "http://phone-sidecar:8787"]

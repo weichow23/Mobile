@@ -1,0 +1,1 @@
+Clean up and finalize the Design Sprint hospitality carts in Luckin Coffee and Taobao Instant (`Lusen Fresh Market`) according to the official internal events email and sprint note, then post a brief confirmation to the design team's Slack channel.

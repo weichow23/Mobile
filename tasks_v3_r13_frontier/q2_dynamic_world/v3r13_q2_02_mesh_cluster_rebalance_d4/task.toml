@@ -1,0 +1,10 @@
+task_id = "v3r13_q2_02_mesh_cluster_rebalance_d4"
+title = "V3-Q2 Deep 5x5 Mesh Cluster Replication & Mid-Rebalance Quarantine Shift"
+quadrant = "q2_dynamic_world"
+difficulty = "frontier"
+tier = "frontier"
+version = "3.0"
+is_dynamic = true
+anchor_time = "2026-11-30 14:15:00"
+apps = ["notes", "slack", "googledrive", "kapi"]
+tags = ["v3_r13_frontier", "v2_pure_gui", "interactive_control", "ataxx_5x5_d4", "live_midgame_wave", "author_v3_non_eval_spec"]

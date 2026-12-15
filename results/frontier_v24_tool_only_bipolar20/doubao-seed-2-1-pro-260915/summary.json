@@ -1,0 +1,19 @@
+{
+  "protocol_version": "2.0",
+  "harness_fingerprint": "cd45dca4d7288aa8",
+  "scaffold": "tool_only_bipolar20",
+  "channel_mode": "tool_only",
+  "zero_pixels": true,
+  "model": "doubao-seed-2-1-pro-260915",
+  "base_url": "https://api.aihub.woa.com/standard/v1",
+  "reasoning_effort": "high",
+  "max_turns": 30,
+  "n_completed": 40,
+  "n_target": 40,
+  "n_errors": 0,
+  "dsr_count": 21,
+  "dsr_pct": 52.5,
+  "raw_count": 29,
+  "raw_pct": 72.5,
+  "est_cost_usd_total": 8.7069
+}

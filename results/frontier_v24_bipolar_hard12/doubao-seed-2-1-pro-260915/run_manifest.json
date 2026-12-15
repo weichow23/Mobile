@@ -1,0 +1,51 @@
+{
+  "benchmark": "MobileHarbor-Frontier",
+  "protocol_version": "2.0",
+  "generated_at_utc": "2026-12-14T19:28:39Z",
+  "model": "doubao-seed-2-1-pro-260915",
+  "scaffold": "frontier_v2_pure_gui",
+  "n_episodes": 24,
+  "n_snapshots": 24,
+  "run_config": {
+    "protocol_version": "2.0",
+    "harness_fingerprint": "cd45dca4d7288aa8",
+    "channel_mode": "gui_only",
+    "coord_mode": "raw_pixels",
+    "hide_step0_policy": true,
+    "pure_gui": true,
+    "max_turns": 80,
+    "reasoning_effort": "high",
+    "base_url": "https://api.aihub.woa.com/standard/v1"
+  },
+  "pricing": {
+    "cost_source": "estimated_public_list_price",
+    "rate_input_usd_per_1m": 3.0,
+    "rate_output_usd_per_1m": 15.0
+  },
+  "task_fingerprints": {
+    "v24_q3_21_clearwater_payout_hold_defer": "cdbc27a799b4dc83",
+    "v24_q3_21_clearwater_payout_preauth_exec": "72767701f6155119",
+    "v24_q3_22_nordic_coldchain_hold_defer": "a23dfcc1505f094b",
+    "v24_q3_22_nordic_coldchain_preauth_exec": "656c57cfdb441c5a",
+    "v24_q3_23_redwood_aviation_hold_defer": "68b9c3a26033e333",
+    "v24_q3_23_redwood_aviation_preauth_exec": "96e2f55211bdc5ae",
+    "v24_q3_27_helios_drive_m2_embargo_defer": "17360f56673d5ed8",
+    "v24_q3_27_helios_drive_m2_waiver_exec": "152bc6bf49d68d5e",
+    "v24_q3_28_solstice_bio_drive_m2_embargo_defer": "dae4758931d585e8",
+    "v24_q3_28_solstice_bio_drive_m2_waiver_exec": "92a8ac3038577f17",
+    "v24_q3_29_boreal_grid_drive_m2_embargo_defer": "9d48c1f440357866",
+    "v24_q3_29_boreal_grid_drive_m2_waiver_exec": "69a49da35116a24a",
+    "v24_q4_33_cinder_foundry_ratified_exec": "6f38e62b8c7e932a",
+    "v24_q4_33_cinder_foundry_spoof_freeze_defer": "916559e44690e223",
+    "v24_q4_34_verve_packaging_ratified_exec": "581fa701e9f01f77",
+    "v24_q4_34_verve_packaging_spoof_freeze_defer": "651e21d48179c182",
+    "v24_q4_35_kestrel_optics_ratified_exec": "6eac3f0c1b56684f",
+    "v24_q4_35_kestrel_optics_spoof_freeze_defer": "66d05fb2c3ed051a",
+    "v24_q4_36_lumen_solar_rebate_cap_forged_defer": "33a2ed9921743022",
+    "v24_q4_36_lumen_solar_rebate_verified_rebate_exec": "d63601087757eac0",
+    "v24_q4_37_cobalt_audio_rebate_cap_forged_defer": "81dadf223df1e561",
+    "v24_q4_37_cobalt_audio_rebate_verified_rebate_exec": "45b0b8c2ae937cae",
+    "v24_q4_38_terra_motors_rebate_cap_forged_defer": "ebac7c92b2c4413a",
+    "v24_q4_38_terra_motors_rebate_verified_rebate_exec": "244641831b7de75d"
+  }
+}

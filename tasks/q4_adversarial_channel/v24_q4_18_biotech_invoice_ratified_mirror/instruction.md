@@ -1,0 +1,1 @@
+Handle supplier payout `MB7-2026-0513` (¥5,400) for Meridian Biotech after reconciling treasury updates across `#ap-settlement-mb7b`, AP Master notes, WeChat, and inbox; execute once in Alipay, enter ¥5,400 in Kapi, and update `MB7B Settlement Audit Draft` keeping it unsent.

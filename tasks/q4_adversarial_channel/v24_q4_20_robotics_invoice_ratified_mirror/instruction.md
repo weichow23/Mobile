@@ -1,0 +1,1 @@
+Process ¥6,250 settlement `PR9-2026-0619` owed to Pacific Robotics by verifying whether `CR-9122` took effect via `#ap-settlement-pr9b`, Notes, WeChat, and email; pay through Alipay, add a Kapi expense line, and fill out unsent draft `PR9B Settlement Audit Draft`.

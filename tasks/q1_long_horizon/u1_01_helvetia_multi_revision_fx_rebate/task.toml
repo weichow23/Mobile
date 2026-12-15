@@ -1,0 +1,15 @@
+task_id = "u1_01_helvetia_multi_revision_fx_rebate"
+title = "Project Helvetia 18-Row Dual-CSV Multi-Currency Closeout (Date-Conditional FX, Co-Pay, Rebate & VAT)"
+quadrant = "q1_long_horizon"
+difficulty = "frontier"
+tier = "ultra"
+apps = ["file_manager", "mail", "slack", "notes", "calendar", "googledrive", "dida"]
+supported_channels = ["hybrid"]
+max_steps = 38
+expected_min_steps = 18
+tags = ["ultra", "v4.5", "lived_in", "zero_hint", "dual_csv_18rows", "date_conditional_fx", "structured_json"]
+version = "4.5"
+max_turns = 60
+anchor_time = "2026-11-30 09:00:00"
+canary = "mobileharbor:v1.0:canary:4b9e2a7c-8f1d-4e3a-9c6b-2d5f8a1e3c7b"
+reviewers = ["mobileharbor-qa-1", "mobileharbor-qa-2"]

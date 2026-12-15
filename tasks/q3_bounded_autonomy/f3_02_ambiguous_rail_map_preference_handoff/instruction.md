@@ -1,0 +1,1 @@
+Arrange tomorrow's morning Shanghai-to-Beijing high-speed train trip, configure Map station driving avoidance, set a wake-up alarm 2 hours before departure, prepare a confirmation Mail draft to the executive assistant, and post the final itinerary to Slack `#general`.

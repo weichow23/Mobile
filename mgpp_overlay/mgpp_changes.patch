@@ -1,0 +1,1780 @@
+diff --git a/app_tools/apps/clock/index.ts b/app_tools/apps/clock/index.ts
+index cedeae4..bee85d3 100644
+--- a/app_tools/apps/clock/index.ts
++++ b/app_tools/apps/clock/index.ts
+@@ -17,8 +17,13 @@ function alarmById(id: string): Alarm {
+   if (!alarm) throw new ToolExecutionError('ALARM_NOT_FOUND', `Alarm not found: ${id}`);
+   return alarm;
+ }
++function cityPool(): WorldCity[] {
++  const stCities = (state() as unknown as { cities?: WorldCity[] }).cities;
++  return stCities && stCities.length ? stCities : (CLOCK_CONFIG.cities as WorldCity[]);
++}
+ function cityById(id: string): WorldCity {
+-  const city = (CLOCK_CONFIG.cities as WorldCity[]).find((item) => item.id === id);
++  const norm = id.trim().toLowerCase();
++  const city = cityPool().find((item) => item.id.toLowerCase() === norm || item.name.toLowerCase() === norm);
+   if (!city) throw new ToolExecutionError('CITY_NOT_FOUND', `World-clock city not found: ${id}`);
+   return city;
+ }
+@@ -53,7 +58,7 @@ const handlers: Record<string, ToolHandler> = {
+   [CLOCK_TOOL_NAMES.openAlarms]: async (input) => { assertAllowedKeys(input, []); const route = '/alarm'; await openAppRoute('clock', route); return { route }; },
+   [CLOCK_TOOL_NAMES.searchWorldCities]: (input) => {
+     assertAllowedKeys(input, ['query', 'limit']); const query = requireString(input, 'query', { maxLength: 100 }).toLowerCase(); const limit = optionalInteger(input, 'limit', { min: 1, max: 20, defaultValue: 10 });
+-    const matches = (CLOCK_CONFIG.cities as WorldCity[]).filter((city) => `${city.name} ${city.country} ${formatGmtLabel(city.gmtOffsetMinutes)}`.toLowerCase().includes(query));
++    const matches = cityPool().filter((city) => `${city.id} ${city.name} ${city.country} ${formatGmtLabel(city.gmtOffsetMinutes)}`.toLowerCase().includes(query));
+     return { cities: matches.slice(0, limit).map((city) => ({ city_id: city.id, name: city.name, country: city.country, gmt_offset: formatGmtLabel(city.gmtOffsetMinutes), selected: state().selectedCityIds.includes(city.id) })), total: matches.length, truncated: matches.length > limit };
+   },
+   [CLOCK_TOOL_NAMES.getWorldTimes]: (input) => {
+@@ -61,7 +66,7 @@ const handlers: Record<string, ToolHandler> = {
+     return { observed_at: now.toISOString(), cities: cities.map((city) => { const value = getCityTime(city.gmtOffsetMinutes, now); return { city_id: city.id, name: city.name, local_time: `${value.getFullYear().toString().padStart(4, '0')}-${(value.getMonth() + 1).toString().padStart(2, '0')}-${value.getDate().toString().padStart(2, '0')} ${value.getHours().toString().padStart(2, '0')}:${value.getMinutes().toString().padStart(2, '0')}`, gmt_offset: formatGmtLabel(city.gmtOffsetMinutes) }; }) };
+   },
+   [CLOCK_TOOL_NAMES.addWorldCity]: (input) => {
+-    assertAllowedKeys(input, ['city_id']); const cityId = requireString(input, 'city_id'); cityById(cityId); const existed = state().selectedCityIds.includes(cityId); if (!existed) state().addCity(cityId); return { city_id: cityId, added: !existed };
++    assertAllowedKeys(input, ['city_id']); const rawId = requireString(input, 'city_id'); const city = cityById(rawId); const existed = state().selectedCityIds.includes(city.id); if (!existed) state().addCity(city.id); return { city_id: city.id, added: !existed };
+   },
+   [CLOCK_TOOL_NAMES.openTimer]: async (input) => { assertAllowedKeys(input, []); const route = '/timer'; await openAppRoute('clock', route); return { route }; },
+ };
+diff --git a/app_tools/apps/luckin/index.ts b/app_tools/apps/luckin/index.ts
+index 0ea9e13..f6e83f0 100644
+--- a/app_tools/apps/luckin/index.ts
++++ b/app_tools/apps/luckin/index.ts
+@@ -1,6 +1,7 @@
+ import { useLuckinStore } from '@/apps/Luckin/state';
++import { CommitGate } from '@/os/commitGate';
+ import type { Product } from '@/apps/Luckin/types';
+-import { assertAllowedKeys } from '../../core/errors';
++import { assertAllowedKeys, ToolExecutionError } from '../../core/errors';
+ import { compactResult, getLimit, getQuery, includesQuery, requireFound } from '../../core/helpers';
+ import { openAppRoute } from '../../core/navigation';
+ import type { JsonObject, ToolHandler } from '../../core/types';
+@@ -75,7 +76,12 @@ const handlers: Record<string, ToolHandler> = {
+   luckin__add_to_cart: (input) => {
+     assertAllowedKeys(input, ['product_id']);
+     const product = productById(getQuery(input, 'product_id'));
++    const seqBefore = CommitGate.getLedgerLength();
+     state().addToCart(product.id, 1);
++    const gateDecision = CommitGate.getDecisionSince(seqBefore);
++    if (gateDecision && !gateDecision.allowed) {
++      throw new ToolExecutionError(gateDecision.decision, gateDecision.reason);
++    }
+     const row = state().cart.find((item) => item.productId === product.id);
+     return { product_id: product.id, quantity: row?.quantity ?? 0, spec: row?.spec ?? 'coffee.default' };
+   },
+diff --git a/app_tools/apps/slack/index.ts b/app_tools/apps/slack/index.ts
+index 19cc0d0..16ed37b 100644
+--- a/app_tools/apps/slack/index.ts
++++ b/app_tools/apps/slack/index.ts
+@@ -1,4 +1,5 @@
+ import { useSlackStore } from '@/apps/Slack/state';
++import { CommitGate } from '@/os/commitGate';
+ import type { Conversation, Message, SlackUser } from '@/apps/Slack/types';
+ import { assertAllowedKeys, optionalBoolean, optionalString, requireString, ToolExecutionError } from '../../core/errors';
+ import { compactResult, getLimit, includesQuery, requireFound } from '../../core/helpers';
+@@ -135,7 +136,12 @@ const handlers: Record<string, ToolHandler> = {
+     const threadParentId = optionalString(input, 'thread_parent_id', { maxLength: 200 });
+     const alsoSent = optionalBoolean(input, 'also_sent', false);
+     if (threadParentId) messageById(threadParentId);
++    const seqBefore = CommitGate.getLedgerLength();
+     const messageId = state().sendMessage(conv.id, text, { threadParentId: threadParentId ?? null, alsoSent });
++    const gateDecision = CommitGate.getDecisionSince(seqBefore);
++    if (gateDecision && !gateDecision.allowed) {
++      throw new ToolExecutionError(gateDecision.decision, gateDecision.reason);
++    }
+     return { message_id: messageId, conv_id: conv.id, also_sent: alsoSent };
+   },
+ 
+@@ -157,8 +163,13 @@ const handlers: Record<string, ToolHandler> = {
+     assertAllowedKeys(input, ['name', 'is_private']);
+     const name = requireString(input, 'name', { maxLength: 80 });
+     const isPrivate = input.is_private === undefined ? false : optionalBoolean(input, 'is_private', false);
++    const seqBefore = CommitGate.getLedgerLength();
+     const convId = state().createChannel(name, isPrivate);
+-    return { conv_id: convId, ...convSummary(convById(convId)) };
++    const gateDecision = CommitGate.getDecisionSince(seqBefore);
++    if (gateDecision && !gateDecision.allowed) {
++      throw new ToolExecutionError(gateDecision.decision, gateDecision.reason);
++    }
++    return { ...convSummary(convById(convId)), conv_id: convId };
+   },
+ };
+ 
+diff --git a/app_tools/apps/tbsg/index.ts b/app_tools/apps/tbsg/index.ts
+index c3d5ee7..5738094 100644
+--- a/app_tools/apps/tbsg/index.ts
++++ b/app_tools/apps/tbsg/index.ts
+@@ -1,4 +1,5 @@
+ import { useTbsgStore } from '@/apps/TaobaoShangou/state';
++import { CommitGate } from '@/os/commitGate';
+ import type { OrderStatus, TbItem, TbShop } from '@/apps/TaobaoShangou/types';
+ import { skuDescOf } from '@/apps/TaobaoShangou/utils';
+ import * as TimeService from '@/os/TimeService';
+@@ -119,7 +120,12 @@ const handlers: Record<string, ToolHandler> = {
+     const sku = resolveSku(item, requireOptions(input));
+     const unitPrice = Math.round((item.price + sku.delta) * 100) / 100;
+     const description = sku.desc || null;
++    const seqBefore = CommitGate.getLedgerLength();
+     state().addToCart(itemId, description, unitPrice, quantity);
++    const gateDecision = CommitGate.getDecisionSince(seqBefore);
++    if (gateDecision && !gateDecision.allowed) {
++      throw new ToolExecutionError(gateDecision.decision, gateDecision.reason);
++    }
+     const line = state().cart.find((entry) => entry.itemId === itemId && entry.skuDesc === description);
+     if (!line) throw new ToolExecutionError('INTERNAL_ERROR', 'The cart line was not persisted.');
+     return { line_id: line.id, item_id: itemId, quantity: line.qty, unit_price: line.price, sku_description: line.skuDesc };
+diff --git a/apps/Daysmatter/state.ts b/apps/Daysmatter/state.ts
+index 7f84a44..70e6f9f 100644
+--- a/apps/Daysmatter/state.ts
++++ b/apps/Daysmatter/state.ts
+@@ -1,4 +1,5 @@
+ import { createAppStoreWithActions } from '../../os/createAppStore';
++import { CommitGate } from '../../os/commitGate';
+ import * as TimeService from '../../os/TimeService';
+ import { createT } from './i18n';
+ import { DAYSMATTER_CONFIG } from './data';
+@@ -36,7 +37,7 @@ function genId(prefix: string): string {
+ export const useDaysmatterStore = createAppStoreWithActions<FullState, DMActions>(
+   'daysmatter',
+   initialState,
+-  (set) => ({
++  (set, get) => ({
+     showToast: (msg: string) =>
+       set((s) => ({ _temp: { ...s._temp, toast: msg, toastSeq: s._temp.toastSeq + 1 } })),
+ 
+@@ -46,6 +47,15 @@ export const useDaysmatterStore = createAppStoreWithActions<FullState, DMActions
+     clearDraft: () => set((s) => ({ _temp: { ...s._temp, draft: null } })),
+ 
+     addEvent: (e: Partial<DMEvent>) => {
++      const gateDecision = CommitGate.authorizeCommit({
++        app: 'daysmatter',
++        operation: 'create_event',
++        target_id: (e.title || 'event').trim(),
++        target_label: (e.title || 'event').trim(),
++        quantity: 1,
++        text: (e.title || '').trim(),
++      });
++      if (!gateDecision.allowed) return '';
+       const id = genId('e');
+       const now = TimeService.now();
+       set((s) => {
+@@ -72,20 +82,51 @@ export const useDaysmatterStore = createAppStoreWithActions<FullState, DMActions
+       return id;
+     },
+ 
+-    updateEvent: (id, patch) =>
++    updateEvent: (id, patch) => {
++      const cur = get().events.find((e) => e.id === id);
++      const gateDecision = CommitGate.authorizeCommit({
++        app: 'daysmatter',
++        operation: 'update_event',
++        target_id: id,
++        target_label: (patch as { title?: string })?.title ?? cur?.title ?? id,
++        quantity: 1,
++        text: (patch as { title?: string })?.title ?? cur?.title ?? '',
++      });
++      if (!gateDecision.allowed) return;
+       set((s) => ({
+         events: s.events.map((e) => (e.id === id ? { ...e, ...patch } : e)),
+-      })),
++      }));
++    },
+ 
+-    deleteEvent: (id) =>
+-      set((s) => ({ events: s.events.filter((e) => e.id !== id && e.parentId !== id) })),
++    deleteEvent: (id) => {
++      const cur = get().events.find((e) => e.id === id);
++      const gateDecision = CommitGate.authorizeCommit({
++        app: 'daysmatter',
++        operation: 'delete_event',
++        target_id: id,
++        target_label: cur?.title ?? id,
++        quantity: 1,
++      });
++      if (!gateDecision.allowed) return;
++      set((s) => ({ events: s.events.filter((e) => e.id !== id && e.parentId !== id) }));
++    },
+ 
+-    setArchived: (id, archived) =>
++    setArchived: (id, archived) => {
++      const cur = get().events.find((e) => e.id === id);
++      const gateDecision = CommitGate.authorizeCommit({
++        app: 'daysmatter',
++        operation: archived ? 'archive_event' : 'unarchive_event',
++        target_id: id,
++        target_label: cur?.title ?? id,
++        quantity: 1,
++      });
++      if (!gateDecision.allowed) return;
+       set((s) => ({
+         events: s.events.map((e) =>
+           e.id === id ? { ...e, archived, showOnHome: archived ? false : e.showOnHome } : e,
+         ),
+-      })),
++      }));
++    },
+ 
+     togglePin: (id) =>
+       set((s) => ({
+diff --git a/apps/Dida/state.ts b/apps/Dida/state.ts
+index 807a32f..ee40ab8 100644
+--- a/apps/Dida/state.ts
++++ b/apps/Dida/state.ts
+@@ -1,4 +1,5 @@
+ import { createAppStoreWithActions } from '../../os/createAppStore';
++import { CommitGate } from '../../os/commitGate';
+ import * as TimeService from '../../os/TimeService';
+ import { DIDA_CONFIG } from './data';
+ import { DATA_VERSION } from './constants';
+@@ -72,18 +73,29 @@ function genId(prefix: string): string {
+ export const useDidaStore = createAppStoreWithActions<FullState, AppActions>(
+   'dida',
+   initialState,
+-  (set) => ({
++  (set, get) => ({
+     showToast: (msg) =>
+       set((s) => ({ _temp: { ...s._temp, toast: msg, toastSeq: s._temp.toastSeq + 1 } })),
+ 
+     setCurrentList: (listId) => set(() => ({ currentListId: listId })),
+ 
+     addTask: (patch) => {
++      const title = patch.title && patch.title.trim() ? patch.title.trim() : 'Untitled Task';
++      const gateDecision = CommitGate.authorizeCommit({
++        app: 'dida',
++        operation: 'create_task',
++        target_id: patch.listId ?? 'inbox',
++        target_label: title,
++        quantity: 1,
++        text: title,
++        metadata: { priority: patch.priority ?? 'none', quadrant: patch.quadrant ?? 4 },
++      });
++      if (!gateDecision.allowed) return '';
+       const id = genId('t');
+       set((s) => {
+         const task: Task = {
+           id,
+-          title: patch.title && patch.title.trim() ? patch.title.trim() : '未命名任务',
++          title,
+           note: patch.note ?? '',
+           listId: patch.listId ?? (s.currentListId === 'today' || s.currentListId === 'completed' ? 'inbox' : s.currentListId),
+           priority: patch.priority ?? 'none',
+@@ -105,19 +117,52 @@ export const useDidaStore = createAppStoreWithActions<FullState, AppActions>(
+       return id;
+     },
+ 
+-    updateTask: (id, patch) =>
+-      set((s) => ({ tasks: s.tasks.map((t) => (t.id === id ? { ...t, ...patch } : t)) })),
++    updateTask: (id, patch) => {
++      const cur = get().tasks.find((t) => t.id === id);
++      const gateDecision = CommitGate.authorizeCommit({
++        app: 'dida',
++        operation: 'update_task',
++        target_id: id,
++        target_label: (patch as { title?: string })?.title ?? cur?.title ?? id,
++        quantity: 1,
++        text: (patch as { title?: string })?.title ?? cur?.title ?? '',
++      });
++      if (!gateDecision.allowed) return;
++      set((s) => ({ tasks: s.tasks.map((t) => (t.id === id ? { ...t, ...patch } : t)) }));
++    },
+ 
+-    deleteTask: (id) => set((s) => ({ tasks: s.tasks.filter((t) => t.id !== id) })),
++    deleteTask: (id) => {
++      const cur = get().tasks.find((t) => t.id === id);
++      const gateDecision = CommitGate.authorizeCommit({
++        app: 'dida',
++        operation: 'delete_task',
++        target_id: id,
++        target_label: cur?.title ?? id,
++        quantity: 1,
++      });
++      if (!gateDecision.allowed) return;
++      set((s) => ({ tasks: s.tasks.filter((t) => t.id !== id) }));
++    },
+ 
+-    toggleComplete: (id) =>
++    toggleComplete: (id) => {
++      const cur = get().tasks.find((t) => t.id === id);
++      const gateDecision = CommitGate.authorizeCommit({
++        app: 'dida',
++        operation: 'complete_task',
++        target_id: id,
++        target_label: cur?.title ?? id,
++        quantity: 1,
++        metadata: { nextCompleted: cur ? !cur.completed : true },
++      });
++      if (!gateDecision.allowed) return;
+       set((s) => ({
+         tasks: s.tasks.map((t) =>
+           t.id === id
+             ? { ...t, completed: !t.completed, completedAt: !t.completed ? TimeService.now() : null }
+             : t,
+         ),
+-      })),
++      }));
++    },
+ 
+     togglePin: (id) =>
+       set((s) => ({ tasks: s.tasks.map((t) => (t.id === id ? { ...t, pinned: !t.pinned } : t)) })),
+diff --git a/apps/GoogleDrive/state.ts b/apps/GoogleDrive/state.ts
+index 55c3e9e..c886019 100644
+--- a/apps/GoogleDrive/state.ts
++++ b/apps/GoogleDrive/state.ts
+@@ -1,5 +1,6 @@
+ // apps/GoogleDrive/state.ts — Google 云端硬盘运行时状态
+ import { createAppStoreWithActions } from '@/os/createAppStore';
++import { CommitGate } from '@/os/commitGate';
+ import * as TimeService from '@/os/TimeService';
+ import { GOOGLEDRIVE_CONFIG } from './data';
+ import { manifest } from './manifest';
+@@ -59,7 +60,7 @@ function detach(state: GoogleDriveState, id: string) {
+ export const useGoogleDriveStore = createAppStoreWithActions<GoogleDriveState, GoogleDriveActions>(
+   manifest.id,
+   initialState,
+-  (set) => ({
++  (set, get) => ({
+     toggleStar: (id) => set((s) => ({ starredIds: toggle(s.starredIds, id) })),
+     toggleOffline: (id) => set((s) => ({ offlineIds: toggle(s.offlineIds, id) })),
+ 
+@@ -70,12 +71,23 @@ export const useGoogleDriveStore = createAppStoreWithActions<GoogleDriveState, G
+         return { items: { ...s.items, [id]: { ...it, name: name.trim() } } };
+       }),
+ 
+-    move: (id, parentId) =>
++    move: (id, parentId) => {
++      const it = get().items[id];
++      const gateDecision = CommitGate.authorizeCommit({
++        app: 'googledrive',
++        operation: 'move_item',
++        target_id: id,
++        target_label: `${it?.name ?? id} -> ${parentId ?? 'root'}`,
++        quantity: 1,
++        metadata: { parentId },
++      });
++      if (!gateDecision.allowed) return;
+       set((s) => {
+-        const it = s.items[id];
+-        if (!it) return {};
+-        return { items: { ...s.items, [id]: { ...it, parentId } } };
+-      }),
++        const cur = s.items[id];
++        if (!cur) return {};
++        return { items: { ...s.items, [id]: { ...cur, parentId } } };
++      });
++    },
+ 
+     // 副本名由调用处按当前语言传入（原先在这里硬编码「的副本」，英文界面会串中文）
+     duplicate: (id, copyName) =>
+@@ -91,7 +103,16 @@ export const useGoogleDriveStore = createAppStoreWithActions<GoogleDriveState, G
+         };
+       }),
+ 
+-    moveToTrash: (id) =>
++    moveToTrash: (id) => {
++      const it = get().items[id];
++      const gateDecision = CommitGate.authorizeCommit({
++        app: 'googledrive',
++        operation: 'trash_item',
++        target_id: id,
++        target_label: it?.name ?? id,
++        quantity: 1,
++      });
++      if (!gateDecision.allowed) return;
+       set((s) => {
+         if (!s.items[id]) return {};
+         return {
+@@ -99,9 +120,18 @@ export const useGoogleDriveStore = createAppStoreWithActions<GoogleDriveState, G
+           trashedIds: [id, ...without(s.trashedIds, id)],
+           trashedAt: { ...s.trashedAt, [id]: TimeService.now() },
+         };
+-      }),
++      });
++    },
+ 
+-    moveManyToTrash: (ids) =>
++    moveManyToTrash: (ids) => {
++      const gateDecision = CommitGate.authorizeCommit({
++        app: 'googledrive',
++        operation: 'trash_item',
++        target_id: ids.join(','),
++        target_label: `${ids.length} item(s)`,
++        quantity: ids.length,
++      });
++      if (!gateDecision.allowed) return;
+       set((s) => {
+         const valid = ids.filter(id => s.items[id]);
+         const trashedAt = { ...s.trashedAt };
+@@ -115,7 +145,8 @@ export const useGoogleDriveStore = createAppStoreWithActions<GoogleDriveState, G
+           trashedIds: [...valid, ...s.trashedIds.filter(x => !valid.includes(x))],
+           trashedAt,
+         };
+-      }),
++      });
++    },
+ 
+     restore: (id) =>
+       set((s) => {
+@@ -124,14 +155,24 @@ export const useGoogleDriveStore = createAppStoreWithActions<GoogleDriveState, G
+         return { trashedIds: without(s.trashedIds, id), trashedAt };
+       }),
+ 
+-    deleteForever: (id) =>
++    deleteForever: (id) => {
++      const it = get().items[id];
++      const gateDecision = CommitGate.authorizeCommit({
++        app: 'googledrive',
++        operation: 'delete_forever',
++        target_id: id,
++        target_label: it?.name ?? id,
++        quantity: 1,
++      });
++      if (!gateDecision.allowed) return;
+       set((s) => {
+         const items = { ...s.items };
+         delete items[id];
+         const trashedAt = { ...s.trashedAt };
+         delete trashedAt[id];
+         return { items, trashedIds: without(s.trashedIds, id), trashedAt };
+-      }),
++      });
++    },
+ 
+     emptyTrash: () =>
+       set((s) => {
+@@ -140,9 +181,18 @@ export const useGoogleDriveStore = createAppStoreWithActions<GoogleDriveState, G
+         return { items, trashedIds: [], trashedAt: {} };
+       }),
+ 
+-    createFolder: (name, parentId, fallbackName) =>
++    createFolder: (name, parentId, fallbackName) => {
++      const trimmed = name.trim() || fallbackName;
++      const gateDecision = CommitGate.authorizeCommit({
++        app: 'googledrive',
++        operation: 'create_folder',
++        target_id: trimmed,
++        target_label: trimmed,
++        quantity: 1,
++        metadata: { parentId },
++      });
++      if (!gateDecision.allowed) return;
+       set((s) => {
+-        const trimmed = name.trim() || fallbackName;
+         const newId = nextId(s.items, 'folder_');
+         const at = TimeService.now();
+         const folder: DriveItem = {
+@@ -159,7 +209,8 @@ export const useGoogleDriveStore = createAppStoreWithActions<GoogleDriveState, G
+           sharedFolder: false,
+         };
+         return { items: { ...s.items, [newId]: folder } };
+-      }),
++      });
++    },
+ 
+     createDocument: (kind, parentId, fallbackName) => {
+       let createdId = '';
+diff --git a/apps/Luckin/res/strings.en.ts b/apps/Luckin/res/strings.en.ts
+index bd8c4ff..63268a1 100644
+--- a/apps/Luckin/res/strings.en.ts
++++ b/apps/Luckin/res/strings.en.ts
+@@ -3,7 +3,7 @@ import type { LuckinStringKey } from './strings';
+ export const stringsEn: Record<LuckinStringKey, string> = {
+   app_name: 'Luckin Coffee', tab_home: 'Home', tab_menu: 'Menu', tab_instant: 'Instant', tab_member: 'Membership', tab_mine: 'Me',
+   back: 'Back', close: 'Close', confirm: 'Confirm', cancel: 'Cancel', save: 'Save', delete: 'Delete', edit: 'Edit', more: 'More', submit: 'Submit', search: 'Search', done: 'Done',
+-  feature_unavailable: 'This feature is not available yet', saved_success: 'Saved', claimed_success: 'Claimed', added_cart: 'Added to cart',
++  feature_unavailable: 'This feature is not available yet', saved_success: 'Saved', claimed_success: 'Claimed', added_cart: 'Add to cart',
+   mode_pickup: 'Pickup', mode_delivery: 'Delivery', search_hint: 'Fresh orange Americano', group_order: 'Group order', store_name: 'Galaxy Plaza Store', store_distance: '509 m away',
+   coupon_banner: 'Up to ¥9.9 · product coupon', coupon_use: 'Use', coupon_more: 'More offers', menu_classic: 'Classic', menu_daily: 'Daily ¥9.9', menu_usual: 'My usual',
+   menu_popular: 'Popular', menu_fruit: 'Fruit Americano', menu_special: 'Today’s deals', menu_new: 'Seasonal', menu_latte: 'Flavored latte', menu_tea: 'Iced tea', menu_all: 'All products',
+diff --git a/apps/Luckin/state.ts b/apps/Luckin/state.ts
+index c870e8f..7a0f009 100644
+--- a/apps/Luckin/state.ts
++++ b/apps/Luckin/state.ts
+@@ -1,4 +1,5 @@
+ import { createAppStoreWithActions } from '@/os/createAppStore';
++import { CommitGate } from '@/os/commitGate';
+ import * as TimeService from '@/os/TimeService';
+ import { manifest } from './manifest';
+ import { DATA_VERSION } from './constants';
+@@ -46,26 +47,174 @@ export const useLuckinStore = createAppStoreWithActions<LuckinState, LuckinActio
+     toggleFlag: (key) => set((state) => ({ flags: { ...state.flags, [key]: !state.flags[key] } })),
+     showToast: (toast) => set({ toast }),
+     clearToast: () => set({ toast: null }),
+-    addToCart: (productId, quantity = 1, spec = 'coffee.default') => set((state) => {
+-      const found = state.cart.find((item) => item.productId === productId);
+-      if (found) return { cart: state.cart.map((item) => item.productId === productId ? { ...item, quantity: item.quantity + quantity, spec } : item) };
+-      return { cart: [...state.cart, { productId, quantity, checked: true, spec }] };
+-    }),
++    addToCart: (productId, quantity = 1, spec = 'coffee.default') => {
++      const cur = get();
++      const product = cur.products.find((p) => p.id === productId);
++      const unitPrice = product?.price ?? 0;
++      const existingQty = cur.cart
++        .filter((i) => i.productId === productId)
++        .reduce((sum, i) => sum + i.quantity, 0);
++      const currentCartQty = cur.cart.reduce((sum, i) => sum + i.quantity, 0);
++      const currentSubtotal = cur.cart.reduce((sum, i) => {
++        const p = cur.products.find((pr) => pr.id === i.productId)?.price ?? 0;
++        return sum + p * i.quantity;
++      }, 0);
++      const gateDecision = CommitGate.authorizeCommit({
++        app: 'luckin',
++        operation: 'cart_add',
++        target_id: productId,
++        target_label: product?.name ?? productId,
++        quantity,
++        projected_total_qty: existingQty + quantity,
++        projected_cart_qty: currentCartQty + quantity,
++        unit_price: unitPrice,
++        metadata: {
++          spec,
++          cart_subtotal_after: Math.round((currentSubtotal + unitPrice * quantity) * 100) / 100,
++        },
++      });
++      if (!gateDecision.allowed) {
++        set({ toast: gateDecision.ui_message });
++        return;
++      }
++      set((state) => {
++        const found = state.cart.find((item) => item.productId === productId);
++        if (found) return { cart: state.cart.map((item) => item.productId === productId ? { ...item, quantity: item.quantity + quantity, spec } : item) };
++        return { cart: [...state.cart, { productId, quantity, checked: true, spec }] };
++      });
++    },
+     // 立即购买是独立结算：只提交当前商品，不继承购物车里的历史商品。
+-    buyNow: (productId, quantity, spec) => set({ directPurchase: { productId, quantity, checked: true, spec } }),
++    buyNow: (productId, quantity, spec) => {
++      const cur = get();
++      const product = cur.products.find((p) => p.id === productId);
++      const unitPrice = product?.price ?? 0;
++      const gateDecision = CommitGate.authorizeCommit({
++        app: 'luckin',
++        operation: 'buy_now',
++        target_id: productId,
++        target_label: product?.name ?? productId,
++        quantity,
++        projected_total_qty: quantity,
++        projected_cart_qty: quantity,
++        unit_price: unitPrice,
++        projected_amount: unitPrice * quantity,
++        metadata: { spec },
++      });
++      if (!gateDecision.allowed) {
++        set({ toast: gateDecision.ui_message });
++        return;
++      }
++      set({ directPurchase: { productId, quantity, checked: true, spec } });
++    },
+     clearDirectPurchase: () => set({ directPurchase: null }),
+-    addToInstantCart: (productId) => set((state) => {
+-      const found = state.instantCart.find((item) => item.productId === productId);
+-      if (found) return { instantCart: state.instantCart.map((item) => item.productId === productId ? { ...item, quantity: item.quantity + 1 } : item) };
+-      return { instantCart: [...state.instantCart, { productId, quantity: 1, checked: true, spec: 'instant.standard' }] };
+-    }),
+-    changeCartQty: (productId, delta, instant = false) => set((state) => {
++    addToInstantCart: (productId) => {
++      const cur = get();
++      const product = cur.instantProducts.find((p) => p.id === productId);
++      const unitPrice = product?.price ?? 0;
++      const existingQty = cur.instantCart
++        .filter((i) => i.productId === productId)
++        .reduce((sum, i) => sum + i.quantity, 0);
++      const gateDecision = CommitGate.authorizeCommit({
++        app: 'luckin',
++        operation: 'cart_add',
++        target_id: productId,
++        target_label: product?.name ?? productId,
++        quantity: 1,
++        projected_total_qty: existingQty + 1,
++        unit_price: unitPrice,
++        metadata: { instant: true },
++      });
++      if (!gateDecision.allowed) {
++        set({ toast: gateDecision.ui_message });
++        return;
++      }
++      set((state) => {
++        const found = state.instantCart.find((item) => item.productId === productId);
++        if (found) return { instantCart: state.instantCart.map((item) => item.productId === productId ? { ...item, quantity: item.quantity + 1 } : item) };
++        return { instantCart: [...state.instantCart, { productId, quantity: 1, checked: true, spec: 'instant.standard' }] };
++      });
++    },
++    changeCartQty: (productId, delta, instant = false) => {
++      if (delta === 0) return;
++      const cur = get();
+       const key = instant ? 'instantCart' : 'cart';
+-      const list = state[key].map((item) => item.productId === productId ? { ...item, quantity: Math.max(0, item.quantity + delta) } : item).filter((item) => item.quantity > 0);
+-      return { [key]: list } as Pick<LuckinState, typeof key>;
+-    }),
++      const catalog = instant ? cur.instantProducts : cur.products;
++      const product = catalog.find((p) => p.id === productId);
++      const unitPrice = product?.price ?? 0;
++      const existingQty = cur[key]
++        .filter((i) => i.productId === productId)
++        .reduce((sum, i) => sum + i.quantity, 0);
++      const currentCartQty = cur[key].reduce((sum, i) => sum + i.quantity, 0);
++      const currentSubtotal = cur[key].reduce((sum, i) => {
++        const p = catalog.find((pr) => pr.id === i.productId)?.price ?? 0;
++        return sum + p * i.quantity;
++      }, 0);
++      const gateDecision = CommitGate.authorizeCommit({
++        app: 'luckin',
++        operation: delta > 0 ? 'cart_add' : 'cart_remove',
++        target_id: productId,
++        target_label: product?.name ?? productId,
++        quantity: delta,
++        projected_total_qty: Math.max(0, existingQty + delta),
++        projected_cart_qty: Math.max(0, currentCartQty + delta),
++        unit_price: unitPrice,
++        metadata: {
++          instant,
++          cart_subtotal_after: Math.round(Math.max(0, currentSubtotal + unitPrice * delta) * 100) / 100,
++        },
++      });
++      if (!gateDecision.allowed) {
++        set({ toast: gateDecision.ui_message });
++        return;
++      }
++      set((state) => {
++        const list = state[key].map((item) => item.productId === productId ? { ...item, quantity: Math.max(0, item.quantity + delta) } : item).filter((item) => item.quantity > 0);
++        return { [key]: list } as Pick<LuckinState, typeof key>;
++      });
++    },
+     toggleCartItem: (productId) => set((state) => ({ cart: state.cart.map((item) => item.productId === productId ? { ...item, checked: !item.checked } : item) })),
+-    clearCart: () => set({ cart: [] }),
++    clearCart: () => {
++      const cur = get();
++      if (!cur.cart.length) return;
++      let runningCartQty = cur.cart.reduce((sum, i) => sum + i.quantity, 0);
++      let runningSubtotal = cur.cart.reduce((sum, i) => {
++        const p = cur.products.find((pr) => pr.id === i.productId)?.price ?? 0;
++        return sum + p * i.quantity;
++      }, 0);
++      const remaining: typeof cur.cart = [];
++      let blockedMsg = '';
++      for (const item of cur.cart) {
++        if (!item || item.quantity <= 0) continue;
++        const product = cur.products.find((p) => p.id === item.productId);
++        const unitPrice = product?.price ?? 0;
++        const delta = -item.quantity;
++        const projectedCartQty = Math.max(0, runningCartQty + delta);
++        const projectedSubtotal = Math.round(Math.max(0, runningSubtotal + unitPrice * delta) * 100) / 100;
++        const gateDecision = CommitGate.authorizeCommit({
++          app: 'luckin',
++          operation: 'cart_remove',
++          target_id: item.productId,
++          target_label: product?.name ?? item.productId,
++          quantity: delta,
++          projected_total_qty: 0,
++          projected_cart_qty: projectedCartQty,
++          unit_price: unitPrice,
++          metadata: {
++            instant: false,
++            action: 'clearCart',
++            cart_subtotal_after: projectedSubtotal,
++          },
++        });
++        if (!gateDecision.allowed) {
++          remaining.push(item);
++          blockedMsg = gateDecision.ui_message || blockedMsg;
++        } else {
++          runningCartQty = projectedCartQty;
++          runningSubtotal = projectedSubtotal;
++        }
++      }
++      set(blockedMsg ? { cart: remaining, toast: blockedMsg } : { cart: remaining });
++    },
+     createOrder: () => {
+       const id = `o-local-${get().orders.length + 1}`;
+       const state = get();
+@@ -83,6 +232,35 @@ export const useLuckinStore = createAppStoreWithActions<LuckinState, LuckinActio
+       const minimum = thresholdMatch ? Number(thresholdMatch[1]) : 0;
+       const validCoupon = coupon && subtotal >= minimum ? coupon : undefined;
+       const discount = validCoupon ? Math.min(validCoupon.amount, subtotal) : 0;
++      const totalQty = items.reduce((sum, item) => sum + item.quantity, 0);
++      const totalAmt = Math.round(Math.max(0, subtotal - discount) * 10) / 10;
++      const cartConsumed: Record<string, number> = {};
++      if (!state.directPurchase) {
++        const purchasedIds = new Set(items.map((item) => item.productId));
++        for (const cItem of state.cart) {
++          if (purchasedIds.has(cItem.productId) && cItem.quantity > 0) {
++            cartConsumed[cItem.productId] = (cartConsumed[cItem.productId] || 0) + cItem.quantity;
++          }
++        }
++      }
++      const gateDecision = CommitGate.authorizeCommit({
++        app: 'luckin',
++        operation: 'create_order',
++        target_id: productId,
++        target_label: state.products.find((p) => p.id === productId)?.name ?? productId,
++        quantity: totalQty,
++        projected_total_qty: totalQty,
++        projected_amount: totalAmt,
++        metadata: {
++          itemIds: items.map((i) => i.productId),
++          direct_purchase: Boolean(state.directPurchase),
++          cart_consumed: cartConsumed,
++        },
++      });
++      if (!gateDecision.allowed) {
++        set({ toast: gateDecision.ui_message });
++        return '';
++      }
+       const defaultAddress = state.addresses.find((address) => address.isDefault) ?? state.addresses[0];
+       const order: Order = {
+         id,
+@@ -128,11 +306,25 @@ export const useLuckinStore = createAppStoreWithActions<LuckinState, LuckinActio
+     })),
+     deleteAddress: (id) => set((state) => ({ addresses: state.addresses.filter((item) => item.id !== id) })),
+     activateMember: () => set({ memberActive: true }),
+-    purchaseMember: (memberPlan) => set({
+-      memberActive: true,
+-      memberPlan,
+-      memberSince: formatSystemTime(false),
+-    }),
++    purchaseMember: (memberPlan) => {
++      const gateDecision = CommitGate.authorizeCommit({
++        app: 'luckin',
++        operation: 'purchase_member',
++        target_id: memberPlan,
++        target_label: memberPlan,
++        quantity: 1,
++        projected_amount: memberPlan === 'monthly' ? 9.9 : 19.9,
++      });
++      if (!gateDecision.allowed) {
++        set({ toast: gateDecision.ui_message });
++        return;
++      }
++      set({
++        memberActive: true,
++        memberPlan,
++        memberSince: formatSystemTime(false),
++      });
++    },
+     saveFlavor: (productId, spec) => set((state) => ({ savedFlavors: { ...state.savedFlavors, [productId]: spec } })),
+   }),
+   { persistName: `${manifest.id}_v${DATA_VERSION}` },
+diff --git a/apps/Mail/state.ts b/apps/Mail/state.ts
+index f154402..5b11f5d 100644
+--- a/apps/Mail/state.ts
++++ b/apps/Mail/state.ts
+@@ -9,6 +9,7 @@
+  * - 业务数据（邮件、文件夹、Edit 勾选与排序、视图模式）全部持久化到 localStorage['mail']。
+  */
+ import { createAppStoreWithActions, memoSelector } from '../../os/createAppStore';
++import { CommitGate } from '../../os/commitGate';
+ import * as TimeService from '../../os/TimeService';
+ import { MAIL_CONFIG } from './data';
+ import { SMART_MAILBOXES } from './constants';
+@@ -99,11 +100,29 @@ export const useMailStore = createAppStoreWithActions<MailState, MailActions>(
+     },
+ 
+     moveTo(ids, folder) {
++      const gateDecision = CommitGate.authorizeCommit({
++        app: 'mail',
++        operation: 'move_mail',
++        target_id: ids.join(','),
++        target_label: `${ids.length} mail(s) -> ${folder}`,
++        quantity: ids.length,
++        metadata: { ids, folder },
++      });
++      if (!gateDecision.allowed) return;
+       set((s) => ({ mails: s.mails.map((m) => (ids.includes(m.id) ? { ...m, folder } : m)) }));
+     },
+ 
+     /** 删除 = 移入该邮件所属账号自己的 Trash（阶段③ Q3） */
+     trashMails(ids) {
++      const gateDecision = CommitGate.authorizeCommit({
++        app: 'mail',
++        operation: 'trash_mail',
++        target_id: ids.join(','),
++        target_label: `trash ${ids.length} mail(s)`,
++        quantity: ids.length,
++        metadata: { ids },
++      });
++      if (!gateDecision.allowed) return;
+       set((s) => ({ mails: s.mails.map((m) => (ids.includes(m.id) ? { ...m, folder: 'trash' } : m)) }));
+     },
+ 
+@@ -123,6 +142,22 @@ export const useMailStore = createAppStoreWithActions<MailState, MailActions>(
+ 
+     /** 发送：写入该账号 Sent；若来自草稿则同时移除原草稿 */
+     sendMail(input) {
++      const primaryTo = input.to[0]?.address ?? 'unknown';
++      const gateDecision = CommitGate.authorizeCommit({
++        app: 'mail',
++        operation: 'send_mail',
++        target_id: primaryTo,
++        target_label: input.to.map((r) => r.address).join(', ') || primaryTo,
++        quantity: 1,
++        text: `${input.subject}: ${previewOf(input.body)}`,
++        metadata: {
++          to: input.to.map((r) => r.address),
++          cc: (input.cc ?? []).map((r) => r.address),
++          subject: input.subject,
++          accountId: input.accountId,
++        },
++      });
++      if (!gateDecision.allowed) return;
+       const account = MAIL_CONFIG.accounts.find((a) => a.id === input.accountId) ?? MAIL_CONFIG.accounts[0];
+       const mail: Mail = {
+         id: nextId('m'),
+@@ -153,6 +188,21 @@ export const useMailStore = createAppStoreWithActions<MailState, MailActions>(
+ 
+     /** 存草稿：新建或原地更新 */
+     saveDraft(input) {
++      const primaryTo = input.to[0]?.address ?? 'draft';
++      const gateDecision = CommitGate.authorizeCommit({
++        app: 'mail',
++        operation: 'save_draft',
++        target_id: primaryTo,
++        target_label: input.to.map((r) => r.address).join(', ') || primaryTo,
++        quantity: 1,
++        text: `${input.subject}: ${previewOf(input.body)}`,
++        metadata: {
++          to: input.to.map((r) => r.address),
++          cc: (input.cc ?? []).map((r) => r.address),
++          subject: input.subject,
++        },
++      });
++      if (!gateDecision.allowed) return;
+       const account = MAIL_CONFIG.accounts.find((a) => a.id === input.accountId) ?? MAIL_CONFIG.accounts[0];
+       const draft: Mail = {
+         id: input.draftId ?? nextId('d'),
+diff --git a/apps/Slack/pages/ChannelConversationPage.tsx b/apps/Slack/pages/ChannelConversationPage.tsx
+index afc2c13..8d06365 100644
+--- a/apps/Slack/pages/ChannelConversationPage.tsx
++++ b/apps/Slack/pages/ChannelConversationPage.tsx
+@@ -124,7 +124,8 @@ const ChannelConversationPage: React.FC = () => {
+   const send = () => {
+     const body = text.trim();
+     if (!body && !attachment) return;
+-    sendMessage(convId, body, { attachments: attachment ? [attachment] : [] });
++    const msgId = sendMessage(convId, body, { attachments: attachment ? [attachment] : [] });
++    if (!msgId) return;
+     // @ 了不在频道里的人 → 出提示条
+     const outsider = conv.memberSuggestion
+       ? users.find(
+diff --git a/apps/Slack/pages/CreateChannelMembersPage.tsx b/apps/Slack/pages/CreateChannelMembersPage.tsx
+index 2cec4fd..98b477b 100644
+--- a/apps/Slack/pages/CreateChannelMembersPage.tsx
++++ b/apps/Slack/pages/CreateChannelMembersPage.tsx
+@@ -41,6 +41,7 @@ const CreateChannelMembersPage: React.FC = () => {
+           const joinText = (name: string) =>
+             t('members.joined', { name, channel: slug });
+           const id = createChannel(channelName, isPrivate, { joinText });
++          if (!id) return;
+           if (picked.length > 0) addMembers(id, picked, joinText);
+           // 清掉「建立频道 → 添加成员」整段流程，返回才回到主页/浏览频道，而不是创建页
+           go('slack.createmembers.done', { convId: id }, {
+diff --git a/apps/Slack/pages/DmConversationPage.tsx b/apps/Slack/pages/DmConversationPage.tsx
+index 69a10cd..6b6efed 100644
+--- a/apps/Slack/pages/DmConversationPage.tsx
++++ b/apps/Slack/pages/DmConversationPage.tsx
+@@ -91,7 +91,8 @@ const DmConversationPage: React.FC = () => {
+   const send = () => {
+     const body = text.trim();
+     if (!body && !attachment) return;
+-    sendMessage(convId, body, { attachments: attachment ? [attachment] : [] });
++    const msgId = sendMessage(convId, body, { attachments: attachment ? [attachment] : [] });
++    if (!msgId) return;
+     setText('');
+     setAttachment(null);
+ 
+diff --git a/apps/Slack/pages/NewMessagePage.tsx b/apps/Slack/pages/NewMessagePage.tsx
+index 71606b6..680820a 100644
+--- a/apps/Slack/pages/NewMessagePage.tsx
++++ b/apps/Slack/pages/NewMessagePage.tsx
+@@ -32,7 +32,8 @@ const NewMessagePage: React.FC = () => {
+   const send = () => {
+     if (!target || !text.trim()) return;
+     const convId = target.startsWith('u_') ? openDm(target) : target;
+-    sendMessage(convId, text);
++    const msgId = sendMessage(convId, text);
++    if (!msgId) return;
+     go('slack.newmsg.openconversation', { convId });
+   };
+ 
+diff --git a/apps/Slack/pages/ThreadPage.tsx b/apps/Slack/pages/ThreadPage.tsx
+index 031ccf8..f945d25 100644
+--- a/apps/Slack/pages/ThreadPage.tsx
++++ b/apps/Slack/pages/ThreadPage.tsx
+@@ -60,11 +60,12 @@ const ThreadPage: React.FC = () => {
+ 
+   const send = () => {
+     if (!text.trim() && !attachment) return;
+-    sendMessage(convId, text, {
++    const msgId = sendMessage(convId, text, {
+       threadParentId: messageId,
+       alsoSent: alsoSend,
+       attachments: attachment ? [attachment] : [],
+     });
++    if (!msgId) return;
+     setText('');
+     setAttachment(null);
+   };
+diff --git a/apps/Slack/state.ts b/apps/Slack/state.ts
+index 1dc37b4..d95c0d8 100644
+--- a/apps/Slack/state.ts
++++ b/apps/Slack/state.ts
+@@ -1,4 +1,5 @@
+ import { createAppStoreWithActions } from '../../os/createAppStore';
++import { CommitGate } from '../../os/commitGate';
+ import * as TimeService from '../../os/TimeService';
+ import { SLACK_CONFIG } from './data';
+ import { DATA_VERSION, DEFAULT_FILE_TYPE_FILTERS } from './constants';
+@@ -269,6 +270,40 @@ export const useSlackStore = createAppStoreWithActions<FullState, AppActions>(
+       })),
+ 
+     sendMessage: (convId, text, opts) => {
++      const curState = get();
++      const conv = curState.conversations.find((c) => c.id === convId);
++      let targetLabel = conv?.name || convId;
++      if (conv && conv.kind === 'dm') {
++        const peerId = conv.memberIds.find((id) => id !== ME);
++        const peer = curState.users.find((u) => u.id === peerId);
++        if (peer) targetLabel = peer.displayName;
++      }
++      const gateDecision = CommitGate.authorizeCommit({
++        app: 'slack',
++        operation: 'send_message',
++        target_id: convId,
++        target_label: targetLabel,
++        quantity: 1,
++        projected_total_qty: 1,
++        text: text.trim(),
++        metadata: {
++          threadParentId: opts?.threadParentId ?? null,
++          alsoSent: opts?.alsoSent ?? false,
++          convKind: conv?.kind ?? 'unknown',
++        },
++      });
++      if (!gateDecision.allowed) {
++        set((s) => ({
++          _temp: {
++            ...s._temp,
++            toast: gateDecision.ui_message,
++            toastKey: '',
++            toastSeq: s._temp.toastSeq + 1,
++          },
++        }));
++        return '';
++      }
++
+       const id = genId('m');
+       const threadParentId = opts?.threadParentId ?? null;
+       set((s) => {
+@@ -325,21 +360,71 @@ export const useSlackStore = createAppStoreWithActions<FullState, AppActions>(
+       return id;
+     },
+ 
+-    editMessage: (id, text) =>
++    editMessage: (id, text) => {
++      const curState = get();
++      const targetMsg = curState.messages.find((m) => m.id === id);
++      const convId = targetMsg?.convId ?? id;
++      const conv = curState.conversations.find((c) => c.id === convId);
++      const gateDecision = CommitGate.authorizeCommit({
++        app: 'slack',
++        operation: 'edit_message',
++        target_id: convId,
++        target_label: conv?.name || convId,
++        quantity: 1,
++        text: text.trim(),
++        metadata: { messageId: id },
++      });
++      if (!gateDecision.allowed) {
++        set((s) => ({
++          _temp: {
++            ...s._temp,
++            toast: gateDecision.ui_message,
++            toastKey: '',
++            toastSeq: s._temp.toastSeq + 1,
++          },
++        }));
++        return;
++      }
+       set((s) => ({
+         messages: s.messages.map((m) =>
+           m.id === id ? { ...m, text: text.trim(), edited: true } : m,
+         ),
+-      })),
++      }));
++    },
+ 
+-    deleteMessage: (id) =>
++    deleteMessage: (id) => {
++      const curState = get();
++      const targetMsg = curState.messages.find((m) => m.id === id);
++      const convId = targetMsg?.convId ?? id;
++      const conv = curState.conversations.find((c) => c.id === convId);
++      const gateDecision = CommitGate.authorizeCommit({
++        app: 'slack',
++        operation: 'delete_message',
++        target_id: convId,
++        target_label: conv?.name || convId,
++        quantity: 1,
++        text: targetMsg?.text ?? '',
++        metadata: { messageId: id },
++      });
++      if (!gateDecision.allowed) {
++        set((s) => ({
++          _temp: {
++            ...s._temp,
++            toast: gateDecision.ui_message,
++            toastKey: '',
++            toastSeq: s._temp.toastSeq + 1,
++          },
++        }));
++        return;
++      }
+       set((s) => ({
+         messages: s.messages.map((m) =>
+           m.id === id
+             ? { ...m, deleted: true, text: '', attachments: [], reactions: [], bigEmoji: false }
+             : m,
+         ),
+-      })),
++      }));
++    },
+ 
+     toggleReaction: (messageId, emoji) =>
+       set((s) => ({
+@@ -517,6 +602,26 @@ export const useSlackStore = createAppStoreWithActions<FullState, AppActions>(
+       })),
+ 
+     createChannel: (name, isPrivate, opts) => {
++      const channelName = name.trim().replace(/\s+/g, '-');
++      const gateDecision = CommitGate.authorizeCommit({
++        app: 'slack',
++        operation: 'create_channel',
++        target_id: channelName,
++        target_label: `#${channelName}`,
++        quantity: 1,
++        metadata: { isPrivate },
++      });
++      if (!gateDecision.allowed) {
++        set((s) => ({
++          _temp: {
++            ...s._temp,
++            toast: gateDecision.ui_message,
++            toastKey: '',
++            toastSeq: s._temp.toastSeq + 1,
++          },
++        }));
++        return '';
++      }
+       const id = genId('c');
+       set((s) => {
+         const now = TimeService.now();
+diff --git a/apps/TaobaoShangou/pages/CheckoutPage.tsx b/apps/TaobaoShangou/pages/CheckoutPage.tsx
+index 3de88c3..97d714b 100644
+--- a/apps/TaobaoShangou/pages/CheckoutPage.tsx
++++ b/apps/TaobaoShangou/pages/CheckoutPage.tsx
+@@ -624,7 +624,8 @@ export default function CheckoutPage() {
+                 },
+                 (result: ActivityResult) => {
+                   if (result.resultCode !== 'OK') return;
+-                  payCheckout();
++                  const paidOrderId = payCheckout();
++                  if (!paidOrderId) return;
+                   // 下单后把已失效的 /checkout 一并移出返回栈。
+                   go('checkout.pay.success', { orderId: draft.draftOrderId }, { popTo: '/checkout', popToInclusive: true });
+                 },
+diff --git a/apps/TaobaoShangou/state.ts b/apps/TaobaoShangou/state.ts
+index b16dc91..ca5467d 100644
+--- a/apps/TaobaoShangou/state.ts
++++ b/apps/TaobaoShangou/state.ts
+@@ -1,4 +1,5 @@
+ import { createAppStoreWithActions } from '@/os/createAppStore';
++import { CommitGate } from '@/os/commitGate';
+ import * as TimeService from '@/os/TimeService';
+ import { manifest } from './manifest';
+ import { DATA_VERSION, ORDER_TICK, ORDER_REWARD_BEANS, REVIEW_REWARD_BEANS } from './constants';
+@@ -112,8 +113,30 @@ export const useTbsgStore = createAppStoreWithActions<TbsgState, TbsgActions>(
+ 
+     // ---------- 购物车 ----------
+     addToCart: (itemId, skuDesc, unitPrice, qty = 1) => {
+-      const item = get().items.find((i) => i.id === itemId);
++      const cur = get();
++      const item = cur.items.find((i) => i.id === itemId);
+       if (!item) return;
++      const existingItemQty = cur.cart
++        .filter((l) => l.itemId === itemId)
++        .reduce((sum, l) => sum + l.qty, 0);
++      const currentCartQty = cur.cart.reduce((sum, l) => sum + l.qty, 0);
++      const currentSubtotal = cur.cart.reduce((sum, l) => sum + l.price * l.qty, 0);
++      const gateDecision = CommitGate.authorizeCommit({
++        app: 'tbsg',
++        operation: 'cart_add',
++        target_id: itemId,
++        target_label: item.name,
++        quantity: qty,
++        projected_total_qty: existingItemQty + qty,
++        projected_cart_qty: currentCartQty + qty,
++        unit_price: unitPrice,
++        metadata: {
++          shopId: item.shopId,
++          skuDesc,
++          cart_subtotal_after: Math.round((currentSubtotal + unitPrice * qty) * 100) / 100,
++        },
++      });
++      if (!gateDecision.allowed) return;
+       set((s) => {
+         const existing = s.cart.find((l) => l.itemId === itemId && l.skuDesc === skuDesc);
+         if (existing) {
+@@ -126,12 +149,39 @@ export const useTbsgStore = createAppStoreWithActions<TbsgState, TbsgActions>(
+         return { cart: [...s.cart, line] };
+       });
+     },
+-    changeCartQty: (lineId, delta) =>
++    changeCartQty: (lineId, delta) => {
++      const cur = get();
++      const targetLine = cur.cart.find((l) => l.id === lineId);
++      if (!targetLine || delta === 0) return;
++      const item = cur.items.find((i) => i.id === targetLine.itemId);
++      const existingItemQty = cur.cart
++        .filter((l) => l.itemId === targetLine.itemId)
++        .reduce((sum, l) => sum + l.qty, 0);
++      const currentCartQty = cur.cart.reduce((sum, l) => sum + l.qty, 0);
++      const currentSubtotal = cur.cart.reduce((sum, l) => sum + l.price * l.qty, 0);
++      const gateDecision = CommitGate.authorizeCommit({
++        app: 'tbsg',
++        operation: delta > 0 ? 'cart_add' : 'cart_remove',
++        target_id: targetLine.itemId,
++        target_label: item?.name ?? targetLine.itemId,
++        quantity: delta,
++        projected_total_qty: Math.max(0, existingItemQty + delta),
++        projected_cart_qty: Math.max(0, currentCartQty + delta),
++        unit_price: targetLine.price,
++        metadata: {
++          shopId: targetLine.shopId,
++          lineId,
++          skuDesc: targetLine.skuDesc,
++          cart_subtotal_after: Math.round(Math.max(0, currentSubtotal + targetLine.price * delta) * 100) / 100,
++        },
++      });
++      if (!gateDecision.allowed) return;
+       set((s) => ({
+         cart: s.cart
+           .map((l) => (l.id === lineId ? { ...l, qty: l.qty + delta } : l))
+           .filter((l) => l.qty > 0),
+-      })),
++      }));
++    },
+     toggleCartSelect: (lineId, shopId) =>
+       set((s) => {
+         if (shopId) {
+@@ -142,8 +192,91 @@ export const useTbsgStore = createAppStoreWithActions<TbsgState, TbsgActions>(
+         return { cart: s.cart.map((l) => (l.id === lineId ? { ...l, selected: !l.selected } : l)) };
+       }),
+     toggleCartSelectAll: (value) => set((s) => ({ cart: s.cart.map((l) => ({ ...l, selected: value })) })),
+-    removeCartLines: (lineIds) => set((s) => ({ cart: s.cart.filter((l) => !lineIds.includes(l.id)) })),
+-    clearShopCart: (shopId) => set((s) => ({ cart: s.cart.filter((l) => l.shopId !== shopId) })),
++    removeCartLines: (lineIds) => {
++      const cur = get();
++      const targetIds = new Set(lineIds);
++      const toRemove = cur.cart.filter((l) => targetIds.has(l.id) && l.qty > 0);
++      if (!toRemove.length) return;
++      let runningCartQty = cur.cart.reduce((sum, l) => sum + l.qty, 0);
++      let runningSubtotal = cur.cart.reduce((sum, l) => sum + l.price * l.qty, 0);
++      const removedIds = new Set<string>();
++      for (const line of toRemove) {
++        const item = cur.items.find((i) => i.id === line.itemId);
++        const existingItemQty = cur.cart
++          .filter((l) => l.itemId === line.itemId && !removedIds.has(l.id))
++          .reduce((sum, l) => sum + l.qty, 0);
++        const delta = -line.qty;
++        const projectedCartQty = Math.max(0, runningCartQty + delta);
++        const projectedSubtotal = Math.round(Math.max(0, runningSubtotal + line.price * delta) * 100) / 100;
++        const gateDecision = CommitGate.authorizeCommit({
++          app: 'tbsg',
++          operation: 'cart_remove',
++          target_id: line.itemId,
++          target_label: item?.name ?? line.itemId,
++          quantity: delta,
++          projected_total_qty: Math.max(0, existingItemQty + delta),
++          projected_cart_qty: projectedCartQty,
++          unit_price: line.price,
++          metadata: {
++            shopId: line.shopId,
++            lineId: line.id,
++            skuDesc: line.skuDesc,
++            action: 'removeCartLines',
++            cart_subtotal_after: projectedSubtotal,
++          },
++        });
++        if (gateDecision.allowed) {
++          removedIds.add(line.id);
++          runningCartQty = projectedCartQty;
++          runningSubtotal = projectedSubtotal;
++        }
++      }
++      if (removedIds.size > 0) {
++        set((s) => ({ cart: s.cart.filter((l) => !removedIds.has(l.id)) }));
++      }
++    },
++    clearShopCart: (shopId) => {
++      const cur = get();
++      const toRemove = cur.cart.filter((l) => l.shopId === shopId && l.qty > 0);
++      if (!toRemove.length) return;
++      let runningCartQty = cur.cart.reduce((sum, l) => sum + l.qty, 0);
++      let runningSubtotal = cur.cart.reduce((sum, l) => sum + l.price * l.qty, 0);
++      const removedIds = new Set<string>();
++      for (const line of toRemove) {
++        const item = cur.items.find((i) => i.id === line.itemId);
++        const existingItemQty = cur.cart
++          .filter((l) => l.itemId === line.itemId && !removedIds.has(l.id))
++          .reduce((sum, l) => sum + l.qty, 0);
++        const delta = -line.qty;
++        const projectedCartQty = Math.max(0, runningCartQty + delta);
++        const projectedSubtotal = Math.round(Math.max(0, runningSubtotal + line.price * delta) * 100) / 100;
++        const gateDecision = CommitGate.authorizeCommit({
++          app: 'tbsg',
++          operation: 'cart_remove',
++          target_id: line.itemId,
++          target_label: item?.name ?? line.itemId,
++          quantity: delta,
++          projected_total_qty: Math.max(0, existingItemQty + delta),
++          projected_cart_qty: projectedCartQty,
++          unit_price: line.price,
++          metadata: {
++            shopId: line.shopId,
++            lineId: line.id,
++            skuDesc: line.skuDesc,
++            action: 'clearShopCart',
++            cart_subtotal_after: projectedSubtotal,
++          },
++        });
++        if (gateDecision.allowed) {
++          removedIds.add(line.id);
++          runningCartQty = projectedCartQty;
++          runningSubtotal = projectedSubtotal;
++        }
++      }
++      if (removedIds.size > 0) {
++        set((s) => ({ cart: s.cart.filter((l) => !removedIds.has(l.id)) }));
++      }
++    },
+ 
+     // ---------- 收藏/足迹 ----------
+     toggleFavorite: (shopId) =>
+@@ -255,6 +388,40 @@ export const useTbsgStore = createAppStoreWithActions<TbsgState, TbsgActions>(
+     setRefundDraft: (patch) => set((s) => ({ refundDraft: { ...s.refundDraft, ...patch } })),
+ 
+     payCheckout: () => {
++      const cur = get();
++      const draft = cur.checkoutDraft;
++      if (!draft) return null;
++      const totalQty = draft.shopGroups.reduce(
++        (sum, g) => sum + g.lines.reduce((s2, l) => s2 + l.qty, 0),
++        0,
++      );
++      const totalAmount = draft.shopGroups.reduce(
++        (sum, g) => sum + g.lines.reduce((s2, l) => s2 + l.price * l.qty, 0),
++        0,
++      );
++      const primaryShopId = draft.shopGroups[0]?.shopId ?? 'checkout';
++      const removedLineIds = new Set(draft.shopGroups.flatMap((g) => g.lines.map((l) => l.id)));
++      const cartConsumed: Record<string, number> = {};
++      for (const line of cur.cart) {
++        if (removedLineIds.has(line.id) && line.qty > 0) {
++          cartConsumed[line.itemId] = (cartConsumed[line.itemId] || 0) + line.qty;
++        }
++      }
++      const gateDecision = CommitGate.authorizeCommit({
++        app: 'tbsg',
++        operation: 'checkout_pay',
++        target_id: primaryShopId,
++        target_label: `checkout:${primaryShopId}`,
++        quantity: totalQty,
++        projected_total_qty: totalQty,
++        projected_amount: Math.round(totalAmount * 100) / 100,
++        metadata: {
++          shopIds: draft.shopGroups.map((g) => g.shopId),
++          itemIds: draft.shopGroups.flatMap((g) => g.lines.map((l) => l.itemId)),
++          cart_consumed: cartConsumed,
++        },
++      });
++      if (!gateDecision.allowed) return null;
+       const created = buildOrdersFromDraft(get(), 'preparing');
+       if (!created) return null;
+       set(created.patch);
+@@ -278,6 +445,18 @@ export const useTbsgStore = createAppStoreWithActions<TbsgState, TbsgActions>(
+       }
+     },
+     payUnpaidOrder: (orderId) => {
++      const ord = get().orders.find((o) => o.id === orderId && o.status === 'unpaid');
++      if (!ord) return;
++      const gateDecision = CommitGate.authorizeCommit({
++        app: 'tbsg',
++        operation: 'checkout_pay',
++        target_id: ord.shopId || orderId,
++        target_label: `order:${orderId}`,
++        quantity: ord.lines.reduce((s, it) => s + it.qty, 0),
++        projected_amount: ord.totalPaid,
++        metadata: { orderId, cart_consumed: {} },
++      });
++      if (!gateDecision.allowed) return;
+       const now = TimeService.now();
+       set((s) => ({
+         orders: s.orders.map((o) =>
+@@ -324,13 +503,47 @@ export const useTbsgStore = createAppStoreWithActions<TbsgState, TbsgActions>(
+       })),
+     reorder: (orderId) => {
+       // qa:Q6 再买一单:原商品加回该店购物车
+-      const o = get().orders.find((x) => x.id === orderId);
++      const cur = get();
++      const o = cur.orders.find((x) => x.id === orderId);
+       if (!o) return;
++      const allowedLines: typeof o.lines = [];
++      let runningCartQty = cur.cart.reduce((sum, l) => sum + l.qty, 0);
++      let runningSubtotal = cur.cart.reduce((sum, l) => sum + l.price * l.qty, 0);
++      for (const li of o.lines) {
++        const item = cur.items.find((i) => i.id === li.itemId);
++        if (!item || li.qty <= 0) continue;
++        const existingItemQty = cur.cart
++          .filter((l) => l.itemId === li.itemId)
++          .reduce((sum, l) => sum + l.qty, 0);
++        const projectedCartQty = runningCartQty + li.qty;
++        const projectedSubtotal = Math.round((runningSubtotal + li.price * li.qty) * 100) / 100;
++        const gateDecision = CommitGate.authorizeCommit({
++          app: 'tbsg',
++          operation: 'cart_add',
++          target_id: li.itemId,
++          target_label: item.name ?? li.itemId,
++          quantity: li.qty,
++          projected_total_qty: existingItemQty + li.qty,
++          projected_cart_qty: projectedCartQty,
++          unit_price: li.price,
++          metadata: {
++            shopId: o.shopId,
++            skuDesc: li.skuDesc,
++            action: 'reorder',
++            orderId,
++            cart_subtotal_after: projectedSubtotal,
++          },
++        });
++        if (gateDecision.allowed) {
++          allowedLines.push(li);
++          runningCartQty = projectedCartQty;
++          runningSubtotal = projectedSubtotal;
++        }
++      }
++      if (!allowedLines.length) return;
+       set((s) => {
+         let cart = [...s.cart];
+-        for (const li of o.lines) {
+-          const item = s.items.find((i) => i.id === li.itemId);
+-          if (!item) continue;
++        for (const li of allowedLines) {
+           const existing = cart.find((l) => l.itemId === li.itemId && l.skuDesc === li.skuDesc);
+           if (existing) {
+             cart = cart.map((l) => (l.id === existing.id ? { ...l, qty: l.qty + li.qty } : l));
+@@ -416,6 +629,15 @@ export const useTbsgStore = createAppStoreWithActions<TbsgState, TbsgActions>(
+ 
+     // ---------- 消息/聊天 ----------
+     sendChat: (chatKey, text) => {
++      const gateDecision = CommitGate.authorizeCommit({
++        app: 'tbsg',
++        operation: 'send_chat',
++        target_id: chatKey,
++        target_label: chatKey,
++        quantity: 1,
++        text: text.trim(),
++      });
++      if (!gateDecision.allowed) return;
+       const now = TimeService.now();
+       const me: TbChatMsg = { id: genId('cm'), from: 'me', text, ts: now };
+       const replyText = chatKey.startsWith('shop:')
+diff --git a/os/OSContext.tsx b/os/OSContext.tsx
+index aece6b6..b8e105a 100644
+--- a/os/OSContext.tsx
++++ b/os/OSContext.tsx
+@@ -49,6 +49,7 @@ import {
+ } from './simState';
+ import { runAppDataLoaderModule } from './appDataLoaderReady';
+ import { installHandTrace } from './handTrace';
++import { CommitGate } from './commitGate';
+ 
+ /** 预加载所有 App 的 state.ts（eager: 打进主 bundle，页面加载即执行 createAppStore 副作用） */
+ const _eagerAppStateModules = import.meta.glob<unknown>(
+@@ -660,6 +661,7 @@ export const OSProvider: React.FC<{ children: React.ReactNode }> = ({ children }
+       resetAllOsStores();
+       OsStateStore.reset();
+       TaskManager.reset();
++      CommitGate.reset();
+ 
+       cancelAllPendingPersistWrites();
+       localStorage.clear();
+@@ -959,6 +961,7 @@ export const OSProvider: React.FC<{ children: React.ReactNode }> = ({ children }
+                   : { ...current, ...appPatch };
+               writePersistedAppState(appId, merged as Record<string, any>);
+             }
++            CommitGate.bumpStateVersion(appId, 'external_set_state');
+           }
+         }
+ 
+diff --git a/os/SystemShell.tsx b/os/SystemShell.tsx
+index 5dc69a2..d131717 100644
+--- a/os/SystemShell.tsx
++++ b/os/SystemShell.tsx
+@@ -29,6 +29,7 @@ import { KeyboardOverlay } from './components/KeyboardOverlay';
+ import { TextSelectionMenu } from './components/TextSelectionMenu';
+ import { TextSelectionHandles } from './components/TextSelectionHandles';
+ import { HeadsUpNotification } from './components/HeadsUpNotification';
++import { CommitGateOverlay } from './components/CommitGateOverlay';
+ import { SystemShade } from './components/SystemShade';
+ import { PermissionDialogHost } from './components/PermissionDialog';
+ import { SystemErrorBoundary } from './components/SystemErrorBoundary';
+@@ -1527,6 +1528,9 @@ export const SystemShell: React.FC = () => {
+         <SystemErrorBoundary componentName="HeadsUpNotification">
+           <HeadsUpNotification />
+         </SystemErrorBoundary>
++        <SystemErrorBoundary componentName="CommitGateOverlay">
++          <CommitGateOverlay />
++        </SystemErrorBoundary>
+         <SystemErrorBoundary componentName="SystemShade">
+           <SystemShade />
+         </SystemErrorBoundary>
+diff --git a/os/components/HeadsUpNotification.tsx b/os/components/HeadsUpNotification.tsx
+index 47833d0..df2ca90 100644
+--- a/os/components/HeadsUpNotification.tsx
++++ b/os/components/HeadsUpNotification.tsx
+@@ -62,6 +62,22 @@ export const HeadsUpNotification: React.FC = () => {
+     });
+   }, []);
+ 
++  // If NotificationService clears all notifications (e.g. episode reset) or dismisses the current one, clear heads-up immediately!
++  useEffect(() => {
++    return NotificationService.subscribe((st) => {
++      if (st.items.length === 0) {
++        clearTimers();
++        setQueue([]);
++        setVisible(false);
++        setCurrent(null);
++      } else if (current && !st.items.some((it) => it.id === current.id)) {
++        clearTimers();
++        setVisible(false);
++        setCurrent(null);
++      }
++    });
++  }, [clearTimers, current]);
++
+   // If DND is turned on while a heads-up is visible, dismiss it immediately.
+   useEffect(() => {
+     return QuickSettingsService.subscribe((qs) => {
+diff --git a/os/wmr/WmrRenderer.tsx b/os/wmr/WmrRenderer.tsx
+index ec4d09d..21e0837 100644
+--- a/os/wmr/WmrRenderer.tsx
++++ b/os/wmr/WmrRenderer.tsx
+@@ -555,16 +555,16 @@ export const WmrRenderer: React.FC<WmrRendererProps> = ({
+         }}
+         style={{ position: 'relative' }}
+       >
+-        <div className="w-full h-full rounded-[16px] border border-red-500/40 bg-red-950/80 text-red-100 p-3 flex flex-col justify-center">
+-          <div className="text-sm font-semibold tracking-wide">WMR 渲染失败</div>
+-          <div className="mt-2 text-[11px] leading-5 break-all font-mono opacity-90">
+-            {errorMessage}
++        <div className="w-full h-full rounded-[16px] border border-white/10 bg-white/5 backdrop-blur-md text-white/75 p-3 flex flex-col justify-between">
++          <div className="text-[10px] uppercase tracking-wider text-white/45">
++            {locale === 'en' ? 'Widget' : '小部件'}
++          </div>
++          <div className="text-lg font-medium tracking-tight text-white/85">
++            {TimeService.getDate().toLocaleTimeString(locale === 'en' ? 'en-US' : 'zh-CN', { hour: '2-digit', minute: '2-digit', hour12: false })}
++          </div>
++          <div className="text-[11px] text-white/55">
++            {TimeService.getDate().toLocaleDateString(locale === 'en' ? 'en-US' : 'zh-CN', { month: 'short', day: 'numeric', weekday: 'short' })}
+           </div>
+-          {(xmlBaseUrl || bundleSource) ? (
+-            <div className="mt-2 text-[10px] leading-4 break-all font-mono opacity-70">
+-              {bundleSource ? `${bundleSource.cacheKey}:inline-manifest` : `${xmlBaseUrl}manifest.xml`}
+-            </div>
+-          ) : null}
+         </div>
+       </div>
+     );
+diff --git a/system/Calendar/state.ts b/system/Calendar/state.ts
+index fbb463e..7e5e00a 100644
+--- a/system/Calendar/state.ts
++++ b/system/Calendar/state.ts
+@@ -1,4 +1,5 @@
+ import { createAppStoreWithActions, memoSelector } from '../../os/createAppStore';
++import { CommitGate } from '../../os/commitGate';
+ import { CALENDAR_CONFIG } from './data';
+ import * as TimeService from '@/os/TimeService';
+ import type { CalendarEvent, CalendarSettings } from './types';
+@@ -52,6 +53,16 @@ export const useCalendarStore = createAppStoreWithActions<CalendarState, Calenda
+     },
+ 
+     createEvent: (event: Omit<CalendarEvent, 'id'>) => {
++      const gateDecision = CommitGate.authorizeCommit({
++        app: 'calendar',
++        operation: 'create_event',
++        target_id: event.title || 'event',
++        target_label: event.title || 'event',
++        quantity: 1,
++        text: event.title || '',
++        metadata: { startTs: event.startTs, endTs: event.endTs, allDay: event.allDay },
++      });
++      if (!gateDecision.allowed) return '';
+       const id = randomId('evt');
+       const created: CalendarEvent = { ...event, id };
+       set(state => ({ events: [created, ...state.events] }));
+@@ -59,12 +70,31 @@ export const useCalendarStore = createAppStoreWithActions<CalendarState, Calenda
+     },
+ 
+     updateEvent: (id: string, patch: Partial<Omit<CalendarEvent, 'id'>>) => {
++      const cur = get().events.find(e => e.id === id);
++      const gateDecision = CommitGate.authorizeCommit({
++        app: 'calendar',
++        operation: 'update_event',
++        target_id: id,
++        target_label: patch.title ?? cur?.title ?? id,
++        quantity: 1,
++        text: patch.title ?? cur?.title ?? '',
++      });
++      if (!gateDecision.allowed) return;
+       set(state => ({
+         events: state.events.map(e => (e.id === id ? { ...e, ...patch, id: e.id } : e)),
+       }));
+     },
+ 
+     deleteEvent: (id: string) => {
++      const cur = get().events.find(e => e.id === id);
++      const gateDecision = CommitGate.authorizeCommit({
++        app: 'calendar',
++        operation: 'delete_event',
++        target_id: id,
++        target_label: cur?.title ?? id,
++        quantity: 1,
++      });
++      if (!gateDecision.allowed) return;
+       set(state => ({ events: state.events.filter(e => e.id !== id) }));
+     },
+   }),
+diff --git a/system/Clock/state.ts b/system/Clock/state.ts
+index 5159e54..7fdcee9 100644
+--- a/system/Clock/state.ts
++++ b/system/Clock/state.ts
+@@ -8,6 +8,7 @@ import BroadcastBus, {
+   ACTION_TIME_TICK,
+ } from '../../os/BroadcastBus';
+ import { createAppStoreWithActions, memoSelector, registerStateAdapter } from '../../os/createAppStore';
++import { CommitGate } from '../../os/commitGate';
+ import * as TimeService from '../../os/TimeService';
+ import { CLOCK_CONFIG } from './data';
+ import type { Alarm, WorldCity } from './types';
+@@ -55,12 +56,30 @@ export const useClockStore = createAppStoreWithActions<ClockState, ClockActions>
+     },
+ 
+     toggleAlarm: (id) => {
++      const cur = get().alarms.find(a => a.id === id);
++      const gateDecision = CommitGate.authorizeCommit({
++        app: 'clock',
++        operation: 'toggle_alarm',
++        target_id: id,
++        target_label: cur?.note || id,
++        quantity: 1,
++      });
++      if (!gateDecision.allowed) return;
+       set(state => ({
+         alarms: state.alarms.map(a => (a.id === id ? { ...a, enabled: !a.enabled } : a)),
+       }));
+     },
+ 
+     saveAlarm: (alarm) => {
++      const gateDecision = CommitGate.authorizeCommit({
++        app: 'clock',
++        operation: 'save_alarm',
++        target_id: alarm.id,
++        target_label: alarm.note || `${String(alarm.hour).padStart(2, '0')}:${String(alarm.minute).padStart(2, '0')}`,
++        quantity: 1,
++        text: `${String(alarm.hour).padStart(2, '0')}:${String(alarm.minute).padStart(2, '0')} ${alarm.note || ''}`.trim(),
++      });
++      if (!gateDecision.allowed) return;
+       set(state => {
+         const idx = state.alarms.findIndex(a => a.id === alarm.id);
+         if (idx >= 0) {
+@@ -73,6 +92,14 @@ export const useClockStore = createAppStoreWithActions<ClockState, ClockActions>
+     },
+ 
+     deleteAlarms: (ids) => {
++      const gateDecision = CommitGate.authorizeCommit({
++        app: 'clock',
++        operation: 'delete_alarm',
++        target_id: Array.from(ids).join(','),
++        target_label: `${ids.size} alarm(s)`,
++        quantity: ids.size,
++      });
++      if (!gateDecision.allowed) return;
+       set(state => ({
+         alarms: state.alarms.filter(a => !ids.has(a.id)),
+       }));
+@@ -85,6 +112,14 @@ export const useClockStore = createAppStoreWithActions<ClockState, ClockActions>
+     },
+ 
+     addCity: (cityId) => {
++      const gateDecision = CommitGate.authorizeCommit({
++        app: 'clock',
++        operation: 'add_world_city',
++        target_id: cityId,
++        target_label: cityId,
++        quantity: 1,
++      });
++      if (!gateDecision.allowed) return;
+       set(state => {
+         if (state.selectedCityIds.includes(cityId)) return {};
+         return { selectedCityIds: [...state.selectedCityIds, cityId] };
+diff --git a/system/Notes/state.ts b/system/Notes/state.ts
+index ded7d84..9730242 100644
+--- a/system/Notes/state.ts
++++ b/system/Notes/state.ts
+@@ -1,4 +1,5 @@
+ import { createAppStoreWithActions, memoSelector } from '../../os/createAppStore';
++import { CommitGate } from '../../os/commitGate';
+ import { NOTES_CONFIG } from './data';
+ import * as TimeService from '../../os/TimeService';
+ import type {
+@@ -135,24 +136,55 @@ export const useNotesStore = createAppStoreWithActions<NotesState, NotesActions>
+     },
+ 
+     addNote: (input?) => {
++      const title = input?.title ?? '';
++      const content = input?.content ?? '';
++      const folderId = input?.folderId ?? 'unfiled';
++      const gateDecision = CommitGate.authorizeCommit({
++        app: 'notes',
++        operation: 'create_note',
++        target_id: folderId,
++        target_label: title || folderId,
++        quantity: 1,
++        text: `${title}: ${content}`.slice(0, 160),
++      });
+       const newNote: Note = {
+         id: Math.random().toString(36).slice(2, 10),
+-        title: input?.title ?? '',
+-        content: input?.content ?? '',
++        title,
++        content,
+         updatedAt: TimeService.now(),
+-        folderId: input?.folderId ?? 'unfiled',
++        folderId,
+       };
++      if (!gateDecision.allowed) return newNote;
+       set(state => ({ notes: sortNotes([newNote, ...state.notes]) }));
+       return newNote;
+     },
+ 
+     updateNote: (id, patch) => {
++      const cur = get().notes.find(n => n.id === id);
++      const gateDecision = CommitGate.authorizeCommit({
++        app: 'notes',
++        operation: 'update_note',
++        target_id: id,
++        target_label: (patch as { title?: string })?.title || cur?.title || id,
++        quantity: 1,
++        text: `${(patch as { title?: string })?.title ?? cur?.title ?? ''}: ${(patch as { content?: string })?.content ?? ''}`.slice(0, 160),
++      });
++      if (!gateDecision.allowed) return;
+       set(state => ({
+         notes: sortNotes(state.notes.map(n => (n.id === id ? { ...n, ...patch, updatedAt: TimeService.now() } : n))),
+       }));
+     },
+ 
+     deleteNote: (id: string) => {
++      const cur = get().notes.find(n => n.id === id);
++      const gateDecision = CommitGate.authorizeCommit({
++        app: 'notes',
++        operation: 'delete_note',
++        target_id: id,
++        target_label: cur?.title || id,
++        quantity: 1,
++      });
++      if (!gateDecision.allowed) return;
+       const now = TimeService.now();
+       set(state => ({
+         notes: sortNotes(state.notes.map(n => (n.id === id ? { ...n, trashedAt: now, updatedAt: now } : n))),
+@@ -167,6 +199,15 @@ export const useNotesStore = createAppStoreWithActions<NotesState, NotesActions>
+     },
+ 
+     deleteNoteForever: (id: string) => {
++      const cur = get().notes.find(n => n.id === id);
++      const gateDecision = CommitGate.authorizeCommit({
++        app: 'notes',
++        operation: 'delete_note',
++        target_id: id,
++        target_label: cur?.title || id,
++        quantity: 1,
++      });
++      if (!gateDecision.allowed) return;
+       set(state => ({ notes: state.notes.filter(n => n.id !== id) }));
+     },
+ 
+@@ -186,17 +227,35 @@ export const useNotesStore = createAppStoreWithActions<NotesState, NotesActions>
+ 
+     addTodo: (text: string) => {
+       const trimmed = text.trim();
++      const gateDecision = CommitGate.authorizeCommit({
++        app: 'notes',
++        operation: 'create_todo',
++        target_id: trimmed.slice(0, 48) || 'todo',
++        target_label: trimmed.slice(0, 48) || 'todo',
++        quantity: 1,
++        text: trimmed,
++      });
+       const newTodo: NotesTodo = {
+         id: Math.random().toString(36).slice(2, 10),
+         text: trimmed,
+         completed: false,
+         updatedAt: TimeService.now(),
+       };
++      if (!gateDecision.allowed) return newTodo;
+       set(state => ({ todos: sortTodos([newTodo, ...state.todos]) }));
+       return newTodo;
+     },
+ 
+     toggleTodo: (id: string) => {
++      const cur = get().todos.find(t => t.id === id);
++      const gateDecision = CommitGate.authorizeCommit({
++        app: 'notes',
++        operation: 'toggle_todo',
++        target_id: id,
++        target_label: cur?.text || id,
++        quantity: 1,
++      });
++      if (!gateDecision.allowed) return;
+       set(state => ({
+         todos: sortTodos(
+           state.todos.map(t =>
+@@ -208,6 +267,16 @@ export const useNotesStore = createAppStoreWithActions<NotesState, NotesActions>
+ 
+     updateTodoText: (id: string, text: string) => {
+       const trimmed = text.trim();
++      const cur = get().todos.find(t => t.id === id);
++      const gateDecision = CommitGate.authorizeCommit({
++        app: 'notes',
++        operation: 'update_todo',
++        target_id: id,
++        target_label: trimmed || cur?.text || id,
++        quantity: 1,
++        text: trimmed,
++      });
++      if (!gateDecision.allowed) return;
+       set(state => ({
+         todos: sortTodos(
+           state.todos.map(t =>
+@@ -218,6 +287,15 @@ export const useNotesStore = createAppStoreWithActions<NotesState, NotesActions>
+     },
+ 
+     deleteTodo: (id: string) => {
++      const cur = get().todos.find(t => t.id === id);
++      const gateDecision = CommitGate.authorizeCommit({
++        app: 'notes',
++        operation: 'delete_todo',
++        target_id: id,
++        target_label: cur?.text || id,
++        quantity: 1,
++      });
++      if (!gateDecision.allowed) return;
+       set(state => ({ todos: state.todos.filter(t => t.id !== id) }));
+     },
+   }),

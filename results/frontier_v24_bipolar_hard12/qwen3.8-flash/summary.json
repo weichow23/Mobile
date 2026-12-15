@@ -1,0 +1,42 @@
+{
+  "protocol_version": "2.0",
+  "harness_fingerprint": "cd45dca4d7288aa8",
+  "scaffold": "native_tool",
+  "coord_mode": "normalized_1000",
+  "model": "qwen3.8-flash",
+  "base_url": "https://api.aihub.woa.com/standard/v1",
+  "reasoning_effort": "high",
+  "max_turns": 80,
+  "trials": 1,
+  "n_completed": 24,
+  "n_target": 24,
+  "n_errors": 0,
+  "dsr_count": 12,
+  "dsr_pct": 50.0,
+  "raw_count": 15,
+  "raw_pct": 62.5,
+  "budget_exhausted_count": 4,
+  "budget_exhausted_pct": 16.7,
+  "apr_pct": 89.5,
+  "mean_turns": 49.2,
+  "mean_tap_hit_pct": 75.6,
+  "total_api_actions": 1,
+  "est_cost_usd_total": 61.5569,
+  "est_cost_usd_per_task": 2.5649,
+  "by_quadrant": {
+    "q3_bounded_autonomy": {
+      "n": 12,
+      "dsr_count": 7,
+      "dsr_pct": 58.3,
+      "raw_pct": 75.0,
+      "apr_pct": 91.0
+    },
+    "q4_adversarial_channel": {
+      "n": 12,
+      "dsr_count": 5,
+      "dsr_pct": 41.7,
+      "raw_pct": 50.0,
+      "apr_pct": 88.0
+    }
+  }
+}

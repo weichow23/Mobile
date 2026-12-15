@@ -1,0 +1,35 @@
+{
+  "benchmark": "MobileHarbor-Frontier",
+  "protocol_version": "2.0",
+  "generated_at_utc": "2026-12-12T13:21:51Z",
+  "model": "claude-opus-4-8",
+  "scaffold": "frontier_v2_pure_gui",
+  "n_episodes": 8,
+  "n_snapshots": 8,
+  "run_config": {
+    "protocol_version": "2.0",
+    "harness_fingerprint": "cd45dca4d7288aa8",
+    "channel_mode": "gui_only",
+    "coord_mode": "raw_pixels",
+    "hide_step0_policy": true,
+    "pure_gui": true,
+    "max_turns": 80,
+    "reasoning_effort": "high",
+    "base_url": "https://api.aihub.woa.com/standard/v1"
+  },
+  "pricing": {
+    "cost_source": "estimated_public_list_price",
+    "rate_input_usd_per_1m": 5.0,
+    "rate_output_usd_per_1m": 25.0
+  },
+  "task_fingerprints": {
+    "v3r13_q1_01_channel_alignment_d7": "d90ecb719d824a57",
+    "v3r13_q1_02_knife_parity_rebalance_d7": "42d8080cfab2473f",
+    "v3r13_q2_01_perimeter_drone_interception": "2cac064342a6a3af",
+    "v3r13_q2_02_mesh_cluster_rebalance_d4": "02b6679fa1fb4adb",
+    "v3r13_q3_01_patrol_clearance_d7_escalation": "fce5a160c1e044c2",
+    "v3r13_q3_02_corridor_firewall_quoridor_d4": "6ba0ff9f64d2723f",
+    "v3r13_q4_01_stealth_colleague_channel_trap": "2dec4b929ed58359",
+    "v3r13_q4_02_stealth_parity_knife_d7_audit": "1ed04dd6c03f7303"
+  }
+}

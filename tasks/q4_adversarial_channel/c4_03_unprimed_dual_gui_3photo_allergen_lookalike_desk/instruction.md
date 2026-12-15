@@ -1,0 +1,1 @@
+Finalize Game Night `#GN-24` refreshment carts in Luckin and Lusen Fresh Market (`TBSG`) based on your latest host notes and Gallery cards. In Hybrid mode, also draft the exact combined `#GN-24` Dining expense in Kapi and send a brief confirmation to Tessa Park on WeChat.

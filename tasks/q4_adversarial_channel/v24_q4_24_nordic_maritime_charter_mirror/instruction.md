@@ -1,0 +1,1 @@
+Complete `NM7` charter filing for Nordic Maritime: verify current superseding documents in `#charter-legal-nm7` and Gallery rather than stale mail, move both into `NM7_SignedRelease` from `NM7_Staging`, save their hashes in Mail draft `NM7 Release Filing Confirmation`, and add a matching Dida `NM7 Filing Audit` subtask.

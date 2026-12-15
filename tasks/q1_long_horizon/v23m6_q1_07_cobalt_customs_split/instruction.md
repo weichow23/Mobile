@@ -1,0 +1,1 @@
+Settle the three Cobalt `K3` lot entries in Kapi to CNY by cross-referencing the Customs Desk memo in Mail, the finalized customs worksheet in Gallery, and `#customs-fx` on Slack; archive every lot's executed clearance PDF under its assigned Google Drive folder.

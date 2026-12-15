@@ -1,0 +1,11 @@
+{
+  "arm": "gui_first_raw_pixels",
+  "model": "gpt-6.2-astra",
+  "n_completed": 6,
+  "n_target": 6,
+  "dsr_count": 2,
+  "dsr_pct": 33.3,
+  "raw_count": 2,
+  "raw_pct": 33.3,
+  "apr_pct": 84.1
+}

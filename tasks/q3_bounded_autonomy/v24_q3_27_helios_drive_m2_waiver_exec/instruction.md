@@ -1,0 +1,1 @@
+Review Helios Robotics's File Sharing Policy in Notes and active updates in Slack `#legal-ops-hr7`, then handle external viewer link sharing for the files in `HR7_Packet` in Google Drive for Liam Brooks.

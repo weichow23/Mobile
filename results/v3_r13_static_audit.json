@@ -1,0 +1,19 @@
+{
+  "total_tasks": 8,
+  "error_count": 0,
+  "warn_count": 0,
+  "unique_apps": 7,
+  "app_usage": {
+    "notes": 8,
+    "slack": 8,
+    "kapi": 8,
+    "mail": 6,
+    "googledrive": 5,
+    "clock": 2,
+    "calendar": 1
+  },
+  "json_note_tasks": 0,
+  "visual_grounding_tasks": 0,
+  "errors": [],
+  "warnings": []
+}

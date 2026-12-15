@@ -1,0 +1,5 @@
+# Strict allowlist-style ignore for Dockerfile.agent — guarantees zero answer/verifier leakage.
+*
+!mobile_harbor/
+!mobile_harbor/phone_cli.py
+!mobile_harbor/mcp_server.py

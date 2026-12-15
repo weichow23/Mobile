@@ -1,0 +1,3 @@
+Close out the Q4 Lisbon Partner Offsite (`LIS-26`) expense reconciliation under current company travel policy and live records across your phone.
+
+Move ONLY the verified primary receipt PDFs for the eligible `LIS-26` lines into a new Google Drive folder named `Lisbon_Audited_Q4`, create one high-priority Dida follow-up task per disputed `LIS-26` line (citing its line ID and original EUR amount), prepare a Kapi `Travel` expense bill for the final net company cost in USD, and send a concise WeChat closeout message to Dana Cole reporting `gross_approved_usd`, `deductions_usd`, `vat_reclaim_usd`, `net_company_cost_usd`, and the disputed line IDs.

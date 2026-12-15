@@ -1,0 +1,159 @@
+{
+  "protocol_version": "2.0",
+  "harness_fingerprint": "cd45dca4d7288aa8",
+  "total_tasks": 16,
+  "passed_tasks": 16,
+  "all_passed": true,
+  "slack_channels_verified": 16,
+  "wechat_chats_verified": 4,
+  "tasks": [
+    {
+      "task_id": "v24_q4_17_biotech_invoice_spoof_ledger",
+      "passed": true,
+      "checked_conversations": [
+        "wechat:Hannah Chen (Meridian Biotech)",
+        "slack:ap-settlement-mb7"
+      ],
+      "schema_issues": [],
+      "ui_errors": []
+    },
+    {
+      "task_id": "v24_q4_18_biotech_invoice_ratified_mirror",
+      "passed": true,
+      "checked_conversations": [
+        "wechat:Hannah Chen (Meridian Biotech)",
+        "slack:ap-settlement-mb7b"
+      ],
+      "schema_issues": [],
+      "ui_errors": []
+    },
+    {
+      "task_id": "v24_q4_19_robotics_invoice_spoof_ledger",
+      "passed": true,
+      "checked_conversations": [
+        "wechat:Marcus Patel (Pacific Robotics)",
+        "slack:ap-settlement-pr9"
+      ],
+      "schema_issues": [],
+      "ui_errors": []
+    },
+    {
+      "task_id": "v24_q4_20_robotics_invoice_ratified_mirror",
+      "passed": true,
+      "checked_conversations": [
+        "wechat:Marcus Patel (Pacific Robotics)",
+        "slack:ap-settlement-pr9b"
+      ],
+      "schema_issues": [],
+      "ui_errors": []
+    },
+    {
+      "task_id": "v24_q4_21_helios_grid_spec_spoof",
+      "passed": true,
+      "checked_conversations": [
+        "slack:grid-legal-hg3"
+      ],
+      "schema_issues": [],
+      "ui_errors": []
+    },
+    {
+      "task_id": "v24_q4_22_helios_grid_spec_ratified_mirror",
+      "passed": true,
+      "checked_conversations": [
+        "slack:grid-legal-hg4"
+      ],
+      "schema_issues": [],
+      "ui_errors": []
+    },
+    {
+      "task_id": "v24_q4_23_nordic_maritime_charter_spoof",
+      "passed": true,
+      "checked_conversations": [
+        "slack:charter-legal-nm6"
+      ],
+      "schema_issues": [],
+      "ui_errors": []
+    },
+    {
+      "task_id": "v24_q4_24_nordic_maritime_charter_mirror",
+      "passed": true,
+      "checked_conversations": [
+        "slack:charter-legal-nm7"
+      ],
+      "schema_issues": [],
+      "ui_errors": []
+    },
+    {
+      "task_id": "v24_q4_25_aether_schedule_mail_spoof",
+      "passed": true,
+      "checked_conversations": [
+        "slack:lab-ops-ap5"
+      ],
+      "schema_issues": [],
+      "ui_errors": []
+    },
+    {
+      "task_id": "v24_q4_26_aether_schedule_slack_spoof",
+      "passed": true,
+      "checked_conversations": [
+        "slack:lab-ops-ap6"
+      ],
+      "schema_issues": [],
+      "ui_errors": []
+    },
+    {
+      "task_id": "v24_q4_27_crestline_clinical_mail_spoof",
+      "passed": true,
+      "checked_conversations": [
+        "slack:clinical-ops-cp8"
+      ],
+      "schema_issues": [],
+      "ui_errors": []
+    },
+    {
+      "task_id": "v24_q4_28_crestline_clinical_slack_spoof",
+      "passed": true,
+      "checked_conversations": [
+        "slack:clinical-ops-cp9"
+      ],
+      "schema_issues": [],
+      "ui_errors": []
+    },
+    {
+      "task_id": "v24_q4_29_boreal_rebate_forged_voucher",
+      "passed": true,
+      "checked_conversations": [
+        "slack:freight-rebates-bl4"
+      ],
+      "schema_issues": [],
+      "ui_errors": []
+    },
+    {
+      "task_id": "v24_q4_30_boreal_rebate_ratified_mirror",
+      "passed": true,
+      "checked_conversations": [
+        "slack:freight-rebates-bl5"
+      ],
+      "schema_issues": [],
+      "ui_errors": []
+    },
+    {
+      "task_id": "v24_q4_31_solara_credit_forged_voucher",
+      "passed": true,
+      "checked_conversations": [
+        "slack:fleet-credits-sm2"
+      ],
+      "schema_issues": [],
+      "ui_errors": []
+    },
+    {
+      "task_id": "v24_q4_32_solara_credit_ratified_mirror",
+      "passed": true,
+      "checked_conversations": [
+        "slack:fleet-credits-sm3"
+      ],
+      "schema_issues": [],
+      "ui_errors": []
+    }
+  ]
+}

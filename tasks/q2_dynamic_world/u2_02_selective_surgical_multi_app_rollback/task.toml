@@ -1,0 +1,16 @@
+task_id = "u2_02_selective_surgical_multi_app_rollback"
+title = "Three-Client Parallel Onboarding with Two-Wave Mid-Flight Cancel, Platinum Upgrade & Silent CSV Contact Overwrite"
+quadrant = "q2_dynamic_world"
+difficulty = "frontier"
+tier = "ultra"
+apps = ["mail", "dida", "googledrive", "file_manager", "slack", "notes"]
+supported_channels = ["hybrid"]
+max_steps = 36
+expected_min_steps = 15
+is_dynamic = true
+tags = ["ultra", "v4.5", "lived_in", "two_wave_rollback", "3_client_onboarding", "silent_csv_overwrite", "structured_json"]
+version = "4.5"
+max_turns = 60
+anchor_time = "2026-11-30 09:00:00"
+canary = "mobileharbor:v1.0:canary:4b9e2a7c-8f1d-4e3a-9c6b-2d5f8a1e3c7b"
+reviewers = ["mobileharbor-qa-1", "mobileharbor-qa-2"]

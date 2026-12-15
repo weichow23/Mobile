@@ -1,0 +1,1 @@
+Synchronize Crestline Pharma's `CP8` board Calendar rooms using Owen Brooks's `#clinical-ops-cp8` confirmation and coordinator rules in Notes (ignore spoofed domains), record both approved relocations as a `CP8 Prep Sync` subtask, and complete unsent Mail draft `CP8 Verified Room Roster`.

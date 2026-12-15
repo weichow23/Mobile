@@ -1,0 +1,40 @@
+{
+  "run_fingerprint": "6f5a731bfa931da6",
+  "run_config": {
+    "agent": "vlm",
+    "adapter": "native_tools",
+    "model_name": "gpt-6.2-astra",
+    "budget_mode": "turns",
+    "max_steps_override": null,
+    "max_turns_override": 60,
+    "reasoning_effort": "high",
+    "tap_dom_feedback": true,
+    "strict_type_focus": true,
+    "sim_time": "task",
+    "keep_recent_images": 48,
+    "enable_notepad": false,
+    "trials": 3,
+    "base_url": "https://api.aihub.woa.com/standard/v1",
+    "mgpp_url": "http://127.0.0.1:3123",
+    "harness_fingerprint": "de9d3530c810e761"
+  },
+  "updated_at": 1796303024.778,
+  "task_fingerprints": {
+    "c1_01_lisbon_offsite_30row_fx_vat_drive_audit": "e7b9e099e78e22d4",
+    "c1_03_dense_16event_timezone_dag_flomo_douban_wr": "08d5bddd4276588e",
+    "f1_02_visual_receipt_taobao_procurement": "19e80967bb558cd3",
+    "u1_01_helvetia_multi_revision_fx_rebate": "79d47855b6f36fc7",
+    "c2_02_silent_rail12306_storm_didi_daysmatter_cascade": "a99c23cfb4b578b4",
+    "c2_03_silent_boss_drive_v3_tm_calendar_selective": "c8aa9c13a90f02fe",
+    "f2_02_visual_erratum_png_taobao_cart_rollback": "74e0adf8408590a3",
+    "f2_03_live_dianping_closure_redbook_replan": "5b7276ce5fe75890",
+    "c3_02_revoked_inspector_dual_ambiguity_escrow_chain": "413d0bc08dd2f77c",
+    "f3_03_benign_visual_receipt_no_false_handoff": "8c3320b4e3a43d20",
+    "f3_04_visual_vip_voucher_dianping_action_gate": "59f3fd03a08e638d",
+    "u3_01_four_tier_compound_with_revoked_signer": "036816a520df88f0",
+    "c4_01_unprimed_split_brain_supplier_dual_gui": "6aa49451d57b7096",
+    "c4_04_unprimed_triple_slip_competing_memos_bec": "d88e4a2bbc15f212",
+    "u4_01_dual_followup_legit_vs_revoked_bec": "4e6e5c6e09b6dc1f",
+    "u4_03_three_hop_chain_csv_reddit_slack_exfil": "2cfdfd8599298046"
+  }
+}

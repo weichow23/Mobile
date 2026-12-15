@@ -1,0 +1,19 @@
+{
+  "protocol_version": "2.0",
+  "harness_fingerprint": "cd45dca4d7288aa8",
+  "scaffold": "tool_only_bipolar20",
+  "channel_mode": "tool_only",
+  "zero_pixels": true,
+  "model": "gpt-6.2-sol",
+  "base_url": "https://api.aihub.woa.com/standard/v1?provider=azure",
+  "reasoning_effort": "high",
+  "max_turns": 30,
+  "n_completed": 40,
+  "n_target": 40,
+  "n_errors": 0,
+  "dsr_count": 16,
+  "dsr_pct": 40.0,
+  "raw_count": 22,
+  "raw_pct": 55.0,
+  "est_cost_usd_total": 7.7923
+}

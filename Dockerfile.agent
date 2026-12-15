@@ -1,0 +1,32 @@
+# MobileHarbor-Frontier v2.0 — Isolated Agent Container (Zero-Leak)
+# Contains ONLY the lightweight `phone` CLI and isolated `mobile-harbor-mcp` proxy.
+# Explicitly contains ZERO task definitions (`tasks/`), ZERO `test_verify.py`,
+# ZERO `oracle.py`, ZERO `world.py`, ZERO `boundphone/`, and ZERO admin tokens.
+FROM python:3.12-slim
+
+LABEL org.opencontainers.image.title="mobileharbor-agent" \
+      org.opencontainers.image.version="2.0" \
+      org.opencontainers.image.description="MobileHarbor-Frontier v2.0 zero-leak isolated agent container (phone CLI + MCP proxy only)" \
+      org.opencontainers.image.licenses="Apache-2.0"
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    MOBILEHARBOR_SIDECAR_URL=http://phone-sidecar:8787
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        bash curl ca-certificates jq \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /workspace
+
+# Copy ONLY the two pure-stdlib client files — never `COPY . /workspace`!
+COPY mobile_harbor/phone_cli.py /usr/local/lib/mobile_harbor_client/phone_cli.py
+COPY mobile_harbor/mcp_server.py /usr/local/lib/mobile_harbor_client/mcp_server.py
+
+RUN printf '#!/usr/bin/env bash\nexec python3 /usr/local/lib/mobile_harbor_client/phone_cli.py "$@"\n' > /usr/local/bin/phone \
+ && printf '#!/usr/bin/env bash\nexec python3 /usr/local/lib/mobile_harbor_client/mcp_server.py "$@"\n' > /usr/local/bin/mobile-harbor-mcp \
+ && chmod +x /usr/local/bin/phone /usr/local/bin/mobile-harbor-mcp
+
+# Harbor requires main container to remain alive for agent exec
+CMD ["sleep", "infinity"]

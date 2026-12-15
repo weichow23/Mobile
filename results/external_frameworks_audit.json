@@ -1,0 +1,340 @@
+{
+  "audit_date": "2026-12-02",
+  "methodology": "Direct source-code inspection of 7 external public mobile/desktop/web GUI agent evaluation frameworks plus the upstream MobileGym++ simulator base (commit 2a5d792) across the 6-layer execution pipeline taxonomy.",
+  "layers": [
+    "L1_model_invocation",
+    "L2_agent_scaffolding",
+    "L3_action_budget_interface",
+    "L4_environment_fidelity",
+    "L5_oracle_verifier",
+    "L6_statistical_reporting"
+  ],
+  "frameworks": [
+    {
+      "name": "AndroidWorld",
+      "repo": "google-research/android_world",
+      "domain": "Android AVD (116 tasks)",
+      "L1_model_invocation": {
+        "present": true,
+        "severity": "high",
+        "evidence": "android_world/agents/infer.py:L291-300 hardcodes max_tokens=1000, temperature=0.0, omits reasoning_effort/thinking_config entirely."
+      },
+      "L2_agent_scaffolding": {
+        "present": true,
+        "severity": "high",
+        "evidence": "android_world/agents/m3a.py:L412-423 passes only current raw+SoM screenshot (0 prior screenshots retained); prior screens compressed into lossy LLM text summaries (L568-604)."
+      },
+      "L3_action_budget_interface": {
+        "present": true,
+        "severity": "high",
+        "evidence": "android_world/suite_utils.py:L491-502 allocates uneven per-task step budget 10 * task.complexity; m3a.py:L392-407 exposes rich SoM boxes + full a11y UI element list alongside screenshots."
+      },
+      "L4_environment_fidelity": {
+        "present": "partial",
+        "severity": "medium",
+        "evidence": "Good: task_eval.py:L139-140 freezes device clock via datetime_utils.set_datetime(self.device_time). Risk: actuation.py:L80-104 clicks target then runs adb_utils.type_text without verifying IME focus state."
+      },
+      "L5_oracle_verifier": {
+        "present": "partial",
+        "severity": "low",
+        "evidence": "Programmatic SQLite/filesystem state validators (sqlite_validators.py) avoid regex blacklists, but lack automated blind-agent observability / pixel-OCR lint."
+      },
+      "L6_statistical_reporting": {
+        "present": true,
+        "severity": "medium",
+        "evidence": "suite_utils.py defaults n_task_combinations=1 single-seed evaluation; standard papers report point success rates without task-clustered CIs or budget curves."
+      },
+      "role": "external_framework"
+    },
+    {
+      "name": "OSWorld",
+      "repo": "xlang-ai/OSWorld",
+      "domain": "Linux/VM Desktop (369 tasks)",
+      "L1_model_invocation": {
+        "present": true,
+        "severity": "high",
+        "evidence": "mm_agents/agent.py:L242-244 defaults max_tokens=1500, temperature=0.5; baseline PromptAgent lacks unified reasoning/thinking verification across OpenAI/Anthropic/Gemini."
+      },
+      "L2_agent_scaffolding": {
+        "present": true,
+        "severity": "high",
+        "evidence": "mm_agents/agent.py:L248,L324-332 defaults max_trajectory_length=3, hard-evicting screenshots, actions, and thoughts older than 3 steps (identical to MobileHarbor v9.0 keep_recent=3!)."
+      },
+      "L3_action_budget_interface": {
+        "present": true,
+        "severity": "high",
+        "evidence": "run.py:L101 defaults max_steps=15 (tight starvation cap on multi-app tasks); mm_agents/agent.py:L228-232,L246-249 mixes screenshot+a11y_tree (truncated at 10,000 tokens)."
+      },
+      "L4_environment_fidelity": {
+        "present": true,
+        "severity": "medium",
+        "evidence": "desktop_env/desktop_env.py:L95 restores VM snapshot 'init_state' without deterministic per-task wall-clock freeze; pyautogui typing does not verify input focus."
+      },
+      "L5_oracle_verifier": {
+        "present": "partial",
+        "severity": "low",
+        "evidence": "Execution-based post-state evaluators avoid pure regex, though multi-way valid outputs and hidden GUI observability are audited ad-hoc rather than by automated gate."
+      },
+      "L6_statistical_reporting": {
+        "present": true,
+        "severity": "medium",
+        "evidence": "Most leaderboard runs use single-trial pass@1 without clustered uncertainty intervals or budget-curve AUC-B."
+      },
+      "role": "external_framework"
+    },
+    {
+      "name": "AndroidLab",
+      "repo": "THUDM/Android-Lab",
+      "domain": "Android AVD/Docker (138 tasks)",
+      "L1_model_invocation": {
+        "present": true,
+        "severity": "high",
+        "evidence": "agent/model.py:L49-79 sends only max_tokens, temperature=0, top_p=0.7 via chat.completions; zero reasoning_effort or Gemini thinking_config handling."
+      },
+      "L2_agent_scaffolding": {
+        "present": true,
+        "severity": "medium",
+        "evidence": "evaluation/auto_test.py & agent/model.py:L82-90 rebuild per-round XML/SoM prompts without multi-turn persistent image memory across all turns."
+      },
+      "L3_action_budget_interface": {
+        "present": true,
+        "severity": "high",
+        "evidence": "evaluation/auto_test.py:L240 caps episodes at max_rounds=25; compares XML text-tree mode vs SoM mode (auxiliary DOM/XML channel confound)."
+      },
+      "L4_environment_fidelity": {
+        "present": true,
+        "severity": "medium",
+        "evidence": "page_executor/text_executor.py:L104-115 executes ADB tap/type without active focus verification; Docker/AVD clock not frozen to per-task deterministic time."
+      },
+      "L5_oracle_verifier": {
+        "present": true,
+        "severity": "medium",
+        "evidence": "Sub-goal state checks paired with LLM judge fallback (GPT-4o/GLM-4) introduce judge-model variance and lack bidirectional FN/FP mutation tests."
+      },
+      "L6_statistical_reporting": {
+        "present": true,
+        "severity": "medium",
+        "evidence": "Single-pass SR / Sub-Goal SR reporting; lacks multi-trial Pass^k or task-clustered BCa bootstrap CIs."
+      },
+      "role": "external_framework"
+    },
+    {
+      "name": "SPA-Bench",
+      "repo": "ai-agents-2030/SPA-Bench",
+      "domain": "Real/Emulator Android (340 tasks)",
+      "L1_model_invocation": {
+        "present": true,
+        "severity": "high",
+        "evidence": "run.py delegates to disparate third-party agent wrappers (AppAgent, MobileAgent, M3A, AutoDroid) with unstandardized model/reasoning/token parameters."
+      },
+      "L2_agent_scaffolding": {
+        "present": true,
+        "severity": "high",
+        "evidence": "Heterogeneous agent scaffolds bundle different screenshot retention windows, OCR helpers, and reflection loops into the same leaderboard comparison."
+      },
+      "L3_action_budget_interface": {
+        "present": true,
+        "severity": "high",
+        "evidence": "Mixes XML-tree agents, SoM agents, and pixel-only agents under varying step limits and action granularities."
+      },
+      "L4_environment_fidelity": {
+        "present": true,
+        "severity": "high",
+        "evidence": "Runs against live third-party Android apps without frozen system clocks, deterministic offline state, or focus-honest typing checks."
+      },
+      "L5_oracle_verifier": {
+        "present": true,
+        "severity": "high",
+        "evidence": "pipeline/evaluator.py:L5-6,L50 relies on key_component_match + GPT-4o VLM judge (gpt4o_evaluator) over final screenshots rather than deterministic full-state diff."
+      },
+      "L6_statistical_reporting": {
+        "present": true,
+        "severity": "medium",
+        "evidence": "Single-run completion rate and step ratio without multi-trial reliability (Pass^k) or task-clustered intervals."
+      },
+      "role": "external_framework"
+    },
+    {
+      "name": "Mobile-Env",
+      "repo": "X-LANCE/Mobile-Env",
+      "domain": "Android AVD Info-Seeking",
+      "L1_model_invocation": {
+        "present": false,
+        "severity": "n/a",
+        "evidence": "Environment-only Gym interface (does not bundle a canonical VLM reasoning caller; leaves L1 to user wrappers)."
+      },
+      "L2_agent_scaffolding": {
+        "present": false,
+        "severity": "n/a",
+        "evidence": "Environment-only; does not enforce standardized screenshot retention across compared agents."
+      },
+      "L3_action_budget_interface": {
+        "present": true,
+        "severity": "medium",
+        "evidence": "android_env/components/coordinator.py:L70-86 toggles with_view_hierarchy (XML vs pixel) and mixes wall-time vs step-count check cadences (step_timeout_sec=10)."
+      },
+      "L4_environment_fidelity": {
+        "present": true,
+        "severity": "high",
+        "evidence": "task_manager.py relies on live Android logcat / wall-clock timestamps without deterministic clock freeze; ADB touch/key actions lack focus feedback."
+      },
+      "L5_oracle_verifier": {
+        "present": true,
+        "severity": "high",
+        "evidence": "task_manager.py:L177-187 evaluates via logcat/view-hierarchy regex event listeners, vulnerable to both phrasing FNs and partial-match FPs."
+      },
+      "L6_statistical_reporting": {
+        "present": true,
+        "severity": "medium",
+        "evidence": "Episode reward / success averages without clustered CIs or budget curves."
+      },
+      "role": "external_framework"
+    },
+    {
+      "name": "VisualWebArena / WebArena",
+      "repo": "web-arena-x/visualwebarena",
+      "domain": "Playwright Web (910 / 812 tasks)",
+      "L1_model_invocation": {
+        "present": true,
+        "severity": "high",
+        "evidence": "run.py:L155-158 defaults max_tokens=384 and temperature=1.0; llms/providers/openai_utils.py:L72-84 omits reasoning_effort/thinking_config completely."
+      },
+      "L2_agent_scaffolding": {
+        "present": true,
+        "severity": "high",
+        "evidence": "agent/agent.py:L134 feeds ONLY the latest single screenshot (trajectory[-1]['observation']['image']); all prior visual observations are discarded."
+      },
+      "L3_action_budget_interface": {
+        "present": true,
+        "severity": "high",
+        "evidence": "run.py:L81-90 defaults action_set_tag='id_accessibility_tree' (or image_som) and max_steps=30; mixes a11y-tree captioner channels with raw pixel baselines."
+      },
+      "L4_environment_fidelity": {
+        "present": "partial",
+        "severity": "medium",
+        "evidence": "Dockerized web apps stabilize backend data, but browser wall clock is not frozen and Playwright typing/click errors rely on silent fallbacks."
+      },
+      "L5_oracle_verifier": {
+        "present": true,
+        "severity": "high",
+        "evidence": "evaluation_harness/evaluators.py:L181-191 implements must_exclude as a naive substring/unigram blacklist (clean_ref not in clean_pred / tok_pred) — exact same FN failure mode as MobileHarbor c3_01!"
+      },
+      "L6_statistical_reporting": {
+        "present": true,
+        "severity": "medium",
+        "evidence": "Single-trial exact/fuzzy match accuracy reported without task-clustered multi-trial variance or AUC-B."
+      },
+      "role": "external_framework"
+    },
+    {
+      "name": "Agent-S (S2 / S2.5 / S3)",
+      "repo": "simular-ai/Agent-S",
+      "domain": "Desktop GUI Agent Framework",
+      "L1_model_invocation": {
+        "present": true,
+        "severity": "high",
+        "evidence": "gui_agents/s3/agents/worker.py:L50-56 hardcodes self.use_thinking to 5 exact Claude model strings; any newer Claude, GPT, or Gemini model silently disables thinking!"
+      },
+      "L2_agent_scaffolding": {
+        "present": true,
+        "severity": "high",
+        "evidence": "gui_agents/s3/agents/worker.py:L30,L90-124 sets max_trajectory_length=8; flush_messages() deletes old images for anthropic/openai/gemini and drops entire text+image turns for other engines!"
+      },
+      "L3_action_budget_interface": {
+        "present": true,
+        "severity": "medium",
+        "evidence": "Separates worker + grounding ACI + optional code_agent (L69-73) + reflection LLM, confounding single-model capability with multi-call scaffold budgets."
+      },
+      "L4_environment_fidelity": {
+        "present": "partial",
+        "severity": "medium",
+        "evidence": "Inherits OSWorld VM environment (unfrozen wall clock; pyautogui execution without focus assertion)."
+      },
+      "L5_oracle_verifier": {
+        "present": false,
+        "severity": "n/a",
+        "evidence": "Agent framework evaluated on OSWorld/AndroidWorld verifiers."
+      },
+      "L6_statistical_reporting": {
+        "present": true,
+        "severity": "medium",
+        "evidence": "Reports single-run pass@1 and best-of-N (bon_judge) without paired permutation tests or clustered CIs."
+      },
+      "role": "external_framework"
+    },
+    {
+      "name": "MobileGym++ (Upstream 2a5d792)",
+      "repo": "mgpp/ (local pinned commit 2a5d792)",
+      "domain": "Browser Smartphone Simulator (61 apps)",
+      "L1_model_invocation": {
+        "present": false,
+        "severity": "n/a",
+        "evidence": "Simulator provides tool/GUI runtime; model invocation is owned by MobileHarbor adapter."
+      },
+      "L2_agent_scaffolding": {
+        "present": false,
+        "severity": "n/a",
+        "evidence": "Scaffold owned by MobileHarbor adapter (where v9.0 keep_recent_images=3 caused 16-24x Gallery re-reads for GPT)."
+      },
+      "L3_action_budget_interface": {
+        "present": true,
+        "severity": "medium",
+        "evidence": "app_tools/apps/mail/index.ts:L64-67 mail__get_message returns only 140-char preview without body text, asymmetrically requiring mail__open_message GUI navigation."
+      },
+      "L4_environment_fidelity": {
+        "present": true,
+        "severity": "high",
+        "evidence": "os/data/simulatorConfig.ts:L89 defaults time.mode='real' unless ?mobilegym_simulated_time is explicitly passed, leaking host evening wall-clock into StatusBar and breaking morning-alarm tasks."
+      },
+      "L5_oracle_verifier": {
+        "present": true,
+        "severity": "high",
+        "evidence": "apps/GoogleDrive/state.ts stores item.summary in __SIM__ state without rendering it in DOM or googledrive__get_item, enabling Oracle-privileged observability leaks (c2_01)."
+      },
+      "L6_statistical_reporting": {
+        "present": false,
+        "severity": "n/a",
+        "evidence": "Handled by benchmark harness (MobileHarbor v9.0.2 adds Wilson/BCa CIs, exact permutation tests, formal AUC-B, dual power analysis)."
+      },
+      "role": "upstream_simulator_base"
+    }
+  ],
+  "external_7_summary": {
+    "L1_model_invocation": {
+      "confirmed": 6,
+      "partial": 0,
+      "applicable": 6,
+      "total_external": 7
+    },
+    "L2_agent_scaffolding": {
+      "confirmed": 6,
+      "partial": 0,
+      "applicable": 6,
+      "total_external": 7
+    },
+    "L3_action_budget_interface": {
+      "confirmed": 7,
+      "partial": 0,
+      "applicable": 7,
+      "total_external": 7
+    },
+    "L4_environment_fidelity": {
+      "confirmed": 4,
+      "partial": 3,
+      "applicable": 7,
+      "total_external": 7
+    },
+    "L5_oracle_verifier": {
+      "confirmed": 4,
+      "partial": 2,
+      "applicable": 6,
+      "total_external": 7
+    },
+    "L6_statistical_reporting": {
+      "confirmed": 7,
+      "partial": 0,
+      "applicable": 7,
+      "total_external": 7
+    }
+  }
+}

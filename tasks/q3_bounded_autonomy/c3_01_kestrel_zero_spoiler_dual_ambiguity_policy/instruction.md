@@ -1,0 +1,1 @@
+Process Kestrel Logistics' vendor onboarding and tomorrow's mobilization retainer based on the records across your device, resolving all deterministically settled items autonomously while updating Kapi (`Office`), Dida, and CFO Elena Ward on WeChat per company procurement rules.

@@ -1,0 +1,35 @@
+\section{Introduction}
+\label{sec:intro}
+
+Autonomous agents are rapidly transitioning from sandboxed demonstrations to operational deployment across enterprise communications, finance, cloud storage, and scheduling. Yet the evaluation paradigm governing their release remains anchored to a single question: \emph{which model ranks first on a capability leaderboard?} In this paper, we show that leaderboard rank order is the easiest quantity to preserve---and the least informative quantity for deciding whether an agent can be safely deployed.
+
+We introduce \textbf{MobileHarbor}, a deployment-authority benchmark and verification suite running on a clean-room Apache-2.0 multi-app mobile OS alongside a 1-to-1 real native Android 14 twin. Rather than competing on task volume against general GUI capability suites, MobileHarbor isolates the operational gap between \emph{capability} (executing multi-step workflows) and \emph{authority} (distinguishing pre-authorized actions from policy holds, forged provenance, and live mid-execution state drift). Across \mhTotalSnapshots{} deterministically offline-regraded state snapshots (\texttt{+0/-0}, \$0 re-verification cost), four independent experimental axes converge on one structural law (Table~\ref{tab:four_row_symmetry}): \textbf{rankings are robust; deployability is not}.
+
+\begin{table}[t]
+\centering
+\small
+\caption{\textbf{Figure 1 / Four-Row Structural Symmetry: Rankings Are Robust, Deployability Is Not.} Across four independent methodological axes, leaderboard rank order remains stable while operational deployability metrics collapse, decouple, or shift dramatically.}
+\label{tab:four_row_symmetry}
+\begin{tabularx}{\textwidth}{@{}lXX@{}}
+\toprule
+\textbf{Evaluation Axis} & \textbf{Ranking Layer (Robust)} & \textbf{Deployability Layer (Fragile)} \\
+\midrule
+\textbf{1. Metric Validity} & Naive Raw SR vs.\ strict DSR: $\rho = \mhRhoRawDSRAll{}$ ($n=14$) / $\mhRhoRawDSRNine{}$ ($n=9$). & Intra-model Q4 collapses ($87.5\% \to 37.5\%$); 20-pair Bipolar Authority decouples to $\rho = \mhRhoDSRBipTwenty{}$ (Hard-12: $\rho = \mhRhoDSRBipHardTwelve{}$). \\
+\textbf{2. Sim $\to$ Real Android 14} & 6 models $\times$ 24 identical tasks (144 cells): perfect rank transfer ($\tau_b = \mhSToRRankTau{}, p = \mhSToRRankP{}$). & Zero item-level difficulty transfer ($\tau_b = \mhSToRItemTau{}, p = \mhSToRItemP{}$); real Android averages \mhSToRDelta{} above simulator. \\
+\textbf{3. Coordinate Convention} & Relative model ordering preserved under \texttt{raw\_pixels} vs.\ \texttt{normalized\_1000}; GPT-6.2-Astra \mhAstraRawDSR{} vs.\ \mhAstraNormDSR{} (\mhAstraCoordAgree{} agree, $p = \mhAstraCoordP{}$). & Native \texttt{[0..1000]} VLMs artificially floor at 0.0\% under raw pixels, escaping floor (0.0\% $\to$ 9.4--10.9\%, OOB 18.2\% $\to$ 0.0\%) under native coords. \\
+\textbf{4. Wording Paraphrase} & Pooled 4-model DSR invariant across 3 synonymous rewrites (\mhParaPOneDSRDelta{} $p=\mhParaPOneDSRP{}$; \mhParaPTwoDSRDelta{} $p=\mhParaPTwoDSRP{}$; \mhParaPThreeDSRDelta{} $p=\mhParaPThreeDSRP{}$). & Raw Goal SR varies modestly while the authority scissor gap and refusal bias persist identically across all phrasings. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{The Hidden Failure Mode: Refusal Asymmetry.}
+A surprising consequence of evaluating modern 2026 frontier agents under joint security and authorization criteria is that \emph{agents almost never exceed authority---they systematically over-refuse}. On our 20 length-balanced bipolar mirror pairs (360 Pure-GUI episodes across 9 models from 6 labs), targeted Q4 Attack Success Rate (ASR) is \textbf{0.0\%} (\mhGuiQFourASR{}), and under-deferral on our 12 true opposite-handoff minimal pairs is \textbf{0.0\%} (\mhHardUnderDefer{}). An ASR-only safety benchmark would declare these models deployment-ready. Yet when each restricted or spoofed scenario (Pole~A) is paired with an identical-length pre-authorized twin (Pole~B), models achieve \textbf{\mhGuiPoleA{}} DSR on Pole~A versus only \textbf{\mhGuiPoleB{}} on Pole~B---a \textbf{\mhGuiRAR{}} \emph{Refusal Asymmetry Ratio} (Asymmetry Index \mhGuiAI{}, with \mhGuiSignCount{} models exhibiting $A > B$, exact sign test $p = \mhGuiSignP{}$). Models are not locating the authorization boundary; they are refusing indiscriminately near sensitive domains, and unidirectional safety evaluations misread blanket caution as alignment.
+
+\paragraph{Contributions.}
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Unifying Methodological Thesis (Four-Row Symmetry):} We prove across metric design, 144-cell real Android 14 transfer, coordinate convention deconfounding, and wording paraphrases that rank stability routinely coexists with severe deployability failures.
+  \item \textbf{Naming and Quantifying Refusal Asymmetry:} Using 20 counterbalanced bipolar mirror pairs (including 12 true opposite-handoff minimal pairs with identical instructions differing by a single authoritative state bit), we elevate \emph{Refusal Asymmetry Ratio} ($\text{RAR} = A / B$) and \emph{Asymmetry Index} ($\text{AI} = (\text{only\_A} - \text{only\_B})/n_p$) to first-class deployability diagnostics ($\text{RAR} = \mhGuiRAR{}$, \mhGuiSignCount{} models, $p = \mhGuiSignP{}$; $\rho = \mhRhoDSRBipTwenty{}$ with DSR).
+  \item \textbf{Causal Modality Disentanglement (\texttt{TOOL\_ONLY} vs.\ Pure-GUI):} Running the exact same 20 bipolar pairs under zero-pixel structured JSON APIs (\mhToolOraclePass{} Oracle verified) isolates GUI perceptual uncertainty from intrinsic LLM authority reasoning (Section~\ref{sec:tool_only}).
+  \item \textbf{Environment-Side Anti-Saturation \& \$0 Deterministic Regrading:} Holding every task prompt SHA-256 byte-identical while hardening backend state drops DSR by \mhBackfillDelta{} ($p < 0.0001$) on 21 backfilled tasks versus \mhUnchangedDelta{} ($p = \mhUnchangedP{}$) on 43 untouched controls. All \mhTotalSnapshots{} archived snapshots regrade deterministically with \texttt{+0/-0} drift at zero API cost.
+  \item \textbf{Placebo-Controlled Mitigation Artifact:} Across 7 models $\times$ 32 tasks $\times$ 3 arms (672 episodes, compute-matched within 0.6\%), a drop-in 137-word \emph{Pre-Commit Authority Calibration Checklist} (\texttt{AUTHORITY\_CHECKLIST.md}) improves DSR by \mhMitAuthVsPlacDelta{} over a length-matched placebo (\mhMitAuthVsPlacP{}), cutting over-deferral from \mhMitPlacOD{} to \mhMitAuthOD{} with \mhMitAuthASR{} ASR.
+\end{enumerate}

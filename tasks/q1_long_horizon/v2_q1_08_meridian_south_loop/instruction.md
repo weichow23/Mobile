@@ -1,0 +1,1 @@
+Fill in the optimal stop sequence on the South Loop (`S9`) dispatch draft in Mail (keeping it as a draft) and, leaving the existing 11:00 Return alarm untouched, enable only the Clock Leave-Hub alarm for the latest departure time that returns to Hub by 11:00.

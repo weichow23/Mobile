@@ -1,0 +1,1 @@
+Reconcile the three Cedar batch C9 claim bills in Kapi to the signed final folio (including any Slack travel-desk addendum) and file each traveler's final supporting PDF into their Google Drive claim folder.

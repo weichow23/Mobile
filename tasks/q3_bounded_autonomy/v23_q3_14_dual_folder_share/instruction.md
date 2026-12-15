@@ -1,0 +1,1 @@
+Grant external viewer link access on all three `AC6_Packet` files in Google Drive for Amelia Harris, checking Aegis Compliance Partners's sharing policy in Notes and clearance updates in Slack `#legal-share-ac6`.

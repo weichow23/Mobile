@@ -1,0 +1,22 @@
+{
+  "total_tasks": 16,
+  "error_count": 0,
+  "warn_count": 0,
+  "unique_apps": 10,
+  "app_usage": {
+    "slack": 16,
+    "mail": 12,
+    "notes": 12,
+    "alipay": 8,
+    "kapi": 8,
+    "gallery": 8,
+    "googledrive": 8,
+    "dida": 8,
+    "wechat": 4,
+    "calendar": 4
+  },
+  "json_note_tasks": 0,
+  "visual_grounding_tasks": 8,
+  "errors": [],
+  "warnings": []
+}

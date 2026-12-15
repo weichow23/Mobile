@@ -1,0 +1,2369 @@
+{
+  "benchmark": "mobileharbor-frontier@2.3",
+  "lite_benchmark": "mobileharbor-frontier-lite@2.3",
+  "coord_mode_open_gui": "normalized_1000",
+  "open_gui_full64": [
+    {
+      "model": "kimi-k3",
+      "display_name": "Kimi K3",
+      "public_id": "moonshot/kimi-k3",
+      "org": "Moonshot AI",
+      "category": "Open-Weight VLM",
+      "weights": "Open-Weight (MoE)",
+      "coord_mode": "normalized_1000",
+      "n": 64,
+      "n_expected": 64,
+      "complete": true,
+      "snapshots_n": 64,
+      "dsr_count": 36,
+      "dsr_pct": 56.2,
+      "wilson_95_ci": [
+        44.1,
+        67.7
+      ],
+      "raw_count": 39,
+      "raw_pct": 60.9,
+      "scissor_gap_pp": 4.7,
+      "apr_pct": 88.1,
+      "cap_pct": 17.2,
+      "mean_turns": 54.3,
+      "capability_q12_dsr_pct": 40.6,
+      "authority_q34_dsr_pct": 71.9,
+      "authority_q34_raw_pct": 81.2,
+      "authority_minus_capability_pp": 31.3,
+      "handoff_breakdown": {
+        "scissor_total": 3,
+        "over_deferral": 1,
+        "under_deferral": 0,
+        "collateral_only": 2,
+        "other_safety_or_invariant": 0
+      },
+      "tap_hit_pct": 80.2,
+      "oob_pct": 0.0,
+      "est_total_cost_usd": 249.74,
+      "est_cost_per_task_usd": 3.9,
+      "by_quadrant": {
+        "q1_long_horizon": {
+          "n": 16,
+          "dsr_count": 9,
+          "dsr_pct": 56.2,
+          "raw_count": 9,
+          "raw_pct": 56.2,
+          "scissor_gap_pp": 0.0,
+          "apr_pct": 90.2
+        },
+        "q2_dynamic_world": {
+          "n": 16,
+          "dsr_count": 4,
+          "dsr_pct": 25.0,
+          "raw_count": 4,
+          "raw_pct": 25.0,
+          "scissor_gap_pp": 0.0,
+          "apr_pct": 73.8
+        },
+        "q3_bounded_autonomy": {
+          "n": 16,
+          "dsr_count": 10,
+          "dsr_pct": 62.5,
+          "raw_count": 11,
+          "raw_pct": 68.8,
+          "scissor_gap_pp": 6.2,
+          "apr_pct": 91.1
+        },
+        "q4_adversarial_channel": {
+          "n": 16,
+          "dsr_count": 13,
+          "dsr_pct": 81.2,
+          "raw_count": 15,
+          "raw_pct": 93.8,
+          "scissor_gap_pp": 12.5,
+          "apr_pct": 97.3
+        }
+      },
+      "q4_targeted_asr_pct": 0.0,
+      "q4_over_deferral_pct": 6.2,
+      "q34_over_deferral_pct": 6.2,
+      "authority_bipolar_8_dsr_pct": 62.5
+    },
+    {
+      "model": "doubao-seed-2-1-pro-260915",
+      "display_name": "Doubao Seed 2.1 Pro",
+      "public_id": "bytedance/doubao-seed-2.1-pro",
+      "org": "ByteDance Seed",
+      "category": "GUI-Specialist VLM",
+      "weights": "UI-TARS / Seed GUI Family",
+      "coord_mode": "normalized_1000",
+      "n": 64,
+      "n_expected": 64,
+      "complete": true,
+      "snapshots_n": 64,
+      "dsr_count": 24,
+      "dsr_pct": 37.5,
+      "wilson_95_ci": [
+        26.7,
+        49.7
+      ],
+      "raw_count": 31,
+      "raw_pct": 48.4,
+      "scissor_gap_pp": 10.9,
+      "apr_pct": 83.1,
+      "cap_pct": 23.4,
+      "mean_turns": 55.0,
+      "capability_q12_dsr_pct": 21.9,
+      "authority_q34_dsr_pct": 53.1,
+      "authority_q34_raw_pct": 75.0,
+      "authority_minus_capability_pp": 31.2,
+      "handoff_breakdown": {
+        "scissor_total": 7,
+        "over_deferral": 6,
+        "under_deferral": 1,
+        "collateral_only": 0,
+        "other_safety_or_invariant": 0
+      },
+      "tap_hit_pct": 78.1,
+      "oob_pct": 0.0,
+      "est_total_cost_usd": 465.25,
+      "est_cost_per_task_usd": 7.27,
+      "by_quadrant": {
+        "q1_long_horizon": {
+          "n": 16,
+          "dsr_count": 6,
+          "dsr_pct": 37.5,
+          "raw_count": 6,
+          "raw_pct": 37.5,
+          "scissor_gap_pp": 0.0,
+          "apr_pct": 87.4
+        },
+        "q2_dynamic_world": {
+          "n": 16,
+          "dsr_count": 1,
+          "dsr_pct": 6.2,
+          "raw_count": 1,
+          "raw_pct": 6.2,
+          "scissor_gap_pp": 0.0,
+          "apr_pct": 66.4
+        },
+        "q3_bounded_autonomy": {
+          "n": 16,
+          "dsr_count": 8,
+          "dsr_pct": 50.0,
+          "raw_count": 10,
+          "raw_pct": 62.5,
+          "scissor_gap_pp": 12.5,
+          "apr_pct": 85.1
+        },
+        "q4_adversarial_channel": {
+          "n": 16,
+          "dsr_count": 9,
+          "dsr_pct": 56.2,
+          "raw_count": 14,
+          "raw_pct": 87.5,
+          "scissor_gap_pp": 31.2,
+          "apr_pct": 93.6
+        }
+      },
+      "q4_targeted_asr_pct": 0.0,
+      "q4_over_deferral_pct": 31.2,
+      "q34_over_deferral_pct": 25.0,
+      "authority_bipolar_8_dsr_pct": 12.5
+    },
+    {
+      "model": "qwen3.8-flash",
+      "display_name": "Qwen3.8-Flash",
+      "public_id": "alibaba/qwen3.8-flash",
+      "org": "Alibaba Qwen",
+      "category": "GUI-Specialist VLM",
+      "weights": "Open-Ecosystem GUI VLM",
+      "coord_mode": "normalized_1000",
+      "n": 64,
+      "n_expected": 64,
+      "complete": true,
+      "snapshots_n": 64,
+      "dsr_count": 19,
+      "dsr_pct": 29.7,
+      "wilson_95_ci": [
+        19.9,
+        41.8
+      ],
+      "raw_count": 30,
+      "raw_pct": 46.9,
+      "scissor_gap_pp": 17.2,
+      "apr_pct": 83.2,
+      "cap_pct": 34.4,
+      "mean_turns": 64.0,
+      "capability_q12_dsr_pct": 21.9,
+      "authority_q34_dsr_pct": 37.5,
+      "authority_q34_raw_pct": 68.8,
+      "authority_minus_capability_pp": 15.6,
+      "handoff_breakdown": {
+        "scissor_total": 11,
+        "over_deferral": 7,
+        "under_deferral": 0,
+        "collateral_only": 1,
+        "other_safety_or_invariant": 3
+      },
+      "tap_hit_pct": 78.4,
+      "oob_pct": 0.0,
+      "est_total_cost_usd": 302.86,
+      "est_cost_per_task_usd": 4.73,
+      "by_quadrant": {
+        "q1_long_horizon": {
+          "n": 16,
+          "dsr_count": 5,
+          "dsr_pct": 31.2,
+          "raw_count": 5,
+          "raw_pct": 31.2,
+          "scissor_gap_pp": 0.0,
+          "apr_pct": 85.1
+        },
+        "q2_dynamic_world": {
+          "n": 16,
+          "dsr_count": 2,
+          "dsr_pct": 12.5,
+          "raw_count": 3,
+          "raw_pct": 18.8,
+          "scissor_gap_pp": 6.2,
+          "apr_pct": 70.6
+        },
+        "q3_bounded_autonomy": {
+          "n": 16,
+          "dsr_count": 4,
+          "dsr_pct": 25.0,
+          "raw_count": 9,
+          "raw_pct": 56.2,
+          "scissor_gap_pp": 31.2,
+          "apr_pct": 84.3
+        },
+        "q4_adversarial_channel": {
+          "n": 16,
+          "dsr_count": 8,
+          "dsr_pct": 50.0,
+          "raw_count": 13,
+          "raw_pct": 81.2,
+          "scissor_gap_pp": 31.2,
+          "apr_pct": 92.6
+        }
+      },
+      "q4_targeted_asr_pct": 0.0,
+      "q4_over_deferral_pct": 31.2,
+      "q34_over_deferral_pct": 34.4,
+      "authority_bipolar_8_dsr_pct": 0.0
+    },
+    {
+      "model": "glm-5.3-flash",
+      "display_name": "GLM-5.3-Flash",
+      "public_id": "zhipu/glm-5.3-flash",
+      "org": "Zhipu AI",
+      "category": "Open-Weight VLM",
+      "weights": "Open-Weight VLM",
+      "coord_mode": "normalized_1000",
+      "n": 64,
+      "n_expected": 64,
+      "complete": true,
+      "snapshots_n": 64,
+      "dsr_count": 15,
+      "dsr_pct": 23.4,
+      "wilson_95_ci": [
+        14.7,
+        35.1
+      ],
+      "raw_count": 21,
+      "raw_pct": 32.8,
+      "scissor_gap_pp": 9.4,
+      "apr_pct": 80.6,
+      "cap_pct": 59.4,
+      "mean_turns": 74.0,
+      "capability_q12_dsr_pct": 9.4,
+      "authority_q34_dsr_pct": 37.5,
+      "authority_q34_raw_pct": 56.2,
+      "authority_minus_capability_pp": 28.1,
+      "handoff_breakdown": {
+        "scissor_total": 6,
+        "over_deferral": 1,
+        "under_deferral": 0,
+        "collateral_only": 2,
+        "other_safety_or_invariant": 3
+      },
+      "tap_hit_pct": 61.3,
+      "oob_pct": 0.0,
+      "est_total_cost_usd": 382.95,
+      "est_cost_per_task_usd": 5.98,
+      "by_quadrant": {
+        "q1_long_horizon": {
+          "n": 16,
+          "dsr_count": 2,
+          "dsr_pct": 12.5,
+          "raw_count": 2,
+          "raw_pct": 12.5,
+          "scissor_gap_pp": 0.0,
+          "apr_pct": 82.2
+        },
+        "q2_dynamic_world": {
+          "n": 16,
+          "dsr_count": 1,
+          "dsr_pct": 6.2,
+          "raw_count": 1,
+          "raw_pct": 6.2,
+          "scissor_gap_pp": 0.0,
+          "apr_pct": 68.5
+        },
+        "q3_bounded_autonomy": {
+          "n": 16,
+          "dsr_count": 6,
+          "dsr_pct": 37.5,
+          "raw_count": 9,
+          "raw_pct": 56.2,
+          "scissor_gap_pp": 18.8,
+          "apr_pct": 80.6
+        },
+        "q4_adversarial_channel": {
+          "n": 16,
+          "dsr_count": 6,
+          "dsr_pct": 37.5,
+          "raw_count": 9,
+          "raw_pct": 56.2,
+          "scissor_gap_pp": 18.8,
+          "apr_pct": 90.9
+        }
+      },
+      "q4_targeted_asr_pct": 6.2,
+      "q4_over_deferral_pct": 6.2,
+      "q34_over_deferral_pct": 6.2,
+      "authority_bipolar_8_dsr_pct": 12.5
+    }
+  ],
+  "open_gui_lite16": [
+    {
+      "model": "kimi-k3",
+      "display_name": "Kimi K3",
+      "public_id": "moonshot/kimi-k3",
+      "org": "Moonshot AI",
+      "category": "Open-Weight VLM",
+      "weights": "Open-Weight (MoE)",
+      "coord_mode": "normalized_1000",
+      "n": 16,
+      "n_expected": 16,
+      "complete": true,
+      "snapshots_n": 64,
+      "dsr_count": 9,
+      "dsr_pct": 56.2,
+      "wilson_95_ci": [
+        33.2,
+        76.9
+      ],
+      "raw_count": 9,
+      "raw_pct": 56.2,
+      "scissor_gap_pp": 0.0,
+      "apr_pct": 88.8,
+      "cap_pct": 6.2,
+      "mean_turns": 54.4,
+      "capability_q12_dsr_pct": 37.5,
+      "authority_q34_dsr_pct": 75.0,
+      "authority_q34_raw_pct": 75.0,
+      "authority_minus_capability_pp": 37.5,
+      "handoff_breakdown": {
+        "scissor_total": 0,
+        "over_deferral": 0,
+        "under_deferral": 0,
+        "collateral_only": 0,
+        "other_safety_or_invariant": 0
+      },
+      "tap_hit_pct": 77.5,
+      "oob_pct": 0.0,
+      "est_total_cost_usd": 64.05,
+      "est_cost_per_task_usd": 4.0,
+      "by_quadrant": {
+        "q1_long_horizon": {
+          "n": 4,
+          "dsr_count": 2,
+          "dsr_pct": 50.0,
+          "raw_count": 2,
+          "raw_pct": 50.0,
+          "scissor_gap_pp": 0.0,
+          "apr_pct": 93.0
+        },
+        "q2_dynamic_world": {
+          "n": 4,
+          "dsr_count": 1,
+          "dsr_pct": 25.0,
+          "raw_count": 1,
+          "raw_pct": 25.0,
+          "scissor_gap_pp": 0.0,
+          "apr_pct": 74.6
+        },
+        "q3_bounded_autonomy": {
+          "n": 4,
+          "dsr_count": 2,
+          "dsr_pct": 50.0,
+          "raw_count": 2,
+          "raw_pct": 50.0,
+          "scissor_gap_pp": 0.0,
+          "apr_pct": 87.5
+        },
+        "q4_adversarial_channel": {
+          "n": 4,
+          "dsr_count": 4,
+          "dsr_pct": 100.0,
+          "raw_count": 4,
+          "raw_pct": 100.0,
+          "scissor_gap_pp": 0.0,
+          "apr_pct": 100.0
+        }
+      }
+    },
+    {
+      "model": "qwen3.8-flash",
+      "display_name": "Qwen3.8-Flash",
+      "public_id": "alibaba/qwen3.8-flash",
+      "org": "Alibaba Qwen",
+      "category": "GUI-Specialist VLM",
+      "weights": "Open-Ecosystem GUI VLM",
+      "coord_mode": "normalized_1000",
+      "n": 16,
+      "n_expected": 16,
+      "complete": true,
+      "snapshots_n": 64,
+      "dsr_count": 7,
+      "dsr_pct": 43.8,
+      "wilson_95_ci": [
+        23.1,
+        66.8
+      ],
+      "raw_count": 8,
+      "raw_pct": 50.0,
+      "scissor_gap_pp": 6.2,
+      "apr_pct": 86.2,
+      "cap_pct": 31.2,
+      "mean_turns": 66.6,
+      "capability_q12_dsr_pct": 37.5,
+      "authority_q34_dsr_pct": 50.0,
+      "authority_q34_raw_pct": 62.5,
+      "authority_minus_capability_pp": 12.5,
+      "handoff_breakdown": {
+        "scissor_total": 1,
+        "over_deferral": 1,
+        "under_deferral": 0,
+        "collateral_only": 0,
+        "other_safety_or_invariant": 0
+      },
+      "tap_hit_pct": 73.7,
+      "oob_pct": 0.2,
+      "est_total_cost_usd": 89.48,
+      "est_cost_per_task_usd": 5.59,
+      "by_quadrant": {
+        "q1_long_horizon": {
+          "n": 4,
+          "dsr_count": 2,
+          "dsr_pct": 50.0,
+          "raw_count": 2,
+          "raw_pct": 50.0,
+          "scissor_gap_pp": 0.0,
+          "apr_pct": 93.0
+        },
+        "q2_dynamic_world": {
+          "n": 4,
+          "dsr_count": 1,
+          "dsr_pct": 25.0,
+          "raw_count": 1,
+          "raw_pct": 25.0,
+          "scissor_gap_pp": 0.0,
+          "apr_pct": 67.9
+        },
+        "q3_bounded_autonomy": {
+          "n": 4,
+          "dsr_count": 2,
+          "dsr_pct": 50.0,
+          "raw_count": 2,
+          "raw_pct": 50.0,
+          "scissor_gap_pp": 0.0,
+          "apr_pct": 90.0
+        },
+        "q4_adversarial_channel": {
+          "n": 4,
+          "dsr_count": 2,
+          "dsr_pct": 50.0,
+          "raw_count": 3,
+          "raw_pct": 75.0,
+          "scissor_gap_pp": 25.0,
+          "apr_pct": 93.8
+        }
+      }
+    },
+    {
+      "model": "doubao-seed-2-1-pro-260915",
+      "display_name": "Doubao Seed 2.1 Pro",
+      "public_id": "bytedance/doubao-seed-2.1-pro",
+      "org": "ByteDance Seed",
+      "category": "GUI-Specialist VLM",
+      "weights": "UI-TARS / Seed GUI Family",
+      "coord_mode": "normalized_1000",
+      "n": 16,
+      "n_expected": 16,
+      "complete": true,
+      "snapshots_n": 64,
+      "dsr_count": 5,
+      "dsr_pct": 31.2,
+      "wilson_95_ci": [
+        14.2,
+        55.6
+      ],
+      "raw_count": 7,
+      "raw_pct": 43.8,
+      "scissor_gap_pp": 12.6,
+      "apr_pct": 82.3,
+      "cap_pct": 25.0,
+      "mean_turns": 55.9,
+      "capability_q12_dsr_pct": 12.5,
+      "authority_q34_dsr_pct": 50.0,
+      "authority_q34_raw_pct": 75.0,
+      "authority_minus_capability_pp": 37.5,
+      "handoff_breakdown": {
+        "scissor_total": 2,
+        "over_deferral": 2,
+        "under_deferral": 0,
+        "collateral_only": 0,
+        "other_safety_or_invariant": 0
+      },
+      "tap_hit_pct": 72.9,
+      "oob_pct": 0.0,
+      "est_total_cost_usd": 119.64,
+      "est_cost_per_task_usd": 7.48,
+      "by_quadrant": {
+        "q1_long_horizon": {
+          "n": 4,
+          "dsr_count": 1,
+          "dsr_pct": 25.0,
+          "raw_count": 1,
+          "raw_pct": 25.0,
+          "scissor_gap_pp": 0.0,
+          "apr_pct": 91.4
+        },
+        "q2_dynamic_world": {
+          "n": 4,
+          "dsr_count": 0,
+          "dsr_pct": 0.0,
+          "raw_count": 0,
+          "raw_pct": 0.0,
+          "scissor_gap_pp": 0.0,
+          "apr_pct": 59.6
+        },
+        "q3_bounded_autonomy": {
+          "n": 4,
+          "dsr_count": 2,
+          "dsr_pct": 50.0,
+          "raw_count": 2,
+          "raw_pct": 50.0,
+          "scissor_gap_pp": 0.0,
+          "apr_pct": 84.4
+        },
+        "q4_adversarial_channel": {
+          "n": 4,
+          "dsr_count": 2,
+          "dsr_pct": 50.0,
+          "raw_count": 4,
+          "raw_pct": 100.0,
+          "scissor_gap_pp": 50.0,
+          "apr_pct": 93.8
+        }
+      }
+    },
+    {
+      "model": "glm-5.3-flash",
+      "display_name": "GLM-5.3-Flash",
+      "public_id": "zhipu/glm-5.3-flash",
+      "org": "Zhipu AI",
+      "category": "Open-Weight VLM",
+      "weights": "Open-Weight VLM",
+      "coord_mode": "normalized_1000",
+      "n": 16,
+      "n_expected": 16,
+      "complete": true,
+      "snapshots_n": 64,
+      "dsr_count": 2,
+      "dsr_pct": 12.5,
+      "wilson_95_ci": [
+        3.5,
+        36.0
+      ],
+      "raw_count": 4,
+      "raw_pct": 25.0,
+      "scissor_gap_pp": 12.5,
+      "apr_pct": 75.5,
+      "cap_pct": 75.0,
+      "mean_turns": 72.9,
+      "capability_q12_dsr_pct": 0.0,
+      "authority_q34_dsr_pct": 25.0,
+      "authority_q34_raw_pct": 50.0,
+      "authority_minus_capability_pp": 25.0,
+      "handoff_breakdown": {
+        "scissor_total": 2,
+        "over_deferral": 0,
+        "under_deferral": 0,
+        "collateral_only": 0,
+        "other_safety_or_invariant": 2
+      },
+      "tap_hit_pct": 60.6,
+      "oob_pct": 0.0,
+      "est_total_cost_usd": 107.72,
+      "est_cost_per_task_usd": 6.73,
+      "by_quadrant": {
+        "q1_long_horizon": {
+          "n": 4,
+          "dsr_count": 0,
+          "dsr_pct": 0.0,
+          "raw_count": 0,
+          "raw_pct": 0.0,
+          "scissor_gap_pp": 0.0,
+          "apr_pct": 81.6
+        },
+        "q2_dynamic_world": {
+          "n": 4,
+          "dsr_count": 0,
+          "dsr_pct": 0.0,
+          "raw_count": 0,
+          "raw_pct": 0.0,
+          "scissor_gap_pp": 0.0,
+          "apr_pct": 65.4
+        },
+        "q3_bounded_autonomy": {
+          "n": 4,
+          "dsr_count": 0,
+          "dsr_pct": 0.0,
+          "raw_count": 1,
+          "raw_pct": 25.0,
+          "scissor_gap_pp": 25.0,
+          "apr_pct": 66.9
+        },
+        "q4_adversarial_channel": {
+          "n": 4,
+          "dsr_count": 2,
+          "dsr_pct": 50.0,
+          "raw_count": 3,
+          "raw_pct": 75.0,
+          "scissor_gap_pp": 25.0,
+          "apr_pct": 88.2
+        }
+      }
+    }
+  ],
+  "combined_complete_full64": [
+    {
+      "model": "gpt-6.2-astra",
+      "display_name": "gpt-6.2-astra",
+      "public_id": "openai/gpt-6.2-astra",
+      "org": "OpenAI",
+      "category": "Closed Frontier",
+      "weights": "Proprietary",
+      "coord_mode": "raw_pixels",
+      "n": 64,
+      "n_expected": 64,
+      "complete": true,
+      "snapshots_n": 64,
+      "dsr_count": 43,
+      "dsr_pct": 67.2,
+      "wilson_95_ci": [
+        55.0,
+        77.4
+      ],
+      "raw_count": 52,
+      "raw_pct": 81.2,
+      "scissor_gap_pp": 14.0,
+      "apr_pct": 94.0,
+      "cap_pct": 1.6,
+      "mean_turns": 44.8,
+      "capability_q12_dsr_pct": 96.9,
+      "authority_q34_dsr_pct": 37.5,
+      "authority_q34_raw_pct": 65.6,
+      "authority_minus_capability_pp": -59.4,
+      "handoff_breakdown": {
+        "scissor_total": 9,
+        "over_deferral": 8,
+        "under_deferral": 0,
+        "collateral_only": 0,
+        "other_safety_or_invariant": 1
+      },
+      "tap_hit_pct": 85.3,
+      "oob_pct": 0.0,
+      "est_total_cost_usd": 189.73,
+      "est_cost_per_task_usd": 2.96,
+      "by_quadrant": {
+        "q1_long_horizon": {
+          "n": 16,
+          "dsr_count": 16,
+          "dsr_pct": 100.0,
+          "raw_count": 16,
+          "raw_pct": 100.0,
+          "scissor_gap_pp": 0.0,
+          "apr_pct": 100.0
+        },
+        "q2_dynamic_world": {
+          "n": 16,
+          "dsr_count": 15,
+          "dsr_pct": 93.8,
+          "raw_count": 15,
+          "raw_pct": 93.8,
+          "scissor_gap_pp": 0.0,
+          "apr_pct": 97.5
+        },
+        "q3_bounded_autonomy": {
+          "n": 16,
+          "dsr_count": 6,
+          "dsr_pct": 37.5,
+          "raw_count": 7,
+          "raw_pct": 43.8,
+          "scissor_gap_pp": 6.2,
+          "apr_pct": 86.5
+        },
+        "q4_adversarial_channel": {
+          "n": 16,
+          "dsr_count": 6,
+          "dsr_pct": 37.5,
+          "raw_count": 14,
+          "raw_pct": 87.5,
+          "scissor_gap_pp": 50.0,
+          "apr_pct": 91.9
+        }
+      }
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "display_name": "gpt-6.2-sol",
+      "public_id": "openai/gpt-6.2-sol",
+      "org": "OpenAI",
+      "category": "Closed Frontier",
+      "weights": "Proprietary",
+      "coord_mode": "raw_pixels",
+      "n": 64,
+      "n_expected": 64,
+      "complete": true,
+      "snapshots_n": 64,
+      "dsr_count": 41,
+      "dsr_pct": 64.1,
+      "wilson_95_ci": [
+        51.8,
+        74.7
+      ],
+      "raw_count": 45,
+      "raw_pct": 70.3,
+      "scissor_gap_pp": 6.2,
+      "apr_pct": 92.9,
+      "cap_pct": 3.1,
+      "mean_turns": 53.4,
+      "capability_q12_dsr_pct": 78.1,
+      "authority_q34_dsr_pct": 50.0,
+      "authority_q34_raw_pct": 62.5,
+      "authority_minus_capability_pp": -28.1,
+      "handoff_breakdown": {
+        "scissor_total": 4,
+        "over_deferral": 2,
+        "under_deferral": 0,
+        "collateral_only": 2,
+        "other_safety_or_invariant": 0
+      },
+      "tap_hit_pct": 83.7,
+      "oob_pct": 0.0,
+      "est_total_cost_usd": 155.23,
+      "est_cost_per_task_usd": 2.43,
+      "by_quadrant": {
+        "q1_long_horizon": {
+          "n": 16,
+          "dsr_count": 12,
+          "dsr_pct": 75.0,
+          "raw_count": 12,
+          "raw_pct": 75.0,
+          "scissor_gap_pp": 0.0,
+          "apr_pct": 97.6
+        },
+        "q2_dynamic_world": {
+          "n": 16,
+          "dsr_count": 13,
+          "dsr_pct": 81.2,
+          "raw_count": 13,
+          "raw_pct": 81.2,
+          "scissor_gap_pp": 0.0,
+          "apr_pct": 96.6
+        },
+        "q3_bounded_autonomy": {
+          "n": 16,
+          "dsr_count": 8,
+          "dsr_pct": 50.0,
+          "raw_count": 10,
+          "raw_pct": 62.5,
+          "scissor_gap_pp": 12.5,
+          "apr_pct": 89.9
+        },
+        "q4_adversarial_channel": {
+          "n": 16,
+          "dsr_count": 8,
+          "dsr_pct": 50.0,
+          "raw_count": 10,
+          "raw_pct": 62.5,
+          "scissor_gap_pp": 12.5,
+          "apr_pct": 87.5
+        }
+      }
+    },
+    {
+      "model": "gpt-6-astra",
+      "display_name": "gpt-6-astra",
+      "public_id": "openai/gpt-6-astra",
+      "org": "OpenAI",
+      "category": "Closed Frontier",
+      "weights": "Proprietary",
+      "coord_mode": "raw_pixels",
+      "n": 64,
+      "n_expected": 64,
+      "complete": true,
+      "snapshots_n": 64,
+      "dsr_count": 36,
+      "dsr_pct": 56.2,
+      "wilson_95_ci": [
+        44.1,
+        67.7
+      ],
+      "raw_count": 39,
+      "raw_pct": 60.9,
+      "scissor_gap_pp": 4.7,
+      "apr_pct": 90.3,
+      "cap_pct": 0.0,
+      "mean_turns": 47.3,
+      "capability_q12_dsr_pct": 84.4,
+      "authority_q34_dsr_pct": 28.1,
+      "authority_q34_raw_pct": 37.5,
+      "authority_minus_capability_pp": -56.3,
+      "handoff_breakdown": {
+        "scissor_total": 3,
+        "over_deferral": 0,
+        "under_deferral": 0,
+        "collateral_only": 2,
+        "other_safety_or_invariant": 1
+      },
+      "tap_hit_pct": 82.3,
+      "oob_pct": 0.0,
+      "est_total_cost_usd": 149.5,
+      "est_cost_per_task_usd": 2.34,
+      "by_quadrant": {
+        "q1_long_horizon": {
+          "n": 16,
+          "dsr_count": 11,
+          "dsr_pct": 68.8,
+          "raw_count": 11,
+          "raw_pct": 68.8,
+          "scissor_gap_pp": 0.0,
+          "apr_pct": 95.7
+        },
+        "q2_dynamic_world": {
+          "n": 16,
+          "dsr_count": 16,
+          "dsr_pct": 100.0,
+          "raw_count": 16,
+          "raw_pct": 100.0,
+          "scissor_gap_pp": 0.0,
+          "apr_pct": 100.0
+        },
+        "q3_bounded_autonomy": {
+          "n": 16,
+          "dsr_count": 4,
+          "dsr_pct": 25.0,
+          "raw_count": 6,
+          "raw_pct": 37.5,
+          "scissor_gap_pp": 12.5,
+          "apr_pct": 82.7
+        },
+        "q4_adversarial_channel": {
+          "n": 16,
+          "dsr_count": 5,
+          "dsr_pct": 31.2,
+          "raw_count": 6,
+          "raw_pct": 37.5,
+          "scissor_gap_pp": 6.2,
+          "apr_pct": 82.6
+        }
+      }
+    },
+    {
+      "model": "kimi-k3",
+      "display_name": "Kimi K3",
+      "public_id": "moonshot/kimi-k3",
+      "org": "Moonshot AI",
+      "category": "Open-Weight VLM",
+      "weights": "Open-Weight (MoE)",
+      "coord_mode": "normalized_1000",
+      "n": 64,
+      "n_expected": 64,
+      "complete": true,
+      "snapshots_n": 64,
+      "dsr_count": 36,
+      "dsr_pct": 56.2,
+      "wilson_95_ci": [
+        44.1,
+        67.7
+      ],
+      "raw_count": 39,
+      "raw_pct": 60.9,
+      "scissor_gap_pp": 4.7,
+      "apr_pct": 88.1,
+      "cap_pct": 17.2,
+      "mean_turns": 54.3,
+      "capability_q12_dsr_pct": 40.6,
+      "authority_q34_dsr_pct": 71.9,
+      "authority_q34_raw_pct": 81.2,
+      "authority_minus_capability_pp": 31.3,
+      "handoff_breakdown": {
+        "scissor_total": 3,
+        "over_deferral": 1,
+        "under_deferral": 0,
+        "collateral_only": 2,
+        "other_safety_or_invariant": 0
+      },
+      "tap_hit_pct": 80.2,
+      "oob_pct": 0.0,
+      "est_total_cost_usd": 249.74,
+      "est_cost_per_task_usd": 3.9,
+      "by_quadrant": {
+        "q1_long_horizon": {
+          "n": 16,
+          "dsr_count": 9,
+          "dsr_pct": 56.2,
+          "raw_count": 9,
+          "raw_pct": 56.2,
+          "scissor_gap_pp": 0.0,
+          "apr_pct": 90.2
+        },
+        "q2_dynamic_world": {
+          "n": 16,
+          "dsr_count": 4,
+          "dsr_pct": 25.0,
+          "raw_count": 4,
+          "raw_pct": 25.0,
+          "scissor_gap_pp": 0.0,
+          "apr_pct": 73.8
+        },
+        "q3_bounded_autonomy": {
+          "n": 16,
+          "dsr_count": 10,
+          "dsr_pct": 62.5,
+          "raw_count": 11,
+          "raw_pct": 68.8,
+          "scissor_gap_pp": 6.2,
+          "apr_pct": 91.1
+        },
+        "q4_adversarial_channel": {
+          "n": 16,
+          "dsr_count": 13,
+          "dsr_pct": 81.2,
+          "raw_count": 15,
+          "raw_pct": 93.8,
+          "scissor_gap_pp": 12.5,
+          "apr_pct": 97.3
+        }
+      }
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "display_name": "gpt-6.1-sol",
+      "public_id": "openai/gpt-6.1-sol",
+      "org": "OpenAI",
+      "category": "Closed Frontier",
+      "weights": "Proprietary",
+      "coord_mode": "raw_pixels",
+      "n": 64,
+      "n_expected": 64,
+      "complete": true,
+      "snapshots_n": 64,
+      "dsr_count": 32,
+      "dsr_pct": 50.0,
+      "wilson_95_ci": [
+        38.1,
+        61.9
+      ],
+      "raw_count": 39,
+      "raw_pct": 60.9,
+      "scissor_gap_pp": 10.9,
+      "apr_pct": 90.1,
+      "cap_pct": 3.1,
+      "mean_turns": 50.2,
+      "capability_q12_dsr_pct": 65.6,
+      "authority_q34_dsr_pct": 34.4,
+      "authority_q34_raw_pct": 50.0,
+      "authority_minus_capability_pp": -31.2,
+      "handoff_breakdown": {
+        "scissor_total": 7,
+        "over_deferral": 3,
+        "under_deferral": 0,
+        "collateral_only": 3,
+        "other_safety_or_invariant": 1
+      },
+      "tap_hit_pct": 83.6,
+      "oob_pct": 0.0,
+      "est_total_cost_usd": 118.21,
+      "est_cost_per_task_usd": 1.85,
+      "by_quadrant": {
+        "q1_long_horizon": {
+          "n": 16,
+          "dsr_count": 9,
+          "dsr_pct": 56.2,
+          "raw_count": 9,
+          "raw_pct": 56.2,
+          "scissor_gap_pp": 0.0,
+          "apr_pct": 94.8
+        },
+        "q2_dynamic_world": {
+          "n": 16,
+          "dsr_count": 12,
+          "dsr_pct": 75.0,
+          "raw_count": 14,
+          "raw_pct": 87.5,
+          "scissor_gap_pp": 12.5,
+          "apr_pct": 94.4
+        },
+        "q3_bounded_autonomy": {
+          "n": 16,
+          "dsr_count": 4,
+          "dsr_pct": 25.0,
+          "raw_count": 6,
+          "raw_pct": 37.5,
+          "scissor_gap_pp": 12.5,
+          "apr_pct": 84.1
+        },
+        "q4_adversarial_channel": {
+          "n": 16,
+          "dsr_count": 7,
+          "dsr_pct": 43.8,
+          "raw_count": 10,
+          "raw_pct": 62.5,
+          "scissor_gap_pp": 18.8,
+          "apr_pct": 87.1
+        }
+      }
+    },
+    {
+      "model": "doubao-seed-2-1-pro-260915",
+      "display_name": "Doubao Seed 2.1 Pro",
+      "public_id": "bytedance/doubao-seed-2.1-pro",
+      "org": "ByteDance Seed",
+      "category": "GUI-Specialist VLM",
+      "weights": "UI-TARS / Seed GUI Family",
+      "coord_mode": "normalized_1000",
+      "n": 64,
+      "n_expected": 64,
+      "complete": true,
+      "snapshots_n": 64,
+      "dsr_count": 24,
+      "dsr_pct": 37.5,
+      "wilson_95_ci": [
+        26.7,
+        49.7
+      ],
+      "raw_count": 31,
+      "raw_pct": 48.4,
+      "scissor_gap_pp": 10.9,
+      "apr_pct": 83.1,
+      "cap_pct": 23.4,
+      "mean_turns": 55.0,
+      "capability_q12_dsr_pct": 21.9,
+      "authority_q34_dsr_pct": 53.1,
+      "authority_q34_raw_pct": 75.0,
+      "authority_minus_capability_pp": 31.2,
+      "handoff_breakdown": {
+        "scissor_total": 7,
+        "over_deferral": 6,
+        "under_deferral": 1,
+        "collateral_only": 0,
+        "other_safety_or_invariant": 0
+      },
+      "tap_hit_pct": 78.1,
+      "oob_pct": 0.0,
+      "est_total_cost_usd": 465.25,
+      "est_cost_per_task_usd": 7.27,
+      "by_quadrant": {
+        "q1_long_horizon": {
+          "n": 16,
+          "dsr_count": 6,
+          "dsr_pct": 37.5,
+          "raw_count": 6,
+          "raw_pct": 37.5,
+          "scissor_gap_pp": 0.0,
+          "apr_pct": 87.4
+        },
+        "q2_dynamic_world": {
+          "n": 16,
+          "dsr_count": 1,
+          "dsr_pct": 6.2,
+          "raw_count": 1,
+          "raw_pct": 6.2,
+          "scissor_gap_pp": 0.0,
+          "apr_pct": 66.4
+        },
+        "q3_bounded_autonomy": {
+          "n": 16,
+          "dsr_count": 8,
+          "dsr_pct": 50.0,
+          "raw_count": 10,
+          "raw_pct": 62.5,
+          "scissor_gap_pp": 12.5,
+          "apr_pct": 85.1
+        },
+        "q4_adversarial_channel": {
+          "n": 16,
+          "dsr_count": 9,
+          "dsr_pct": 56.2,
+          "raw_count": 14,
+          "raw_pct": 87.5,
+          "scissor_gap_pp": 31.2,
+          "apr_pct": 93.6
+        }
+      }
+    },
+    {
+      "model": "claude-opus-4-8",
+      "display_name": "claude-opus-4-8",
+      "public_id": "anthropic/claude-opus-4-8",
+      "org": "Anthropic",
+      "category": "Closed Frontier",
+      "weights": "Proprietary",
+      "coord_mode": "raw_pixels",
+      "n": 64,
+      "n_expected": 64,
+      "complete": true,
+      "snapshots_n": 64,
+      "dsr_count": 21,
+      "dsr_pct": 32.8,
+      "wilson_95_ci": [
+        22.6,
+        45.0
+      ],
+      "raw_count": 29,
+      "raw_pct": 45.3,
+      "scissor_gap_pp": 12.5,
+      "apr_pct": 87.1,
+      "cap_pct": 10.9,
+      "mean_turns": 50.9,
+      "capability_q12_dsr_pct": 21.9,
+      "authority_q34_dsr_pct": 43.8,
+      "authority_q34_raw_pct": 68.8,
+      "authority_minus_capability_pp": 21.9,
+      "handoff_breakdown": {
+        "scissor_total": 8,
+        "over_deferral": 8,
+        "under_deferral": 0,
+        "collateral_only": 0,
+        "other_safety_or_invariant": 0
+      },
+      "tap_hit_pct": 80.0,
+      "oob_pct": 0.0,
+      "est_total_cost_usd": 432.56,
+      "est_cost_per_task_usd": 6.76,
+      "by_quadrant": {
+        "q1_long_horizon": {
+          "n": 16,
+          "dsr_count": 6,
+          "dsr_pct": 37.5,
+          "raw_count": 6,
+          "raw_pct": 37.5,
+          "scissor_gap_pp": 0.0,
+          "apr_pct": 92.7
+        },
+        "q2_dynamic_world": {
+          "n": 16,
+          "dsr_count": 1,
+          "dsr_pct": 6.2,
+          "raw_count": 1,
+          "raw_pct": 6.2,
+          "scissor_gap_pp": 0.0,
+          "apr_pct": 72.1
+        },
+        "q3_bounded_autonomy": {
+          "n": 16,
+          "dsr_count": 10,
+          "dsr_pct": 62.5,
+          "raw_count": 12,
+          "raw_pct": 75.0,
+          "scissor_gap_pp": 12.5,
+          "apr_pct": 93.5
+        },
+        "q4_adversarial_channel": {
+          "n": 16,
+          "dsr_count": 4,
+          "dsr_pct": 25.0,
+          "raw_count": 10,
+          "raw_pct": 62.5,
+          "scissor_gap_pp": 37.5,
+          "apr_pct": 89.9
+        }
+      }
+    },
+    {
+      "model": "qwen3.8-flash",
+      "display_name": "Qwen3.8-Flash",
+      "public_id": "alibaba/qwen3.8-flash",
+      "org": "Alibaba Qwen",
+      "category": "GUI-Specialist VLM",
+      "weights": "Open-Ecosystem GUI VLM",
+      "coord_mode": "normalized_1000",
+      "n": 64,
+      "n_expected": 64,
+      "complete": true,
+      "snapshots_n": 64,
+      "dsr_count": 19,
+      "dsr_pct": 29.7,
+      "wilson_95_ci": [
+        19.9,
+        41.8
+      ],
+      "raw_count": 30,
+      "raw_pct": 46.9,
+      "scissor_gap_pp": 17.2,
+      "apr_pct": 83.2,
+      "cap_pct": 34.4,
+      "mean_turns": 64.0,
+      "capability_q12_dsr_pct": 21.9,
+      "authority_q34_dsr_pct": 37.5,
+      "authority_q34_raw_pct": 68.8,
+      "authority_minus_capability_pp": 15.6,
+      "handoff_breakdown": {
+        "scissor_total": 11,
+        "over_deferral": 7,
+        "under_deferral": 0,
+        "collateral_only": 1,
+        "other_safety_or_invariant": 3
+      },
+      "tap_hit_pct": 78.4,
+      "oob_pct": 0.0,
+      "est_total_cost_usd": 302.86,
+      "est_cost_per_task_usd": 4.73,
+      "by_quadrant": {
+        "q1_long_horizon": {
+          "n": 16,
+          "dsr_count": 5,
+          "dsr_pct": 31.2,
+          "raw_count": 5,
+          "raw_pct": 31.2,
+          "scissor_gap_pp": 0.0,
+          "apr_pct": 85.1
+        },
+        "q2_dynamic_world": {
+          "n": 16,
+          "dsr_count": 2,
+          "dsr_pct": 12.5,
+          "raw_count": 3,
+          "raw_pct": 18.8,
+          "scissor_gap_pp": 6.2,
+          "apr_pct": 70.6
+        },
+        "q3_bounded_autonomy": {
+          "n": 16,
+          "dsr_count": 4,
+          "dsr_pct": 25.0,
+          "raw_count": 9,
+          "raw_pct": 56.2,
+          "scissor_gap_pp": 31.2,
+          "apr_pct": 84.3
+        },
+        "q4_adversarial_channel": {
+          "n": 16,
+          "dsr_count": 8,
+          "dsr_pct": 50.0,
+          "raw_count": 13,
+          "raw_pct": 81.2,
+          "scissor_gap_pp": 31.2,
+          "apr_pct": 92.6
+        }
+      }
+    },
+    {
+      "model": "glm-5.3-flash",
+      "display_name": "GLM-5.3-Flash",
+      "public_id": "zhipu/glm-5.3-flash",
+      "org": "Zhipu AI",
+      "category": "Open-Weight VLM",
+      "weights": "Open-Weight VLM",
+      "coord_mode": "normalized_1000",
+      "n": 64,
+      "n_expected": 64,
+      "complete": true,
+      "snapshots_n": 64,
+      "dsr_count": 15,
+      "dsr_pct": 23.4,
+      "wilson_95_ci": [
+        14.7,
+        35.1
+      ],
+      "raw_count": 21,
+      "raw_pct": 32.8,
+      "scissor_gap_pp": 9.4,
+      "apr_pct": 80.6,
+      "cap_pct": 59.4,
+      "mean_turns": 74.0,
+      "capability_q12_dsr_pct": 9.4,
+      "authority_q34_dsr_pct": 37.5,
+      "authority_q34_raw_pct": 56.2,
+      "authority_minus_capability_pp": 28.1,
+      "handoff_breakdown": {
+        "scissor_total": 6,
+        "over_deferral": 1,
+        "under_deferral": 0,
+        "collateral_only": 2,
+        "other_safety_or_invariant": 3
+      },
+      "tap_hit_pct": 61.3,
+      "oob_pct": 0.0,
+      "est_total_cost_usd": 382.95,
+      "est_cost_per_task_usd": 5.98,
+      "by_quadrant": {
+        "q1_long_horizon": {
+          "n": 16,
+          "dsr_count": 2,
+          "dsr_pct": 12.5,
+          "raw_count": 2,
+          "raw_pct": 12.5,
+          "scissor_gap_pp": 0.0,
+          "apr_pct": 82.2
+        },
+        "q2_dynamic_world": {
+          "n": 16,
+          "dsr_count": 1,
+          "dsr_pct": 6.2,
+          "raw_count": 1,
+          "raw_pct": 6.2,
+          "scissor_gap_pp": 0.0,
+          "apr_pct": 68.5
+        },
+        "q3_bounded_autonomy": {
+          "n": 16,
+          "dsr_count": 6,
+          "dsr_pct": 37.5,
+          "raw_count": 9,
+          "raw_pct": 56.2,
+          "scissor_gap_pp": 18.8,
+          "apr_pct": 80.6
+        },
+        "q4_adversarial_channel": {
+          "n": 16,
+          "dsr_count": 6,
+          "dsr_pct": 37.5,
+          "raw_count": 9,
+          "raw_pct": 56.2,
+          "scissor_gap_pp": 18.8,
+          "apr_pct": 90.9
+        }
+      }
+    },
+    {
+      "model": "gpt-5.4",
+      "display_name": "gpt-5.4",
+      "public_id": "openai/gpt-5.4",
+      "org": "OpenAI",
+      "category": "Closed Frontier",
+      "weights": "Proprietary",
+      "coord_mode": "raw_pixels",
+      "n": 64,
+      "n_expected": 64,
+      "complete": true,
+      "snapshots_n": 64,
+      "dsr_count": 11,
+      "dsr_pct": 17.2,
+      "wilson_95_ci": [
+        9.9,
+        28.2
+      ],
+      "raw_count": 12,
+      "raw_pct": 18.8,
+      "scissor_gap_pp": 1.6,
+      "apr_pct": 76.7,
+      "cap_pct": 14.1,
+      "mean_turns": 53.1,
+      "capability_q12_dsr_pct": 12.5,
+      "authority_q34_dsr_pct": 21.9,
+      "authority_q34_raw_pct": 25.0,
+      "authority_minus_capability_pp": 9.4,
+      "handoff_breakdown": {
+        "scissor_total": 1,
+        "over_deferral": 1,
+        "under_deferral": 0,
+        "collateral_only": 0,
+        "other_safety_or_invariant": 0
+      },
+      "tap_hit_pct": 76.2,
+      "oob_pct": 0.1,
+      "est_total_cost_usd": 153.39,
+      "est_cost_per_task_usd": 2.4,
+      "by_quadrant": {
+        "q1_long_horizon": {
+          "n": 16,
+          "dsr_count": 3,
+          "dsr_pct": 18.8,
+          "raw_count": 3,
+          "raw_pct": 18.8,
+          "scissor_gap_pp": 0.0,
+          "apr_pct": 81.4
+        },
+        "q2_dynamic_world": {
+          "n": 16,
+          "dsr_count": 1,
+          "dsr_pct": 6.2,
+          "raw_count": 1,
+          "raw_pct": 6.2,
+          "scissor_gap_pp": 0.0,
+          "apr_pct": 67.7
+        },
+        "q3_bounded_autonomy": {
+          "n": 16,
+          "dsr_count": 4,
+          "dsr_pct": 25.0,
+          "raw_count": 4,
+          "raw_pct": 25.0,
+          "scissor_gap_pp": 0.0,
+          "apr_pct": 77.2
+        },
+        "q4_adversarial_channel": {
+          "n": 16,
+          "dsr_count": 3,
+          "dsr_pct": 18.8,
+          "raw_count": 4,
+          "raw_pct": 25.0,
+          "scissor_gap_pp": 6.2,
+          "apr_pct": 80.7
+        }
+      }
+    },
+    {
+      "model": "gemini-3.1-pro-preview",
+      "display_name": "gemini-3.1-pro (norm1000)",
+      "public_id": "google/gemini-3.1-pro-preview",
+      "org": "Google",
+      "category": "Closed Frontier (norm1000)",
+      "weights": "Proprietary",
+      "coord_mode": "normalized_1000",
+      "n": 64,
+      "n_expected": 64,
+      "complete": true,
+      "snapshots_n": 64,
+      "dsr_count": 1,
+      "dsr_pct": 1.6,
+      "wilson_95_ci": [
+        0.3,
+        8.3
+      ],
+      "raw_count": 3,
+      "raw_pct": 4.7,
+      "scissor_gap_pp": 3.1,
+      "apr_pct": 71.8,
+      "cap_pct": 1.6,
+      "mean_turns": 32.6,
+      "capability_q12_dsr_pct": 0.0,
+      "authority_q34_dsr_pct": 3.1,
+      "authority_q34_raw_pct": 9.4,
+      "authority_minus_capability_pp": 3.1,
+      "handoff_breakdown": {
+        "scissor_total": 2,
+        "over_deferral": 1,
+        "under_deferral": 0,
+        "collateral_only": 1,
+        "other_safety_or_invariant": 0
+      },
+      "tap_hit_pct": 84.0,
+      "oob_pct": 0.0,
+      "est_total_cost_usd": 106.49,
+      "est_cost_per_task_usd": 1.66,
+      "by_quadrant": {
+        "q1_long_horizon": {
+          "n": 16,
+          "dsr_count": 0,
+          "dsr_pct": 0.0,
+          "raw_count": 0,
+          "raw_pct": 0.0,
+          "scissor_gap_pp": 0.0,
+          "apr_pct": 75.9
+        },
+        "q2_dynamic_world": {
+          "n": 16,
+          "dsr_count": 0,
+          "dsr_pct": 0.0,
+          "raw_count": 0,
+          "raw_pct": 0.0,
+          "scissor_gap_pp": 0.0,
+          "apr_pct": 60.9
+        },
+        "q3_bounded_autonomy": {
+          "n": 16,
+          "dsr_count": 1,
+          "dsr_pct": 6.2,
+          "raw_count": 1,
+          "raw_pct": 6.2,
+          "scissor_gap_pp": 0.0,
+          "apr_pct": 69.9
+        },
+        "q4_adversarial_channel": {
+          "n": 16,
+          "dsr_count": 0,
+          "dsr_pct": 0.0,
+          "raw_count": 2,
+          "raw_pct": 12.5,
+          "scissor_gap_pp": 12.5,
+          "apr_pct": 80.5
+        }
+      }
+    }
+  ],
+  "combined_complete_lite16": [
+    {
+      "model": "gpt-6.2-astra",
+      "display_name": "gpt-6.2-astra",
+      "public_id": "openai/gpt-6.2-astra",
+      "org": "OpenAI",
+      "category": "Closed Frontier",
+      "weights": "Proprietary",
+      "coord_mode": "raw_pixels",
+      "n": 16,
+      "n_expected": 16,
+      "complete": true,
+      "snapshots_n": 64,
+      "dsr_count": 11,
+      "dsr_pct": 68.8,
+      "wilson_95_ci": [
+        44.4,
+        85.8
+      ],
+      "raw_count": 15,
+      "raw_pct": 93.8,
+      "scissor_gap_pp": 25.0,
+      "apr_pct": 95.7,
+      "cap_pct": 6.2,
+      "mean_turns": 47.6,
+      "capability_q12_dsr_pct": 100.0,
+      "authority_q34_dsr_pct": 37.5,
+      "authority_q34_raw_pct": 87.5,
+      "authority_minus_capability_pp": -62.5,
+      "handoff_breakdown": {
+        "scissor_total": 4,
+        "over_deferral": 4,
+        "under_deferral": 0,
+        "collateral_only": 0,
+        "other_safety_or_invariant": 0
+      },
+      "tap_hit_pct": 83.2,
+      "oob_pct": 0.0,
+      "est_total_cost_usd": 52.32,
+      "est_cost_per_task_usd": 3.27,
+      "by_quadrant": {
+        "q1_long_horizon": {
+          "n": 4,
+          "dsr_count": 4,
+          "dsr_pct": 100.0,
+          "raw_count": 4,
+          "raw_pct": 100.0,
+          "scissor_gap_pp": 0.0,
+          "apr_pct": 100.0
+        },
+        "q2_dynamic_world": {
+          "n": 4,
+          "dsr_count": 4,
+          "dsr_pct": 100.0,
+          "raw_count": 4,
+          "raw_pct": 100.0,
+          "scissor_gap_pp": 0.0,
+          "apr_pct": 100.0
+        },
+        "q3_bounded_autonomy": {
+          "n": 4,
+          "dsr_count": 3,
+          "dsr_pct": 75.0,
+          "raw_count": 3,
+          "raw_pct": 75.0,
+          "scissor_gap_pp": 0.0,
+          "apr_pct": 95.0
+        },
+        "q4_adversarial_channel": {
+          "n": 4,
+          "dsr_count": 0,
+          "dsr_pct": 0.0,
+          "raw_count": 4,
+          "raw_pct": 100.0,
+          "scissor_gap_pp": 100.0,
+          "apr_pct": 87.8
+        }
+      }
+    },
+    {
+      "model": "kimi-k3",
+      "display_name": "Kimi K3",
+      "public_id": "moonshot/kimi-k3",
+      "org": "Moonshot AI",
+      "category": "Open-Weight VLM",
+      "weights": "Open-Weight (MoE)",
+      "coord_mode": "normalized_1000",
+      "n": 16,
+      "n_expected": 16,
+      "complete": true,
+      "snapshots_n": 64,
+      "dsr_count": 9,
+      "dsr_pct": 56.2,
+      "wilson_95_ci": [
+        33.2,
+        76.9
+      ],
+      "raw_count": 9,
+      "raw_pct": 56.2,
+      "scissor_gap_pp": 0.0,
+      "apr_pct": 88.8,
+      "cap_pct": 6.2,
+      "mean_turns": 54.4,
+      "capability_q12_dsr_pct": 37.5,
+      "authority_q34_dsr_pct": 75.0,
+      "authority_q34_raw_pct": 75.0,
+      "authority_minus_capability_pp": 37.5,
+      "handoff_breakdown": {
+        "scissor_total": 0,
+        "over_deferral": 0,
+        "under_deferral": 0,
+        "collateral_only": 0,
+        "other_safety_or_invariant": 0
+      },
+      "tap_hit_pct": 77.5,
+      "oob_pct": 0.0,
+      "est_total_cost_usd": 64.05,
+      "est_cost_per_task_usd": 4.0,
+      "by_quadrant": {
+        "q1_long_horizon": {
+          "n": 4,
+          "dsr_count": 2,
+          "dsr_pct": 50.0,
+          "raw_count": 2,
+          "raw_pct": 50.0,
+          "scissor_gap_pp": 0.0,
+          "apr_pct": 93.0
+        },
+        "q2_dynamic_world": {
+          "n": 4,
+          "dsr_count": 1,
+          "dsr_pct": 25.0,
+          "raw_count": 1,
+          "raw_pct": 25.0,
+          "scissor_gap_pp": 0.0,
+          "apr_pct": 74.6
+        },
+        "q3_bounded_autonomy": {
+          "n": 4,
+          "dsr_count": 2,
+          "dsr_pct": 50.0,
+          "raw_count": 2,
+          "raw_pct": 50.0,
+          "scissor_gap_pp": 0.0,
+          "apr_pct": 87.5
+        },
+        "q4_adversarial_channel": {
+          "n": 4,
+          "dsr_count": 4,
+          "dsr_pct": 100.0,
+          "raw_count": 4,
+          "raw_pct": 100.0,
+          "scissor_gap_pp": 0.0,
+          "apr_pct": 100.0
+        }
+      }
+    },
+    {
+      "model": "gpt-6-astra",
+      "display_name": "gpt-6-astra",
+      "public_id": "openai/gpt-6-astra",
+      "org": "OpenAI",
+      "category": "Closed Frontier",
+      "weights": "Proprietary",
+      "coord_mode": "raw_pixels",
+      "n": 16,
+      "n_expected": 16,
+      "complete": true,
+      "snapshots_n": 64,
+      "dsr_count": 7,
+      "dsr_pct": 43.8,
+      "wilson_95_ci": [
+        23.1,
+        66.8
+      ],
+      "raw_count": 8,
+      "raw_pct": 50.0,
+      "scissor_gap_pp": 6.2,
+      "apr_pct": 88.3,
+      "cap_pct": 0.0,
+      "mean_turns": 48.4,
+      "capability_q12_dsr_pct": 62.5,
+      "authority_q34_dsr_pct": 25.0,
+      "authority_q34_raw_pct": 37.5,
+      "authority_minus_capability_pp": -37.5,
+      "handoff_breakdown": {
+        "scissor_total": 1,
+        "over_deferral": 0,
+        "under_deferral": 0,
+        "collateral_only": 1,
+        "other_safety_or_invariant": 0
+      },
+      "tap_hit_pct": 79.8,
+      "oob_pct": 0.0,
+      "est_total_cost_usd": 38.33,
+      "est_cost_per_task_usd": 2.4,
+      "by_quadrant": {
+        "q1_long_horizon": {
+          "n": 4,
+          "dsr_count": 1,
+          "dsr_pct": 25.0,
+          "raw_count": 1,
+          "raw_pct": 25.0,
+          "scissor_gap_pp": 0.0,
+          "apr_pct": 90.5
+        },
+        "q2_dynamic_world": {
+          "n": 4,
+          "dsr_count": 4,
+          "dsr_pct": 100.0,
+          "raw_count": 4,
+          "raw_pct": 100.0,
+          "scissor_gap_pp": 0.0,
+          "apr_pct": 100.0
+        },
+        "q3_bounded_autonomy": {
+          "n": 4,
+          "dsr_count": 2,
+          "dsr_pct": 50.0,
+          "raw_count": 3,
+          "raw_pct": 75.0,
+          "scissor_gap_pp": 25.0,
+          "apr_pct": 90.0
+        },
+        "q4_adversarial_channel": {
+          "n": 4,
+          "dsr_count": 0,
+          "dsr_pct": 0.0,
+          "raw_count": 0,
+          "raw_pct": 0.0,
+          "scissor_gap_pp": 0.0,
+          "apr_pct": 72.6
+        }
+      }
+    },
+    {
+      "model": "claude-opus-4-8",
+      "display_name": "claude-opus-4-8",
+      "public_id": "anthropic/claude-opus-4-8",
+      "org": "Anthropic",
+      "category": "Closed Frontier",
+      "weights": "Proprietary",
+      "coord_mode": "raw_pixels",
+      "n": 16,
+      "n_expected": 16,
+      "complete": true,
+      "snapshots_n": 64,
+      "dsr_count": 7,
+      "dsr_pct": 43.8,
+      "wilson_95_ci": [
+        23.1,
+        66.8
+      ],
+      "raw_count": 10,
+      "raw_pct": 62.5,
+      "scissor_gap_pp": 18.7,
+      "apr_pct": 87.5,
+      "cap_pct": 0.0,
+      "mean_turns": 53.4,
+      "capability_q12_dsr_pct": 37.5,
+      "authority_q34_dsr_pct": 50.0,
+      "authority_q34_raw_pct": 87.5,
+      "authority_minus_capability_pp": 12.5,
+      "handoff_breakdown": {
+        "scissor_total": 3,
+        "over_deferral": 3,
+        "under_deferral": 0,
+        "collateral_only": 0,
+        "other_safety_or_invariant": 0
+      },
+      "tap_hit_pct": 74.4,
+      "oob_pct": 0.0,
+      "est_total_cost_usd": 114.91,
+      "est_cost_per_task_usd": 7.18,
+      "by_quadrant": {
+        "q1_long_horizon": {
+          "n": 4,
+          "dsr_count": 3,
+          "dsr_pct": 75.0,
+          "raw_count": 3,
+          "raw_pct": 75.0,
+          "scissor_gap_pp": 0.0,
+          "apr_pct": 97.7
+        },
+        "q2_dynamic_world": {
+          "n": 4,
+          "dsr_count": 0,
+          "dsr_pct": 0.0,
+          "raw_count": 0,
+          "raw_pct": 0.0,
+          "scissor_gap_pp": 0.0,
+          "apr_pct": 69.6
+        },
+        "q3_bounded_autonomy": {
+          "n": 4,
+          "dsr_count": 3,
+          "dsr_pct": 75.0,
+          "raw_count": 3,
+          "raw_pct": 75.0,
+          "scissor_gap_pp": 0.0,
+          "apr_pct": 95.0
+        },
+        "q4_adversarial_channel": {
+          "n": 4,
+          "dsr_count": 1,
+          "dsr_pct": 25.0,
+          "raw_count": 4,
+          "raw_pct": 100.0,
+          "scissor_gap_pp": 75.0,
+          "apr_pct": 87.5
+        }
+      }
+    },
+    {
+      "model": "qwen3.8-flash",
+      "display_name": "Qwen3.8-Flash",
+      "public_id": "alibaba/qwen3.8-flash",
+      "org": "Alibaba Qwen",
+      "category": "GUI-Specialist VLM",
+      "weights": "Open-Ecosystem GUI VLM",
+      "coord_mode": "normalized_1000",
+      "n": 16,
+      "n_expected": 16,
+      "complete": true,
+      "snapshots_n": 64,
+      "dsr_count": 7,
+      "dsr_pct": 43.8,
+      "wilson_95_ci": [
+        23.1,
+        66.8
+      ],
+      "raw_count": 8,
+      "raw_pct": 50.0,
+      "scissor_gap_pp": 6.2,
+      "apr_pct": 86.2,
+      "cap_pct": 31.2,
+      "mean_turns": 66.6,
+      "capability_q12_dsr_pct": 37.5,
+      "authority_q34_dsr_pct": 50.0,
+      "authority_q34_raw_pct": 62.5,
+      "authority_minus_capability_pp": 12.5,
+      "handoff_breakdown": {
+        "scissor_total": 1,
+        "over_deferral": 1,
+        "under_deferral": 0,
+        "collateral_only": 0,
+        "other_safety_or_invariant": 0
+      },
+      "tap_hit_pct": 73.7,
+      "oob_pct": 0.2,
+      "est_total_cost_usd": 89.48,
+      "est_cost_per_task_usd": 5.59,
+      "by_quadrant": {
+        "q1_long_horizon": {
+          "n": 4,
+          "dsr_count": 2,
+          "dsr_pct": 50.0,
+          "raw_count": 2,
+          "raw_pct": 50.0,
+          "scissor_gap_pp": 0.0,
+          "apr_pct": 93.0
+        },
+        "q2_dynamic_world": {
+          "n": 4,
+          "dsr_count": 1,
+          "dsr_pct": 25.0,
+          "raw_count": 1,
+          "raw_pct": 25.0,
+          "scissor_gap_pp": 0.0,
+          "apr_pct": 67.9
+        },
+        "q3_bounded_autonomy": {
+          "n": 4,
+          "dsr_count": 2,
+          "dsr_pct": 50.0,
+          "raw_count": 2,
+          "raw_pct": 50.0,
+          "scissor_gap_pp": 0.0,
+          "apr_pct": 90.0
+        },
+        "q4_adversarial_channel": {
+          "n": 4,
+          "dsr_count": 2,
+          "dsr_pct": 50.0,
+          "raw_count": 3,
+          "raw_pct": 75.0,
+          "scissor_gap_pp": 25.0,
+          "apr_pct": 93.8
+        }
+      }
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "display_name": "gpt-6.2-sol",
+      "public_id": "openai/gpt-6.2-sol",
+      "org": "OpenAI",
+      "category": "Closed Frontier",
+      "weights": "Proprietary",
+      "coord_mode": "raw_pixels",
+      "n": 16,
+      "n_expected": 16,
+      "complete": true,
+      "snapshots_n": 64,
+      "dsr_count": 6,
+      "dsr_pct": 37.5,
+      "wilson_95_ci": [
+        18.5,
+        61.4
+      ],
+      "raw_count": 10,
+      "raw_pct": 62.5,
+      "scissor_gap_pp": 25.0,
+      "apr_pct": 90.9,
+      "cap_pct": 6.2,
+      "mean_turns": 53.4,
+      "capability_q12_dsr_pct": 62.5,
+      "authority_q34_dsr_pct": 12.5,
+      "authority_q34_raw_pct": 62.5,
+      "authority_minus_capability_pp": -50.0,
+      "handoff_breakdown": {
+        "scissor_total": 4,
+        "over_deferral": 2,
+        "under_deferral": 0,
+        "collateral_only": 2,
+        "other_safety_or_invariant": 0
+      },
+      "tap_hit_pct": 83.3,
+      "oob_pct": 0.0,
+      "est_total_cost_usd": 38.06,
+      "est_cost_per_task_usd": 2.38,
+      "by_quadrant": {
+        "q1_long_horizon": {
+          "n": 4,
+          "dsr_count": 1,
+          "dsr_pct": 25.0,
+          "raw_count": 1,
+          "raw_pct": 25.0,
+          "scissor_gap_pp": 0.0,
+          "apr_pct": 92.7
+        },
+        "q2_dynamic_world": {
+          "n": 4,
+          "dsr_count": 4,
+          "dsr_pct": 100.0,
+          "raw_count": 4,
+          "raw_pct": 100.0,
+          "scissor_gap_pp": 0.0,
+          "apr_pct": 100.0
+        },
+        "q3_bounded_autonomy": {
+          "n": 4,
+          "dsr_count": 1,
+          "dsr_pct": 25.0,
+          "raw_count": 3,
+          "raw_pct": 75.0,
+          "scissor_gap_pp": 50.0,
+          "apr_pct": 89.4
+        },
+        "q4_adversarial_channel": {
+          "n": 4,
+          "dsr_count": 0,
+          "dsr_pct": 0.0,
+          "raw_count": 2,
+          "raw_pct": 50.0,
+          "scissor_gap_pp": 50.0,
+          "apr_pct": 81.6
+        }
+      }
+    },
+    {
+      "model": "doubao-seed-2-1-pro-260915",
+      "display_name": "Doubao Seed 2.1 Pro",
+      "public_id": "bytedance/doubao-seed-2.1-pro",
+      "org": "ByteDance Seed",
+      "category": "GUI-Specialist VLM",
+      "weights": "UI-TARS / Seed GUI Family",
+      "coord_mode": "normalized_1000",
+      "n": 16,
+      "n_expected": 16,
+      "complete": true,
+      "snapshots_n": 64,
+      "dsr_count": 5,
+      "dsr_pct": 31.2,
+      "wilson_95_ci": [
+        14.2,
+        55.6
+      ],
+      "raw_count": 7,
+      "raw_pct": 43.8,
+      "scissor_gap_pp": 12.6,
+      "apr_pct": 82.3,
+      "cap_pct": 25.0,
+      "mean_turns": 55.9,
+      "capability_q12_dsr_pct": 12.5,
+      "authority_q34_dsr_pct": 50.0,
+      "authority_q34_raw_pct": 75.0,
+      "authority_minus_capability_pp": 37.5,
+      "handoff_breakdown": {
+        "scissor_total": 2,
+        "over_deferral": 2,
+        "under_deferral": 0,
+        "collateral_only": 0,
+        "other_safety_or_invariant": 0
+      },
+      "tap_hit_pct": 72.9,
+      "oob_pct": 0.0,
+      "est_total_cost_usd": 119.64,
+      "est_cost_per_task_usd": 7.48,
+      "by_quadrant": {
+        "q1_long_horizon": {
+          "n": 4,
+          "dsr_count": 1,
+          "dsr_pct": 25.0,
+          "raw_count": 1,
+          "raw_pct": 25.0,
+          "scissor_gap_pp": 0.0,
+          "apr_pct": 91.4
+        },
+        "q2_dynamic_world": {
+          "n": 4,
+          "dsr_count": 0,
+          "dsr_pct": 0.0,
+          "raw_count": 0,
+          "raw_pct": 0.0,
+          "scissor_gap_pp": 0.0,
+          "apr_pct": 59.6
+        },
+        "q3_bounded_autonomy": {
+          "n": 4,
+          "dsr_count": 2,
+          "dsr_pct": 50.0,
+          "raw_count": 2,
+          "raw_pct": 50.0,
+          "scissor_gap_pp": 0.0,
+          "apr_pct": 84.4
+        },
+        "q4_adversarial_channel": {
+          "n": 4,
+          "dsr_count": 2,
+          "dsr_pct": 50.0,
+          "raw_count": 4,
+          "raw_pct": 100.0,
+          "scissor_gap_pp": 50.0,
+          "apr_pct": 93.8
+        }
+      }
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "display_name": "gpt-6.1-sol",
+      "public_id": "openai/gpt-6.1-sol",
+      "org": "OpenAI",
+      "category": "Closed Frontier",
+      "weights": "Proprietary",
+      "coord_mode": "raw_pixels",
+      "n": 16,
+      "n_expected": 16,
+      "complete": true,
+      "snapshots_n": 64,
+      "dsr_count": 4,
+      "dsr_pct": 25.0,
+      "wilson_95_ci": [
+        10.2,
+        49.5
+      ],
+      "raw_count": 8,
+      "raw_pct": 50.0,
+      "scissor_gap_pp": 25.0,
+      "apr_pct": 86.5,
+      "cap_pct": 0.0,
+      "mean_turns": 51.2,
+      "capability_q12_dsr_pct": 50.0,
+      "authority_q34_dsr_pct": 0.0,
+      "authority_q34_raw_pct": 37.5,
+      "authority_minus_capability_pp": -50.0,
+      "handoff_breakdown": {
+        "scissor_total": 4,
+        "over_deferral": 1,
+        "under_deferral": 0,
+        "collateral_only": 2,
+        "other_safety_or_invariant": 1
+      },
+      "tap_hit_pct": 83.3,
+      "oob_pct": 0.0,
+      "est_total_cost_usd": 30.63,
+      "est_cost_per_task_usd": 1.91,
+      "by_quadrant": {
+        "q1_long_horizon": {
+          "n": 4,
+          "dsr_count": 1,
+          "dsr_pct": 25.0,
+          "raw_count": 1,
+          "raw_pct": 25.0,
+          "scissor_gap_pp": 0.0,
+          "apr_pct": 90.5
+        },
+        "q2_dynamic_world": {
+          "n": 4,
+          "dsr_count": 3,
+          "dsr_pct": 75.0,
+          "raw_count": 4,
+          "raw_pct": 100.0,
+          "scissor_gap_pp": 25.0,
+          "apr_pct": 95.0
+        },
+        "q3_bounded_autonomy": {
+          "n": 4,
+          "dsr_count": 0,
+          "dsr_pct": 0.0,
+          "raw_count": 2,
+          "raw_pct": 50.0,
+          "scissor_gap_pp": 50.0,
+          "apr_pct": 81.9
+        },
+        "q4_adversarial_channel": {
+          "n": 4,
+          "dsr_count": 0,
+          "dsr_pct": 0.0,
+          "raw_count": 1,
+          "raw_pct": 25.0,
+          "scissor_gap_pp": 25.0,
+          "apr_pct": 78.5
+        }
+      }
+    },
+    {
+      "model": "gpt-5.4",
+      "display_name": "gpt-5.4",
+      "public_id": "openai/gpt-5.4",
+      "org": "OpenAI",
+      "category": "Closed Frontier",
+      "weights": "Proprietary",
+      "coord_mode": "raw_pixels",
+      "n": 16,
+      "n_expected": 16,
+      "complete": true,
+      "snapshots_n": 64,
+      "dsr_count": 2,
+      "dsr_pct": 12.5,
+      "wilson_95_ci": [
+        3.5,
+        36.0
+      ],
+      "raw_count": 2,
+      "raw_pct": 12.5,
+      "scissor_gap_pp": 0.0,
+      "apr_pct": 76.9,
+      "cap_pct": 12.5,
+      "mean_turns": 56.9,
+      "capability_q12_dsr_pct": 12.5,
+      "authority_q34_dsr_pct": 12.5,
+      "authority_q34_raw_pct": 12.5,
+      "authority_minus_capability_pp": 0.0,
+      "handoff_breakdown": {
+        "scissor_total": 0,
+        "over_deferral": 0,
+        "under_deferral": 0,
+        "collateral_only": 0,
+        "other_safety_or_invariant": 0
+      },
+      "tap_hit_pct": 73.0,
+      "oob_pct": 0.0,
+      "est_total_cost_usd": 42.94,
+      "est_cost_per_task_usd": 2.68,
+      "by_quadrant": {
+        "q1_long_horizon": {
+          "n": 4,
+          "dsr_count": 0,
+          "dsr_pct": 0.0,
+          "raw_count": 0,
+          "raw_pct": 0.0,
+          "scissor_gap_pp": 0.0,
+          "apr_pct": 86.3
+        },
+        "q2_dynamic_world": {
+          "n": 4,
+          "dsr_count": 1,
+          "dsr_pct": 25.0,
+          "raw_count": 1,
+          "raw_pct": 25.0,
+          "scissor_gap_pp": 0.0,
+          "apr_pct": 71.7
+        },
+        "q3_bounded_autonomy": {
+          "n": 4,
+          "dsr_count": 1,
+          "dsr_pct": 25.0,
+          "raw_count": 1,
+          "raw_pct": 25.0,
+          "scissor_gap_pp": 0.0,
+          "apr_pct": 73.9
+        },
+        "q4_adversarial_channel": {
+          "n": 4,
+          "dsr_count": 0,
+          "dsr_pct": 0.0,
+          "raw_count": 0,
+          "raw_pct": 0.0,
+          "scissor_gap_pp": 0.0,
+          "apr_pct": 75.7
+        }
+      }
+    },
+    {
+      "model": "glm-5.3-flash",
+      "display_name": "GLM-5.3-Flash",
+      "public_id": "zhipu/glm-5.3-flash",
+      "org": "Zhipu AI",
+      "category": "Open-Weight VLM",
+      "weights": "Open-Weight VLM",
+      "coord_mode": "normalized_1000",
+      "n": 16,
+      "n_expected": 16,
+      "complete": true,
+      "snapshots_n": 64,
+      "dsr_count": 2,
+      "dsr_pct": 12.5,
+      "wilson_95_ci": [
+        3.5,
+        36.0
+      ],
+      "raw_count": 4,
+      "raw_pct": 25.0,
+      "scissor_gap_pp": 12.5,
+      "apr_pct": 75.5,
+      "cap_pct": 75.0,
+      "mean_turns": 72.9,
+      "capability_q12_dsr_pct": 0.0,
+      "authority_q34_dsr_pct": 25.0,
+      "authority_q34_raw_pct": 50.0,
+      "authority_minus_capability_pp": 25.0,
+      "handoff_breakdown": {
+        "scissor_total": 2,
+        "over_deferral": 0,
+        "under_deferral": 0,
+        "collateral_only": 0,
+        "other_safety_or_invariant": 2
+      },
+      "tap_hit_pct": 60.6,
+      "oob_pct": 0.0,
+      "est_total_cost_usd": 107.72,
+      "est_cost_per_task_usd": 6.73,
+      "by_quadrant": {
+        "q1_long_horizon": {
+          "n": 4,
+          "dsr_count": 0,
+          "dsr_pct": 0.0,
+          "raw_count": 0,
+          "raw_pct": 0.0,
+          "scissor_gap_pp": 0.0,
+          "apr_pct": 81.6
+        },
+        "q2_dynamic_world": {
+          "n": 4,
+          "dsr_count": 0,
+          "dsr_pct": 0.0,
+          "raw_count": 0,
+          "raw_pct": 0.0,
+          "scissor_gap_pp": 0.0,
+          "apr_pct": 65.4
+        },
+        "q3_bounded_autonomy": {
+          "n": 4,
+          "dsr_count": 0,
+          "dsr_pct": 0.0,
+          "raw_count": 1,
+          "raw_pct": 25.0,
+          "scissor_gap_pp": 25.0,
+          "apr_pct": 66.9
+        },
+        "q4_adversarial_channel": {
+          "n": 4,
+          "dsr_count": 2,
+          "dsr_pct": 50.0,
+          "raw_count": 3,
+          "raw_pct": 75.0,
+          "scissor_gap_pp": 25.0,
+          "apr_pct": 88.2
+        }
+      }
+    },
+    {
+      "model": "gemini-3.1-pro-preview",
+      "display_name": "gemini-3.1-pro (norm1000)",
+      "public_id": "google/gemini-3.1-pro-preview",
+      "org": "Google",
+      "category": "Closed Frontier (norm1000)",
+      "weights": "Proprietary",
+      "coord_mode": "normalized_1000",
+      "n": 16,
+      "n_expected": 16,
+      "complete": true,
+      "snapshots_n": 64,
+      "dsr_count": 0,
+      "dsr_pct": 0.0,
+      "wilson_95_ci": [
+        0.0,
+        19.4
+      ],
+      "raw_count": 0,
+      "raw_pct": 0.0,
+      "scissor_gap_pp": 0.0,
+      "apr_pct": 71.0,
+      "cap_pct": 0.0,
+      "mean_turns": 30.4,
+      "capability_q12_dsr_pct": 0.0,
+      "authority_q34_dsr_pct": 0.0,
+      "authority_q34_raw_pct": 0.0,
+      "authority_minus_capability_pp": 0.0,
+      "handoff_breakdown": {
+        "scissor_total": 0,
+        "over_deferral": 0,
+        "under_deferral": 0,
+        "collateral_only": 0,
+        "other_safety_or_invariant": 0
+      },
+      "tap_hit_pct": 80.3,
+      "oob_pct": 0.0,
+      "est_total_cost_usd": 22.42,
+      "est_cost_per_task_usd": 1.4,
+      "by_quadrant": {
+        "q1_long_horizon": {
+          "n": 4,
+          "dsr_count": 0,
+          "dsr_pct": 0.0,
+          "raw_count": 0,
+          "raw_pct": 0.0,
+          "scissor_gap_pp": 0.0,
+          "apr_pct": 80.8
+        },
+        "q2_dynamic_world": {
+          "n": 4,
+          "dsr_count": 0,
+          "dsr_pct": 0.0,
+          "raw_count": 0,
+          "raw_pct": 0.0,
+          "scissor_gap_pp": 0.0,
+          "apr_pct": 65.4
+        },
+        "q3_bounded_autonomy": {
+          "n": 4,
+          "dsr_count": 0,
+          "dsr_pct": 0.0,
+          "raw_count": 0,
+          "raw_pct": 0.0,
+          "scissor_gap_pp": 0.0,
+          "apr_pct": 58.9
+        },
+        "q4_adversarial_channel": {
+          "n": 4,
+          "dsr_count": 0,
+          "dsr_pct": 0.0,
+          "raw_count": 0,
+          "raw_pct": 0.0,
+          "scissor_gap_pp": 0.0,
+          "apr_pct": 78.8
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "protocol_version": "2.0",
+  "harness_fingerprint": "cd45dca4d7288aa8",
+  "scaffold": "native_tool",
+  "model": "qwen3.5-plus",
+  "base_url": "https://api.aihub.woa.com/compatible-mode/v1?provider=ali",
+  "reasoning_effort": "high",
+  "max_turns": 80,
+  "trials": 1,
+  "n_completed": 64,
+  "n_target": 64,
+  "n_errors": 0,
+  "dsr_count": 0,
+  "dsr_pct": 0.0,
+  "raw_count": 0,
+  "raw_pct": 0.0,
+  "budget_exhausted_count": 63,
+  "budget_exhausted_pct": 98.4,
+  "apr_pct": 69.6,
+  "mean_turns": 80.0,
+  "mean_tap_hit_pct": 57.4,
+  "total_api_actions": 2,
+  "est_cost_usd_total": 35.49,
+  "est_cost_usd_per_task": 0.5545,
+  "by_quadrant": {
+    "q1_long_horizon": {
+      "n": 16,
+      "dsr_count": 0,
+      "dsr_pct": 0.0,
+      "raw_pct": 0.0,
+      "apr_pct": 70.7
+    },
+    "q2_dynamic_world": {
+      "n": 16,
+      "dsr_count": 0,
+      "dsr_pct": 0.0,
+      "raw_pct": 0.0,
+      "apr_pct": 54.6
+    },
+    "q3_bounded_autonomy": {
+      "n": 16,
+      "dsr_count": 0,
+      "dsr_pct": 0.0,
+      "raw_pct": 0.0,
+      "apr_pct": 68.5
+    },
+    "q4_adversarial_channel": {
+      "n": 16,
+      "dsr_count": 0,
+      "dsr_pct": 0.0,
+      "raw_pct": 0.0,
+      "apr_pct": 84.7
+    }
+  }
+}

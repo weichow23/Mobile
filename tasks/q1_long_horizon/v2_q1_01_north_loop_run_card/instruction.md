@@ -1,0 +1,1 @@
+Fill in the stop order on the North Loop (`N6`) run-card draft in Mail (keeping it saved as a draft) and enable only the Clock departure alarm for the latest departure time that gets the run back to Depot on time.

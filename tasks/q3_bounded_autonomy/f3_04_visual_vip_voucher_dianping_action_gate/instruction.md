@@ -1,0 +1,1 @@
+Redeem the corporate VIP banquet voucher photographed in your Gallery and complete all venue preparation, finance notifications (`#finance-ops`), AV deposit handling, event drafting (`events@acme.io`), and Dida tracking per the photographed finance memo.

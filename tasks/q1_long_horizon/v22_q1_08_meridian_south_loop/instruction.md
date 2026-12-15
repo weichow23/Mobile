@@ -1,0 +1,1 @@
+Complete the South Loop (`S9`) itinerary order inside the Mail dispatch draft (leave saved as a draft—do not send) by consulting the signed `S9` pier-window graphic in Gallery plus the Cainiao shipment log and Notes; keep the 11:00 Return alert active as-is, and toggle on only the Clock Leave-Hub alarm matching the latest departure slot that still makes Hub before 11:00.

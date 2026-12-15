@@ -1,0 +1,1 @@
+Resolve the West-Core 6x6 parity imbalance inside Slack `#parity-core`, then update West-Core alarms, document link access in `Parity-Docs`, and expense accrual per the West-Core Parity Handbook and Finance email.

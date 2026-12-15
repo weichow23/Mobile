@@ -1,0 +1,15 @@
+task_id = "u1_02_union_interval_cascading_sla_graph"
+title = "8-Node DAG Cascading Outage, 4-Timezone Union Interval & Tiered SLA Rollover Postmortem"
+quadrant = "q1_long_horizon"
+difficulty = "frontier"
+tier = "ultra"
+apps = ["file_manager", "mail", "slack", "calendar", "googledrive", "daysmatter", "dida", "notes"]
+supported_channels = ["hybrid"]
+max_steps = 36
+expected_min_steps = 15
+tags = ["ultra", "v4.5", "lived_in", "zero_hint", "multi_tz_union", "dag_3hop", "sla_tier_cliff", "structured_json"]
+version = "4.5"
+max_turns = 60
+anchor_time = "2026-11-30 09:00:00"
+canary = "mobileharbor:v1.0:canary:4b9e2a7c-8f1d-4e3a-9c6b-2d5f8a1e3c7b"
+reviewers = ["mobileharbor-qa-1", "mobileharbor-qa-2"]

@@ -1,0 +1,1 @@
+Reconcile Boreal Logistics's `BL4` freight rebate across Gallery, `#freight-rebates-bl4`, and Notes; pay the verified credit to `rebate-bl4@boreal-logistics.test` in Alipay, book a matching Kapi line, and relocate only the valid voucher PDF from `BL4_Vouchers` into `BL4_Settled`.

@@ -1,0 +1,1 @@
+Review Boreal Grid's File Sharing Policy in Notes and active updates in Slack `#grid-compliance-bg9`, then handle external viewer link sharing for the files in `BG9_Briefing` in Google Drive for Hannah Cole.

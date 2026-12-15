@@ -1,0 +1,1 @@
+Update the 30 Nov Kestrel `K14` itinerary entries on Calendar and their companion Clock wake-up alerts so they match the active Railway 12306 reservations, adhering to the `K14` travel policy image stored in Gallery.

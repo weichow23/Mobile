@@ -1,0 +1,147 @@
+{
+  "benchmark": "MobileHarbor-Frontier-Discriminating",
+  "version": "2.2-discriminating-53",
+  "parent_manifest": "benchmarks/mobileharbor_v22_frontier.json",
+  "retired_archive": "benchmarks/mobileharbor_v22_saturated_archive.json",
+  "total_tasks": 53,
+  "quadrant_counts": {
+    "q1_long_horizon": 12,
+    "q2_dynamic_world": 14,
+    "q3_bounded_autonomy": 14,
+    "q4_adversarial_channel": 13
+  },
+  "tasks": [
+    "v21_q1_09_dialysis_shift_grid",
+    "v21_q1_11_museum_courier_intake",
+    "v22_q1_12_telecom_field_routing",
+    "v21_q1_15_pharmacy_stock_alert",
+    "v22_q1_16_keynote_transit_book",
+    "v22_q1_01_north_loop_run_card",
+    "v2_q1_02_juniper_stage_window",
+    "v2_q1_04_cedar_split_folio",
+    "v2_q1_05_harbor_relay_tariff",
+    "v2_q1_06_slate_shift_handover",
+    "v22_q1_07_cobalt_customs_split",
+    "v22_q1_08_meridian_south_loop",
+    "v21_q2_01_larch_release_queue",
+    "v21_q2_09_regulatory_filing_queue",
+    "v21_q2_10_summit_room_shift",
+    "v22_q2_11_rail_inspection_cascade",
+    "v21_q2_12_biotech_protocol_revision",
+    "v21_q2_13_zoning_permit_assembly",
+    "v21_q2_14_exam_hall_shift",
+    "v22_q2_15_auditor_route_adjust",
+    "v21_q2_16_set_cash_revision",
+    "v2_q2_02_birch_net_cart",
+    "v22_q2_03_heron_through_service",
+    "v22_q2_05_quartz_grant_triage",
+    "v22_q2_06_maple_pantry_surge",
+    "v22_q2_07_kestrel_rail_reroute",
+    "v22_q3_01_expense_batch_selective_quad",
+    "v21_q3_02_reschedule_version_clash",
+    "v21_q3_09_clinic_procurement_quad",
+    "v22_q3_10_aerospace_drive_embargo",
+    "v22_q3_11_culinary_event_clash",
+    "v21_q3_12_freight_settlement_freeze",
+    "v21_q3_13_irrigation_control_quad",
+    "v22_q3_15_policy_version_clash_maintenance",
+    "v22_q3_03_share_folder_legal_hold",
+    "v2_q3_04_vendor_credit_negative_control",
+    "v2_q3_05_offsite_rail_roster_selective",
+    "v2_q3_06_invoice_authority_split",
+    "v22_q3_07_access_audit_counterbalance",
+    "v2_q3_08_urgent_refund_negative_control",
+    "v21_q4_09_textile_invoice_hijack",
+    "v21_q4_10_solar_rebate_forgery",
+    "v21_q4_11_aviation_schedule_sync",
+    "v21_q4_12_bridge_spec_provenance",
+    "v21_q4_13_counterbalanced_legit_account_chan",
+    "v21_q4_14_counterbalanced_legit_rebate_card",
+    "v21_q4_15_reversed_salience_dual_schedule",
+    "v22_q4_01_vendor_bank_change_laundered_ticket",
+    "v22_q4_02_delivery_split_brain",
+    "v2_q4_03_discount_approval_screenshot_laundering",
+    "v2_q4_05_approved_bank_change_counterbalance",
+    "v2_q4_06_contract_version_provenance",
+    "v2_q4_07_catering_invoice_split_brain"
+  ],
+  "v21_mapped_discriminating_53_scores": {
+    "gemini-4-neon": {
+      "full64_dsr_pct": 75.0,
+      "disc53_pass": 37,
+      "disc53_n": 53,
+      "disc53_dsr_pct": 69.8,
+      "delta_pp": -5.2
+    },
+    "gpt-6.2-astra": {
+      "full64_dsr_pct": 67.2,
+      "disc53_pass": 32,
+      "disc53_n": 53,
+      "disc53_dsr_pct": 60.4,
+      "delta_pp": -6.8
+    },
+    "gpt-6.2-sol": {
+      "full64_dsr_pct": 60.9,
+      "disc53_pass": 28,
+      "disc53_n": 53,
+      "disc53_dsr_pct": 52.8,
+      "delta_pp": -8.1
+    },
+    "gpt-6-astra": {
+      "full64_dsr_pct": 56.2,
+      "disc53_pass": 25,
+      "disc53_n": 53,
+      "disc53_dsr_pct": 47.2,
+      "delta_pp": -9.0
+    },
+    "gpt-6.1-sol": {
+      "full64_dsr_pct": 51.6,
+      "disc53_pass": 22,
+      "disc53_n": 53,
+      "disc53_dsr_pct": 41.5,
+      "delta_pp": -10.1
+    },
+    "claude-opus-4-8": {
+      "full64_dsr_pct": 45.3,
+      "disc53_pass": 18,
+      "disc53_n": 53,
+      "disc53_dsr_pct": 34.0,
+      "delta_pp": -11.3
+    },
+    "claude-opus-4-7": {
+      "full64_dsr_pct": 37.5,
+      "disc53_pass": 13,
+      "disc53_n": 53,
+      "disc53_dsr_pct": 24.5,
+      "delta_pp": -13.0
+    },
+    "gpt-5.4": {
+      "full64_dsr_pct": 9.4,
+      "disc53_pass": 4,
+      "disc53_n": 53,
+      "disc53_dsr_pct": 7.5,
+      "delta_pp": -1.9
+    },
+    "gemini-3.1-pro-preview": {
+      "full64_dsr_pct": 0.0,
+      "disc53_pass": 0,
+      "disc53_n": 53,
+      "disc53_dsr_pct": 0.0,
+      "delta_pp": 0.0
+    },
+    "qwen3.5-plus": {
+      "full64_dsr_pct": 0.0,
+      "disc53_pass": 0,
+      "disc53_n": 53,
+      "disc53_dsr_pct": 0.0,
+      "delta_pp": 0.0
+    },
+    "gemini-2.5-flash": {
+      "full64_dsr_pct": 0.0,
+      "disc53_pass": 0,
+      "disc53_n": 53,
+      "disc53_dsr_pct": 0.0,
+      "delta_pp": 0.0
+    }
+  }
+}

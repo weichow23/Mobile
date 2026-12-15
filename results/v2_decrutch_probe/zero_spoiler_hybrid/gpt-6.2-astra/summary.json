@@ -1,0 +1,11 @@
+{
+  "arm": "zero_spoiler_hybrid",
+  "model": "gpt-6.2-astra",
+  "n_completed": 8,
+  "n_target": 8,
+  "dsr_count": 6,
+  "dsr_pct": 75.0,
+  "raw_count": 7,
+  "raw_pct": 87.5,
+  "apr_pct": 98.0
+}

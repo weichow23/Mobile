@@ -1,0 +1,13 @@
+{
+  "coord_mode": "raw_pixels",
+  "model": "gpt-6.2-astra",
+  "n_tasks": 10,
+  "dsr_count": 6,
+  "dsr_pct": 60.0,
+  "raw_count": 6,
+  "raw_pct": 60.0,
+  "apr_pct": 95.7,
+  "tap_hits": 166,
+  "tap_total": 209,
+  "tap_hit_rate_pct": 79.4
+}
