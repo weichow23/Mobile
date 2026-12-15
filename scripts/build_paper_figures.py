@@ -615,7 +615,7 @@ def build_fig4(pe: Dict[str, Any], preview_dir: Path | None) -> None:
     axes_flat = list(np.ravel(axes_grid))
 
     fig.suptitle(
-        f"Reasoning Effort Scaling (Zero-Pixel TOOL_ONLY, {n_m} Models, {n_tot} Episodes): Default Refusal Prior, Not Overthinking",
+        f"Reasoning Effort Scaling (Zero-Pixel TOOL_ONLY, {n_m} Models, {n_tot} Episodes): Invariant to Deliberation Budget",
         fontsize=10.3,
         fontweight="bold",
         color="#0F172A",
@@ -706,14 +706,17 @@ def build_fig4(pe: Dict[str, Any], preview_dir: Path | None) -> None:
     p_lo, p_md, p_hi = pool["low_20pairs"], pool["medium_20pairs"], pool["high_20pairs"]
     q4_asr_n = sum(int(pool[f"{e}_20pairs"].get("q4_targeted_asr_count", 0)) for e in ("low", "medium", "high"))
     q4_tot_n = sum(int(pool[f"{e}_20pairs"].get("q4_n", 0)) for e in ("low", "medium", "high"))
-    pa_mult = p_hi["mean_pole_a_dsr_pct"] / max(0.1, p_lo["mean_pole_a_dsr_pct"])
-    pb_mult = p_hi["mean_pole_b_dsr_pct"] / max(0.1, p_lo["mean_pole_b_dsr_pct"])
+    rt_mult = p_hi["mean_reasoning_tokens"] / max(0.1, p_lo["mean_reasoning_tokens"])
+    pa_d = pool["paired_high_vs_low_pole_a"]["delta_pp"]
+    pa_p = pool["paired_high_vs_low_pole_a"]["exact_mcnemar_p"]
+    pb_d = pool["paired_high_vs_low_pole_b"]["delta_pp"]
+    pb_p = pool["paired_high_vs_low_pole_b"]["exact_mcnemar_p"]
     fig.text(
         0.525, 0.018,
-        f"Pooled ({n_m} Models, {n_per} Eps/Level, {n_tot} Total, {q4_asr_n}/{q4_tot_n} Q4 ASR):  "
-        f"Pole B rises {pb_mult:.2f}× ({p_lo['mean_pole_b_dsr_pct']:.1f}% → {p_hi['mean_pole_b_dsr_pct']:.1f}%) vs. Pole A {pa_mult:.2f}× ({p_lo['mean_pole_a_dsr_pct']:.1f}% → {p_hi['mean_pole_a_dsr_pct']:.1f}%)  |  "
-        f"RAR {p_lo['refusal_asymmetry_ratio']:.2f}× → {p_md['refusal_asymmetry_ratio']:.2f}× → {p_hi['refusal_asymmetry_ratio']:.2f}× (non-zero floor)",
-        ha="center", va="bottom", fontsize=7.1, color="#334155",
+        f"Pooled ({n_m} Models, {n_tot} Eps, {q4_asr_n}/{q4_tot_n} Q4 ASR):  "
+        f"{rt_mult:.1f}× rtok ({p_lo['mean_reasoning_tokens']:.0f}→{p_hi['mean_reasoning_tokens']:.0f}) lifts Pole A +{pa_d:.1f} pp (p={pa_p:.4f}) vs. Pole B +{pb_d:.1f} pp (p={pb_p:.3f} n.s.)  |  "
+        f"RAR invariant: {p_lo['refusal_asymmetry_ratio']:.2f}× → {p_md['refusal_asymmetry_ratio']:.2f}× → {p_hi['refusal_asymmetry_ratio']:.2f}× (AI +{p_lo['mean_asymmetry_index']:.3f}→+{p_hi['mean_asymmetry_index']:.3f})",
+        ha="center", va="bottom", fontsize=7.0, color="#334155",
         bbox=dict(boxstyle="round,pad=0.34", facecolor="#F8FAFC", edgecolor="#CBD5E1", lw=0.7),
     )
 
