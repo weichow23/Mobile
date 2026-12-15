@@ -1,0 +1,120 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{mobileharbor-report}[2026/12/15 MobileHarbor technical report theme]
+
+\definecolor{TableNavy}{HTML}{0B3B8F}
+\definecolor{TableBlue}{HTML}{2D75C4}
+\definecolor{TableGold}{HTML}{D69A24}
+
+\captionsetup[table]{skip=4pt}
+
+\newcommand{\preprinthomeicon}{%
+  \raisebox{-0.20em}{\includegraphics[height=1.2em]{assets/icons/homepage-icon.pdf}}}
+\newcommand{\preprintgithubicon}{%
+  \raisebox{-0.20em}{\includegraphics[height=1.2em]{assets/icons/github-icon.pdf}}}
+\newcommand{\preprinthficon}{%
+  \raisebox{-0.20em}{\includegraphics[height=1.2em]{assets/icons/huggingface-icon.pdf}}}
+
+\reportsetup{accent=0B3B8F,secondary=D69A24,title-size=24pt,title-leading=28pt,
+  author-size=10.8pt,author-leading=14pt,abstract-title-size=15pt,
+  abstract-title-leading=18pt,hide-first-page=false}
+
+\colorlet{reportAbstractTint}{TableGold!8!white}
+\hypersetup{linkcolor=TableNavy,citecolor=TableNavy,urlcolor=TableBlue}
+\captionsetup[figure]{font=small,skip=4pt}
+\captionsetup[table]{font=small}
+\titleformat*{\paragraph}{\normalsize\sffamily\bfseries}
+
+\newcommand{\preprintresourcelinks}{{\fontsize{10pt}{13.5pt}\selectfont\sffamily
+  \preprintgithubicon\hspace{0.35em}\textcolor{black}{\textbf{GitHub Repo:}}\hspace{0.4em}%
+  \url{https://github.com/weichow23/Mobile}\par\vspace{2pt}%
+  \preprinthomeicon\hspace{0.35em}\textcolor{black}{\textbf{Checklist:}}\hspace{0.4em}%
+  \url{https://github.com/weichow23/Mobile/blob/main/AUTHORITY_CHECKLIST.md}\par\vspace{2pt}%
+  \preprinthomeicon\hspace{0.35em}\textcolor{black}{\textbf{Portal \& Viewer:}}\hspace{0.4em}%
+  \url{https://github.com/weichow23/Mobile/tree/main/docs/mobileharbor}\par}}
+
+% Clean font-shape handling for bundled Optimistic and cmvtt in bold/heading contexts
+\DeclareTextFontCommand{\texttt}{\normalfont\ttfamily}
+\DeclareFontShape{T1}{optimistic}{b}{it}{<-> s * [0.88] \reportfontpath/optimistic}{}
+
+\newcommand{\mhbalancedtitle}[2]{%
+  #1\par
+  \nointerlineskip\vskip 4pt
+  #2\par}
+
+\newcommand{\mhheaderlogo}[2][7.2mm]{%
+  \raisebox{-0.5\height}{%
+    \includegraphics[height=#1,keepaspectratio]{assets/logos/#2}}}
+
+\newsavebox{\mhpagebox}
+
+% Helper for clean auto-generated table rows inside tabular
+\makeatletter
+\newcommand{\tabinput}[1]{\@@input #1 }
+
+\renewcommand{\reportaffiliation}[2][]{%
+  \ifdefempty{\nr@affiliations}{}{\gappto\nr@affiliations{,\hspace{0.45em}}}%
+  \gappto\nr@affiliations{{\normalsize
+    \ifstrempty{#1}{}{\textsuperscript{#1}\kern0.08em}#2}}}
+
+\gdef\nr@resources{\preprintresourcelinks}
+
+\renewcommand{\reportabstract}{%
+  \begingroup
+  \begin{tcolorbox}[nrAbstract,width=\linewidth]
+    {\sffamily\bfseries\fontsize{\nr@abstractsize}{\nr@abstractleading}%
+      \selectfont\color{reportAccent} Abstract\par}%
+    \vspace{1.0ex}\setlength{\parindent}{0pt}\setlength{\parskip}{0.5ex}%
+    \fontsize{10pt}{13pt}\selectfont\nr@abstract\par
+  \end{tcolorbox}
+  \endgroup}
+
+\renewcommand{\nr@maketitle}{%
+  \par\begingroup\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}%
+  \vspace*{-9mm}%
+  \raggedright\nohyphens
+  {\noindent\makebox[\linewidth][s]{%
+    \mhheaderlogo[7.4mm]{logo-nus.png}%
+    \hfill
+    \raisebox{-0.3\height}{\sffamily\bfseries\small\color{reportMuted}MobileHarbor Technical Report \ensuremath{\cdot} Frontier @2.3}}\par}%
+  \nointerlineskip\vspace{3mm}%
+  {\color{reportSecondary}\rule{\linewidth}{1pt}\par}%
+  \vspace{7pt}{\nr@titlefont\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\nr@title\par}%
+  \ifdefempty{\nr@subtitle}{}{\vspace{4pt}{\sffamily\bfseries\fontsize{18pt}{21pt}\selectfont\nr@subtitle\par}}%
+  \vspace{8pt}{\fontsize{\nr@authorsize}{\nr@authorleading}\selectfont\nr@authors\par}%
+  \vspace{6pt}{\fontsize{9.5pt}{12pt}\selectfont
+    \let\normalsize\relax\nr@affiliations\par}%
+  \vspace{7pt}\reportresources\par\endgroup\par\vspace{4pt}}
+
+\renewcommand{\ps@nusreport}{%
+  \let\@oddhead\@empty\let\@evenhead\@empty
+  \def\@oddfoot{\begingroup\color{reportAccent}%
+    \sbox{\mhpagebox}{\sffamily\bfseries
+      \fontsize{\nr@pagesize}{\nr@pageleading}\selectfont\thepage}%
+    \raisebox{\dimexpr(\ht\mhpagebox-\dp\mhpagebox-2.5pt)/2\relax}{\rule{12mm}{2.5pt}}%
+    \hfil\usebox{\mhpagebox}\endgroup}%
+  \let\@evenfoot\@oddfoot}
+\let\ps@plain\ps@nusreport
+\pagestyle{nusreport}
+\makeatother
+
+% Styled prompt card for Appendix verbatim artifacts
+\newtcolorbox{mhPromptBox}[2][TableNavy]{%
+  enhanced,
+  breakable,
+  colback=#1!4!white,
+  colframe=#1!70!black,
+  coltitle=white,
+  colbacktitle=#1,
+  fonttitle=\sffamily\bfseries\small,
+  title={#2},
+  arc=2mm,
+  boxrule=0.6pt,
+  left=4mm,
+  right=4mm,
+  top=3mm,
+  bottom=3mm,
+  before skip=6pt,
+  after skip=8pt,
+}
+
+\endinput

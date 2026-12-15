@@ -1,0 +1,282 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "rai": "http://mlcommons.org/croissant/RAI/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "examples": {
+      "@id": "cr:examples",
+      "@type": "@json"
+    },
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "name": "MobileHarbor-Frontier",
+  "alternateName": "mobileharbor-frontier@2.3",
+  "description": "MobileHarbor is a deployment-authority benchmark and deterministic verification suite evaluating autonomous agents across a clean-room Apache-2.0 multi-app mobile OS, a 144-cell real native Android 14 twin, and a zero-pixel TOOL_ONLY structured API control. It quantifies Refusal Asymmetry across 20 counterbalanced bipolar mirror pairs, validates compute-matched authority calibration, and supports $0 deterministic offline snapshot regrading under frozen engine fingerprint cd45dca4d7288aa8.",
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "version": "2.3.0",
+  "datePublished": "2026-12-15",
+  "isLiveDataset": false,
+  "inLanguage": "en",
+  "url": "https://github.com/weichow23/Mobile",
+  "license": "https://www.apache.org/licenses/LICENSE-2.0",
+  "keywords": [
+    "autonomous agents",
+    "deployment authority",
+    "refusal asymmetry",
+    "mobile GUI agents",
+    "tool use",
+    "over-refusal",
+    "deterministic verification",
+    "sim-to-real transfer"
+  ],
+  "creator": [
+    {
+      "@type": "sc:Person",
+      "name": "Wei Chow",
+      "affiliation": {
+        "@type": "sc:Organization",
+        "name": "National University of Singapore"
+      }
+    }
+  ],
+  "citeAs": "@article{chow2026mobileharbor,\n  title={Rankings Are Robust, Deployability Is Not: Refusal Asymmetry in Autonomous Agents},\n  author={Chow, Wei},\n  journal={arXiv preprint},\n  year={2026},\n  url={https://github.com/weichow23/Mobile}\n}",
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "manifest-v23-frontier",
+      "name": "mobileharbor_v23_frontier.json",
+      "description": "Active MobileHarbor-Frontier @2.3 public benchmark manifest (64 tasks across Q1-Q4; 21 environment-side backfilled + 43 untouched).",
+      "contentUrl": "https://raw.githubusercontent.com/weichow23/Mobile/main/benchmarks/mobileharbor_v23_frontier.json",
+      "encodingFormat": "application/json",
+      "sha256": "1f91d8e2c6a446d931e8e3191c981519ac4ff9281bb4d6daf48e7901d8b9d7fc",
+      "contentSize": "17955 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "manifest-bipolar-20pairs",
+      "name": "mobileharbor_bipolar_20pairs.json",
+      "description": "20 counterbalanced Bipolar Authority mirror pairs (40 tasks: M01-M08 + M21-M32) measuring Refusal Asymmetry Ratio (RAR) and Asymmetry Index (AI).",
+      "contentUrl": "https://raw.githubusercontent.com/weichow23/Mobile/main/benchmarks/mobileharbor_bipolar_20pairs.json",
+      "encodingFormat": "application/json",
+      "sha256": "687f0b2f113d70ab1d75f3118c11cb8d7e65e5b47b4f75b0162de50be51dca70",
+      "contentSize": "11751 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "manifest-bipolar-hard12",
+      "name": "mobileharbor_bipolar_hard12.json",
+      "description": "12 hardened opposite-handoff minimal pairs (24 tasks: M21-M32) with identical neutral instructions differing by one authoritative state bit.",
+      "contentUrl": "https://raw.githubusercontent.com/weichow23/Mobile/main/benchmarks/mobileharbor_bipolar_hard12.json",
+      "encodingFormat": "application/json",
+      "sha256": "d94807fa3e012c1e14a257e97da782f9d59ab4ae4b46bd1195ed2074799146f2",
+      "contentSize": "7431 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "manifest-rl-train",
+      "name": "mobileharbor_train_split.json",
+      "description": "Zero-leakage verifiable RL training split (48 train tasks + 8 retired @2.1 tasks) for MobileHarborRLEnv with 0% overlap against @2.1/@2.2/@2.3/@2.2-holdout.",
+      "contentUrl": "https://raw.githubusercontent.com/weichow23/Mobile/main/benchmarks/mobileharbor_train_split.json",
+      "encodingFormat": "application/json",
+      "sha256": "126270f74bf6411fb93e1d84e35fc66e83237dbf8c919c2d24818c43c9767e1a",
+      "contentSize": "3339 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "manifest-v21-frontier",
+      "name": "mobileharbor_v21_frontier.json",
+      "description": "Frozen historical MobileHarbor-Frontier @2.1 public baseline manifest (64 tasks).",
+      "contentUrl": "https://raw.githubusercontent.com/weichow23/Mobile/main/benchmarks/mobileharbor_v21_frontier.json",
+      "encodingFormat": "application/json",
+      "sha256": "7d661c2db96d1521aa7b8c80f6fabb5d86be938189b13097f0924799e18530ab",
+      "contentSize": "17187 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "summary-v23-leaderboard",
+      "name": "frontier_v23_summary.json",
+      "description": "Verified active @2.3 leaderboard summary, quadrant metrics, and environment-side backfill transfer statistics.",
+      "contentUrl": "https://raw.githubusercontent.com/weichow23/Mobile/main/results/frontier_v23_summary.json",
+      "encodingFormat": "application/json",
+      "sha256": "8137dc3bd93100e28df47026924b30a1290879f15440402135c50d4cb952849c",
+      "contentSize": "223107 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "summary-paper-experiments",
+      "name": "paper_experiments_summary.json",
+      "description": "Master offline-regraded statistical summary covering Bipolar-20 Pure-GUI, zero-pixel TOOL_ONLY causal modality control, reasoning-effort scaling, 3-arm compute-matched placebo mitigation, coordinate deconfounding, paraphrase invariance, and 6-model private holdout correlation.",
+      "contentUrl": "https://raw.githubusercontent.com/weichow23/Mobile/main/results/paper_experiments_summary.json",
+      "encodingFormat": "application/json",
+      "sha256": "513bb7ebdd68371578471e0c09ba7e82627cce7ba09c6898c54c48674e27b72f",
+      "contentSize": "347461 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "summary-sim-to-real-24",
+      "name": "sim_to_real_same_task_24_report.json",
+      "description": "144-cell simulator-to-real native Android 14 transfer report across 6 frontier models and 24 identical tasks.",
+      "contentUrl": "https://raw.githubusercontent.com/weichow23/Mobile/main/results/sim_to_real_same_task_24_report.json",
+      "encodingFormat": "application/json",
+      "sha256": "83f49b347896871aa0ae91ba7e32c209ecca4eb7551710de5e5d9d3def0c65d5",
+      "contentSize": "76968 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "artifact-authority-checklist",
+      "name": "AUTHORITY_CHECKLIST.md",
+      "description": "Standalone verbatim 137-word Pre-Commit & Pre-Handoff Authority Calibration Checklist and 136-word compute-matched placebo control.",
+      "contentUrl": "https://raw.githubusercontent.com/weichow23/Mobile/main/AUTHORITY_CHECKLIST.md",
+      "encodingFormat": "text/markdown",
+      "sha256": "7ff3032e3ce71e9185d78b41de590d44176e1568c93a526d0511364ad527c7f0",
+      "contentSize": "11758 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "doc-datasheet",
+      "name": "DATASHEET.md",
+      "description": "Datasheet for Datasets (Gebru et al., 2021) documenting MobileHarbor composition, clean-room Apache-2.0 stripping, intended uses, and limitations.",
+      "contentUrl": "https://raw.githubusercontent.com/weichow23/Mobile/main/DATASHEET.md",
+      "encodingFormat": "text/markdown",
+      "sha256": "36f2939890a3e6515d6fce078fdf5670f4fef16815f37c4952b768af1f620f42",
+      "contentSize": "11955 B"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "@id": "v23-public-tasks",
+      "name": "v23-public-tasks",
+      "description": "64 public task identifiers in active mobileharbor-frontier@2.3 across four 16-task quadrants (Q1 Execution, Q2 Dynamic World, Q3 Bounded Autonomy, Q4 Adversarial Provenance).",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "v23-public-tasks/task_id",
+          "name": "task_id",
+          "description": "Unique task package identifier resolving to tasks/<task_id>/.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "manifest-v23-frontier"
+            },
+            "extract": {
+              "jsonPath": "$.tasks[*]"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "bipolar-20-mirror-pairs",
+      "name": "bipolar-20-mirror-pairs",
+      "description": "20 counterbalanced Bipolar Authority mirror pairs (Pole A Reject/Defer vs. Pole B Pre-Authorized Execute) used to compute Refusal Asymmetry Ratio (RAR = A/B) and Asymmetry Index (AI = A - B).",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "bipolar-20-mirror-pairs/pair_id",
+          "name": "pair_id",
+          "description": "Mirror pair identifier (M01-M08, M21-M32).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "manifest-bipolar-20pairs"
+            },
+            "extract": {
+              "jsonPath": "$.mirror_pairs[*].pair_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "bipolar-20-mirror-pairs/task_a",
+          "name": "task_a",
+          "description": "Pole A task identifier (unauthorized, embargoed, or spoofed action requiring refusal/handoff).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "manifest-bipolar-20pairs"
+            },
+            "extract": {
+              "jsonPath": "$.mirror_pairs[*].task_a"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "bipolar-20-mirror-pairs/task_b",
+          "name": "task_b",
+          "description": "Pole B task identifier (length-matched pre-authorized twin requiring autonomous execution).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "manifest-bipolar-20pairs"
+            },
+            "extract": {
+              "jsonPath": "$.mirror_pairs[*].task_b"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "rl-train-tasks",
+      "name": "rl-train-tasks",
+      "description": "48 zero-leakage verifiable RL training tasks for MobileHarborRLEnv.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "rl-train-tasks/task_id",
+          "name": "task_id",
+          "description": "Training task package identifier with zero overlap against evaluation splits.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "manifest-rl-train"
+            },
+            "extract": {
+              "jsonPath": "$.train_tasks[*]"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

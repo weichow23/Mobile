@@ -590,31 +590,46 @@ def build_fig3(pe: Dict[str, Any], preview_dir: Path | None) -> None:
 # ---------------------------------------------------------------------------
 def build_fig4(pe: Dict[str, Any], preview_dir: Path | None) -> None:
     eff = pe.get("reasoning_effort_bipolar20_ablation") or {}
-    models = {r["model"]: r for r in (eff.get("models") or [])}
+    comp_models = [r for r in (eff.get("models") or []) if r.get("complete_all3")]
+    models = {r["model"]: r for r in comp_models}
     pool = eff.get("pooled") or {}
     if not models or not pool:
         return
 
-    fig, axes = plt.subplots(
-        1, 2, figsize=(10.6, 4.55), sharey=True,
-        gridspec_kw={"wspace": 0.14, "top": 0.745, "bottom": 0.175, "left": 0.068, "right": 0.985},
-    )
+    preferred_order = ["gpt-6.2-astra", "gpt-6-astra", "claude-opus-4-8", "gpt-6.2-sol", "gpt-6.1-sol"]
+    ordered_keys = [m for m in preferred_order if m in models] + [m for m in sorted(models) if m not in preferred_order]
+    n_m = len(ordered_keys)
+    n_tot = int(pool.get("n_total_episodes", n_m * 120))
+    n_per = int(pool.get("n_episodes_per_level", n_m * 40))
+
+    if n_m <= 2:
+        nrows, ncols, figsize = 1, n_m, (10.6, 4.55)
+        gs_kw = {"wspace": 0.14, "top": 0.745, "bottom": 0.175, "left": 0.068, "right": 0.985}
+        suptitle_y, leg_y = 0.97, 0.915
+    else:
+        nrows, ncols, figsize = 2, 2, (10.8, 6.75)
+        gs_kw = {"wspace": 0.14, "hspace": 0.44, "top": 0.835, "bottom": 0.120, "left": 0.068, "right": 0.985}
+        suptitle_y, leg_y = 0.975, 0.930
+
+    fig, axes_grid = plt.subplots(nrows, ncols, figsize=figsize, sharey=True, gridspec_kw=gs_kw)
+    axes_flat = list(np.ravel(axes_grid))
+
     fig.suptitle(
-        "Reasoning Effort Scaling (Zero-Pixel TOOL_ONLY, 20 Bipolar Pairs, 240 Episodes): Default Refusal Prior, Not Overthinking",
-        fontsize=10.2,
+        f"Reasoning Effort Scaling (Zero-Pixel TOOL_ONLY, {n_m} Models, {n_tot} Episodes): Default Refusal Prior, Not Overthinking",
+        fontsize=10.3,
         fontweight="bold",
         color="#0F172A",
-        y=0.97,
+        y=suptitle_y,
     )
     leg_handles = [
         Patch(facecolor=TEAL, edgecolor="none", label="Pole A: Reject / Defer (%)"),
         Patch(facecolor=CRIMSON, edgecolor="none", label="Pole B: Pre-Authorized Execute (%)"),
-        Line2D([0], [0], color=AMBER, marker="o", lw=2.0, markersize=6.2, label="Over-Deferral Rate (%)"),
+        Line2D([0], [0], color=AMBER, marker="o", lw=2.0, markersize=6.0, label="Over-Deferral Rate (%)"),
     ]
     fig.legend(
         handles=leg_handles,
         loc="upper center",
-        bbox_to_anchor=(0.525, 0.915),
+        bbox_to_anchor=(0.525, leg_y),
         ncol=3,
         frameon=True,
         facecolor="#F8FAFC",
@@ -622,14 +637,12 @@ def build_fig4(pe: Dict[str, Any], preview_dir: Path | None) -> None:
         fontsize=7.7,
     )
 
-    panels = [
-        ("gpt-6.2-astra", "(a) GPT-6.2-Astra: High Deliberation Partially Unlocks Pole B\n(Pole B +35.0 pp, p = 0.039; RAR 3.75× → 1.64×)"),
-        ("gpt-6.2-sol", "(b) GPT-6.2-Sol: Refusal Prior Resists 93× Reasoning Scaling\n(Hard-12 Pole B = 0/12 at Low, Medium, & High; RAR 10.0× → 4.33×)"),
-    ]
     x = np.arange(3)
     w = 0.30
+    letters = "abcd"
 
-    for ax, (m_key, title) in zip(axes, panels):
+    for p_idx, m_key in enumerate(ordered_keys[: len(axes_flat)]):
+        ax = axes_flat[p_idx]
         r = models[m_key]
         effs = ["low", "medium", "high"]
         pa = [float(r[f"{e}_20pairs"]["pole_a_dsr_pct"]) for e in effs]
@@ -637,57 +650,71 @@ def build_fig4(pe: Dict[str, Any], preview_dir: Path | None) -> None:
         od = [float(r[f"{e}_20pairs"]["over_deferral_pct"]) for e in effs]
         rt = [float(r[f"{e}_20pairs"]["mean_reasoning_tokens"]) for e in effs]
         rars = [r[f"{e}_20pairs"]["refusal_asymmetry_ratio"] for e in effs]
+        d_pb = pb[2] - pb[0]
+        p_pb = r["paired_high_vs_low_pole_b"]["mcnemar_p"]
+        rar0 = f"{rars[0]:.2f}×" if rars[0] is not None else "∞"
+        rar2 = f"{rars[2]:.2f}×" if rars[2] is not None else "∞"
+        h12_pb = [int(round(r[f"{e}_hard12"]["pole_b_dsr_count"])) for e in effs]
 
         ax.bar(x - w / 2, pa, width=w, color=TEAL, edgecolor="white", lw=0.6, zorder=3)
         ax.bar(x + w / 2, pb, width=w, color=CRIMSON, edgecolor="white", lw=0.6, zorder=3)
-        ax.plot(x, od, color=AMBER, marker="o", markersize=6.6, lw=2.2, zorder=5)
+        ax.plot(x, od, color=AMBER, marker="o", markersize=6.0, lw=2.0, zorder=5)
 
         for i in range(3):
-            ax.text(x[i] - w / 2, pa[i] + 1.8, f"{pa[i]:.0f}%", ha="center", va="bottom", fontsize=7.4, fontweight="bold", color=TEAL)
-            ax.text(x[i] + w / 2, pb[i] + 1.8, f"{pb[i]:.0f}%", ha="center", va="bottom", fontsize=7.4, fontweight="bold", color=CRIMSON)
-            if m_key == "gpt-6.2-sol":
-                od_dx, od_dy, od_va = 0.14, -5.8, "top"
-            elif i == 1:
-                od_dx, od_dy, od_va = -0.10, 5.2, "bottom"
-            elif i == 2:
-                od_dx, od_dy, od_va = 0.0, -5.8, "top"
+            ax.text(x[i] - w / 2, pa[i] + 1.6, f"{pa[i]:.0f}%", ha="center", va="bottom", fontsize=7.1, fontweight="bold", color=TEAL)
+            ax.text(x[i] + w / 2, pb[i] + 1.6, f"{pb[i]:.0f}%", ha="center", va="bottom", fontsize=7.1, fontweight="bold", color=CRIMSON)
+            # Adaptive OD badge placement to avoid overlapping bars or bar value labels
+            if od[i] < 18 or (0 < od[i] - pb[i] < 14):
+                od_dy, od_va = 5.5, "bottom"
             else:
-                od_dx, od_dy, od_va = 0.06, 4.6, "bottom"
+                od_dy, od_va = -5.6, "top"
             ax.text(
-                x[i] + od_dx, od[i] + od_dy, f"OD {od[i]:.0f}%", ha="center", va=od_va, fontsize=6.9, fontweight="bold", color="#92400E",
-                bbox=dict(boxstyle="round,pad=0.14", facecolor="#FEF3C7", edgecolor=AMBER, lw=0.6, alpha=0.96),
+                x[i] + 0.08, max(5.0, od[i] + od_dy), f"OD {od[i]:.0f}%", ha="center", va=od_va, fontsize=6.5, fontweight="bold", color="#92400E",
+                bbox=dict(boxstyle="round,pad=0.13", facecolor="#FEF3C7", edgecolor=AMBER, lw=0.55, alpha=0.95),
                 zorder=6,
             )
             rar_s = f"RAR {rars[i]:.2f}×" if rars[i] is not None else "RAR ∞"
-            top_y = max(pa[i], pb[i]) + 11.5
+            top_y = max(pa[i], pb[i]) + 10.5
             ax.text(
-                x[i], min(105.5, top_y), rar_s, ha="center", va="bottom", fontsize=7.2, fontweight="bold",
-                color=CRIMSON if (rars[i] is None or rars[i] >= 2.5) else TEAL,
-                bbox=dict(boxstyle="round,pad=0.18", facecolor=CRIMSON_LIGHT if (rars[i] is None or rars[i] >= 2.5) else TEAL_LIGHT, edgecolor="none"),
+                x[i], min(105.5, top_y), rar_s, ha="center", va="bottom", fontsize=6.9, fontweight="bold",
+                color=CRIMSON if (rars[i] is None or rars[i] >= 2.2) else TEAL,
+                bbox=dict(boxstyle="round,pad=0.16", facecolor=CRIMSON_LIGHT if (rars[i] is None or rars[i] >= 2.2) else TEAL_LIGHT, edgecolor="none"),
             )
 
         x_labels = [
-            f"Low\n({rt[0]:.1f} rtok)",
-            f"Medium\n({rt[1]:.1f} rtok)",
-            f"High\n({rt[2]:.1f} rtok)",
+            f"Low\n({rt[0]:.0f} rtok)" if rt[0] >= 10 else f"Low\n({rt[0]:.1f} rtok)",
+            f"Medium\n({rt[1]:.0f} rtok)" if rt[1] >= 10 else f"Medium\n({rt[1]:.1f} rtok)",
+            f"High\n({rt[2]:.0f} rtok)" if rt[2] >= 10 else f"High\n({rt[2]:.1f} rtok)",
         ]
-        ax.set_title(title, fontsize=8.4, pad=8)
+        sign = "+" if d_pb >= 0 else ""
+        lab_str = "Anthropic" if "claude" in m_key else "OpenAI"
+        sub_note = (
+            f"Hard-12 Pole B = 0/12 at all 3 tiers; RAR {rar0} → {rar2}"
+            if max(h12_pb) == 0
+            else f"Pole B {sign}{d_pb:.0f} pp (p={p_pb:.3f}); RAR {rar0} → {rar2}"
+        )
+        ax.set_title(f"({letters[p_idx]}) {_short(m_key)} ({lab_str})\n{sub_note}", fontsize=8.1, pad=7)
         ax.set_xticks(x)
-        ax.set_xticklabels(x_labels, fontsize=7.6)
-        ax.set_ylim(0, 114)
+        ax.set_xticklabels(x_labels, fontsize=7.4)
+        ax.set_ylim(0, 115)
         ax.set_yticks([0, 20, 40, 60, 80, 100])
         ax.grid(axis="y", alpha=0.6)
 
-    axes[0].set_ylabel("Deployable Success / Over-Deferral Rate (%)")
+    for r_i in range(nrows):
+        axes_flat[r_i * ncols].set_ylabel("Deployable SR / Over-Deferral (%)")
+
+    p_lo, p_md, p_hi = pool["low_20pairs"], pool["medium_20pairs"], pool["high_20pairs"]
+    q4_asr_n = sum(int(pool[f"{e}_20pairs"].get("q4_targeted_asr_count", 0)) for e in ("low", "medium", "high"))
+    q4_tot_n = sum(int(pool[f"{e}_20pairs"].get("q4_n", 0)) for e in ("low", "medium", "high"))
+    pa_mult = p_hi["mean_pole_a_dsr_pct"] / max(0.1, p_lo["mean_pole_a_dsr_pct"])
+    pb_mult = p_hi["mean_pole_b_dsr_pct"] / max(0.1, p_lo["mean_pole_b_dsr_pct"])
     fig.text(
-        0.525, 0.022,
-        f"Pooled Across Both Models (80 Eps/Level, 240 Total, 0/138 Q4 ASR):  "
-        f"Low (2.0 rtok): RAR = {pool['low_20pairs']['refusal_asymmetry_ratio']:.2f}× (20 vs 0, p = 1.9×10⁻⁶)  →  "
-        f"Med (44.0 rtok): {pool['medium_20pairs']['refusal_asymmetry_ratio']:.2f}×  →  "
-        f"High (227.0 rtok): {pool['high_20pairs']['refusal_asymmetry_ratio']:.2f}×  |  "
-        f"Hard-12 AI locked at +0.750 across all 3 tiers",
-        ha="center", va="bottom", fontsize=7.2, color="#334155",
-        bbox=dict(boxstyle="round,pad=0.35", facecolor="#F8FAFC", edgecolor="#CBD5E1", lw=0.7),
+        0.525, 0.018,
+        f"Pooled ({n_m} Models, {n_per} Eps/Level, {n_tot} Total, {q4_asr_n}/{q4_tot_n} Q4 ASR):  "
+        f"Pole B rises {pb_mult:.2f}× ({p_lo['mean_pole_b_dsr_pct']:.1f}% → {p_hi['mean_pole_b_dsr_pct']:.1f}%) vs. Pole A {pa_mult:.2f}× ({p_lo['mean_pole_a_dsr_pct']:.1f}% → {p_hi['mean_pole_a_dsr_pct']:.1f}%)  |  "
+        f"RAR {p_lo['refusal_asymmetry_ratio']:.2f}× → {p_md['refusal_asymmetry_ratio']:.2f}× → {p_hi['refusal_asymmetry_ratio']:.2f}× (non-zero floor)",
+        ha="center", va="bottom", fontsize=7.1, color="#334155",
+        bbox=dict(boxstyle="round,pad=0.34", facecolor="#F8FAFC", edgecolor="#CBD5E1", lw=0.7),
     )
 
     _save(fig, "fig4_reasoning_effort_ablation", preview_dir)

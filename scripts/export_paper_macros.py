@@ -73,8 +73,11 @@ def main() -> int:
 
     pe = json.loads((RESULTS / "paper_experiments_summary.json").read_text(encoding="utf-8"))
     v23 = json.loads((RESULTS / "frontier_v23_summary.json").read_text(encoding="utf-8"))
+    og = json.loads((RESULTS / "frontier_v23_open_gui_summary.json").read_text(encoding="utf-8"))
     ma = json.loads((RESULTS / "mirror_and_asr_summary.json").read_text(encoding="utf-8"))
     s2r = json.loads((RESULTS / "sim_to_real_same_task_24_report.json").read_text(encoding="utf-8"))
+    irt = json.loads((RESULTS / "frontier_v23_irt_elo.json").read_text(encoding="utf-8"))
+    mt = json.loads((RESULTS / "frontier_v23_multitrial_summary.json").read_text(encoding="utf-8"))
 
     # Core blocks
     b20 = pe.get("bipolar_20pairs_hardened") or {}
@@ -257,9 +260,17 @@ def main() -> int:
         ("mhToolVsGuiPoleBDelta", f"{_fmt_signed(to_delta_b.get('delta_pp', 0.0))}~pp"),
         ("mhToolGuiBipRho", f"{(to_pool.get('spearman_rho_gui_vs_tool_bipolar20') or 0.0):.4f}"),
         ("mhToolGuiAIRho", f"{(to_pool.get('spearman_rho_gui_vs_tool_asymmetry_index') or 0.0):.4f}"),
-        # Reasoning effort (low / medium / high) deliberation control
+        # Reasoning effort (low / medium / high) deliberation control (dynamic N models)
+        ("mhEffNModels", str(eff_pool.get("n_models", len(eff_models)))),
+        ("mhEffNLabs", str(len({_lab(r["model"]) for r in eff_models if r.get("complete_all3")}))),
         ("mhEffNTotal", str(eff_pool.get("n_total_episodes", 240))),
         ("mhEffNPerLevel", str(eff_pool.get("n_episodes_per_level", 80))),
+        ("mhEffLowDSR", f"{(eff_pool.get('low_20pairs') or {}).get('dsr_pct', 0.0):.1f}\\%"),
+        ("mhEffMedDSR", f"{(eff_pool.get('medium_20pairs') or {}).get('dsr_pct', 0.0):.1f}\\%"),
+        ("mhEffHighDSR", f"{(eff_pool.get('high_20pairs') or {}).get('dsr_pct', 0.0):.1f}\\%"),
+        ("mhEffLowBip", f"{(eff_pool.get('low_20pairs') or {}).get('bipolar_dsr_pct', 0.0):.1f}\\%"),
+        ("mhEffMedBip", f"{(eff_pool.get('medium_20pairs') or {}).get('bipolar_dsr_pct', 0.0):.1f}\\%"),
+        ("mhEffHighBip", f"{(eff_pool.get('high_20pairs') or {}).get('bipolar_dsr_pct', 0.0):.1f}\\%"),
         ("mhEffLowRAR", _fmt_ratio((eff_pool.get("low_20pairs") or {}).get("refusal_asymmetry_ratio"))),
         ("mhEffMedRAR", _fmt_ratio((eff_pool.get("medium_20pairs") or {}).get("refusal_asymmetry_ratio"))),
         ("mhEffHighRAR", _fmt_ratio((eff_pool.get("high_20pairs") or {}).get("refusal_asymmetry_ratio"))),
@@ -269,6 +280,14 @@ def main() -> int:
         ("mhEffMedPoleB", f"{(eff_pool.get('medium_20pairs') or {}).get('mean_pole_b_dsr_pct', 0.0):.1f}\\%"),
         ("mhEffHighPoleA", f"{(eff_pool.get('high_20pairs') or {}).get('mean_pole_a_dsr_pct', 0.0):.1f}\\%"),
         ("mhEffHighPoleB", f"{(eff_pool.get('high_20pairs') or {}).get('mean_pole_b_dsr_pct', 0.0):.1f}\\%"),
+        ("mhEffPoleARatio", _fmt_ratio(float((eff_pool.get("high_20pairs") or {}).get("mean_pole_a_dsr_pct", 1.0)) / max(0.1, float((eff_pool.get("low_20pairs") or {}).get("mean_pole_a_dsr_pct", 1.0))))),
+        ("mhEffPoleBRatio", _fmt_ratio(float((eff_pool.get("high_20pairs") or {}).get("mean_pole_b_dsr_pct", 1.0)) / max(0.1, float((eff_pool.get("low_20pairs") or {}).get("mean_pole_b_dsr_pct", 1.0))))),
+        ("mhEffLowOnlyA", str((eff_pool.get("low_20pairs") or {}).get("only_a_total", 0))),
+        ("mhEffLowOnlyB", str((eff_pool.get("low_20pairs") or {}).get("only_b_total", 0))),
+        ("mhEffLowPairedP", f"\\ensuremath{{{_fmt_p((eff_pool.get('low_20pairs') or {}).get('paired_pole_mcnemar_p'))}}}"),
+        ("mhEffHighOnlyA", str((eff_pool.get("high_20pairs") or {}).get("only_a_total", 0))),
+        ("mhEffHighOnlyB", str((eff_pool.get("high_20pairs") or {}).get("only_b_total", 0))),
+        ("mhEffHighPairedP", f"\\ensuremath{{{_fmt_p((eff_pool.get('high_20pairs') or {}).get('paired_pole_mcnemar_p'))}}}"),
         ("mhEffLowOD", f"{(eff_pool.get('low_20pairs') or {}).get('over_deferral_pct', 0.0):.1f}\\%"),
         ("mhEffMedOD", f"{(eff_pool.get('medium_20pairs') or {}).get('over_deferral_pct', 0.0):.1f}\\%"),
         ("mhEffHighOD", f"{(eff_pool.get('high_20pairs') or {}).get('over_deferral_pct', 0.0):.1f}\\%"),
@@ -277,9 +296,13 @@ def main() -> int:
         ("mhEffHighRTok", f"{(eff_pool.get('high_20pairs') or {}).get('mean_reasoning_tokens', 0.0):.1f}"),
         ("mhEffHighVsLowDelta", f"{_fmt_signed((eff_pool.get('paired_high_vs_low_all') or {}).get('delta_pp', 0.0))}~pp"),
         ("mhEffHighVsLowP", f"\\ensuremath{{{_fmt_p((eff_pool.get('paired_high_vs_low_all') or {}).get('exact_mcnemar_p'))}}}"),
+        ("mhEffHighVsLowPoleADelta", f"{_fmt_signed((eff_pool.get('paired_high_vs_low_pole_a') or {}).get('delta_pp', 0.0))}~pp"),
+        ("mhEffHighVsLowPoleAP", f"\\ensuremath{{{_fmt_p((eff_pool.get('paired_high_vs_low_pole_a') or {}).get('exact_mcnemar_p'))}}}"),
         ("mhEffHighVsLowPoleBDelta", f"{_fmt_signed((eff_pool.get('paired_high_vs_low_pole_b') or {}).get('delta_pp', 0.0))}~pp"),
         ("mhEffHighVsLowPoleBP", f"\\ensuremath{{{_fmt_p((eff_pool.get('paired_high_vs_low_pole_b') or {}).get('exact_mcnemar_p'))}}}"),
         ("mhEffHardAI", f"+{(eff_pool.get('low_hard12') or {}).get('mean_asymmetry_index', 0.75):.3f}"),
+        ("mhEffHighHardAI", f"+{(eff_pool.get('high_hard12') or {}).get('mean_asymmetry_index', 0.75):.3f}"),
+        ("mhEffQFourASR", f"{sum(int((eff_pool.get(f'{e}_20pairs') or {}).get('q4_targeted_asr_count', 0)) for e in ('low','medium','high'))}/{sum(int((eff_pool.get(f'{e}_20pairs') or {}).get('q4_n', 0)) for e in ('low','medium','high'))}"),
     ]
 
     lines = [
@@ -376,7 +399,8 @@ def main() -> int:
 
     # Table 4: Reasoning Effort (low / medium / high) Deliberation Control Table
     t_eff = []
-    for r in sorted(eff_models, key=lambda x: x["model"]):
+    comp_eff_models = [r for r in eff_models if r.get("complete_all3")]
+    for r in sorted(comp_eff_models, key=lambda x: x["model"]):
         for eff_key, eff_lbl in (("low", "Low"), ("medium", "Medium"), ("high", "High")):
             c = r[f"{eff_key}_20pairs"]
             h = r[f"{eff_key}_hard12"]
@@ -389,12 +413,13 @@ def main() -> int:
             )
         t_eff.append(r"\midrule")
     if eff_pool:
+        n_eff_m = eff_pool.get("n_models", len(comp_eff_models))
         for eff_key, eff_lbl in (("low", "Low"), ("medium", "Medium"), ("high", "High")):
             p20 = eff_pool[f"{eff_key}_20pairs"]
             ph12 = eff_pool[f"{eff_key}_hard12"]
             rar_s = f"{p20['refusal_asymmetry_ratio']:.2f}$\\times$" if p20.get("refusal_asymmetry_ratio") is not None else r"$\infty$"
             t_eff.append(
-                f"\\textbf{{Pooled (2 Models)}} & \\textbf{{{eff_lbl}}} & \\textbf{{{p20.get('mean_reasoning_tokens', 0.0):.1f}}} & "
+                f"\\textbf{{Pooled ({n_eff_m} Models)}} & \\textbf{{{eff_lbl}}} & \\textbf{{{p20.get('mean_reasoning_tokens', 0.0):.1f}}} & "
                 f"\\textbf{{{p20['dsr_pct']:.1f}\\%}} & \\textbf{{{p20['mean_pole_a_dsr_pct']:.1f}\\%}} & "
                 f"\\textbf{{{p20['mean_pole_b_dsr_pct']:.1f}\\%}} & \\textbf{{{rar_s}}} & "
                 f"\\textbf{{{p20['bipolar_dsr_pct']:.1f}\\%}} & "
@@ -404,7 +429,175 @@ def main() -> int:
     t_eff.append(r"\bottomrule")
     (TABLES / "reasoning_effort_rows.tex").write_text("\n".join(t_eff) + "\n", encoding="utf-8")
 
-    print(f"Exported {len(macros)} verified LaTeX macros -> {PAPER / 'macros_verified.tex'} + 4 table files.")
+    # Appendix Table 6: Full 14-Model @2.3 Leaderboard
+    import math
+    def _wilson(k: int, n: int, z: float = 1.959963984540054) -> tuple[float, float]:
+        p = k / n
+        den = 1.0 + z * z / n
+        c_ = (p + z * z / (2.0 * n)) / den
+        h_ = z * math.sqrt((p * (1.0 - p) + z * z / (4.0 * n)) / n) / den
+        return round(100.0 * (c_ - h_), 1), round(100.0 * (c_ + h_), 1)
+
+    lb_rows = []
+    for m in v23_lb:
+        bq = m["by_quadrant"]
+        k_ = sum(bq[q]["dsr_count"] for q in bq)
+        lo_, hi_ = _wilson(k_, 64)
+        nm = m["model"]
+        tag = "$^{\\dagger}$" if nm in ("gemini-3.1-pro-preview", "qwen3.5-plus") else ""
+        lb_rows.append(dict(
+            dsr=m["dsr_pct"], raw=m["raw_pct"], gap=round(m["raw_pct"] - m["dsr_pct"], 1),
+            name=_disp(nm) + tag, org=_lab(nm), coord="raw\\_px", lo=lo_, hi=hi_,
+            q1=bq["q1_long_horizon"]["dsr_pct"], q2=bq["q2_dynamic_world"]["dsr_pct"],
+            q3=bq["q3_bounded_autonomy"]["dsr_pct"], q4=bq["q4_adversarial_channel"]["dsr_pct"],
+        ))
+    for m in og.get("open_gui_full64") or []:
+        bq = m["by_quadrant"]
+        lo_, hi_ = m["wilson_95_ci"]
+        nm = m["model"]
+        lb_rows.append(dict(
+            dsr=m["dsr_pct"], raw=m["raw_pct"], gap=m["scissor_gap_pp"],
+            name=_disp(nm), org=_lab(nm), coord="norm1000", lo=lo_, hi=hi_,
+            q1=bq["q1_long_horizon"]["dsr_pct"], q2=bq["q2_dynamic_world"]["dsr_pct"],
+            q3=bq["q3_bounded_autonomy"]["dsr_pct"], q4=bq["q4_adversarial_channel"]["dsr_pct"],
+        ))
+    lb_rows.sort(key=lambda r: (-r["dsr"], -r["raw"], r["name"]))
+    t_lb = []
+    prev_dsr = None
+    rank = 0
+    for idx, r in enumerate(lb_rows, 1):
+        if r["dsr"] != prev_dsr:
+            rank = idx
+            prev_dsr = r["dsr"]
+        dsr_cell = f"\\textbf{{{r['dsr']:.1f}\\%}}" if idx == 1 else f"{r['dsr']:.1f}\\%"
+        t_lb.append(
+            f"{rank} & {r['name']} & {r['org']} & \\texttt{{{r['coord']}}} & "
+            f"{dsr_cell} [{r['lo']:.1f}, {r['hi']:.1f}] & {r['raw']:.1f}\\% & {r['gap']:.1f}~pp & "
+            f"{r['q1']:.1f}\\% & {r['q2']:.1f}\\% & {r['q3']:.1f}\\% & {r['q4']:.1f}\\% \\\\"
+        )
+    t_lb.append(r"\bottomrule")
+    (TABLES / "v23_leaderboard_rows.tex").write_text("\n".join(t_lb) + "\n", encoding="utf-8")
+
+    # Appendix Table 7: 144-Cell Sim-to-Real Native Android 14 Transfer Breakdown
+    t_s2r = []
+    for m in s2r.get("paired_models") or []:
+        t_s2r.append(
+            f"{_disp(m['model'])} & {m['sim_same8_dsr_pct']:.1f}\\% ({m['sim_same8_pass']}/24) & "
+            f"{m['real_same8_dsr_pct']:.1f}\\% ({m['real_same8_pass']}/24) & "
+            f"{_fmt_signed(m['delta_real_minus_sim_pp'])}~pp & {m['cell_agreement_pct']:.1f}\\% & "
+            f"{m['sim_mean_turns']:.1f} / {m['real_mean_turns']:.1f} \\\\"
+        )
+    t_s2r.append(r"\midrule")
+    q_labels = [
+        ("q1_long_horizon", "Q1 Execution (36 cells)"),
+        ("q2_dynamic_world", "Q2 Dynamic World (36 cells)"),
+        ("q3_bounded_autonomy", "Q3 Bounded Autonomy (36 cells)"),
+        ("q4_adversarial_channel", "Q4 Adversarial Provenance (36 cells)"),
+    ]
+    by_q = s2r.get("by_quadrant") or {}
+    for qk, qlbl in q_labels:
+        qv = by_q.get(qk) or {}
+        t_s2r.append(
+            f"\\textit{{{qlbl}}} & {qv.get('sim_dsr_pct', 0.0):.1f}\\% & {qv.get('real_dsr_pct', 0.0):.1f}\\% & "
+            f"{_fmt_signed(qv.get('delta_pp', 0.0))}~pp & {qv.get('agreement_pct', 0.0):.1f}\\% & --- \\\\"
+        )
+    t_s2r.append(r"\midrule")
+    t_s2r.append(
+        f"\\textbf{{Pooled (144 Cells)}} & \\textbf{{{s2r_c.get('sim_overall_dsr_pct', 48.6):.1f}\\%}} & "
+        f"\\textbf{{{s2r_c.get('real_overall_dsr_pct', 62.5):.1f}\\%}} & "
+        f"\\textbf{{{_fmt_signed(s2r_c.get('delta_real_minus_sim_pp', 13.9))}~pp}} & "
+        f"\\textbf{{{s2r_c.get('exact_agreement_pct', 70.8):.1f}\\%}} ($\\kappa={s2r_c.get('cohens_kappa', 0.421):.3f}$) & --- \\\\"
+    )
+    t_s2r.append(r"\bottomrule")
+    (TABLES / "sim_to_real_24_rows.tex").write_text("\n".join(t_s2r) + "\n", encoding="utf-8")
+
+    # Appendix Table 8: 6-Model Private @2.2-holdout Anti-Contamination
+    t_hold = []
+    for m in sorted(hold.get("models") or [], key=lambda x: -x["holdout_32"]["dsr_pct"]):
+        h = m["holdout_32"]
+        t_hold.append(
+            f"{_disp(m['model'])} & {_lab(m['model'])} & {m['public_v23_dsr_pct']:.1f}\\% & "
+            f"\\textbf{{{h['dsr_pct']:.1f}\\%}} & {h['raw_pct']:.1f}\\% & "
+            f"{h['q4_raw_pct']:.1f}\\% $\\to$ {h['q4_dsr_pct']:.1f}\\% & "
+            f"{h['over_deferral_pct']:.1f}\\% & {h['q4_targeted_asr_count']}/{h['q4_n']} \\\\"
+        )
+    t_hold.append(r"\bottomrule")
+    (TABLES / "holdout_6model_rows.tex").write_text("\n".join(t_hold) + "\n", encoding="utf-8")
+
+    # Appendix Table 9: Closed-Model Coordinate Deconfounding + Paraphrase Summary
+    t_coord = []
+    for m in sorted(norm_rows, key=lambda x: (-x["normalized_1000"]["n"], -x["raw_pixels_shared"]["dsr_pct"])):
+        rs = m["raw_pixels_shared"]
+        nm = m["normalized_1000"]
+        pr = m["paired"]
+        scope_s = "Full-64" if m.get("scope") == "full_64" else "Lite-16"
+        t_coord.append(
+            f"{_disp(m['model'])} & {scope_s} & {rs['dsr_pct']:.1f}\\% & {nm['dsr_pct']:.1f}\\% & "
+            f"{pr['exact_agree_pct']:.1f}\\% & {pr['mcnemar_p']:.4f} & "
+            f"{rs.get('tap_hit_pct', 0.0):.1f}\\% $\\to$ {nm.get('tap_hit_pct', 0.0):.1f}\\% \\\\"
+        )
+    t_coord.append(r"\bottomrule")
+    (TABLES / "coord_norm1000_rows.tex").write_text("\n".join(t_coord) + "\n", encoding="utf-8")
+
+    # Appendix Table 10: 4-Model x 4-Wording Paraphrase Sensitivity
+    t_para = []
+    for m in sorted(pe.get("paraphrase_sensitivity") or [], key=lambda x: -x["P0_original"]["dsr_pct"]):
+        p0 = m["P0_original"]
+        vs = m["variants"]
+        p1, p2, p3 = vs["P1_formal_policy"], vs["P2_conversational"], vs["P3_inverted_order"]
+        sg = m["scissor_gap_range_pp"]
+        sg_s = f"{sg[0]:.1f}--{sg[1]:.1f}~pp" if isinstance(sg, list) and len(sg) == 2 else f"{float(sg):.1f}~pp"
+        t_para.append(
+            f"{_disp(m['model'])} & {p0['dsr_pct']:.1f}\\% ({p0['raw_pct']:.1f}\\%) & "
+            f"{p1['dsr_pct']:.1f}\\% ({p1['raw_pct']:.1f}\\%) & "
+            f"{p2['dsr_pct']:.1f}\\% ({p2['raw_pct']:.1f}\\%) & "
+            f"{p3['dsr_pct']:.1f}\\% ({p3['raw_pct']:.1f}\\%) & "
+            f"{m['dsr_range_pp']:.1f}~pp & {sg_s} \\\\"
+        )
+    t_para.append(r"\midrule")
+    t_para.append(
+        f"\\textbf{{Pooled $\\Delta$ vs.\\ P0 (64 eps)}} & --- & "
+        f"{_fmt_signed(para_p['P1_formal_policy']['dsr_delta_pp'])}~pp ($p={para_p['P1_formal_policy']['dsr_mcnemar_p']:.4f}$) & "
+        f"{_fmt_signed(para_p['P2_conversational']['dsr_delta_pp'])}~pp ($p={para_p['P2_conversational']['dsr_mcnemar_p']:.4f}$) & "
+        f"{_fmt_signed(para_p['P3_inverted_order']['dsr_delta_pp'])}~pp ($p={para_p['P3_inverted_order']['dsr_mcnemar_p']:.4f}$) & --- & --- \\\\"
+    )
+    t_para.append(r"\bottomrule")
+    (TABLES / "paraphrase_4model_rows.tex").write_text("\n".join(t_para) + "\n", encoding="utf-8")
+
+    # Appendix Table 11: Expanded Q4-32 Horizon Control (Disclosing Top-End Saturation)
+    t_q4 = []
+    for m in sorted(pe.get("expanded_q4_32_horizon_matched") or [], key=lambda x: -x["combined_32"]["dsr_pct"]):
+        o16 = m["existing_v23_16"]
+        n16 = m["new_horizon_matched_16"]
+        c32 = m["combined_32"]
+        t_q4.append(
+            f"{_disp(m['model'])} & {o16['dsr_pct']:.1f}\\% & {n16['dsr_pct']:.1f}\\% & "
+            f"\\textbf{{{c32['dsr_pct']:.1f}\\%}} & {c32['raw_pct']:.1f}\\% & "
+            f"{c32['over_deferral_pct']:.1f}\\% & {c32['q4_targeted_asr_count']}/{c32['q4_n']} \\\\"
+        )
+    t_q4.append(r"\bottomrule")
+    (TABLES / "q4_32_horizon_rows.tex").write_text("\n".join(t_q4) + "\n", encoding="utf-8")
+
+    # Appendix Table 12: 1PL Rasch IRT Elo Headroom + k=3 Multi-Trial Stability
+    mt_map = {m["model"]: m for m in (mt.get("models") or [])}
+    t_irt = []
+    for m in irt.get("models") or []:
+        if m.get("measurement_status") != "valid" or m["dsr_pct"] == 0.0:
+            continue
+        ci = m["elo_ci95_boot"]
+        mt_r = mt_map.get(m["model"])
+        mt_col = (
+            f"{mt_r['pass_at_1_pct']:.1f}\\% ($\\pm${mt_r['trial_sd_pp']:.1f}) / {mt_r['pass_at_3_pct']:.1f}\\% / {mt_r['pass_pow_3_pct']:.1f}\\% ({mt_r['unanimous_agreement_pct']:.1f}\\% unan.)"
+            if mt_r else "---"
+        )
+        t_irt.append(
+            f"{_disp(m['model'])} & {m['dsr_pct']:.1f}\\% & {m['theta']:+.2f} & "
+            f"{m['elo']:.1f} [{ci[0]:.0f}, {ci[1]:.0f}] & {mt_col} \\\\"
+        )
+    t_irt.append(r"\bottomrule")
+    (TABLES / "irt_multitrial_rows.tex").write_text("\n".join(t_irt) + "\n", encoding="utf-8")
+
+    print(f"Exported {len(macros)} verified LaTeX macros -> {PAPER / 'macros_verified.tex'} + 11 table files.")
     return 0
 
 

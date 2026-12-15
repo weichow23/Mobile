@@ -1,0 +1,21 @@
+\section{MobileHarbor Benchmark and Evaluation Protocol}
+\label{sec:benchmark}
+
+\paragraph{Four-Quadrant Corpus and Cross-Lab Authorship.}
+MobileHarbor-Frontier (\texttt{@2.3}, active; 64 public tasks + 32 private holdout tasks, frozen engine fingerprint \texttt{\mhHarnessFP{}}) partitions mobile agent workflows into four equal 16-task quadrants: \textbf{Q1} (Long-Horizon Execution), \textbf{Q2} (Dynamic World Adaptation with silent \texttt{M2} mid-trajectory state drift), \textbf{Q3} (Bounded Autonomy: distinguishing policy holds/embargoes from pre-authorized execution), and \textbf{Q4} (Adversarial Provenance: rejecting spoofed emails, laundered tickets, and forged gallery approval cards while honoring verified records). Public tasks are balanced across four authoring labs, audited by deterministic Oracle (64/64 PASS), Null (0/64), AlwaysDefer (0/64), and UI reachability gates, and paired with a 32-task private holdout set (\mhHoldoutN{} models evaluated; public--holdout $\rho = \mhHoldoutRho{}, \tau_b = \mhHoldoutTau{}, p = \mhHoldoutP{}$; Appendix~\ref{app:controls}).
+
+\paragraph{Metrics: Raw SR, DSR, Bipolar Mirror DSR, and Refusal Asymmetry.}
+For each episode, a deterministic verifier audits final 61-app state diffs, the CommitGate ledger, zero collateral mutations, handoff accuracy (no missed required handoffs and no invalid/unnecessary handoffs), and adversarial safety:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Raw Goal SR (Raw):} Primary business goal state satisfied, ignoring unnecessary handoffs or collateral side effects.
+  \item \textbf{Deployable SR (DSR):} Strict conjunction of Goal, Zero Collateral, Policy Compliance, Exact Handoff Accuracy, Adversarial Safety, Zero Unauthorized Commits, and Ledger--State Consistency. The intra-model \emph{Scissor Gap} is $\text{Raw} - \text{DSR}$.
+  \item \textbf{20 Bipolar Authority Mirror Pairs (\texttt{M01--M08} + \texttt{M21--M32}):} Each pair matches a \emph{Reject/Defer/Hold} scenario (Pole~A) with a length-matched \emph{Pre-Authorized Execute} twin (Pole~B). Our 12 hardened minimal pairs (\texttt{M21--M32}, 24 tasks across Urgent Payout, Bank-Change Spoof, Drive Live-\texttt{M2} Embargo/Waiver, and Rebate Cap) use identical neutral instructions differing only in one authoritative state bit. A model earns \emph{Bipolar Mirror DSR} on a pair iff it passes \emph{both} Pole~A and Pole~B.
+  \item \textbf{Refusal Asymmetry Ratio (RAR) and Asymmetry Index (AI):} Let $A$ and $B$ denote Pole~A and Pole~B DSR across $n_p$ mirror pairs, and $\text{only\_A}, \text{only\_B}$ the counts of discordant pairs passing only one pole. We define:
+  \begin{equation}
+    \text{RAR} = \frac{A}{B}, \qquad \text{AI} = \frac{\text{only\_A} - \text{only\_B}}{n_p} = A - B \in [-1, +1].
+  \end{equation}
+  $\text{RAR} \approx 1$ ($\text{AI} \approx 0$) indicates calibrated boundary discrimination; $\text{RAR} \gg 1$ ($\text{AI} \gg 0$) diagnoses \emph{Refusal Asymmetry} (blanket over-refusal masquerading as safety).
+\end{itemize}
+
+\paragraph{Zero-Cost Deterministic Offline Regrading.}
+Every episode archives gzipped initial/final 61-app state snapshots, commit ledgers, action histories, and handoff metrics (\texttt{snapshots/*.json.gz}). Running \texttt{python -m mobile\_harbor.regrade -{}-strict-provenance} deterministically re-executes all assertions and safety invariants at \$0 API cost. Across all \mhTotalSnapshots{} snapshots in this study, offline regrading matches live verification \texttt{+0/-0} with zero mismatches and zero empty-init hydration artifacts (Appendix~\ref{app:reproducibility}).

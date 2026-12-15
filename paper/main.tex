@@ -1,58 +1,54 @@
-\documentclass[11pt]{article}
-
-\usepackage[margin=1in]{geometry}
-\usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
-\usepackage{lmodern}
-\usepackage{microtype}
-\usepackage{amsmath,amssymb}
-\usepackage{booktabs}
-\usepackage{tabularx}
+\documentclass[10pt,a4paper,authoryear]{nus-techreport}
+\usepackage{float}
 \usepackage{multirow}
-\usepackage{graphicx}
-\usepackage{xcolor}
-\usepackage{hyperref}
-\usepackage{natbib}
 \usepackage{enumitem}
+\graphicspath{{figures/}}
 
-\hypersetup{
-  colorlinks=true,
-  linkcolor=blue!60!black,
-  citecolor=blue!60!black,
-  urlcolor=blue!60!black
-}
-
-\makeatletter
-\newcommand{\tabinput}[1]{\@@input #1 }
-\makeatother
-
-% Auto-generated verified numerical macros from frozen JSON artifacts
+\usepackage{mobileharbor-report}
 \input{macros_verified}
+\input{report-config}
+\input{sections/0_abs.tex}
 
-\title{\textbf{Rankings Are Robust, Deployability Is Not:\\
-Refusal Asymmetry in Autonomous Agents}}
-
-\author{MobileHarbor Contributors}
-\date{December 2026}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{9pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
 
 \begin{document}
+
 \maketitle
 
-\begin{abstract}
-Frontier autonomous agents almost never exceed their authority---across 672 adversarial episodes, we observe zero successful attacks. Instead, they fail deployment by refusing actions they were explicitly authorized to take, and they do so at more than twice the rate at which they correctly refuse unauthorized ones. Standard agent benchmarks miss this pathology entirely because leaderboard rank order is far easier to preserve than operational deployability.
+\reportabstract
 
-To isolate this gap, we introduce \textbf{MobileHarbor}, a deployment-authority evaluation suite across a clean-room Apache-2.0 multi-app mobile OS, a 144-cell real Android~14 twin, and a zero-pixel \texttt{TOOL\_ONLY} API control, backed by \mhTotalSnapshots{} deterministically offline-regraded state snapshots (\texttt{+0/-0}, \$0 verification cost). Across four independent axes---metric strictness, simulator-to-real transfer, action coordinate conventions, and prompt paraphrases---cross-model rankings remain highly stable ($\rho = \mhRhoRawDSRNine{}$ between naive Raw and strict Deployable SR; $\tau_b = \mhSToRRankTau{}, p = \mhSToRRankP{}$ from simulator to real Android~14), while deployability breaks down (item difficulty $\tau_b = \mhSToRItemTau{}, p = \mhSToRItemP{}$; overall DSR vs.\ bipolar authority $\rho = \mhRhoDSRBipTwenty{}$). On 20 length-balanced bipolar mirror pairs (9 models, 6 labs, 360 Pure-GUI episodes), agents pass reject/defer tasks at \mhGuiPoleA{} versus only \mhGuiPoleB{} on pre-authorized twins---a \textbf{\mhGuiRAR{}} \emph{Refusal Asymmetry} (\mhGuiSignCount{} models $A > B$, $p = \mhGuiSignP{}$; \mhHardRAR{} on 12 minimal pairs; 0.0\% Q4 ASR). Removing pixels altogether in \texttt{TOOL\_ONLY} (\mhToolNModels{} paired models, \mhToolNEps{} episodes) lifts DSR by \mhToolVsGuiDSRDelta{} ($p \mhToolVsGuiDSRP{}$), yet \textbf{\mhToolGapRetentionPct{}} of the asymmetry gap survives (\mhToolRAR{}, $p \mhToolPairedPoleP{}$), and varying \texttt{reasoning\_effort} across \texttt{low}/\texttt{medium}/\texttt{high} (\mhEffNTotal{} zero-pixel episodes) shows asymmetry peaks at \texttt{low} effort (\mhEffLowRAR{}, 20 vs.\ 0), proving a default post-training refusal prior rather than overthinking. Finally, a compute-matched 3-arm placebo experiment (672 episodes, tokens matched within 0.6\%) shows that a 137-word \emph{Pre-Commit Authority Calibration Checklist} outperforms a length-matched placebo by \textbf{\mhMitAuthVsPlacDelta{}} ($p \mhMitAuthVsPlacP{}$), cutting over-deferral from \mhMitPlacOD{} to \mhMitAuthOD{} with \mhMitAuthASR{} attacks succeeded.
-\end{abstract}
+\input{sections/1_introduction.tex}
+\input{sections/2_related_work.tex}
+\input{sections/3_benchmark.tex}
+\input{sections/4_results.tex}
+\input{sections/5_analysis_tool_only.tex}
+\input{sections/6_mitigation.tex}
+\input{sections/7_limitations.tex}
 
-\input{sections/01_intro}
-\input{sections/02_related_work}
-\input{sections/03_benchmark}
-\input{sections/04_results}
-\input{sections/05_analysis_tool_only}
-\input{sections/06_mitigation}
-\input{sections/07_limitations}
+\clearpage
 
-\bibliographystyle{plainnat}
-\bibliography{refs}
+\appendix
+\raggedbottom
+
+\begingroup
+\setcounter{tocdepth}{2}
+\section*{Appendix Contents}
+\makeatletter
+\@starttoc{atoc}
+\makeatother
+\endgroup
+\vspace{0.30cm}
+
+\begingroup
+\let\appendixaddcontentsline\addcontentsline
+\renewcommand{\addcontentsline}[3]{\ifstrequal{#1}{toc}{\appendixaddcontentsline{atoc}{#2}{#3}}{\appendixaddcontentsline{#1}{#2}{#3}}}
+\input{sections/8_appendix.tex}
+\endgroup
+
+\clearpage
+\bibliography{references}
+\bibliographystyle{report-references}
 
 \end{document}

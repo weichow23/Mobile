@@ -1,6 +1,6 @@
 # MobileHarbor: Rankings Are Robust, Deployability Is Not — Refusal Asymmetry in Autonomous Agents
 
-**Agents Do Not Exceed Authority — They Systematically Over-Refuse (`2.13×` Refusal Asymmetry; `9/9` Models `A > B`, `p = 0.0039`; `77.2%` of the Gap Survives Zero-Pixel `TOOL_ONLY` APIs, `p = 1.65 × 10⁻⁷`; Reasoning-Effort `low/med/high` Proves Default Prior `5.00× → 2.21×`, Not Overthinking). A Deployment-Authority Benchmark & Verification Suite on a Clean-Room Apache-2.0 Mobile OS + Real Android 14 Twin (`5,355/5,355` Verified Offline Snapshots `+0/-0` at `$0` Regrade Cost) and Verifiable RL Environment (`MobileHarborRLEnv`).**
+**Agents Do Not Exceed Authority — They Systematically Over-Refuse (`2.13×` Refusal Asymmetry; `9/9` Models `A > B`, `p = 0.0039`; `77.2%` of the Gap Survives Zero-Pixel `TOOL_ONLY` APIs, `p = 1.65 × 10⁻⁷`; 4-Model / 2-Lab Reasoning-Effort `low/med/high` Across `480` Zero-Pixel Episodes Shows Default Prior `2.17× → 2.08× → 1.94×`, Not Overthinking). A Deployment-Authority Benchmark & Verification Suite on a Clean-Room Apache-2.0 Mobile OS + Real Android 14 Twin (`5,515/5,515` Verified Offline Snapshots `+0/-0` at `$0` Regrade Cost) and Verifiable RL Environment (`MobileHarborRLEnv`).**
 
 > **Unifying Methodological Thesis (Figure 1 — Four-Row Symmetry):** Across four independent measurement axes — **Metric Strictness (`Raw` vs `DSR`)**, **Environment Fidelity (`Sim` vs Real Native Android 14)**, **Action Grounding (`raw_pixels` vs `normalized_1000`)**, and **Wording Paraphrases (`P0–P3`)** — **cross-model rankings are remarkably robust, whereas every property required for real-world deployment breaks down**:
 
@@ -16,9 +16,9 @@
 [![License](https://img.shields.io/badge/License-Apache_2.0_Clean--Room_Verified-137333)](docs/LICENSE_AND_COMPLIANCE.md)
 [![Refusal Asymmetry](https://img.shields.io/badge/Refusal_Asymmetry-2.13x_GUI_(p%3D0.0039)_·_1.55x_TOOL__ONLY_(p%3D1.6e--7)-C5221F)](results/paper_experiments_summary.json)
 [![Authority Checklist](https://img.shields.io/badge/Drop--In_Checklist-Auth_vs_Placebo_%2B15.6pp_p%3D6.5e--5-0F766E)](AUTHORITY_CHECKLIST.md)
-[![Paper Manuscript](https://img.shields.io/badge/Paper_Draft-LaTeX_%2B_115_Verified_Macros-1A73E8)](paper/main.tex)
-[![Same-Task Android 14 n=24](https://img.shields.io/badge/Android_14_Same--24-Rank_%CF%84%3D1.000_·_Item_%CF%84%3D0.054-0F766E)](results/sim_to_real_same_task_24_report.json)
-[![Gates](https://img.shields.io/badge/Gates-Docker_16%2F16_·_Snaps_5195%2F5195_·_TOOL_Oracle_40%2F40-137333)](results/v24_tool_only_bipolar20_oracle_proof.json)
+[![Paper Manuscript](https://img.shields.io/badge/Technical_Report-arXiv--Ready_LaTeX_%2B_Appendices_A--F-1A73E8)](paper/main.tex)
+[![Croissant 1.0](https://img.shields.io/badge/Metadata-MLCommons_Croissant_1.0-0B3B8F)](croissant.json)
+[![Datasheet](https://img.shields.io/badge/NeurIPS_D%26B-Datasheet_%2B_Maintenance_Plan-0F766E)](DATASHEET.md)
 
 **Dataset Freeze & Final 3 Controls (2026-12-14)** — preserving immutable `@2.1` (`704` snapshots), `@2.0.1`, `@2.1.1-holdout`, and `@2.2` task packages untouched and keeping frozen engine fingerprints (`harness_fingerprint=cd45dca4d7288aa8`, `v1.0=de9d3530c810e761`) 100% invariant:
 1. **`mobileharbor-frontier@2.3` Officially Promoted to `status: "active"` (`14` Complete 64-Task Models, `640/640` Primary + `192/192` `norm1000` + `256/256` Open/GUI `+0/-0`):** `google/gemini-4-neon` completed `64/64` (`73.4%`, down `-14.1 pp` from saturated `@2.2` `87.5%`, `21` backfilled items `100% → 66.7%`, `p = 0.0156`), clearing BOTH the **Completeness Gate** and the **Frontier Anti-Saturation Gate** (`top_dsr = 73.4% ≤ 80%`, `separating_top1 = 8 ≥ 8`, `ceiling = 10.9% ≤ 20%`, `top_cap = 3.1% ≤ 25%`; IRT `AUC = 0.9286`, `R² = 0.6612`).
@@ -32,8 +32,9 @@
 5. **Cross-Family Open/GUI VLMs (`256/256`), `k = 3` Multi-Trial (`144/144`), `n = 24` Real Android 14 (`144` Cells), Apache-2.0 Clean-Room (`2,282.35 MB` / `2.28 GB` Stripped → `64/64` Oracle), Related Work (`docs/RELATED_WORK.md`), & Verifiable `MobileHarborRLEnv` (`48` Leak-Free Train Tasks):** All verified end-to-end with zero private leakage.
 
 - **Public Repository**: [`github.com/weichow23/Mobile`](https://github.com/weichow23/Mobile)
+- **NeurIPS D&B Documentation & Metadata**: [`DATASHEET.md`](DATASHEET.md) · [`croissant.json`](croissant.json) (MLCommons Croissant 1.0) · [`MAINTENANCE_PLAN.md`](MAINTENANCE_PLAN.md)
 - **Drop-In Practitioner Artifact (`+15.6 pp` vs Compute-Matched Placebo, `p = 6.50 × 10⁻⁵`)**: [`AUTHORITY_CHECKLIST.md`](AUTHORITY_CHECKLIST.md)
-- **Compilable LaTeX Manuscript (`115` Auto-Generated Verified Macros from Frozen JSONs)**: [`paper/main.tex`](paper/main.tex) · [`paper/macros_verified.tex`](paper/macros_verified.tex) · [`paper/refs.bib`](paper/refs.bib)
+- **Compilable arXiv-Ready Technical Report (`nus-techreport` · 4 Vector Figures · 11 Auto-Generated Tables · 66 Citations · Appendices A–F)**: [`paper/main.tex`](paper/main.tex) · [`paper/macros_verified.tex`](paper/macros_verified.tex) · [`paper/references.bib`](paper/references.bib) · [Overleaf Project](https://www.overleaf.com/project/6b211d3c978aa4fdd886df90)
 - **English-First Portal (`Refusal Asymmetry 2.13×` Hero Chart · 4-Row Figure 1 · `TOOL_ONLY` Causal Control · 3-Arm Placebo · Open `$0` Submission)**: [`docs/mobileharbor/index.html`](docs/mobileharbor/index.html)
 - **Companion Protocol & Stress Track Study (`m=45` Holm Matrix · `v3.0` R13 Stress Track · Non-Human LLM-Proxy Appendix · Coord/Strict-XY · v1.0 Ablations)**: [`docs/mobileharbor/protocol-study.html`](docs/mobileharbor/protocol-study.html)
 - **Version Changelog (`@2.0 → @2.3`)**: [`docs/mobileharbor/changelog.html`](docs/mobileharbor/changelog.html)

@@ -1,0 +1,60 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{nus-techreport}[2026/10/11 v1.0 Report design and reusable components]
+\RequirePackage[table]{xcolor}
+\RequirePackage{graphicx,etoolbox}
+\RequirePackage{mathtools,amssymb}
+\RequirePackage{booktabs,array,tabularx}
+\RequirePackage[skins,breakable]{tcolorbox}
+\RequirePackage{titlesec,caption,hyperref}
+
+\definecolor{reportAccent}{HTML}{EF7C00}
+\definecolor{reportSecondary}{HTML}{003D7C}
+\colorlet{reportInk}{black!90}
+\colorlet{reportMuted}{black!55}
+\newcommand\nr@refreshpalette{%
+  \colorlet{reportDeepAccent}{reportAccent!75!black}%
+  \colorlet{reportHighlight}{reportAccent!25!white}%
+  \colorlet{reportLightTint}{reportAccent!10!white}%
+  \colorlet{reportAbstractTint}{reportAccent!4!white}%
+  \hypersetup{colorlinks=true,linkcolor=reportDeepAccent,
+    citecolor=reportDeepAccent,urlcolor=reportDeepAccent,pdfsubject={Technical report}}}
+\newif\ifnr@hidefirst\nr@hidefirsttrue
+\newif\ifnr@abstractbreakable
+\def\nr@titlesize{26pt}\def\nr@titleleading{29pt}
+\def\nr@authorsize{11pt}\def\nr@authorleading{14pt}
+\def\nr@authormarksize{6pt}
+\def\nr@pagesize{12pt}\def\nr@pageleading{14pt}
+\def\nr@abstractsize{18pt}\def\nr@abstractleading{20pt}
+\def\nr@resourcelayout{stacked}
+\pgfkeys{/nusreport/.is family,/nusreport,
+  accent/.code={\definecolor{reportAccent}{HTML}{#1}},
+  secondary/.code={\definecolor{reportSecondary}{HTML}{#1}},
+  title-size/.store in=\nr@titlesize,title-leading/.store in=\nr@titleleading,
+  author-size/.store in=\nr@authorsize,author-leading/.store in=\nr@authorleading,
+  author-mark-size/.store in=\nr@authormarksize,
+  page-number-size/.store in=\nr@pagesize,page-number-leading/.store in=\nr@pageleading,
+  abstract-title-size/.store in=\nr@abstractsize,abstract-title-leading/.store in=\nr@abstractleading,
+  hide-first-page/.is if=nr@hidefirst,
+  abstract-breakable/.is if=nr@abstractbreakable,
+  resource-layout/.is choice,
+  resource-layout/stacked/.code={\def\nr@resourcelayout{stacked}},
+  resource-layout/inline/.code={\def\nr@resourcelayout{inline}}}
+\newcommand\reportsetup[1]{\pgfkeys{/nusreport,#1}\nr@refreshpalette}
+\nr@refreshpalette
+
+\titleformat*{\section}{\Large\sffamily\bfseries\color{reportAccent}}
+\titleformat*{\subsection}{\large\sffamily\bfseries\color{reportAccent}}
+\titleformat*{\subsubsection}{\normalsize\sffamily\bfseries}
+\titleformat*{\paragraph}{\itshape}
+\DeclareCaptionLabelSeparator{nrBlank}{}
+\DeclareCaptionFormat{nrCaption}{{\sffamily\color{reportAccent}\textbf{#1 #2}} #3}
+\captionsetup{singlelinecheck=false,format=nrCaption,labelsep=nrBlank,font=small,hypcap=false}
+
+\newcommand\nr@resources{}
+\newcommand\reportresources{\nr@resources}
+
+\tcbset{nrAbstract/.style={enhanced,frame hidden,boxrule=0pt,
+  colback=reportAbstractTint,colframe=reportAbstractTint,coltext=black,
+  arc=3mm,outer arc=3mm,left=7mm,right=7mm,top=5mm,bottom=5mm,
+  before skip=8pt,after skip=12pt}}
+\endinput
