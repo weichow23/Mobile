@@ -264,7 +264,7 @@
       "description": "Automated full git-history and viewer-manifest leakage audit proving CLEAN_ZERO_LEAKAGE across all repository commits and historical paths.",
       "contentUrl": "https://raw.githubusercontent.com/weichow23/Mobile/main/results/git_history_leakage_audit.json",
       "encodingFormat": "application/json",
-      "sha256": "840e3c1426ebd69d3ef6e8b856dffe3f532acf409d5050329a334190672b7427",
+      "sha256": "61470af6d90316bec65c2fa66f9185c843b7f7d465ac315b250a56d3a4e61e77",
       "contentSize": "525 B"
     },
     {

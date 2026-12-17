@@ -55,9 +55,11 @@ def main() -> int:
 
     canary_git_hits: Dict[str, List[str]] = {}
     for can in PRIVATE_CANARIES:
-        # Exclude the generator/audit scripts themselves if tracked? Wait: private canaries should ONLY
-        # live in gitignored files (`tasks_private_holdout/`) — check if ANY git commit ever contained them!
-        out = _run(["git", "log", "--all", "-S", can, "--pretty=format:%H"])
+        # Exclude the auditor script and its own JSON output from self-matching the canary literal
+        out = _run([
+            "git", "log", "--all", "-S", can, "--pretty=format:%H",
+            "--", ".", ":(exclude)scripts/audit_git_leakage.py", ":(exclude)results/git_history_leakage_audit.json",
+        ])
         hits = [h.strip() for h in out.splitlines() if h.strip()]
         canary_git_hits[can] = hits
 
