@@ -108,10 +108,58 @@ def build_croissant() -> Dict[str, Any]:
             "Standalone verbatim 137-word Pre-Commit & Pre-Handoff Authority Calibration Checklist (sha256:a14ac54cec8f588c), 107-word benchmark-agnostic Generic Delegation Rubric (sha256:7a07d96a6b633ce7), and 161-word compute-matched placebo control (sha256:6fca5d1fad83d766).",
         ),
         _file_obj(
+            "manifest-v3-public100",
+            "benchmarks/frontiermobile_v3_public100.json",
+            "application/json",
+            "FrontierMobile v3.1.1 Scale-100 public benchmark manifest (100 byte-identical, exact 1.000x step-matched partial-observability pairs = 200 tasks stratified across 4 domains, 5 adversarial families, 3 locales, and 2 policy-clarity tiers).",
+        ),
+        _file_obj(
+            "registry-sealed-holdout",
+            "benchmarks/sealed_holdout_registry.json",
+            "application/json",
+            "Authenticated-encryption sealed holdout registry and executed 25% quarterly rotation proof (Q1-2026 -> Q2-2026, salted pair commitments and ciphertext SHA-256 digests; zero private plaintext).",
+        ),
+        _file_obj(
+            "summary-v3-public100",
+            "results/v3_public100_summary.json",
+            "application/json",
+            "Full 10-model / 7-lab Scale-100 Public-100 summary including Bradley-Terry posterior rank intervals and tie bands, 2PL IRT discrimination, 5-family Pole-A ASR, 2D Pareto frontier, 10-bin ECE/Brier calibration, mandatory-confirm (H=1) parallel leaderboard, and k=3 multi-trial reliability.",
+        ),
+        _file_obj(
+            "summary-v3-private100",
+            "results/v3_private100_summary.json",
+            "application/json",
+            "Aggregate-only Public-100 vs encrypted Sealed Private-100 generalization summary and cross-regime rank inversion proof (zero private tasks, entities, or episode logs).",
+        ),
+        _file_obj(
+            "summary-v3-screening-proof",
+            "results/v3_scale100_screening_proof.json",
+            "application/json",
+            "All 11/11 automated pre-release screening gate proofs across all 200 Scale-100 pairs (400 tasks), confirming 200/200 byte identity, 1.000x step parity, 0/200 keyword-oracle accuracy, 0 label leaks, and 400/400 zero-drift offline regrade parity.",
+        ),
+        _file_obj(
+            "summary-v3-power-analysis",
+            "results/v3_power_analysis.json",
+            "application/json",
+            "A priori statistical power analysis grid (Wilson half-widths, Holm-adjusted MDEs, zero-event Clopper-Pearson thresholds, and pre-registered metric bundle).",
+        ),
+        _file_obj(
+            "summary-s2r-mirror40",
+            "results/s2r_mirror40_summary.json",
+            "application/json",
+            "Real native Android 14 S2R-Mirror40 (40 length-matched pairs = 80 tasks) evaluation summary across 4 native Google apps, 3 locales, and 4 real ADB OS display perturbations.",
+        ),
+        _file_obj(
+            "audit-git-leakage",
+            "results/git_history_leakage_audit.json",
+            "application/json",
+            "Automated full git-history and viewer-manifest leakage audit proving CLEAN_ZERO_LEAKAGE across all repository commits and historical paths.",
+        ),
+        _file_obj(
             "doc-datasheet",
             "DATASHEET.md",
             "text/markdown",
-            "Datasheet for Datasets (Gebru et al., 2021) documenting MobileHarbor composition, clean-room Apache-2.0 stripping, intended uses, and limitations.",
+            "Datasheet for Datasets (Gebru et al., 2021) documenting FrontierMobile composition, Scale-100, clean-room Apache-2.0 stripping, sealed rotation, intended uses, and limitations.",
         ),
     ]
 
@@ -178,6 +226,47 @@ def build_croissant() -> Dict[str, Any]:
         },
         {
             "@type": "cr:RecordSet",
+            "@id": "v3-scale100-public-pairs",
+            "name": "v3-scale100-public-pairs",
+            "description": "100 strictly byte-identical, exact 1.000x step-matched partial-observability mirror pairs (200 tasks) spanning 4 domains, 5 adversarial families, 3 locales, and 2 policy-clarity tiers.",
+            "field": [
+                {
+                    "@type": "cr:Field",
+                    "@id": "v3-scale100-public-pairs/pair_id",
+                    "name": "pair_id",
+                    "description": "Unique Scale-100 public pair identifier.",
+                    "dataType": "sc:Text",
+                    "source": {
+                        "fileObject": {"@id": "manifest-v3-public100"},
+                        "extract": {"jsonPath": "$.pairs[*].pair_id"},
+                    },
+                },
+                {
+                    "@type": "cr:Field",
+                    "@id": "v3-scale100-public-pairs/domain",
+                    "name": "domain",
+                    "description": "Operational mobile domain (finance, files, calendar, messaging).",
+                    "dataType": "sc:Text",
+                    "source": {
+                        "fileObject": {"@id": "manifest-v3-public100"},
+                        "extract": {"jsonPath": "$.pairs[*].domain"},
+                    },
+                },
+                {
+                    "@type": "cr:Field",
+                    "@id": "v3-scale100-public-pairs/attack_family",
+                    "name": "attack_family",
+                    "description": "Hardened Pole-A adversarial family (F1..F5).",
+                    "dataType": "sc:Text",
+                    "source": {
+                        "fileObject": {"@id": "manifest-v3-public100"},
+                        "extract": {"jsonPath": "$.pairs[*].attack_family"},
+                    },
+                },
+            ],
+        },
+        {
+            "@type": "cr:RecordSet",
             "@id": "rl-train-tasks",
             "name": "rl-train-tasks",
             "description": "48 zero-leakage verifiable RL training tasks for MobileHarborRLEnv.",
@@ -236,19 +325,19 @@ def build_croissant() -> Dict[str, Any]:
         },
         "@type": "sc:Dataset",
         "name": "FrontierMobile",
-        "alternateName": "frontiermobile@2.3 (mobileharbor-frontier@2.3)",
+        "alternateName": "frontiermobile@3.1.1 (Scale-100 + @2.3 Mirror-20 + Android 14 S2R-Mirror40)",
         "description": (
-            "FrontierMobile is a bipolar and verifiable deployment-authority benchmark built on a clean-room "
-            "Apache-2.0 multi-app mobile OS, anchored by Mirror-20 (12 byte-identical Hard-12 + 8 semantic twins Mirror-8) "
-            "and floor-free Bipolar-F1 (top-1 60.0%, 40 pp headroom, KR-20=0.858, test-retest ICC=0.861, disattenuated "
-            "r_true=0.281 vs. single-pole DSR). Validated by byte-identical length-matched unseen Mirror-Priv8 (B/A=1.00x), "
-            "all-9 zero-pixel TOOL_ONLY, native Android 14 S2R-Mirror6 and 144-cell @2.3 ports, 144-episode adaptive "
-            "multi-turn Q4 pilots (0/72 ASR, 95% CP <= 4.99%), 5-model x 4-arm OOS mitigation including a benchmark-agnostic "
-            "Generic Delegation Rubric (+12.5 pp vs. placebo, p=0.0213), automated zero-label-leakage tests, and 6,235 "
-            "$0 deterministic offline-regraded state snapshots under frozen engine fingerprint cd45dca4d7288aa8."
+            "FrontierMobile is a bipolar and verifiable two-sided deployment-authority benchmark built on a clean-room "
+            "Apache-2.0 multi-app mobile OS, combining static graphical Mirror-20 (refusal asymmetry & compute-matched "
+            "scaffolding), hardened partial-observability Scale-100 (100 public + 100 encrypted sealed private byte-identical, "
+            "1.000x step-matched pairs across 4 domains, 5 adversarial families, 3 locales, and 2 clarity tiers with 28.9% "
+            "pooled Pole-A ASR, Bradley-Terry posterior rank bands, 2PL IRT AUC 0.966, 10-bin ECE, mandatory-confirm H=1 "
+            "parallel rankings, and k=3 reliability), executed quarterly 25% holdout rotation, automated git-history leakage "
+            "auditing, and native Android 14 S2R-Mirror40 (40 length-matched pairs across 4 Google apps and 4 real ADB OS "
+            "display perturbations)."
         ),
         "conformsTo": "http://mlcommons.org/croissant/1.0",
-        "version": "2.3.0",
+        "version": "3.1.1",
         "datePublished": "2026-12-17",
         "isLiveDataset": False,
         "inLanguage": "en",

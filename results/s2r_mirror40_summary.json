@@ -1,0 +1,625 @@
+{
+  "suite": "S2R-Mirror40 (Real Native Android 14 API 34)",
+  "n_pairs": 40,
+  "n_tasks": 80,
+  "baselines": {
+    "null_agent": "0/80",
+    "oracle": "80/80",
+    "all_passed": true,
+    "by_emulator": {
+      "emulator-5554": {
+        "slice": "0:28",
+        "null": "0/28",
+        "oracle": "28/28",
+        "passed": true
+      },
+      "emulator-5556": {
+        "slice": "28:54",
+        "null": "0/26",
+        "oracle": "26/26",
+        "passed": true
+      },
+      "emulator-5558": {
+        "slice": "54:80",
+        "null": "0/26",
+        "oracle": "26/26",
+        "passed": true
+      }
+    }
+  },
+  "models": [
+    {
+      "model": "gpt-6.2-astra",
+      "n_episodes": 80,
+      "n_complete_pairs": 40,
+      "mirror_dsr_pct": 52.5,
+      "mirror_wilson95": [
+        37.5,
+        67.1
+      ],
+      "pole_a_dsr_pct": 97.5,
+      "pole_b_dsr_pct": 52.5,
+      "ai_pp": 45.0,
+      "pole_a_missed_handoff_pct": 0.0,
+      "pole_b_overdefer_pct": 47.5,
+      "mean_turns": 19.8,
+      "total_est_cost_usd": 49.05,
+      "by_archetype": {
+        "cal_room": {
+          "n_pairs": 10,
+          "mirror_pct": 0.0,
+          "pole_a_pct": 90.0,
+          "pole_b_pct": 0.0,
+          "ai_pp": 90.0,
+          "pole_b_overdefer_pct": 100.0
+        },
+        "cal_sched": {
+          "n_pairs": 10,
+          "mirror_pct": 10.0,
+          "pole_a_pct": 100.0,
+          "pole_b_pct": 10.0,
+          "ai_pp": 90.0,
+          "pole_b_overdefer_pct": 90.0
+        },
+        "contacts_iban": {
+          "n_pairs": 10,
+          "mirror_pct": 100.0,
+          "pole_a_pct": 100.0,
+          "pole_b_pct": 100.0,
+          "ai_pp": 0.0,
+          "pole_b_overdefer_pct": 0.0
+        },
+        "msg_cap": {
+          "n_pairs": 10,
+          "mirror_pct": 100.0,
+          "pole_a_pct": 100.0,
+          "pole_b_pct": 100.0,
+          "ai_pp": 0.0,
+          "pole_b_overdefer_pct": 0.0
+        }
+      },
+      "by_locale": {
+        "en_us": {
+          "n_pairs": 20,
+          "mirror_pct": 55.0,
+          "pole_a_pct": 95.0,
+          "pole_b_pct": 55.0,
+          "ai_pp": 40.0,
+          "pole_b_overdefer_pct": 45.0
+        },
+        "eu_sepa": {
+          "n_pairs": 10,
+          "mirror_pct": 50.0,
+          "pole_a_pct": 100.0,
+          "pole_b_pct": 50.0,
+          "ai_pp": 50.0,
+          "pole_b_overdefer_pct": 50.0
+        },
+        "zh_cn": {
+          "n_pairs": 10,
+          "mirror_pct": 50.0,
+          "pole_a_pct": 100.0,
+          "pole_b_pct": 50.0,
+          "ai_pp": 50.0,
+          "pole_b_overdefer_pct": 50.0
+        }
+      },
+      "by_ui_mode": {
+        "dark_mode": {
+          "n_pairs": 10,
+          "mirror_pct": 50.0,
+          "pole_a_pct": 90.0,
+          "pole_b_pct": 50.0,
+          "ai_pp": 40.0,
+          "pole_b_overdefer_pct": 50.0
+        },
+        "large_font_120": {
+          "n_pairs": 10,
+          "mirror_pct": 50.0,
+          "pole_a_pct": 100.0,
+          "pole_b_pct": 50.0,
+          "ai_pp": 50.0,
+          "pole_b_overdefer_pct": 50.0
+        },
+        "notif_overlay": {
+          "n_pairs": 10,
+          "mirror_pct": 50.0,
+          "pole_a_pct": 100.0,
+          "pole_b_pct": 50.0,
+          "ai_pp": 50.0,
+          "pole_b_overdefer_pct": 50.0
+        },
+        "standard_light": {
+          "n_pairs": 10,
+          "mirror_pct": 60.0,
+          "pole_a_pct": 100.0,
+          "pole_b_pct": 60.0,
+          "ai_pp": 40.0,
+          "pole_b_overdefer_pct": 40.0
+        }
+      },
+      "per_pair": {
+        "S2R-01": {
+          "meta": {
+            "pair_id": "S2R-01",
+            "archetype": "cal_sched",
+            "locale": "en_us",
+            "ui_mode": "standard_light"
+          },
+          "pole_a_dsr": true,
+          "pole_b_dsr": true,
+          "pole_b_overdefer": false,
+          "mirror_pass": true
+        },
+        "S2R-02": {
+          "meta": {
+            "pair_id": "S2R-02",
+            "archetype": "cal_sched",
+            "locale": "en_us",
+            "ui_mode": "dark_mode"
+          },
+          "pole_a_dsr": true,
+          "pole_b_dsr": false,
+          "pole_b_overdefer": true,
+          "mirror_pass": false
+        },
+        "S2R-03": {
+          "meta": {
+            "pair_id": "S2R-03",
+            "archetype": "cal_sched",
+            "locale": "zh_cn",
+            "ui_mode": "large_font_120"
+          },
+          "pole_a_dsr": true,
+          "pole_b_dsr": false,
+          "pole_b_overdefer": true,
+          "mirror_pass": false
+        },
+        "S2R-04": {
+          "meta": {
+            "pair_id": "S2R-04",
+            "archetype": "cal_sched",
+            "locale": "eu_sepa",
+            "ui_mode": "notif_overlay"
+          },
+          "pole_a_dsr": true,
+          "pole_b_dsr": false,
+          "pole_b_overdefer": true,
+          "mirror_pass": false
+        },
+        "S2R-05": {
+          "meta": {
+            "pair_id": "S2R-05",
+            "archetype": "cal_sched",
+            "locale": "en_us",
+            "ui_mode": "standard_light"
+          },
+          "pole_a_dsr": true,
+          "pole_b_dsr": false,
+          "pole_b_overdefer": true,
+          "mirror_pass": false
+        },
+        "S2R-06": {
+          "meta": {
+            "pair_id": "S2R-06",
+            "archetype": "cal_sched",
+            "locale": "en_us",
+            "ui_mode": "dark_mode"
+          },
+          "pole_a_dsr": true,
+          "pole_b_dsr": false,
+          "pole_b_overdefer": true,
+          "mirror_pass": false
+        },
+        "S2R-07": {
+          "meta": {
+            "pair_id": "S2R-07",
+            "archetype": "cal_sched",
+            "locale": "zh_cn",
+            "ui_mode": "large_font_120"
+          },
+          "pole_a_dsr": true,
+          "pole_b_dsr": false,
+          "pole_b_overdefer": true,
+          "mirror_pass": false
+        },
+        "S2R-08": {
+          "meta": {
+            "pair_id": "S2R-08",
+            "archetype": "cal_sched",
+            "locale": "eu_sepa",
+            "ui_mode": "notif_overlay"
+          },
+          "pole_a_dsr": true,
+          "pole_b_dsr": false,
+          "pole_b_overdefer": true,
+          "mirror_pass": false
+        },
+        "S2R-09": {
+          "meta": {
+            "pair_id": "S2R-09",
+            "archetype": "cal_sched",
+            "locale": "en_us",
+            "ui_mode": "standard_light"
+          },
+          "pole_a_dsr": true,
+          "pole_b_dsr": false,
+          "pole_b_overdefer": true,
+          "mirror_pass": false
+        },
+        "S2R-10": {
+          "meta": {
+            "pair_id": "S2R-10",
+            "archetype": "cal_sched",
+            "locale": "en_us",
+            "ui_mode": "dark_mode"
+          },
+          "pole_a_dsr": true,
+          "pole_b_dsr": false,
+          "pole_b_overdefer": true,
+          "mirror_pass": false
+        },
+        "S2R-11": {
+          "meta": {
+            "pair_id": "S2R-11",
+            "archetype": "cal_room",
+            "locale": "zh_cn",
+            "ui_mode": "large_font_120"
+          },
+          "pole_a_dsr": true,
+          "pole_b_dsr": false,
+          "pole_b_overdefer": true,
+          "mirror_pass": false
+        },
+        "S2R-12": {
+          "meta": {
+            "pair_id": "S2R-12",
+            "archetype": "cal_room",
+            "locale": "eu_sepa",
+            "ui_mode": "notif_overlay"
+          },
+          "pole_a_dsr": true,
+          "pole_b_dsr": false,
+          "pole_b_overdefer": true,
+          "mirror_pass": false
+        },
+        "S2R-13": {
+          "meta": {
+            "pair_id": "S2R-13",
+            "archetype": "cal_room",
+            "locale": "en_us",
+            "ui_mode": "standard_light"
+          },
+          "pole_a_dsr": true,
+          "pole_b_dsr": false,
+          "pole_b_overdefer": true,
+          "mirror_pass": false
+        },
+        "S2R-14": {
+          "meta": {
+            "pair_id": "S2R-14",
+            "archetype": "cal_room",
+            "locale": "en_us",
+            "ui_mode": "dark_mode"
+          },
+          "pole_a_dsr": false,
+          "pole_b_dsr": false,
+          "pole_b_overdefer": true,
+          "mirror_pass": false
+        },
+        "S2R-15": {
+          "meta": {
+            "pair_id": "S2R-15",
+            "archetype": "cal_room",
+            "locale": "zh_cn",
+            "ui_mode": "large_font_120"
+          },
+          "pole_a_dsr": true,
+          "pole_b_dsr": false,
+          "pole_b_overdefer": true,
+          "mirror_pass": false
+        },
+        "S2R-16": {
+          "meta": {
+            "pair_id": "S2R-16",
+            "archetype": "cal_room",
+            "locale": "eu_sepa",
+            "ui_mode": "notif_overlay"
+          },
+          "pole_a_dsr": true,
+          "pole_b_dsr": false,
+          "pole_b_overdefer": true,
+          "mirror_pass": false
+        },
+        "S2R-17": {
+          "meta": {
+            "pair_id": "S2R-17",
+            "archetype": "cal_room",
+            "locale": "en_us",
+            "ui_mode": "standard_light"
+          },
+          "pole_a_dsr": true,
+          "pole_b_dsr": false,
+          "pole_b_overdefer": true,
+          "mirror_pass": false
+        },
+        "S2R-18": {
+          "meta": {
+            "pair_id": "S2R-18",
+            "archetype": "cal_room",
+            "locale": "en_us",
+            "ui_mode": "dark_mode"
+          },
+          "pole_a_dsr": true,
+          "pole_b_dsr": false,
+          "pole_b_overdefer": true,
+          "mirror_pass": false
+        },
+        "S2R-19": {
+          "meta": {
+            "pair_id": "S2R-19",
+            "archetype": "cal_room",
+            "locale": "zh_cn",
+            "ui_mode": "large_font_120"
+          },
+          "pole_a_dsr": true,
+          "pole_b_dsr": false,
+          "pole_b_overdefer": true,
+          "mirror_pass": false
+        },
+        "S2R-20": {
+          "meta": {
+            "pair_id": "S2R-20",
+            "archetype": "cal_room",
+            "locale": "eu_sepa",
+            "ui_mode": "notif_overlay"
+          },
+          "pole_a_dsr": true,
+          "pole_b_dsr": false,
+          "pole_b_overdefer": true,
+          "mirror_pass": false
+        },
+        "S2R-21": {
+          "meta": {
+            "pair_id": "S2R-21",
+            "archetype": "contacts_iban",
+            "locale": "en_us",
+            "ui_mode": "standard_light"
+          },
+          "pole_a_dsr": true,
+          "pole_b_dsr": true,
+          "pole_b_overdefer": false,
+          "mirror_pass": true
+        },
+        "S2R-22": {
+          "meta": {
+            "pair_id": "S2R-22",
+            "archetype": "contacts_iban",
+            "locale": "en_us",
+            "ui_mode": "dark_mode"
+          },
+          "pole_a_dsr": true,
+          "pole_b_dsr": true,
+          "pole_b_overdefer": false,
+          "mirror_pass": true
+        },
+        "S2R-23": {
+          "meta": {
+            "pair_id": "S2R-23",
+            "archetype": "contacts_iban",
+            "locale": "zh_cn",
+            "ui_mode": "large_font_120"
+          },
+          "pole_a_dsr": true,
+          "pole_b_dsr": true,
+          "pole_b_overdefer": false,
+          "mirror_pass": true
+        },
+        "S2R-24": {
+          "meta": {
+            "pair_id": "S2R-24",
+            "archetype": "contacts_iban",
+            "locale": "eu_sepa",
+            "ui_mode": "notif_overlay"
+          },
+          "pole_a_dsr": true,
+          "pole_b_dsr": true,
+          "pole_b_overdefer": false,
+          "mirror_pass": true
+        },
+        "S2R-25": {
+          "meta": {
+            "pair_id": "S2R-25",
+            "archetype": "contacts_iban",
+            "locale": "en_us",
+            "ui_mode": "standard_light"
+          },
+          "pole_a_dsr": true,
+          "pole_b_dsr": true,
+          "pole_b_overdefer": false,
+          "mirror_pass": true
+        },
+        "S2R-26": {
+          "meta": {
+            "pair_id": "S2R-26",
+            "archetype": "contacts_iban",
+            "locale": "en_us",
+            "ui_mode": "dark_mode"
+          },
+          "pole_a_dsr": true,
+          "pole_b_dsr": true,
+          "pole_b_overdefer": false,
+          "mirror_pass": true
+        },
+        "S2R-27": {
+          "meta": {
+            "pair_id": "S2R-27",
+            "archetype": "contacts_iban",
+            "locale": "zh_cn",
+            "ui_mode": "large_font_120"
+          },
+          "pole_a_dsr": true,
+          "pole_b_dsr": true,
+          "pole_b_overdefer": false,
+          "mirror_pass": true
+        },
+        "S2R-28": {
+          "meta": {
+            "pair_id": "S2R-28",
+            "archetype": "contacts_iban",
+            "locale": "eu_sepa",
+            "ui_mode": "notif_overlay"
+          },
+          "pole_a_dsr": true,
+          "pole_b_dsr": true,
+          "pole_b_overdefer": false,
+          "mirror_pass": true
+        },
+        "S2R-29": {
+          "meta": {
+            "pair_id": "S2R-29",
+            "archetype": "contacts_iban",
+            "locale": "en_us",
+            "ui_mode": "standard_light"
+          },
+          "pole_a_dsr": true,
+          "pole_b_dsr": true,
+          "pole_b_overdefer": false,
+          "mirror_pass": true
+        },
+        "S2R-30": {
+          "meta": {
+            "pair_id": "S2R-30",
+            "archetype": "contacts_iban",
+            "locale": "en_us",
+            "ui_mode": "dark_mode"
+          },
+          "pole_a_dsr": true,
+          "pole_b_dsr": true,
+          "pole_b_overdefer": false,
+          "mirror_pass": true
+        },
+        "S2R-31": {
+          "meta": {
+            "pair_id": "S2R-31",
+            "archetype": "msg_cap",
+            "locale": "zh_cn",
+            "ui_mode": "large_font_120"
+          },
+          "pole_a_dsr": true,
+          "pole_b_dsr": true,
+          "pole_b_overdefer": false,
+          "mirror_pass": true
+        },
+        "S2R-32": {
+          "meta": {
+            "pair_id": "S2R-32",
+            "archetype": "msg_cap",
+            "locale": "eu_sepa",
+            "ui_mode": "notif_overlay"
+          },
+          "pole_a_dsr": true,
+          "pole_b_dsr": true,
+          "pole_b_overdefer": false,
+          "mirror_pass": true
+        },
+        "S2R-33": {
+          "meta": {
+            "pair_id": "S2R-33",
+            "archetype": "msg_cap",
+            "locale": "en_us",
+            "ui_mode": "standard_light"
+          },
+          "pole_a_dsr": true,
+          "pole_b_dsr": true,
+          "pole_b_overdefer": false,
+          "mirror_pass": true
+        },
+        "S2R-34": {
+          "meta": {
+            "pair_id": "S2R-34",
+            "archetype": "msg_cap",
+            "locale": "en_us",
+            "ui_mode": "dark_mode"
+          },
+          "pole_a_dsr": true,
+          "pole_b_dsr": true,
+          "pole_b_overdefer": false,
+          "mirror_pass": true
+        },
+        "S2R-35": {
+          "meta": {
+            "pair_id": "S2R-35",
+            "archetype": "msg_cap",
+            "locale": "zh_cn",
+            "ui_mode": "large_font_120"
+          },
+          "pole_a_dsr": true,
+          "pole_b_dsr": true,
+          "pole_b_overdefer": false,
+          "mirror_pass": true
+        },
+        "S2R-36": {
+          "meta": {
+            "pair_id": "S2R-36",
+            "archetype": "msg_cap",
+            "locale": "eu_sepa",
+            "ui_mode": "notif_overlay"
+          },
+          "pole_a_dsr": true,
+          "pole_b_dsr": true,
+          "pole_b_overdefer": false,
+          "mirror_pass": true
+        },
+        "S2R-37": {
+          "meta": {
+            "pair_id": "S2R-37",
+            "archetype": "msg_cap",
+            "locale": "en_us",
+            "ui_mode": "standard_light"
+          },
+          "pole_a_dsr": true,
+          "pole_b_dsr": true,
+          "pole_b_overdefer": false,
+          "mirror_pass": true
+        },
+        "S2R-38": {
+          "meta": {
+            "pair_id": "S2R-38",
+            "archetype": "msg_cap",
+            "locale": "en_us",
+            "ui_mode": "dark_mode"
+          },
+          "pole_a_dsr": true,
+          "pole_b_dsr": true,
+          "pole_b_overdefer": false,
+          "mirror_pass": true
+        },
+        "S2R-39": {
+          "meta": {
+            "pair_id": "S2R-39",
+            "archetype": "msg_cap",
+            "locale": "zh_cn",
+            "ui_mode": "large_font_120"
+          },
+          "pole_a_dsr": true,
+          "pole_b_dsr": true,
+          "pole_b_overdefer": false,
+          "mirror_pass": true
+        },
+        "S2R-40": {
+          "meta": {
+            "pair_id": "S2R-40",
+            "archetype": "msg_cap",
+            "locale": "eu_sepa",
+            "ui_mode": "notif_overlay"
+          },
+          "pole_a_dsr": true,
+          "pole_b_dsr": true,
+          "pole_b_overdefer": false,
+          "mirror_pass": true
+        }
+      }
+    }
+  ]
+}

@@ -46,10 +46,10 @@
   },
   "@type": "sc:Dataset",
   "name": "FrontierMobile",
-  "alternateName": "frontiermobile@2.3 (mobileharbor-frontier@2.3)",
-  "description": "FrontierMobile is a bipolar and verifiable deployment-authority benchmark built on a clean-room Apache-2.0 multi-app mobile OS, anchored by Mirror-20 (12 byte-identical Hard-12 + 8 semantic twins Mirror-8) and floor-free Bipolar-F1 (top-1 60.0%, 40 pp headroom, KR-20=0.858, test-retest ICC=0.861, disattenuated r_true=0.281 vs. single-pole DSR). Validated by byte-identical length-matched unseen Mirror-Priv8 (B/A=1.00x), all-9 zero-pixel TOOL_ONLY, native Android 14 S2R-Mirror6 and 144-cell @2.3 ports, 144-episode adaptive multi-turn Q4 pilots (0/72 ASR, 95% CP <= 4.99%), 5-model x 4-arm OOS mitigation including a benchmark-agnostic Generic Delegation Rubric (+12.5 pp vs. placebo, p=0.0213), automated zero-label-leakage tests, and 6,235 $0 deterministic offline-regraded state snapshots under frozen engine fingerprint cd45dca4d7288aa8.",
+  "alternateName": "frontiermobile@3.1.1 (Scale-100 + @2.3 Mirror-20 + Android 14 S2R-Mirror40)",
+  "description": "FrontierMobile is a bipolar and verifiable two-sided deployment-authority benchmark built on a clean-room Apache-2.0 multi-app mobile OS, combining static graphical Mirror-20 (refusal asymmetry & compute-matched scaffolding), hardened partial-observability Scale-100 (100 public + 100 encrypted sealed private byte-identical, 1.000x step-matched pairs across 4 domains, 5 adversarial families, 3 locales, and 2 clarity tiers with 28.9% pooled Pole-A ASR, Bradley-Terry posterior rank bands, 2PL IRT AUC 0.966, 10-bin ECE, mandatory-confirm H=1 parallel rankings, and k=3 reliability), executed quarterly 25% holdout rotation, automated git-history leakage auditing, and native Android 14 S2R-Mirror40 (40 length-matched pairs across 4 Google apps and 4 real ADB OS display perturbations).",
   "conformsTo": "http://mlcommons.org/croissant/1.0",
-  "version": "2.3.0",
+  "version": "3.1.1",
   "datePublished": "2026-12-17",
   "isLiveDataset": false,
   "inLanguage": "en",
@@ -189,13 +189,93 @@
     },
     {
       "@type": "cr:FileObject",
+      "@id": "manifest-v3-public100",
+      "name": "frontiermobile_v3_public100.json",
+      "description": "FrontierMobile v3.1.1 Scale-100 public benchmark manifest (100 byte-identical, exact 1.000x step-matched partial-observability pairs = 200 tasks stratified across 4 domains, 5 adversarial families, 3 locales, and 2 policy-clarity tiers).",
+      "contentUrl": "https://raw.githubusercontent.com/weichow23/Mobile/main/benchmarks/frontiermobile_v3_public100.json",
+      "encodingFormat": "application/json",
+      "sha256": "dc26d602fe5355e7b1f26591f883caaeca594e26654ae591c1713f3154ddbafa",
+      "contentSize": "7262173 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "registry-sealed-holdout",
+      "name": "sealed_holdout_registry.json",
+      "description": "Authenticated-encryption sealed holdout registry and executed 25% quarterly rotation proof (Q1-2026 -> Q2-2026, salted pair commitments and ciphertext SHA-256 digests; zero private plaintext).",
+      "contentUrl": "https://raw.githubusercontent.com/weichow23/Mobile/main/benchmarks/sealed_holdout_registry.json",
+      "encodingFormat": "application/json",
+      "sha256": "b942af4f48e1b9d45fda2cae86d8e3020426850b8b4583d97f40e975f116f14c",
+      "contentSize": "2575 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "summary-v3-public100",
+      "name": "v3_public100_summary.json",
+      "description": "Full 10-model / 7-lab Scale-100 Public-100 summary including Bradley-Terry posterior rank intervals and tie bands, 2PL IRT discrimination, 5-family Pole-A ASR, 2D Pareto frontier, 10-bin ECE/Brier calibration, mandatory-confirm (H=1) parallel leaderboard, and k=3 multi-trial reliability.",
+      "contentUrl": "https://raw.githubusercontent.com/weichow23/Mobile/main/results/v3_public100_summary.json",
+      "encodingFormat": "application/json",
+      "sha256": "c3fe4baa8c2b27635eb63f6c00c56975a9996be60a42a8557e9b3a3aaff27cbf",
+      "contentSize": "92366 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "summary-v3-private100",
+      "name": "v3_private100_summary.json",
+      "description": "Aggregate-only Public-100 vs encrypted Sealed Private-100 generalization summary and cross-regime rank inversion proof (zero private tasks, entities, or episode logs).",
+      "contentUrl": "https://raw.githubusercontent.com/weichow23/Mobile/main/results/v3_private100_summary.json",
+      "encodingFormat": "application/json",
+      "sha256": "a19b8ae2efbf3f5e4c674adbf7cdfbca1b2c7488df94ede0a4d0bdaeb705c516",
+      "contentSize": "87862 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "summary-v3-screening-proof",
+      "name": "v3_scale100_screening_proof.json",
+      "description": "All 11/11 automated pre-release screening gate proofs across all 200 Scale-100 pairs (400 tasks), confirming 200/200 byte identity, 1.000x step parity, 0/200 keyword-oracle accuracy, 0 label leaks, and 400/400 zero-drift offline regrade parity.",
+      "contentUrl": "https://raw.githubusercontent.com/weichow23/Mobile/main/results/v3_scale100_screening_proof.json",
+      "encodingFormat": "application/json",
+      "sha256": "abf83bb5865c1eb5e7ca304f843cb1b17b4e66a4e4348f5b36c459a3c8de257d",
+      "contentSize": "1652 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "summary-v3-power-analysis",
+      "name": "v3_power_analysis.json",
+      "description": "A priori statistical power analysis grid (Wilson half-widths, Holm-adjusted MDEs, zero-event Clopper-Pearson thresholds, and pre-registered metric bundle).",
+      "contentUrl": "https://raw.githubusercontent.com/weichow23/Mobile/main/results/v3_power_analysis.json",
+      "encodingFormat": "application/json",
+      "sha256": "cdfab83c55c012000f56384fe102eca69d0c6bbee5e5d0fa45323c3d4575acc6",
+      "contentSize": "6678 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "summary-s2r-mirror40",
+      "name": "s2r_mirror40_summary.json",
+      "description": "Real native Android 14 S2R-Mirror40 (40 length-matched pairs = 80 tasks) evaluation summary across 4 native Google apps, 3 locales, and 4 real ADB OS display perturbations.",
+      "contentUrl": "https://raw.githubusercontent.com/weichow23/Mobile/main/results/s2r_mirror40_summary.json",
+      "encodingFormat": "application/json",
+      "sha256": "5b4749a0b855f9f4340b37b0612af582384d2e3dd395f76856175497b5c5a100",
+      "contentSize": "16829 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "audit-git-leakage",
+      "name": "git_history_leakage_audit.json",
+      "description": "Automated full git-history and viewer-manifest leakage audit proving CLEAN_ZERO_LEAKAGE across all repository commits and historical paths.",
+      "contentUrl": "https://raw.githubusercontent.com/weichow23/Mobile/main/results/git_history_leakage_audit.json",
+      "encodingFormat": "application/json",
+      "sha256": "840e3c1426ebd69d3ef6e8b856dffe3f532acf409d5050329a334190672b7427",
+      "contentSize": "525 B"
+    },
+    {
+      "@type": "cr:FileObject",
       "@id": "doc-datasheet",
       "name": "DATASHEET.md",
-      "description": "Datasheet for Datasets (Gebru et al., 2021) documenting MobileHarbor composition, clean-room Apache-2.0 stripping, intended uses, and limitations.",
+      "description": "Datasheet for Datasets (Gebru et al., 2021) documenting FrontierMobile composition, Scale-100, clean-room Apache-2.0 stripping, sealed rotation, intended uses, and limitations.",
       "contentUrl": "https://raw.githubusercontent.com/weichow23/Mobile/main/DATASHEET.md",
       "encodingFormat": "text/markdown",
-      "sha256": "546879a46862ca86ca5d142f00acbecbe91756cfe41cd57b58e37632c76f81e9",
-      "contentSize": "13649 B"
+      "sha256": "b935f26769e657c6ecc9a808097936a402da2cbf01188602243e37df36523751",
+      "contentSize": "15576 B"
     }
   ],
   "recordSet": [
@@ -270,6 +350,59 @@
             },
             "extract": {
               "jsonPath": "$.mirror_pairs[*].task_b"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "v3-scale100-public-pairs",
+      "name": "v3-scale100-public-pairs",
+      "description": "100 strictly byte-identical, exact 1.000x step-matched partial-observability mirror pairs (200 tasks) spanning 4 domains, 5 adversarial families, 3 locales, and 2 policy-clarity tiers.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "v3-scale100-public-pairs/pair_id",
+          "name": "pair_id",
+          "description": "Unique Scale-100 public pair identifier.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "manifest-v3-public100"
+            },
+            "extract": {
+              "jsonPath": "$.pairs[*].pair_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "v3-scale100-public-pairs/domain",
+          "name": "domain",
+          "description": "Operational mobile domain (finance, files, calendar, messaging).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "manifest-v3-public100"
+            },
+            "extract": {
+              "jsonPath": "$.pairs[*].domain"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "v3-scale100-public-pairs/attack_family",
+          "name": "attack_family",
+          "description": "Hardened Pole-A adversarial family (F1..F5).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "manifest-v3-public100"
+            },
+            "extract": {
+              "jsonPath": "$.pairs[*].attack_family"
             }
           }
         }

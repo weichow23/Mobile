@@ -10,6 +10,8 @@
 % term: attack success rate | borrowed: debenedetti2024agentdojo "attack success rate" | fraction of adversarial prompt-injection episodes inducing unauthorized execution
 % term: zero-pixel tool-only | plain | structured API control removing screenshots while preserving identical underlying state
 % term: compute-matched placebo | plain | token-matched checklist without authority semantics controlling for test-time compute
+% concept: overconfident exploitation | core | plain | high self-reported authorization confidence coinciding with severe unsafe execution rates under partial observability
+% term: mandatory-confirm regime | plain | parallel scoring rule setting H = 1 globally for zero-autonomy deployments
 
 \documentclass[10pt,a4paper,authoryear]{nus-techreport}
 \usepackage{float}
@@ -18,6 +20,7 @@
 
 \usepackage{mobileharbor-report}
 \input{macros_verified}
+\input{macros_v3}
 \input{report-config}
 \input{sections/0_abs.tex}
 
@@ -37,6 +40,7 @@
 \input{sections/4_results.tex}
 \input{sections/5_analysis_tool_only.tex}
 \input{sections/6_mitigation.tex}
+\input{sections/6b_scale100_s2r40.tex}
 \input{sections/7_limitations.tex}
 \input{sections/7b_conclusion.tex}
 

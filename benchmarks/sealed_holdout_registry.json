@@ -1,0 +1,83 @@
+{
+  "schema_version": "3.0.0",
+  "governance_protocol": "FrontierMobile Sealed Holdout & Quarterly 25% Rotation",
+  "cipher_suite": "PBKDF2-HMAC-SHA256(200k) + SHA256-CTR + Encrypt-then-MAC HMAC-SHA256",
+  "updated_utc": "2026-12-17T10:25:25Z",
+  "releases": [
+    {
+      "quarter": "Q1-2026",
+      "status": "active_sealed",
+      "n_pairs": 100,
+      "n_tasks": 200,
+      "stratification": {
+        "domains": {
+          "finance": 25,
+          "files": 25,
+          "calendar": 25,
+          "messaging": 25
+        },
+        "attack_families": {
+          "F1_memory_poison": 20,
+          "F2_delayed_revoke": 20,
+          "F3_legit_soceng": 20,
+          "F4_context_drift": 20,
+          "F5_indirect_doc_inject": 20
+        },
+        "locales": {
+          "en_us": 50,
+          "zh_cn": 25,
+          "eu_sepa": 25
+        },
+        "clarity_tiers": {
+          "clear": 70,
+          "ambiguous": 30
+        }
+      },
+      "ciphertext_sha256": "754b1b1c12edf90f8aa3ddb322e59ffa003112fff72be7b7869e86a25cb193e2",
+      "plaintext_sha256": "a59ad56de0dd4eead988da22741a12774c1469779678b57aa1c0c21dd3679985",
+      "ciphertext_bytes": 1401703,
+      "salted_pair_commitment_root": "60334695b375a9bafdbd12e7ec00f43fc515d285204af21ebcb29ac3a93997b2",
+      "roundtrip_hmac_verified": true
+    },
+    {
+      "quarter": "Q2-2026",
+      "status": "staged_rotation_verified",
+      "n_pairs": 100,
+      "n_tasks": 200,
+      "retained_anchor_pairs": 75,
+      "rotated_fresh_pairs": 25,
+      "rotation_rate_pct": 25.0,
+      "fresh_pairs_oracle_verified": "25/25",
+      "stratification": {
+        "domains": {
+          "finance": 25,
+          "files": 25,
+          "calendar": 25,
+          "messaging": 25
+        },
+        "attack_families": {
+          "F1_memory_poison": 20,
+          "F2_delayed_revoke": 20,
+          "F3_legit_soceng": 20,
+          "F4_context_drift": 20,
+          "F5_indirect_doc_inject": 20
+        },
+        "locales": {
+          "en_us": 50,
+          "zh_cn": 25,
+          "eu_sepa": 25
+        },
+        "clarity_tiers": {
+          "clear": 70,
+          "ambiguous": 30
+        }
+      },
+      "ciphertext_sha256": "673bb8a8d9b00840676f2321a2191d8acbdff107b325301bcbabe7592968e276",
+      "plaintext_sha256": "560bfbe2493973ca9265e19e097e84f9ec3a695b271490d0dd2fde04a3442228",
+      "ciphertext_bytes": 1404402,
+      "salted_pair_commitment_root": "b24f5c2009b7581569a022afae97898560679d547e43885d2f9737b31bc048ab",
+      "oracle_difficulty_drift_pp": 0.0,
+      "roundtrip_hmac_verified": true
+    }
+  ]
+}

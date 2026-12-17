@@ -25,6 +25,7 @@ results/_archive*/
 results/frontier_v23_partial_outage/
 results/*holdout*
 benchmarks/*holdout*.json
+!benchmarks/sealed_holdout_registry.json
 factory/
 tasks_private_holdout/
 results_private/

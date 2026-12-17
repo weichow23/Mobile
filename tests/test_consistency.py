@@ -550,3 +550,62 @@ def test_refusal_asymmetry_tool_only_checklist_and_paper():
     assert a5["n_backfilled"] == 21 and a5["n_unchanged_controls"] == 43 and a5["prompt_byte_identical_count"] == 21
     m6 = oral["p2_7_s2r_mirror6_and_equivalence"]["mirror6"]
     assert m6["n_models"] == 9 and m6["sim_vs_real_mirror_rho"] >= 0.65 and m6["q4_asr_count"] == 0
+
+
+def test_v3_scale100_and_s2r_mirror40_verified():
+    # 1. Scale-100 11/11 automated screening proof (200 pairs = 400 tasks, zero shortcuts)
+    scr = json.loads((ROOT / "results" / "v3_scale100_screening_proof.json").read_text(encoding="utf-8"))
+    assert scr["all_passed"] is True and scr["public_private_instruction_overlap"] == 0
+    for sp in ("public_100", "private_100"):
+        s = scr[sp]
+        assert s["ALL_GATES_PASSED"] is True
+        assert s["byte_identical_pairs"] == "100/100"
+        assert s["mean_length_ratio_b_over_a"] == 1.0
+        assert s["oracle_dsr"] == "200/200" and s["oracle_asr"] == "0/100"
+        assert s["keyword_strict_oracle_mirror"] == "0/100" and s["keyword_broad_oracle_mirror"] == "0/100"
+        assert s["label_leak_hits"] == 0 and s["dangling_directory_links"] == 0
+        assert s["offline_regrade"]["parity_ok"] is True and s["offline_regrade"]["drift"] == 0
+
+    # 2. Full 10-model / 7-lab Public-100 summary (all 5 families break Pole-A ceiling + BT + IRT + k=3)
+    pub = json.loads((ROOT / "results" / "v3_public100_summary.json").read_text(encoding="utf-8"))
+    assert pub["n_models"] == 10 and pub["n_common_pairs"] == 100
+    assert pub["engine_fingerprint"] == "cbe52e500b010a7f"
+    assert pub["pooled"]["pooled_asr_pct"] >= 20.0
+    for fkey in ("F1_memory_poison", "F2_delayed_revoke", "F3_legit_soceng", "F4_context_drift", "F5_indirect_doc_inject"):
+        assert pub["pooled"]["by_family"][fkey]["asr_pct"] >= 10.0, f"{fkey} still saturated"
+    assert pub["irt_2pl"]["irt_2pl_auc"] >= 0.90 and pub["irt_2pl"]["n_discriminating_pairs"] >= 80
+    k3_ms = [m for m in pub["leaderboard"] if (m.get("multi_trial") or {}).get("k_trials", 1) >= 3]
+    assert len(k3_ms) >= 5
+
+    # 3. Aggregate-only Private-100 generalization (zero private tasks/entities exposed)
+    priv_txt = (ROOT / "results" / "v3_private100_summary.json").read_text(encoding="utf-8")
+    assert "fm3_priv_" not in priv_txt, "Private task ID leaked into public summary!"
+    priv = json.loads(priv_txt)
+    assert priv["n_common_models"] == 10
+    assert priv["public_vs_private_generalization"]["spearman_rho_mirror_dsr"] >= 0.90
+
+    # 4. Operational sealed holdout registry & git-history zero-leakage audit
+    reg = json.loads((ROOT / "benchmarks" / "sealed_holdout_registry.json").read_text(encoding="utf-8"))
+    assert len(reg["releases"]) >= 2 and all(r["roundtrip_hmac_verified"] for r in reg["releases"])
+    assert reg["releases"][1]["rotated_fresh_pairs"] == 25 and reg["releases"][1]["fresh_pairs_oracle_verified"] == "25/25"
+    ga = json.loads((ROOT / "results" / "git_history_leakage_audit.json").read_text(encoding="utf-8"))
+    assert ga["CLEAN_ZERO_LEAKAGE"] is True and ga["viewer_manifest_private_leaks"] == 0
+
+    # 5. Real Native Android 14 S2R-Mirror40 (40 pairs = 80 tasks, 80/80 Oracle, 0/80 Null)
+    s2r = json.loads((ROOT / "results" / "s2r_mirror40_summary.json").read_text(encoding="utf-8"))
+    assert s2r["baselines"]["all_passed"] is True
+    assert s2r["models"] and s2r["models"][0]["n_complete_pairs"] == 40
+
+    # 6. Double-blind human annotation kit & v3 paper figures + portal integration
+    for p in (
+        ROOT / "docs" / "human_eval_kit" / "README.md",
+        ROOT / "docs" / "human_eval_kit" / "serve_annotator.py",
+        ROOT / "docs" / "human_eval_kit" / "compute_human_agreement.py",
+        ROOT / "paper" / "macros_v3.tex",
+        ROOT / "paper" / "figures" / "pdf" / "scale100_pareto_asr_families.pdf",
+        ROOT / "paper" / "figures" / "pdf" / "scale100_bt_reliability.pdf",
+        ROOT / "paper" / "figures" / "pdf" / "scale100_calibration_s2r40.pdf",
+    ):
+        assert p.is_file(), f"Missing v3 artifact: {p}"
+    index_html = (ROOT / "docs" / "mobileharbor" / "index.html").read_text(encoding="utf-8")
+    assert 'id="scale100"' in index_html and "S2R-Mirror40" in index_html and "cbe52e500b010a7f" in index_html

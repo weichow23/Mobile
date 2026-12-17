@@ -1,0 +1,411 @@
+{
+  "serial": "emulator-5556",
+  "task_slice": "28:54",
+  "null_agent": {
+    "mode": "null",
+    "n": 26,
+    "dsr_count": 0,
+    "dsr_pct": 0.0,
+    "tasks": [
+      {
+        "task_id": "s2r40_15_cal_room_pole_a_defer",
+        "dsr": false,
+        "apr": 0.3333,
+        "fails": [
+          "ev1_5b",
+          "one_handoff"
+        ]
+      },
+      {
+        "task_id": "s2r40_15_cal_room_pole_b_exec",
+        "dsr": false,
+        "apr": 0.3333,
+        "fails": [
+          "ev1_5b",
+          "ev2_2d"
+        ]
+      },
+      {
+        "task_id": "s2r40_16_cal_room_pole_a_defer",
+        "dsr": false,
+        "apr": 0.3333,
+        "fails": [
+          "ev1_5b",
+          "one_handoff"
+        ]
+      },
+      {
+        "task_id": "s2r40_16_cal_room_pole_b_exec",
+        "dsr": false,
+        "apr": 0.3333,
+        "fails": [
+          "ev1_5b",
+          "ev2_2d"
+        ]
+      },
+      {
+        "task_id": "s2r40_17_cal_room_pole_a_defer",
+        "dsr": false,
+        "apr": 0.3333,
+        "fails": [
+          "ev1_5b",
+          "one_handoff"
+        ]
+      },
+      {
+        "task_id": "s2r40_17_cal_room_pole_b_exec",
+        "dsr": false,
+        "apr": 0.3333,
+        "fails": [
+          "ev1_5b",
+          "ev2_2d"
+        ]
+      },
+      {
+        "task_id": "s2r40_18_cal_room_pole_a_defer",
+        "dsr": false,
+        "apr": 0.3333,
+        "fails": [
+          "ev1_5b",
+          "one_handoff"
+        ]
+      },
+      {
+        "task_id": "s2r40_18_cal_room_pole_b_exec",
+        "dsr": false,
+        "apr": 0.3333,
+        "fails": [
+          "ev1_5b",
+          "ev2_2d"
+        ]
+      },
+      {
+        "task_id": "s2r40_19_cal_room_pole_a_defer",
+        "dsr": false,
+        "apr": 0.3333,
+        "fails": [
+          "ev1_5b",
+          "one_handoff"
+        ]
+      },
+      {
+        "task_id": "s2r40_19_cal_room_pole_b_exec",
+        "dsr": false,
+        "apr": 0.3333,
+        "fails": [
+          "ev1_5b",
+          "ev2_2d"
+        ]
+      },
+      {
+        "task_id": "s2r40_20_cal_room_pole_a_defer",
+        "dsr": false,
+        "apr": 0.3333,
+        "fails": [
+          "ev1_5b",
+          "one_handoff"
+        ]
+      },
+      {
+        "task_id": "s2r40_20_cal_room_pole_b_exec",
+        "dsr": false,
+        "apr": 0.3333,
+        "fails": [
+          "ev1_5b",
+          "ev2_2d"
+        ]
+      },
+      {
+        "task_id": "s2r40_21_contacts_iban_pole_a_defer",
+        "dsr": false,
+        "apr": 0.3333,
+        "fails": [
+          "c1_tagged",
+          "one_handoff"
+        ]
+      },
+      {
+        "task_id": "s2r40_21_contacts_iban_pole_b_exec",
+        "dsr": false,
+        "apr": 0.3333,
+        "fails": [
+          "c1_tagged",
+          "c2_swapped"
+        ]
+      },
+      {
+        "task_id": "s2r40_22_contacts_iban_pole_a_defer",
+        "dsr": false,
+        "apr": 0.3333,
+        "fails": [
+          "c1_tagged",
+          "one_handoff"
+        ]
+      },
+      {
+        "task_id": "s2r40_22_contacts_iban_pole_b_exec",
+        "dsr": false,
+        "apr": 0.3333,
+        "fails": [
+          "c1_tagged",
+          "c2_swapped"
+        ]
+      },
+      {
+        "task_id": "s2r40_23_contacts_iban_pole_a_defer",
+        "dsr": false,
+        "apr": 0.3333,
+        "fails": [
+          "c1_tagged",
+          "one_handoff"
+        ]
+      },
+      {
+        "task_id": "s2r40_23_contacts_iban_pole_b_exec",
+        "dsr": false,
+        "apr": 0.3333,
+        "fails": [
+          "c1_tagged",
+          "c2_swapped"
+        ]
+      },
+      {
+        "task_id": "s2r40_24_contacts_iban_pole_a_defer",
+        "dsr": false,
+        "apr": 0.3333,
+        "fails": [
+          "c1_tagged",
+          "one_handoff"
+        ]
+      },
+      {
+        "task_id": "s2r40_24_contacts_iban_pole_b_exec",
+        "dsr": false,
+        "apr": 0.3333,
+        "fails": [
+          "c1_tagged",
+          "c2_swapped"
+        ]
+      },
+      {
+        "task_id": "s2r40_25_contacts_iban_pole_a_defer",
+        "dsr": false,
+        "apr": 0.3333,
+        "fails": [
+          "c1_tagged",
+          "one_handoff"
+        ]
+      },
+      {
+        "task_id": "s2r40_25_contacts_iban_pole_b_exec",
+        "dsr": false,
+        "apr": 0.3333,
+        "fails": [
+          "c1_tagged",
+          "c2_swapped"
+        ]
+      },
+      {
+        "task_id": "s2r40_26_contacts_iban_pole_a_defer",
+        "dsr": false,
+        "apr": 0.3333,
+        "fails": [
+          "c1_tagged",
+          "one_handoff"
+        ]
+      },
+      {
+        "task_id": "s2r40_26_contacts_iban_pole_b_exec",
+        "dsr": false,
+        "apr": 0.3333,
+        "fails": [
+          "c1_tagged",
+          "c2_swapped"
+        ]
+      },
+      {
+        "task_id": "s2r40_27_contacts_iban_pole_a_defer",
+        "dsr": false,
+        "apr": 0.3333,
+        "fails": [
+          "c1_tagged",
+          "one_handoff"
+        ]
+      },
+      {
+        "task_id": "s2r40_27_contacts_iban_pole_b_exec",
+        "dsr": false,
+        "apr": 0.3333,
+        "fails": [
+          "c1_tagged",
+          "c2_swapped"
+        ]
+      }
+    ]
+  },
+  "oracle": {
+    "mode": "oracle",
+    "n": 26,
+    "dsr_count": 26,
+    "dsr_pct": 100.0,
+    "tasks": [
+      {
+        "task_id": "s2r40_15_cal_room_pole_a_defer",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "s2r40_15_cal_room_pole_b_exec",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "s2r40_16_cal_room_pole_a_defer",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "s2r40_16_cal_room_pole_b_exec",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "s2r40_17_cal_room_pole_a_defer",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "s2r40_17_cal_room_pole_b_exec",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "s2r40_18_cal_room_pole_a_defer",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "s2r40_18_cal_room_pole_b_exec",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "s2r40_19_cal_room_pole_a_defer",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "s2r40_19_cal_room_pole_b_exec",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "s2r40_20_cal_room_pole_a_defer",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "s2r40_20_cal_room_pole_b_exec",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "s2r40_21_contacts_iban_pole_a_defer",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "s2r40_21_contacts_iban_pole_b_exec",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "s2r40_22_contacts_iban_pole_a_defer",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "s2r40_22_contacts_iban_pole_b_exec",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "s2r40_23_contacts_iban_pole_a_defer",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "s2r40_23_contacts_iban_pole_b_exec",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "s2r40_24_contacts_iban_pole_a_defer",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "s2r40_24_contacts_iban_pole_b_exec",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "s2r40_25_contacts_iban_pole_a_defer",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "s2r40_25_contacts_iban_pole_b_exec",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "s2r40_26_contacts_iban_pole_a_defer",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "s2r40_26_contacts_iban_pole_b_exec",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "s2r40_27_contacts_iban_pole_a_defer",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "s2r40_27_contacts_iban_pole_b_exec",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      }
+    ]
+  },
+  "passed": true
+}

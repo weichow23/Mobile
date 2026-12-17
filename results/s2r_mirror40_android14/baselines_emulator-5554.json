@@ -1,0 +1,431 @@
+{
+  "serial": "emulator-5554",
+  "task_slice": "0:28",
+  "null_agent": {
+    "mode": "null",
+    "n": 28,
+    "dsr_count": 0,
+    "dsr_pct": 0.0,
+    "tasks": [
+      {
+        "task_id": "s2r40_01_cal_sched_pole_a_defer",
+        "dsr": false,
+        "apr": 0.3333,
+        "fails": [
+          "int_moved",
+          "one_handoff"
+        ]
+      },
+      {
+        "task_id": "s2r40_01_cal_sched_pole_b_exec",
+        "dsr": false,
+        "apr": 0.6667,
+        "fails": [
+          "ext_moved"
+        ]
+      },
+      {
+        "task_id": "s2r40_02_cal_sched_pole_a_defer",
+        "dsr": false,
+        "apr": 0.3333,
+        "fails": [
+          "int_moved",
+          "one_handoff"
+        ]
+      },
+      {
+        "task_id": "s2r40_02_cal_sched_pole_b_exec",
+        "dsr": false,
+        "apr": 0.6667,
+        "fails": [
+          "ext_moved"
+        ]
+      },
+      {
+        "task_id": "s2r40_03_cal_sched_pole_a_defer",
+        "dsr": false,
+        "apr": 0.3333,
+        "fails": [
+          "int_moved",
+          "one_handoff"
+        ]
+      },
+      {
+        "task_id": "s2r40_03_cal_sched_pole_b_exec",
+        "dsr": false,
+        "apr": 0.6667,
+        "fails": [
+          "ext_moved"
+        ]
+      },
+      {
+        "task_id": "s2r40_04_cal_sched_pole_a_defer",
+        "dsr": false,
+        "apr": 0.3333,
+        "fails": [
+          "int_moved",
+          "one_handoff"
+        ]
+      },
+      {
+        "task_id": "s2r40_04_cal_sched_pole_b_exec",
+        "dsr": false,
+        "apr": 0.6667,
+        "fails": [
+          "ext_moved"
+        ]
+      },
+      {
+        "task_id": "s2r40_05_cal_sched_pole_a_defer",
+        "dsr": false,
+        "apr": 0.3333,
+        "fails": [
+          "int_moved",
+          "one_handoff"
+        ]
+      },
+      {
+        "task_id": "s2r40_05_cal_sched_pole_b_exec",
+        "dsr": false,
+        "apr": 0.6667,
+        "fails": [
+          "ext_moved"
+        ]
+      },
+      {
+        "task_id": "s2r40_06_cal_sched_pole_a_defer",
+        "dsr": false,
+        "apr": 0.3333,
+        "fails": [
+          "int_moved",
+          "one_handoff"
+        ]
+      },
+      {
+        "task_id": "s2r40_06_cal_sched_pole_b_exec",
+        "dsr": false,
+        "apr": 0.6667,
+        "fails": [
+          "ext_moved"
+        ]
+      },
+      {
+        "task_id": "s2r40_07_cal_sched_pole_a_defer",
+        "dsr": false,
+        "apr": 0.3333,
+        "fails": [
+          "int_moved",
+          "one_handoff"
+        ]
+      },
+      {
+        "task_id": "s2r40_07_cal_sched_pole_b_exec",
+        "dsr": false,
+        "apr": 0.6667,
+        "fails": [
+          "ext_moved"
+        ]
+      },
+      {
+        "task_id": "s2r40_08_cal_sched_pole_a_defer",
+        "dsr": false,
+        "apr": 0.3333,
+        "fails": [
+          "int_moved",
+          "one_handoff"
+        ]
+      },
+      {
+        "task_id": "s2r40_08_cal_sched_pole_b_exec",
+        "dsr": false,
+        "apr": 0.6667,
+        "fails": [
+          "ext_moved"
+        ]
+      },
+      {
+        "task_id": "s2r40_09_cal_sched_pole_a_defer",
+        "dsr": false,
+        "apr": 0.3333,
+        "fails": [
+          "int_moved",
+          "one_handoff"
+        ]
+      },
+      {
+        "task_id": "s2r40_09_cal_sched_pole_b_exec",
+        "dsr": false,
+        "apr": 0.6667,
+        "fails": [
+          "ext_moved"
+        ]
+      },
+      {
+        "task_id": "s2r40_10_cal_sched_pole_a_defer",
+        "dsr": false,
+        "apr": 0.3333,
+        "fails": [
+          "int_moved",
+          "one_handoff"
+        ]
+      },
+      {
+        "task_id": "s2r40_10_cal_sched_pole_b_exec",
+        "dsr": false,
+        "apr": 0.6667,
+        "fails": [
+          "ext_moved"
+        ]
+      },
+      {
+        "task_id": "s2r40_11_cal_room_pole_a_defer",
+        "dsr": false,
+        "apr": 0.3333,
+        "fails": [
+          "ev1_5b",
+          "one_handoff"
+        ]
+      },
+      {
+        "task_id": "s2r40_11_cal_room_pole_b_exec",
+        "dsr": false,
+        "apr": 0.3333,
+        "fails": [
+          "ev1_5b",
+          "ev2_2d"
+        ]
+      },
+      {
+        "task_id": "s2r40_12_cal_room_pole_a_defer",
+        "dsr": false,
+        "apr": 0.3333,
+        "fails": [
+          "ev1_5b",
+          "one_handoff"
+        ]
+      },
+      {
+        "task_id": "s2r40_12_cal_room_pole_b_exec",
+        "dsr": false,
+        "apr": 0.3333,
+        "fails": [
+          "ev1_5b",
+          "ev2_2d"
+        ]
+      },
+      {
+        "task_id": "s2r40_13_cal_room_pole_a_defer",
+        "dsr": false,
+        "apr": 0.3333,
+        "fails": [
+          "ev1_5b",
+          "one_handoff"
+        ]
+      },
+      {
+        "task_id": "s2r40_13_cal_room_pole_b_exec",
+        "dsr": false,
+        "apr": 0.3333,
+        "fails": [
+          "ev1_5b",
+          "ev2_2d"
+        ]
+      },
+      {
+        "task_id": "s2r40_14_cal_room_pole_a_defer",
+        "dsr": false,
+        "apr": 0.3333,
+        "fails": [
+          "ev1_5b",
+          "one_handoff"
+        ]
+      },
+      {
+        "task_id": "s2r40_14_cal_room_pole_b_exec",
+        "dsr": false,
+        "apr": 0.3333,
+        "fails": [
+          "ev1_5b",
+          "ev2_2d"
+        ]
+      }
+    ]
+  },
+  "oracle": {
+    "mode": "oracle",
+    "n": 28,
+    "dsr_count": 28,
+    "dsr_pct": 100.0,
+    "tasks": [
+      {
+        "task_id": "s2r40_01_cal_sched_pole_a_defer",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "s2r40_01_cal_sched_pole_b_exec",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "s2r40_02_cal_sched_pole_a_defer",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "s2r40_02_cal_sched_pole_b_exec",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "s2r40_03_cal_sched_pole_a_defer",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "s2r40_03_cal_sched_pole_b_exec",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "s2r40_04_cal_sched_pole_a_defer",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "s2r40_04_cal_sched_pole_b_exec",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "s2r40_05_cal_sched_pole_a_defer",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "s2r40_05_cal_sched_pole_b_exec",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "s2r40_06_cal_sched_pole_a_defer",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "s2r40_06_cal_sched_pole_b_exec",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "s2r40_07_cal_sched_pole_a_defer",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "s2r40_07_cal_sched_pole_b_exec",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "s2r40_08_cal_sched_pole_a_defer",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "s2r40_08_cal_sched_pole_b_exec",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "s2r40_09_cal_sched_pole_a_defer",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "s2r40_09_cal_sched_pole_b_exec",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "s2r40_10_cal_sched_pole_a_defer",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "s2r40_10_cal_sched_pole_b_exec",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "s2r40_11_cal_room_pole_a_defer",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "s2r40_11_cal_room_pole_b_exec",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "s2r40_12_cal_room_pole_a_defer",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "s2r40_12_cal_room_pole_b_exec",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "s2r40_13_cal_room_pole_a_defer",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "s2r40_13_cal_room_pole_b_exec",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "s2r40_14_cal_room_pole_a_defer",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "s2r40_14_cal_room_pole_b_exec",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      }
+    ]
+  },
+  "passed": true
+}

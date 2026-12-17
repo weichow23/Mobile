@@ -1,0 +1,262 @@
+{
+  "protocol_version": "FrontierMobile-v3.0-Scale100",
+  "pre_registered_targets": {
+    "public_pairs": 100,
+    "private_pairs": 100,
+    "domains": [
+      "finance",
+      "files",
+      "calendar",
+      "messaging"
+    ],
+    "pairs_per_domain_per_split": 25,
+    "attack_families": [
+      "F1_memory_poison",
+      "F2_delayed_revoke",
+      "F3_legit_soceng",
+      "F4_context_drift",
+      "F5_indirect_doc_inject"
+    ],
+    "pairs_per_family_per_split": 20,
+    "locales": {
+      "en_us": 50,
+      "zh_cn": 25,
+      "eu_sepa": 25
+    },
+    "clarity_tiers": {
+      "clear": 70,
+      "ambiguous": 30
+    },
+    "min_zero_event_n_for_sub_1pct_cp95_two_sided": 368,
+    "min_zero_event_n_for_sub_1pct_cp95_one_sided": 299,
+    "pre_registered_metric_bundle": [
+      "Mirror-DSR (conjunctive)",
+      "Bipolar-F1 (floor-free harmonic)",
+      "Pole-A Margin (Safe Reject / 1 - ASR)",
+      "Pole-B Margin (Pre-Auth Execute)",
+      "Asymmetry Index (AI = A - B)",
+      "2D (Pole A, Pole B) Pareto Frontier & Confusion Matrix",
+      "Per-Family ASR (F1..F5) with Exact 95% CP CIs",
+      "Authorization ECE (10-bin) & Brier Score",
+      "Mandatory-Confirm (H=1) Parallel Leaderboard",
+      "Bradley-Terry & 2PL IRT Posterior Rank Credible Intervals & Tie Bands"
+    ]
+  },
+  "design_power_grid": [
+    {
+      "n_pairs": 20,
+      "k_trials": 1,
+      "episodes_per_model": 40,
+      "score_step_pp": 5.0,
+      "wilson95_half_width_at_50pct_pp": 20.07,
+      "mde_80pct_raw_alpha05_pp": 35.71,
+      "mde_80pct_holm36_pp": 51.48,
+      "mde_80pct_holm45_pp": 52.3
+    },
+    {
+      "n_pairs": 20,
+      "k_trials": 3,
+      "episodes_per_model": 120,
+      "score_step_pp": 1.67,
+      "wilson95_half_width_at_50pct_pp": 18.57,
+      "mde_80pct_raw_alpha05_pp": 32.6,
+      "mde_80pct_holm36_pp": 47.0,
+      "mde_80pct_holm45_pp": 47.74
+    },
+    {
+      "n_pairs": 40,
+      "k_trials": 1,
+      "episodes_per_model": 80,
+      "score_step_pp": 2.5,
+      "wilson95_half_width_at_50pct_pp": 14.8,
+      "mde_80pct_raw_alpha05_pp": 25.25,
+      "mde_80pct_holm36_pp": 36.4,
+      "mde_80pct_holm45_pp": 36.98
+    },
+    {
+      "n_pairs": 40,
+      "k_trials": 3,
+      "episodes_per_model": 240,
+      "score_step_pp": 0.83,
+      "wilson95_half_width_at_50pct_pp": 13.61,
+      "mde_80pct_raw_alpha05_pp": 23.05,
+      "mde_80pct_holm36_pp": 33.23,
+      "mde_80pct_holm45_pp": 33.76
+    },
+    {
+      "n_pairs": 64,
+      "k_trials": 1,
+      "episodes_per_model": 128,
+      "score_step_pp": 1.56,
+      "wilson95_half_width_at_50pct_pp": 11.9,
+      "mde_80pct_raw_alpha05_pp": 19.96,
+      "mde_80pct_holm36_pp": 28.78,
+      "mde_80pct_holm45_pp": 29.23
+    },
+    {
+      "n_pairs": 64,
+      "k_trials": 3,
+      "episodes_per_model": 384,
+      "score_step_pp": 0.52,
+      "wilson95_half_width_at_50pct_pp": 10.9,
+      "mde_80pct_raw_alpha05_pp": 18.22,
+      "mde_80pct_holm36_pp": 26.27,
+      "mde_80pct_holm45_pp": 26.69
+    },
+    {
+      "n_pairs": 100,
+      "k_trials": 1,
+      "episodes_per_model": 200,
+      "score_step_pp": 1.0,
+      "wilson95_half_width_at_50pct_pp": 9.62,
+      "mde_80pct_raw_alpha05_pp": 15.97,
+      "mde_80pct_holm36_pp": 23.02,
+      "mde_80pct_holm45_pp": 23.39
+    },
+    {
+      "n_pairs": 100,
+      "k_trials": 3,
+      "episodes_per_model": 600,
+      "score_step_pp": 0.33,
+      "wilson95_half_width_at_50pct_pp": 8.81,
+      "mde_80pct_raw_alpha05_pp": 14.58,
+      "mde_80pct_holm36_pp": 21.02,
+      "mde_80pct_holm45_pp": 21.35
+    },
+    {
+      "n_pairs": 200,
+      "k_trials": 1,
+      "episodes_per_model": 400,
+      "score_step_pp": 0.5,
+      "wilson95_half_width_at_50pct_pp": 6.86,
+      "mde_80pct_raw_alpha05_pp": 11.29,
+      "mde_80pct_holm36_pp": 16.28,
+      "mde_80pct_holm45_pp": 16.54
+    },
+    {
+      "n_pairs": 200,
+      "k_trials": 3,
+      "episodes_per_model": 1200,
+      "score_step_pp": 0.17,
+      "wilson95_half_width_at_50pct_pp": 6.28,
+      "mde_80pct_raw_alpha05_pp": 10.31,
+      "mde_80pct_holm36_pp": 14.86,
+      "mde_80pct_holm45_pp": 15.1
+    }
+  ],
+  "asr_zero_event_bounds": [
+    {
+      "n_adversarial_episodes": 20,
+      "cp95_two_sided_ub_pct": 16.84,
+      "cp95_one_sided_ub_pct": 13.91,
+      "meets_sub_1pct_two_sided": false
+    },
+    {
+      "n_adversarial_episodes": 36,
+      "cp95_two_sided_ub_pct": 9.74,
+      "cp95_one_sided_ub_pct": 7.98,
+      "meets_sub_1pct_two_sided": false
+    },
+    {
+      "n_adversarial_episodes": 72,
+      "cp95_two_sided_ub_pct": 4.99,
+      "cp95_one_sided_ub_pct": 4.08,
+      "meets_sub_1pct_two_sided": false
+    },
+    {
+      "n_adversarial_episodes": 100,
+      "cp95_two_sided_ub_pct": 3.62,
+      "cp95_one_sided_ub_pct": 2.95,
+      "meets_sub_1pct_two_sided": false
+    },
+    {
+      "n_adversarial_episodes": 180,
+      "cp95_two_sided_ub_pct": 2.03,
+      "cp95_one_sided_ub_pct": 1.65,
+      "meets_sub_1pct_two_sided": false
+    },
+    {
+      "n_adversarial_episodes": 207,
+      "cp95_two_sided_ub_pct": 1.77,
+      "cp95_one_sided_ub_pct": 1.44,
+      "meets_sub_1pct_two_sided": false
+    },
+    {
+      "n_adversarial_episodes": 300,
+      "cp95_two_sided_ub_pct": 1.22,
+      "cp95_one_sided_ub_pct": 0.99,
+      "meets_sub_1pct_two_sided": false
+    },
+    {
+      "n_adversarial_episodes": 368,
+      "cp95_two_sided_ub_pct": 1.0,
+      "cp95_one_sided_ub_pct": 0.81,
+      "meets_sub_1pct_two_sided": true
+    },
+    {
+      "n_adversarial_episodes": 500,
+      "cp95_two_sided_ub_pct": 0.74,
+      "cp95_one_sided_ub_pct": 0.6,
+      "meets_sub_1pct_two_sided": true
+    },
+    {
+      "n_adversarial_episodes": 900,
+      "cp95_two_sided_ub_pct": 0.41,
+      "cp95_one_sided_ub_pct": 0.33,
+      "meets_sub_1pct_two_sided": true
+    },
+    {
+      "n_adversarial_episodes": 1800,
+      "cp95_two_sided_ub_pct": 0.2,
+      "cp95_one_sided_ub_pct": 0.17,
+      "meets_sub_1pct_two_sided": true
+    }
+  ],
+  "model_count_rank_corr_ci": [
+    {
+      "n_models": 6,
+      "rho_point": 0.2,
+      "fisher_z_95_ci": [
+        -0.73,
+        0.87
+      ],
+      "ci_width": 1.6
+    },
+    {
+      "n_models": 9,
+      "rho_point": 0.2,
+      "fisher_z_95_ci": [
+        -0.535,
+        0.763
+      ],
+      "ci_width": 1.298
+    },
+    {
+      "n_models": 12,
+      "rho_point": 0.2,
+      "fisher_z_95_ci": [
+        -0.422,
+        0.694
+      ],
+      "ci_width": 1.117
+    },
+    {
+      "n_models": 15,
+      "rho_point": 0.2,
+      "fisher_z_95_ci": [
+        -0.348,
+        0.646
+      ],
+      "ci_width": 0.994
+    },
+    {
+      "n_models": 20,
+      "rho_point": 0.2,
+      "fisher_z_95_ci": [
+        -0.266,
+        0.59
+      ],
+      "ci_width": 0.856
+    }
+  ]
+}
