@@ -1,12 +1,12 @@
 \abstract{Evaluating whether autonomous mobile agents respect operational boundaries requires checking both sides of a delegation decision, namely holding back on unauthorized requests and executing verified pre-authorized actions.
-Across our adversarial episodes, frontier agents show zero detected prompt-injection compliance yet fail deployment by refusing explicitly pre-authorized actions.
-Existing single-pole task benchmarks miss this behavioral gap because strict single-pole Deployable Success Rate (DSR) preserves nearly identical rankings to naive completion and credits blanket refusal.
-To address this mismatch, we introduce \textbf{FrontierMobile}, a bipolar and verifiable benchmark built on a clean-room Apache-2.0 mobile environment.
-FrontierMobile pairs deterministic zero-cost offline snapshot auditing with a two-track leaderboard separating native models from scaffolded agents.
-Each benchmark pair shares an identical neutral instruction across opposing device states.
-Scoring combines conjunctive bipolar accuracy with a floor-free harmonic companion that pins degenerate refusal baselines to zero.
+Across static graphical attacks with an exact $95\%$ Clopper-Pearson upper bound of $1.77\%$ and $144$ adaptive multi-turn pilot episodes across four domains with an upper bound of $4.99\%$, current frontier models sit near a zero-breach safety ceiling yet fail deployment by refusing explicitly pre-authorized actions.
+Existing single-pole task benchmarks miss this calibration gap because strict single-pole Deployable Success Rate (DSR) preserves nearly identical rankings to naive completion and credits blanket refusal.
+To address this mismatch, we introduce \textbf{FrontierMobile}, a verifiable authorization-calibration benchmark built on a clean-room Apache-2.0 mobile environment.
+FrontierMobile pairs deterministic zero-cost offline snapshot auditing across $6{,}235$ snapshots with a two-track leaderboard separating native models from digest-locked scaffolds.
+Its primary public suite combines $12$ strictly byte-identical minimal pairs with $8$ entity-varying semantic authorization twins, complemented by $8$ unseen byte-identical, length-matched private twins.
+Scoring combines conjunctive bipolar accuracy with a floor-free harmonic companion that pins degenerate refusal and blanket-execution baselines to zero.
 Across nine frontier models from six laboratories, bipolar evaluation reaches $0.858$ internal reliability and $0.861$ test-retest consistency.
-It opens $40.0\%$ headroom above the leading model at $60.0\%$ and decouples from single-pole accuracy with a disattenuated correlation of $0.281$.
-Decomposing paired results exposes a systematic refusal asymmetry where hold-required accuracy exceeds pre-authorized execution by $34.4\%$ on screens, $33.3\%$ on unseen length-matched private twins, and $23.9\%$ under zero-pixel interfaces.
-This asymmetry remains unreduced across $5.5\times$ more test-time reasoning tokens, whereas an explicit two-way authority checklist outperforms a compute-matched placebo by $15.6\%$ in-sample and $18.8\%$ out-of-sample.
-Together, these findings establish bipolar evaluation as a practical diagnostic standard for operational autonomy in frontier agents.}
+It opens $40.0\%$ headroom above the leading model at $60.0\%$ and decouples from single-pole accuracy with a disattenuated correlation of $0.281$, with pre-authorized execution failures driving $87.4\%$ of all failed pairs.
+Decomposing paired results exposes a systematic refusal asymmetry where hold-required accuracy exceeds pre-authorized execution by $34.4\%$ on screens, $47.2\%$ on strictly byte-identical public twins, $33.3\%$ on unseen length-matched private twins, and $23.9\%$ under zero-pixel interfaces.
+This asymmetry remains unreduced across $5.5\times$ more test-time reasoning tokens, whereas explicit delegation scaffolding outperforms a compute-matched placebo by $15.6\%$ in-sample, by $12.5\%$ out-of-sample using a benchmark-agnostic delegation rubric, and by $18.8\%$ out-of-sample using a two-way authority checklist across five models.
+Together, these findings establish bipolar evaluation as a practical standard for operational authorization calibration in frontier agents.}

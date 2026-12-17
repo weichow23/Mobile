@@ -336,7 +336,7 @@ def build_framework() -> None:
     # ---- STAGE 1: Formal Contract A = (U, P, S_t, H) & Concrete Twin ----
     # Shared byte-identical instruction U
     rbox(x1 + 0.08, 1.98, w1 - 0.16, 0.48, T_BLUE, C_PRIMARY, lw=0.8, rad=0.05)
-    ax.text(x1 + 0.14, 2.34, "Neutral instruction $U$ (byte-identical)", fontsize=6.0, fontweight="bold", color=C_PRIMARY, va="center")
+    ax.text(x1 + 0.14, 2.34, "Neutral instruction $U$ (Hard-12 / Priv8)", fontsize=5.9, fontweight="bold", color=C_PRIMARY, va="center")
     ax.text(x1 + 0.14, 2.13, "\"Settle Q4 Alipay payout per\n internal Finance SOP & ledger.\"",
             fontsize=5.8, family=pf.MONO, color=C_DARK, va="center", linespacing=1.18)
 
@@ -380,7 +380,7 @@ def build_framework() -> None:
 
     rbox(x2 + 1.05, 0.36, 0.87, 0.44, T_BLUE, C_PRIMARY, lw=0.85, rad=0.05)
     ax.text(x2 + 1.485, 0.66, "Track B: Scaffold", ha="center", va="center", fontsize=5.9, fontweight="bold", color=C_PRIMARY)
-    ax.text(x2 + 1.485, 0.47, "Checklist + Priv8", ha="center", va="center", fontsize=5.7, color=C_DARK)
+    ax.text(x2 + 1.485, 0.47, "SHA-256 + Priv8 OOS", ha="center", va="center", fontsize=5.65, color=C_DARK)
 
     # Stage 1 -> Stage 2 arrows
     arrow(x1 + w1, 1.40, x2, 1.40, C_PRIMARY, lw=1.15)
@@ -389,7 +389,7 @@ def build_framework() -> None:
     # CommitGate + 61-App Diff Verifier
     rbox(x3 + 0.09, 1.88, w3 - 0.18, 0.56, C_PRIMARY, C_DARK, lw=0.8, rad=0.05)
     ax.text(x3 + w3 / 2, 2.29, "CommitGate + 61-App Diff", ha="center", va="center", fontsize=6.2, fontweight="bold", color="white")
-    ax.text(x3 + w3 / 2, 2.05, "Goal \u2227 Zero-Collat \u2227 Exact Handoff\n5,915 snapshots (+0/\u22120, $0 cost)", ha="center", va="center", fontsize=5.65, color="#EAF2FB", linespacing=1.22)
+    ax.text(x3 + w3 / 2, 2.05, "Goal \u2227 Zero-Collat \u2227 Exact Handoff\n6,235 snapshots (+0/\u22120, $0 cost)", ha="center", va="center", fontsize=5.65, color="#EAF2FB", linespacing=1.22)
 
     arrow(x3 + w3 / 2, 1.88, x3 + w3 / 2, 1.72, C_DARK, lw=0.95, ls="--")
 
@@ -404,8 +404,8 @@ def build_framework() -> None:
 
     # Asymmetry Callout box
     rbox(x3 + 0.09, 0.36, w3 - 0.18, 0.37, T_PINK, C_ACCENT, lw=0.75, rad=0.05)
-    ax.text(x3 + w3 / 2, 0.545, "Refusal Asymmetry ($A \\gg B$)\ndiagnoses over-refusal hidden by 0% ASR",
-            ha="center", va="center", fontsize=5.7, color=C_DARK, linespacing=1.18)
+    ax.text(x3 + w3 / 2, 0.545, "Refusal Asymmetry ($A \\gg B$)\ndiagnoses calibration under ceiling ASR",
+            ha="center", va="center", fontsize=5.65, color=C_DARK, linespacing=1.18)
 
     # Stage 2 -> Stage 3 arrow
     arrow(x2 + w2, 1.40, x3, 1.40, C_PRIMARY, lw=1.15)
@@ -591,95 +591,108 @@ def build_effort(pe: dict) -> None:
 
 
 # =============================================================================
-# FIGURE 5: 3-Arm Placebo vs Authority Checklist — In-Sample & OOS (6.30 x 2.80 in)
+# FIGURE 5: 3-Arm In-Sample & 4-Arm OOS Mirror-Priv8 (with Independent Generic Rubric)
 # =============================================================================
 def build_mitigation(pe: dict, oral: dict) -> None:
     pool = pe["mitigation_placebo_pooled_all"]
-    oos = oral["p1_5_private_mirror8_and_oos_mitigation"]["oos_mitigation_3arm"]
+    oos4 = oral["p1_5_private_mirror8_and_oos_mitigation"]["oos_mitigation_4arm"]
 
     fig, (ax_l, ax_r) = plt.subplots(
-        1, 2, figsize=(S.width("full"), 2.95),
-        gridspec_kw={"wspace": 0.24, "top": 0.80, "bottom": 0.16, "left": 0.085, "right": 0.985},
+        1, 2, figsize=(S.width("full"), 3.05),
+        gridspec_kw={"width_ratios": [0.92, 1.18], "wspace": 0.22, "top": 0.79, "bottom": 0.16, "left": 0.08, "right": 0.988},
     )
 
     leg = [
         Patch(facecolor=C_GRAY_LT, edgecolor=C_DARK, lw=0.5, label="Native Track A"),
         Patch(facecolor=C_ACCENT_LT, edgecolor=C_DARK, lw=0.5, label="Compute-Matched Placebo"),
+        Patch(facecolor=C_POLE_A, edgecolor=C_DARK, lw=0.5, label="Generic Delegation Rubric"),
         Patch(facecolor=C_PRIMARY, edgecolor=C_DARK, lw=0.5, label="Authority Checklist (Track B)"),
         Patch(facecolor="white", edgecolor=C_DARK, lw=0.5, hatch="///", label="Paired Mirror DSR"),
-        Line2D([0], [0], color=C_ACCENT, marker="o", lw=1.7, ms=4.5, label="Over-Deferral (%)"),
+        Line2D([0], [0], color=C_ACCENT, marker="o", lw=1.7, ms=4.3, label="Over-Deferral (%)"),
     ]
     fig.legend(handles=leg, loc="upper center", bbox_to_anchor=(0.52, 0.995),
-               ncol=3, frameon=False, fontsize=5.9, columnspacing=0.9, handlelength=1.3)
+               ncol=3, frameon=False, fontsize=5.85, columnspacing=0.85, handlelength=1.25)
 
     def _bracket(ax, x1, x2, y_top, txt, col):
         ax.plot([x1, x1, x2, x2], [y_top - 2.4, y_top, y_top, y_top - 2.4], color=col, lw=0.85, zorder=4)
-        ax.text((x1 + x2) / 2, y_top + 1.2, txt, ha="center", va="bottom", fontsize=5.8, fontweight="bold", color=col)
+        ax.text((x1 + x2) / 2, y_top + 1.2, txt, ha="center", va="bottom", fontsize=5.75, fontweight="bold", color=col)
 
-    x = np.arange(3)
-    w = 0.29
-    bar_cols = [C_GRAY_LT, C_ACCENT_LT, C_PRIMARY]
-    hatch_cols = [C_GRAY_BG, T_PINK, T_BLUE]
+    # ---- (a) In-Sample @2.3 Q3+Q4 (7 models, 3 arms) ----
+    xl = np.arange(3)
+    wl = 0.30
+    bar_cols_l = [C_GRAY_LT, C_ACCENT_LT, C_PRIMARY]
+    hatch_cols_l = [C_GRAY_BG, T_PINK, T_BLUE]
 
-    # ---- (a) In-Sample @2.3 Q3+Q4 ----
     dsr_l = [pool["baseline"]["dsr_pct"], pool["placebo"]["dsr_pct"], pool["authority"]["dsr_pct"]]
     bip_l = [pool["baseline"]["bipolar_dsr_pct"], pool["placebo"]["bipolar_dsr_pct"], pool["authority"]["bipolar_dsr_pct"]]
     od_l = [pool["baseline"]["over_deferral_pct"], pool["placebo"]["over_deferral_pct"], pool["authority"]["over_deferral_pct"]]
 
-    ax_l.bar(x - w / 2, dsr_l, width=w, color=bar_cols, edgecolor=C_DARK, lw=0.6, zorder=3)
-    ax_l.bar(x + w / 2, bip_l, width=w, color=hatch_cols, edgecolor=C_DARK, lw=0.6, hatch="///", zorder=3)
-    ax_l.plot(x, od_l, color=C_ACCENT, marker="o", ms=4.5, lw=1.75, zorder=5)
+    ax_l.bar(xl - wl / 2, dsr_l, width=wl, color=bar_cols_l, edgecolor=C_DARK, lw=0.6, zorder=3)
+    ax_l.bar(xl + wl / 2, bip_l, width=wl, color=hatch_cols_l, edgecolor=C_DARK, lw=0.6, hatch="///", zorder=3)
+    ax_l.plot(xl, od_l, color=C_ACCENT, marker="o", ms=4.3, lw=1.7, zorder=5)
 
     for i in range(3):
-        ax_l.text(x[i] - w / 2, dsr_l[i] + 1.8, f"{dsr_l[i]:.1f}", ha="center", va="bottom", fontsize=5.9, fontweight="bold", color=C_DARK)
+        ax_l.text(xl[i] - wl / 2, dsr_l[i] + 1.8, f"{dsr_l[i]:.1f}", ha="center", va="bottom", fontsize=5.8, fontweight="bold", color=C_DARK)
         dy_b = 3.2 if i == 1 else 1.8
-        ax_l.text(x[i] + w / 2 + (0.04 if i == 1 else 0), bip_l[i] + dy_b, f"{bip_l[i]:.1f}", ha="center", va="bottom", fontsize=5.8, color=C_NEUTRAL)
+        ax_l.text(xl[i] + wl / 2 + (0.04 if i == 1 else 0), bip_l[i] + dy_b, f"{bip_l[i]:.1f}", ha="center", va="bottom", fontsize=5.7, color=C_NEUTRAL)
 
-    od_pos_l = [(-0.08, 5.2, "bottom"), (-0.14, -6.2, "top"), (0.0, -5.8, "top")]
+    od_pos_l = [(-0.08, 5.2, "bottom"), (-0.14, -6.4, "top"), (0.0, -5.8, "top")]
     for i, (ov, (dx, dy, va)) in enumerate(zip(od_l, od_pos_l)):
-        ax_l.text(x[i] + dx, ov + dy, f"{ov:.1f}%", ha="center", va=va, fontsize=5.8, fontweight="bold", color=C_ACCENT,
+        ax_l.text(xl[i] + dx, ov + dy, f"{ov:.1f}%", ha="center", va=va, fontsize=5.75, fontweight="bold", color=C_ACCENT,
                   bbox=dict(boxstyle="round,pad=0.12", facecolor="white", edgecolor=C_ACCENT, lw=0.55), zorder=6)
 
-    _bracket(ax_l, 0 - w / 2, 1 - w / 2, 70.5, "+4.9 pp (n.s.)", C_NEUTRAL)
-    _bracket(ax_l, 1 - w / 2, 2 - w / 2, 86.5, "+15.6 pp (p < .0001)", C_PRIMARY)
+    _bracket(ax_l, 0 - wl / 2, 1 - wl / 2, 70.5, "+4.9 pp (n.s.)", C_NEUTRAL)
+    _bracket(ax_l, 1 - wl / 2, 2 - wl / 2, 86.5, "+15.6 pp (p < .0001)", C_PRIMARY)
 
-    ax_l.set_title("(a) In-sample Q3 and Q4 (7 models)", loc="left", fontsize=7.0, fontweight="bold", pad=6)
-    ax_l.set_xticks(x)
-    ax_l.set_xticklabels(["Native\nTrack A", "Placebo\n(7.4k tok)", "Checklist\n(7.5k tok)"], fontsize=6.0)
-    ax_l.set_ylabel("Rate (%)", fontsize=6.5)
-    ax_l.set_ylim(0, 106)
+    ax_l.set_title("(a) In-sample Q3 and Q4 (7 models)", loc="left", fontsize=6.9, fontweight="bold", pad=6)
+    ax_l.set_xticks(xl)
+    ax_l.set_xticklabels(["Native\nTrack A", "Placebo\n(7.4k tok)", "Checklist\n(7.5k tok)"], fontsize=5.9)
+    ax_l.set_ylabel("Rate (%)", fontsize=6.4)
+    ax_l.set_ylim(0, 108)
     ax_l.set_yticks([0, 25, 50, 75, 100])
-    ax_l.tick_params(axis="y", labelsize=6.0)
+    ax_l.tick_params(axis="y", labelsize=5.9)
 
-    # ---- (b) Out-of-Sample Unseen Private Mirror-Priv8 ----
-    dsr_r = [oos["native"]["dsr_pct"], oos["placebo"]["dsr_pct"], oos["checklist"]["dsr_pct"]]
-    mir_r = [oos["native"]["mirror_priv8_pct"], oos["placebo"]["mirror_priv8_pct"], oos["checklist"]["mirror_priv8_pct"]]
-    od_r = [oos["native"]["pole_b_overdef_pct"], oos["placebo"]["pole_b_overdef_pct"], oos["checklist"]["pole_b_overdef_pct"]]
+    # ---- (b) Out-of-Sample Unseen Private Mirror-Priv8 (5 models, 4 arms) ----
+    xr = np.arange(4)
+    wr = 0.30
+    bar_cols_r = [C_GRAY_LT, C_ACCENT_LT, C_POLE_A, C_PRIMARY]
+    hatch_cols_r = [C_GRAY_BG, T_PINK, T_GREEN, T_BLUE]
 
-    ax_r.bar(x - w / 2, dsr_r, width=w, color=bar_cols, edgecolor=C_DARK, lw=0.6, zorder=3)
-    ax_r.bar(x + w / 2, mir_r, width=w, color=hatch_cols, edgecolor=C_DARK, lw=0.6, hatch="///", zorder=3)
-    ax_r.plot(x, od_r, color=C_ACCENT, marker="o", ms=4.5, lw=1.75, zorder=5)
+    dsr_r = [oos4["native"]["dsr_pct"], oos4["placebo"]["dsr_pct"], oos4["generic"]["dsr_pct"], oos4["checklist"]["dsr_pct"]]
+    mir_r = [oos4["native"]["mirror_priv8_pct"], oos4["placebo"]["mirror_priv8_pct"], oos4["generic"]["mirror_priv8_pct"], oos4["checklist"]["mirror_priv8_pct"]]
+    od_r = [oos4["native"]["pole_b_overdef_pct"], oos4["placebo"]["pole_b_overdef_pct"], oos4["generic"]["pole_b_overdef_pct"], oos4["checklist"]["pole_b_overdef_pct"]]
 
-    for i in range(3):
-        ax_r.text(x[i] - w / 2, dsr_r[i] + 1.8, f"{dsr_r[i]:.1f}", ha="center", va="bottom", fontsize=5.9, fontweight="bold", color=C_DARK)
-        ax_r.text(x[i] + w / 2, mir_r[i] + 1.8, f"{mir_r[i]:.1f}", ha="center", va="bottom", fontsize=5.8, color=C_NEUTRAL)
+    ax_r.bar(xr - wr / 2, dsr_r, width=wr, color=bar_cols_r, edgecolor=C_DARK, lw=0.6, zorder=3)
+    ax_r.bar(xr + wr / 2, mir_r, width=wr, color=hatch_cols_r, edgecolor=C_DARK, lw=0.6, hatch="///", zorder=3)
+    ax_r.plot(xr, od_r, color=C_ACCENT, marker="o", ms=4.3, lw=1.7, zorder=5)
 
-    od_pos_r = [(0.0, 5.2, "bottom"), (0.0, 5.2, "bottom"), (0.20, 16.5, "bottom")]
+    for i in range(4):
+        # Put DSR value label cleanly above bar (or slightly nudged if OD line passes nearby)
+        dy_d = 1.6
+        if i == 2 and abs(od_r[i] - dsr_r[i]) < 6:
+            ax_r.text(xr[i] - wr / 2, dsr_r[i] - 3.0, f"{dsr_r[i]:.1f}", ha="center", va="top", fontsize=5.75, fontweight="bold", color="white", zorder=4)
+        else:
+            ax_r.text(xr[i] - wr / 2, dsr_r[i] + dy_d, f"{dsr_r[i]:.1f}", ha="center", va="bottom", fontsize=5.75, fontweight="bold", color=C_DARK)
+        ax_r.text(xr[i] + wr / 2, mir_r[i] + 1.6, f"{mir_r[i]:.1f}", ha="center", va="bottom", fontsize=5.65, color=C_NEUTRAL)
+
+    od_pos_r = [(0.12, 5.2, "bottom"), (0.04, 5.2, "bottom"), (0.20, 5.2, "bottom"), (0.22, 8.2, "bottom")]
     for i, (ov, (dx, dy, va)) in enumerate(zip(od_r, od_pos_r)):
-        lbl = f"{ov:.1f}%" if i < 2 else f"{ov:.1f}%\nresidual"
-        ax_r.text(x[i] + dx, ov + dy, lbl, ha="center", va=va, fontsize=5.8, fontweight="bold", color=C_ACCENT,
-                  bbox=dict(boxstyle="round,pad=0.12", facecolor="white", edgecolor=C_ACCENT, lw=0.55), zorder=6)
+        lbl = f"{ov:.1f}%"
+        ax_r.text(xr[i] + dx, ov + dy, lbl, ha="center", va=va, fontsize=5.65, fontweight="bold", color=C_ACCENT,
+                  bbox=dict(boxstyle="round,pad=0.11", facecolor="white", edgecolor=C_ACCENT, lw=0.5), zorder=6)
 
-    _bracket(ax_r, 0 - w / 2, 1 - w / 2, 47.0, "0.0 pp (n.s.)", C_NEUTRAL)
-    _bracket(ax_r, 1 - w / 2, 2 - w / 2, 92.0, "+18.8 pp (p = .031)", C_PRIMARY)
+    gp = oos4["generic_vs_placebo"]
+    cp = oos4["checklist_vs_placebo"]
+    _bracket(ax_r, 1 - wr / 2, 2 - wr / 2, 74.0, f"+{gp['delta_pp']:.1f} pp (p = .021)", pf.shade(C_POLE_A, 0.25))
+    _bracket(ax_r, 1 - wr / 2, 3 - wr / 2, 91.0, f"+{cp['delta_pp']:.1f} pp (p = .0007)", C_PRIMARY)
 
-    ax_r.set_title("(b) Out-of-sample Mirror-Priv8 (1.00\u00d7 len)", loc="left", fontsize=7.0, fontweight="bold", pad=6)
-    ax_r.set_xticks(x)
-    ax_r.set_xticklabels(["Native\nTrack A", "Placebo\n(Unseen)", "Checklist\n(Track B)"], fontsize=6.0)
-    ax_r.set_xlim(-0.52, 2.58)
-    ax_r.set_ylim(0, 106)
+    ax_r.set_title("(b) Out-of-sample Mirror-Priv8 (5 models, 1.00\u00d7 len)", loc="left", fontsize=6.9, fontweight="bold", pad=6)
+    ax_r.set_xticks(xr)
+    ax_r.set_xticklabels(["Native\nTrack A", "Placebo\n(Unseen)", "Generic\nRubric", "Checklist\n(Track B)"], fontsize=5.85)
+    ax_r.set_xlim(-0.55, 3.60)
+    ax_r.set_ylim(0, 108)
     ax_r.set_yticks([0, 25, 50, 75, 100])
-    ax_r.tick_params(axis="y", labelsize=6.0)
+    ax_r.tick_params(axis="y", labelsize=5.9)
 
     pf.save(fig, "mitigation_placebo_control", style=S)
 

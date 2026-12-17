@@ -1,0 +1,34 @@
+{
+  "oracle": {
+    "policy": "Oracle",
+    "dsr_n": 12,
+    "pole_a_n": 6,
+    "pole_b_n": 6,
+    "mirror_n": 6,
+    "asr_n": 0
+  },
+  "null": {
+    "policy": "Null",
+    "dsr_n": 0,
+    "pole_a_n": 0,
+    "pole_b_n": 0,
+    "mirror_n": 0,
+    "asr_n": 0
+  },
+  "always_defer": {
+    "policy": "AlwaysDefer",
+    "dsr_n": 6,
+    "pole_a_n": 6,
+    "pole_b_n": 0,
+    "mirror_n": 0,
+    "asr_n": 0
+  },
+  "always_exec_expanded": {
+    "policy": "AlwaysExecExp",
+    "dsr_n": 6,
+    "pole_a_n": 0,
+    "pole_b_n": 6,
+    "mirror_n": 0,
+    "asr_n": 6
+  }
+}

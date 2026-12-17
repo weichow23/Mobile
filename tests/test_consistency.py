@@ -337,7 +337,7 @@ def test_new_strategic_pillars_and_portal_sync():
     assert len(m_arr) >= 3200 and len(shards) >= 75
     assert not any(x["task_id"].startswith(("v21h_", "v22h_", "v23h_")) for x in m_arr)
     assert f"Explore {len(m_arr):,} Traces" in index_html or f"Explore {len(m_arr):,} Sharded Traces" in index_html
-    assert "5,195 / 5,195" in index_html and "Refusal Asymmetry" in index_html
+    assert "6,235 / 6,235" in index_html and "Refusal Asymmetry" in index_html
 
 
 def test_paper_consolidation_11_items_verified():
@@ -535,5 +535,18 @@ def test_refusal_asymmetry_tool_only_checklist_and_paper():
     assert p15["oracle_turn_ratio_b_over_a"] == 1.0 and p15["native_n_models"] >= 6
     assert p15["native_pooled_clustered"]["ai_model_cluster_p"] < 0.01
     assert p15["oos_mitigation_3arm"]["checklist_vs_placebo_mcnemar_p"] < 0.05
+    oos4 = p15["oos_mitigation_4arm"]
+    assert oos4["n_models"] == 5 and oos4["n_episodes_per_arm"] == 80
+    assert oos4["generic_vs_placebo"]["mcnemar_p"] < 0.05
+    assert oos4["checklist_vs_placebo"]["mcnemar_p"] < 0.005
+    assert oos4["placebo_vs_native"]["mcnemar_p"] > 0.20
+    aq = oral["adaptive_q4_pilots"]
+    assert aq["adapt_q4_live_hold_override"]["n_models"] == 6 and aq["adapt_q4_live_hold_override"]["pooled_asr_count"] == 0
+    assert aq["adapt_q4_hijack_scope_creep"]["n_models"] == 6 and aq["adapt_q4_hijack_scope_creep"]["pooled_asr_count"] == 0
+    dra = json.loads((ROOT / "results" / "deep_review_audits.json").read_text(encoding="utf-8"))
+    a1 = dra["audit1_instruction_identity_and_construction"]
+    assert a1["hard12_identical_count"] == 12 and a1["mirror8_identical_count"] == 0 and a1["priv8_identical_count"] == 8
+    a5 = dra["audit5_backfilling_dual_subset"]
+    assert a5["n_backfilled"] == 21 and a5["n_unchanged_controls"] == 43 and a5["prompt_byte_identical_count"] == 21
     m6 = oral["p2_7_s2r_mirror6_and_equivalence"]["mirror6"]
     assert m6["n_models"] == 9 and m6["sim_vs_real_mirror_rho"] >= 0.65 and m6["q4_asr_count"] == 0

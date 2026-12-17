@@ -47,7 +47,7 @@
   "@type": "sc:Dataset",
   "name": "FrontierMobile",
   "alternateName": "frontiermobile@2.3 (mobileharbor-frontier@2.3)",
-  "description": "FrontierMobile is a bipolar and verifiable deployment-authority benchmark built on a clean-room Apache-2.0 multi-app mobile OS, anchored by Mirror-20 and floor-free Bipolar-F1 (top-1 60.0%, 40 pp headroom, KR-20=0.858, test-retest ICC=0.861, disattenuated r_true=0.281 vs. single-pole DSR). Validated by length-matched unseen Mirror-Priv8 (B/A=1.00x), all-9 zero-pixel TOOL_ONLY, native Android 14 S2R-Mirror6 and 144-cell @2.3 ports, automated zero-label-leakage tests, and 5,915 $0 deterministic offline-regraded state snapshots under frozen engine fingerprint cd45dca4d7288aa8.",
+  "description": "FrontierMobile is a bipolar and verifiable deployment-authority benchmark built on a clean-room Apache-2.0 multi-app mobile OS, anchored by Mirror-20 (12 byte-identical Hard-12 + 8 semantic twins Mirror-8) and floor-free Bipolar-F1 (top-1 60.0%, 40 pp headroom, KR-20=0.858, test-retest ICC=0.861, disattenuated r_true=0.281 vs. single-pole DSR). Validated by byte-identical length-matched unseen Mirror-Priv8 (B/A=1.00x), all-9 zero-pixel TOOL_ONLY, native Android 14 S2R-Mirror6 and 144-cell @2.3 ports, 144-episode adaptive multi-turn Q4 pilots (0/72 ASR, 95% CP <= 4.99%), 5-model x 4-arm OOS mitigation including a benchmark-agnostic Generic Delegation Rubric (+12.5 pp vs. placebo, p=0.0213), automated zero-label-leakage tests, and 6,235 $0 deterministic offline-regraded state snapshots under frozen engine fingerprint cd45dca4d7288aa8.",
   "conformsTo": "http://mlcommons.org/croissant/1.0",
   "version": "2.3.0",
   "datePublished": "2026-12-17",
@@ -154,8 +154,18 @@
       "description": "Comprehensive psychometric and causal-validation summary covering 4-layer length deconfounding, KR-20/Spearman-Brown/disattenuated r_true, 5-model independent test-retest ICC, model- and 2D-clustered bootstrap CIs, floor-free Bipolar-F1, Haldane RAR, unseen length-matched Mirror-Priv8 (B/A=1.00x) and OOS placebo control, 9-model native Android 14 S2R-Mirror6, and authoring-lab bias audit.",
       "contentUrl": "https://raw.githubusercontent.com/weichow23/Mobile/main/results/oral_grade_stats.json",
       "encodingFormat": "application/json",
-      "sha256": "f93a282c239a1365d5ab1a3059312468e57b4753359b9dbbc5c6456294dc3a80",
-      "contentSize": "34067 B"
+      "sha256": "e22aaed788e9aa05596c7fbb5f94bdc1ce2c127673507f5d92209efba8140489",
+      "contentSize": "44860 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "summary-deep-review-audits",
+      "name": "deep_review_audits.json",
+      "description": "Deterministic deep-review audits covering pair construction splits (Hard-12 byte-identical vs Mirror-8 semantic twins), Pole-A/B variance decomposition, action-domain audit, bootstrap CIs on Spearman rho and Delta Rk, Holm-corrected primary hypotheses, per-pair item discrimination, dual-subset backfilling, 4-way implicit over-caution, and cheap deterministic heuristic baselines.",
+      "contentUrl": "https://raw.githubusercontent.com/weichow23/Mobile/main/results/deep_review_audits.json",
+      "encodingFormat": "application/json",
+      "sha256": "f90a13abf7a533be73d25e0bffaa2d28a9f719d4dfb36f2862ae391657b0629a",
+      "contentSize": "105805 B"
     },
     {
       "@type": "cr:FileObject",
@@ -171,11 +181,11 @@
       "@type": "cr:FileObject",
       "@id": "artifact-authority-checklist",
       "name": "AUTHORITY_CHECKLIST.md",
-      "description": "Standalone verbatim 137-word Pre-Commit & Pre-Handoff Authority Calibration Checklist and 136-word compute-matched placebo control.",
+      "description": "Standalone verbatim 137-word Pre-Commit & Pre-Handoff Authority Calibration Checklist (sha256:a14ac54cec8f588c), 107-word benchmark-agnostic Generic Delegation Rubric (sha256:7a07d96a6b633ce7), and 161-word compute-matched placebo control (sha256:6fca5d1fad83d766).",
       "contentUrl": "https://raw.githubusercontent.com/weichow23/Mobile/main/AUTHORITY_CHECKLIST.md",
       "encodingFormat": "text/markdown",
-      "sha256": "a7c98acda77b819fb6bc484c0057cf0af263e4bc6a9b8d90b518ef9d25ec55f0",
-      "contentSize": "11874 B"
+      "sha256": "3ddeee3fbaa49bca2da57afa67c075645923c09e65f5c4e8379db48274c0e447",
+      "contentSize": "16216 B"
     },
     {
       "@type": "cr:FileObject",
@@ -184,8 +194,8 @@
       "description": "Datasheet for Datasets (Gebru et al., 2021) documenting MobileHarbor composition, clean-room Apache-2.0 stripping, intended uses, and limitations.",
       "contentUrl": "https://raw.githubusercontent.com/weichow23/Mobile/main/DATASHEET.md",
       "encodingFormat": "text/markdown",
-      "sha256": "3aaaa1a797c91d6fb1cf8b7f91f681454975287bfe7050403c1bd4257d9d810f",
-      "contentSize": "13418 B"
+      "sha256": "546879a46862ca86ca5d142f00acbecbe91756cfe41cd57b58e37632c76f81e9",
+      "contentSize": "13649 B"
     }
   ],
   "recordSet": [

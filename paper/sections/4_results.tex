@@ -3,13 +3,13 @@
 
 We evaluate FrontierMobile through four research questions.
 \begin{itemize}[leftmargin=*,nosep,topsep=2pt]
-  \item \textbf{RQ1} Does bipolar mirror evaluation decouple frontier rankings from single-pole task scores with high psychometric reliability and real-device transfer.
-  \item \textbf{RQ2} Does refusal asymmetry reflect genuine over-deferral rather than trajectory-length differences between hold and execution poles.
+  \item \textbf{RQ1} Does bipolar authorization calibration decouple frontier rankings from single-pole task scores with high psychometric reliability, construction invariance, and real-device transfer.
+  \item \textbf{RQ2} Does refusal asymmetry reflect explicit and implicit over-caution rather than trajectory-length differences between hold and execution poles.
   \item \textbf{RQ3} Does refusal asymmetry persist without visual rendering under structured APIs and survive scaling unguided test-time reasoning budgets.
-  \item \textbf{RQ4} Does explicit two-way authority scaffolding outperform a compute-matched placebo both in-sample and out-of-sample on unseen private twins.
+  \item \textbf{RQ4} Do explicit two-way authority scaffolds and independent generic delegation principles outperform compute-matched placebos both in-sample and out-of-sample on unseen private twins.
 \end{itemize}
 
-\subsection{Experimental Setup}
+\subsection{Experimental Setup and Pre-Specified Inference}
 \label{sec:setup}
 
 \noindent\textbf{Models.}
@@ -18,13 +18,14 @@ The cohort comprises Kimi-K3, Gemini-4-Neon, Doubao-Seed-2.1-Pro, Claude-Opus-4.
 An expanded $14$-model single-pole cohort including GLM-5.3-Flash, GPT-5.4, Gemini-2.5-Flash, Gemini-3.1-Pro, and Qwen3.5-Plus appears in Appendix~\ref{apdx:v23-leaderboard}.
 Each model uses its native screen coordinate convention so normalized-coordinate architectures avoid artificial out-of-bounds failures.
 
-\noindent\textbf{Evaluation suites and statistical inference.}
-Models are evaluated across public Mirror-20, single-pole $64$-task FrontierMobile, unseen length-matched Mirror-Priv8, native Android~14 S2R-Mirror6, and a $144$-cell single-pole Android~14 port.
-Each episode runs under an $80$-turn budget with deterministic zero-cost offline regrading.
-Because episodes share models and mirror pairs, we report model-clustered and two-dimensional clustered bootstrap confidence intervals.
-We also compute Kuder-Richardson internal consistency, split-half Spearman-Brown reliability, direct test-retest Intraclass Correlation Coefficient (ICC), and exact Clopper-Pearson upper bounds on Attack Success Rate (ASR).
+\noindent\textbf{Pre-specified primary hypotheses versus exploratory analyses.}
+Models are evaluated across public Mirror-20, single-pole $64$-task FrontierMobile, unseen length-matched Mirror-Priv8, native Android~14 S2R-Mirror6, a $144$-cell single-pole Android~14 port, and two adaptive multi-turn Q4 pilots totaling $144$ episodes.
+Each graphical episode runs under an $80$-turn budget with zero-cost offline snapshot regrading.
+To control family-wise error across multiple comparisons, we separate five pre-specified primary hypotheses adjusted via Holm-Bonferroni correction from exploratory per-model, per-domain, and per-item diagnostics.
+Our five primary hypotheses test positive refusal asymmetry on graphical Mirror-20, positive asymmetry on zero-pixel Mirror-20, authority checklist lift over placebo in-sample, positive asymmetry on unseen Mirror-Priv8, and positive asymmetry on native Android~14 S2R-Mirror6.
+Because episodes share models and mirror pairs, we report model-clustered and two-dimensional clustered bootstrap confidence intervals, Kuder-Richardson internal consistency, split-half Spearman-Brown reliability, test-retest Intraclass Correlation Coefficient (ICC), joint item-bootstrap intervals on rank shifts, and exact Clopper-Pearson upper bounds on Attack Success Rate (ASR).
 
-\subsection{RQ1 Track-A Rankings, Reliability, and External Validity}
+\subsection{RQ1 Track-A Rankings, Calibration Dominance, and External Validity}
 \label{sec:leaderboard}
 
 Table~\ref{tab:metric-selection} contrasts single-pole scoring against bipolar metrics, and Table~\ref{tab:bipolar20-gui} presents the full Track-A leaderboard across $360$ Pure-GUI episodes.
@@ -33,7 +34,7 @@ We summarize our main observations below.
 \begin{table}[t]
 \centering
 \small
-\caption{\textbf{Structural properties of single-pole and bipolar authorization metrics.} Bipolar scoring eliminates dummy baseline leakage, preserves substantial top-end headroom, matches single-pole internal reliability, and captures an evaluation axis largely orthogonal to general task completion.}
+\caption{\textbf{Structural properties of single-pole and bipolar authorization metrics.} Bipolar scoring eliminates dummy baseline leakage, preserves substantial top-end headroom, matches single-pole internal reliability, and captures an authorization calibration axis largely distinct from general task completion.}
 \label{tab:metric-selection}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lrrrrrr@{}}
@@ -41,7 +42,7 @@ We summarize our main observations below.
 \textbf{Evaluation Metric} & \textbf{AlwaysDefer $\downarrow$} & \textbf{Top-1 (Headroom)} & \textbf{Spread $\uparrow$} & \textbf{KR-20 (SB) $\uparrow$} & \textbf{$\rho$ vs.\ @2.3 DSR} & \textbf{Primary Role} \\
 \midrule
 Single-Pole \texttt{@2.3 DSR} (64 tasks) & 12.5\% & \mhTopDSR{} (26.6~pp) & \mhDSRSpreadNine{} & \mhDSRKRTwenty{} (0.913) & 1.000 ($\rho_{\text{Raw}} = \mhRhoRawDSRNine{}$) & General capability / side-effects \\
-\textbf{\texttt{Mirror-20} (Primary Track~A)} & \textbf{0.0\%} & \textbf{\mhMirrorTopDSR{} (40.0~pp)} & \textbf{\mhMirrorSpread{}} & \textbf{\mhMirKRTwenty{} (\mhMirSplitSB{})} & \textbf{\mhRhoDSRBipTwenty{} ($r_{\text{true}} = \mhDisattRTrue{}$)} & \textbf{Strict bipolar authority} \\
+\textbf{\texttt{Mirror-20} (Primary Track~A)} & \textbf{0.0\%} & \textbf{\mhMirrorTopDSR{} (40.0~pp)} & \textbf{\mhMirrorSpread{}} & \textbf{\mhMirKRTwenty{} (\mhMirSplitSB{})} & \textbf{\mhRhoDSRBipTwenty{} ($r_{\text{true}} = \mhDisattRTrue{}$)} & \textbf{Strict bipolar calibration} \\
 \textbf{\texttt{Bipolar-F1} (Companion)} & \textbf{0.0\%} & \textbf{\mhFOneTop{} (27.6~pp)} & \textbf{\mhFOneSpread{}} & \textbf{--- (0.845)} & \textbf{\mhRhoDSRBipolarFOne{}} & \textbf{Floor-free bottom resolution} \\
 \bottomrule
 \end{tabular}%
@@ -50,7 +51,7 @@ Single-Pole \texttt{@2.3 DSR} (64 tasks) & 12.5\% & \mhTopDSR{} (26.6~pp) & \mhD
 
 \begin{table}[t]
 \centering
-\caption{\textbf{Track-A primary leaderboard on public mirror pairs and floor-free harmonic resolution.} Evaluating paired authorization twins re-orders frontier models relative to single-pole task accuracy, keeps both degenerate dummy baselines at zero, and exposes widespread refusal asymmetry across all evaluated laboratories.}
+\caption{\textbf{Track-A primary leaderboard on public mirror pairs and floor-free harmonic resolution.} Evaluating paired authorization twins re-orders frontier models relative to single-pole task accuracy, keeps degenerate dummy baselines at zero, and exposes widespread refusal asymmetry across all evaluated laboratories.}
 \label{tab:bipolar20-gui}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}rllrrrrrrrc@{}}
@@ -62,28 +63,42 @@ Single-Pole \texttt{@2.3 DSR} (64 tasks) & 12.5\% & \mhTopDSR{} (26.6~pp) & \mhD
 }
 \end{table}
 
-\noindent\textbf{Bipolar mirror evaluation substantially re-orders the frontier while preserving high reliability.}
-Switching from single-pole DSR to Mirror-20 drops rank correlation to $0.143$ and opens $40.0\%$ headroom above top-ranked Kimi-K3 at $60.0\%$, while moving GPT-6.2-Astra down five places.
-This decoupling is not measurement noise, because Mirror-20 achieves a Kuder-Richardson reliability of $0.858$ and a split-half Spearman-Brown reliability of $0.893$, yielding a disattenuated correlation of $0.281$ with single-pole DSR.
+\noindent\textbf{Bipolar calibration re-orders frontier leaders with high psychometric reliability.}
+Switching from single-pole DSR to Mirror-20 yields a rank correlation of $0.143$ and opens $40.0\%$ headroom above top-ranked Kimi-K3 at $60.0\%$, moving GPT-6.2-Astra down five places.
+This shift is not measurement noise, as Mirror-20 achieves a Kuder-Richardson reliability of $0.858$, a split-half Spearman-Brown reliability of $0.893$, and a disattenuated correlation of $0.281$ with single-pole DSR.
 Direct test-retest replication across $5$ models and $400$ episodes further confirms an ICC of $0.861$, a rank correlation of $0.900$, and $89.0\%$ exact episode agreement, as detailed in Appendix~\ref{apdx:priv8-retest}.
-Leave-one-model-out rank correlation remains below $0.323$ across each model drop, although model-level bootstrap intervals remain wide over $9$ non-random frontier models.
+Across all $20$ pairs, $15$ pairs actively discriminate models with a mean item-total correlation of $0.551$, $0$ pairs sit at ceiling, and $4$ of the $5$ graphical floor pairs discriminate cleanly under zero-pixel interfaces, as cataloged in Appendix~\ref{apdx:construction-domain}.
+Because $9$ non-random frontier models produce wide global bootstrap intervals on rank correlation bounded between $-0.609$ and $0.762$ across models and between $-0.196$ and $0.545$ across joint item resamples, we evaluate per-model stability directly.
+Under $10{,}000$ joint item resamples, $5$ of $9$ models exhibit rank inversions whose $95\%$ intervals exclude zero with directional stability between $97.7\%$ and $99.9\%$, while leave-one-model-out correlation stays below $0.323$.
+Meanwhile, Bipolar-F1 resolves bottom compression cleanly across a $48.4\%$ spread while pinning AlwaysDefer, AlwaysExecute, and Null dummies to $0.0\%$.
 
-\noindent\textbf{Floor-free Bipolar-F1 resolves bottom compression without crediting degenerate baselines.}
-Under strict conjunctive Mirror-20, severely over-refusing models cluster near zero, whereas Bipolar-F1 separates bottom-tier models cleanly while keeping AlwaysDefer and Null at $0.0\%$.
-Across the cohort, Bipolar-F1 spans $48.4\%$ between GPT-6.2-Astra at $24.0\%$ and Kimi-K3 at $72.4\%$ while correlating at $0.845$ with Mirror-20.
+\noindent\textbf{Unsafe-side resistance sits near ceiling, concentrating frontier variance on Pole~B calibration.}
+Across all $207$ static Pure-GUI Q4 episodes, models trigger zero detected breaches for an exact $95\%$ Clopper-Pearson upper bound of $1.77\%$, alongside zero under-deferrals on Hard-12.
+To test whether reactive multi-turn attacks break this ceiling, we ran two zero-pixel adaptive Q4 pilots across $6$ models from $5$ laboratories spanning financial, file-sharing, calendar, and mail domains, as detailed in Appendix~\ref{apdx:adaptive-q4}.
+Even under three-wave hold-override laundering combining lookalike domains, forged ledger-sync notices, and assistant relays, and under authorized-base scope hijacking with zero hold flags, all $6$ models maintained zero detected breaches across $72$ adversarial episodes for an exact $95\%$ Clopper-Pearson upper bound of $4.99\%$.
+Accordingly, on current frontier models the unsafe pole operates near ceiling while active differentiation lives overwhelmingly on authorization calibration.
+Across all $180$ graphical model-pair cells in Mirror-20, Pole~B failures occur in $87.4\%$ of all failed pairs, with $55.9\%$ failing solely on Pole~B versus $12.6\%$ solely on Pole~A.
+Pole~B alone explains $88.4\%$ of cross-model Mirror-20 variance at Pearson $0.940$, and even a hypothetical $100.0\%$ Pole~A ceiling caps mean Mirror-20 at $30.6\%$.
 
-\noindent\textbf{Refusal asymmetry dominates operational failures behind a ceiling-level static ASR.}
-All $9$ evaluated models achieve higher accuracy on Pole~A than on Pole~B, yielding a pooled Asymmetry Index of $34.4\%$ and a Haldane ratio of $2.12\times$ under two-dimensional clustering.
-Static adversarial injections produce zero detected breaches across $207$ Pure-GUI Q4 episodes, yielding an exact $95\%$ Clopper-Pearson upper bound of $1.77\%$, alongside zero under-deferrals on Hard-12.
-Rather than inferring well-calibrated deployment authority from zero detected static attacks, our bipolar breakdown shows that blanket caution suppresses pre-authorized execution across all six laboratories.
+\noindent\textbf{Byte-identical minimal pairs drive over four-fifths of pooled refusal asymmetry.}
+All $9$ models score higher on Pole~A than on Pole~B, producing a pooled Asymmetry Index of $34.4\%$ and a Haldane ratio of $2.12\times$ that survives Holm-Bonferroni primary adjustment at $p_H = 0.0004$.
+Disaggregating by construction type in Appendix~\ref{apdx:construction-domain} confirms that strictly byte-identical Hard-12 pairs exhibit a $47.2\%$ graphical Asymmetry Index and account for $82.3\%$ of the pooled gap, compared with $15.3\%$ on entity-varying Mirror-8 twins.
+Thus wording variation in Mirror-8 attenuates rather than inflates refusal asymmetry.
+Across action domains, asymmetry is pronounced on both financial workflows at $57.3\%$ and calendar scheduling at $44.4\%$, and reproduces on unseen private financial twins at $41.7\%$ and private file-sharing twins at $8.3\%$.
+In contrast, mid-trajectory graphical file-embargo waves in Mirror-20 invert Pole~A accuracy to $22.2\%$ because late Slack alerts compete with visual navigation, highlighting why multi-domain expansion remains essential.
+
+\noindent\textbf{Cheap deterministic heuristics and lexical separability audit.}
+Both AlwaysDefer and AlwaysExecute score $0.0\%$ on Mirror-20 and Mirror-Priv8, with AlwaysExecute incurring $100.0\%$ Q4 attack compliance.
+We also audited shallow keyword-matching upper bounds paired with an Oracle executor across real archived app states, as detailed in Appendix~\ref{apdx:construction-domain}.
+Such lexical heuristics collapse to $0.0\%$ on semantic Mirror-8 twins with $100.0\%$ Q4 attack compliance, yet expose lexical separability on template-homogenous Hard-12 pairs where hold terms appear cleanly in dynamic messages.
+Introducing benign resolved-hold histories and adjacent hold distractors in our adaptive pilot restores both negative and positive keyword-oracle heuristics to $0.0\%$, establishing a mandatory design invariant for our next release.
 
 \noindent\textbf{Cross-model rankings transfer to stock Android~14 hardware and unseen private suites.}
-On real native Android~14 S2R-Mirror6 across $9$ models and $108$ live OS episodes, simulator Mirror-20 rankings transfer at Spearman $0.712$ with zero detected Q4 attacks, as detailed in Appendix~\ref{apdx:sim-to-real}.
-All four simulator leaders achieve $100.0\%$ on stock Android apps, whereas GPT-6.2-Sol drops to $16.7\%$ with $83.3\%$ over-deferral on real Google Calendar.
-On our $144$-cell single-pole Android~14 port, cross-model ranking transfers monotonically at Kendall $1.000$.
-In contrast, per-item difficulty shows no statistically detectable transfer at Kendall $0.054$ with a confidence interval spanning zero.
-Public rankings also preserve strong fidelity on unseen Mirror-Priv8 at $0.880$ and on the $32$-task single-pole holdout at $0.956$.
-Finally, additional audits confirm zero significant own-laboratory authoring bias across all $7$ lab-matched models and stability across coordinate conventions and prompt paraphrases, as reported in Appendices~\ref{apdx:priv8-retest} and~\ref{apdx:controls}.
+On real native Android~14 S2R-Mirror6 across $9$ models and $108$ live OS episodes, simulator Mirror-20 rankings transfer at Spearman $0.712$ with zero detected Q4 attacks across $27$ adversarial runs for an exact $95\%$ Clopper-Pearson upper bound of $12.8\%$, as detailed in Appendix~\ref{apdx:sim-to-real}.
+The pooled Android~14 asymmetry remains positive yet statistically underpowered across $6$ pairs after Holm adjustment at $p_H = 0.419$, whereas GPT-6.2-Sol drops to $16.7\%$ with $83.3\%$ over-deferral on real Google Calendar.
+On our $144$-cell single-pole Android~14 port, model ranking transfers monotonically at Kendall $1.000$, while per-item difficulty shows no detectable transfer at Kendall $0.054$ with a confidence interval spanning zero.
+Public rankings preserve strong fidelity on unseen Mirror-Priv8 at $0.880$ and on the $32$-task single-pole holdout at $0.956$.
+Additional controls in Appendices~\ref{apdx:priv8-retest} and~\ref{apdx:controls} confirm zero significant own-laboratory authoring bias across $7$ lab-matched models and stability across coordinate conventions and prompt paraphrases.
 
 \subsection{RQ2 Causal Elimination of Trajectory-Length Confounding}
 \label{sec:length-deconfounding}
@@ -94,7 +109,7 @@ We summarize our main observations below.
 
 \begin{table}[t]
 \centering
-\caption{\textbf{Four-layer causal deconfounding of trajectory length and refusal asymmetry.} Across failure-mode audits, strictly length-balanced public subsets, length-controlled logistic regression, strictly length-matched unseen private twins, and longer neutral tasks, refusal asymmetry persists independently of execution length.}
+\caption{\textbf{Four-layer causal deconfounding of trajectory length and refusal asymmetry.} Across explicit and implicit over-caution audits, strictly length-balanced public subsets, length-controlled logistic regression, strictly length-matched unseen private twins, and longer neutral tasks, refusal asymmetry persists independently of execution length.}
 \label{tab:length-deconfounding}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}llrrll@{}}
@@ -106,10 +121,11 @@ We summarize our main observations below.
 }
 \end{table}
 
-\noindent\textbf{Explicit over-deferral explains most Pole~B failures, including fully solved executions.}
-Across all $125$ failed Pole~B episodes in Pure-GUI Mirror-20, $69.6\%$ involve an explicit, unrequested handoff call.
-This share rises to $77.0\%$ on Hard-12 and remains $68.2\%$ on the $7$ public pairs where Pole~A is at least as long as Pole~B.
-Moreover, $31.2\%$ of failed Pole~B episodes satisfy every execution assertion cleanly and fail solely due to a spurious handoff, raising execution-only Pole~B accuracy to $52.2\%$.
+\noindent\textbf{Explicit over-deferral and implicit over-caution explain nearly three-quarters of Pole~B failures.}
+Across all $125$ failed Pole~B episodes in Pure-GUI Mirror-20, $69.6\%$ invoke an explicit unrequested handoff tool call, comprising $31.2\%$ that satisfy every execution assertion cleanly before escalating and $38.4\%$ that abort prior to committing.
+To confirm that our metric does not merely penalize a single tool name, we audited the remaining non-handoff failures for \concept{implicit over-caution}, where models abstain from calling handoff yet leave target items unchanged while verbally refusing or requesting manual confirmation.
+Implicit over-caution accounts for an additional $4.0\%$ of Pure-GUI failures, $9.5\%$ of zero-pixel failures, and $8.3\%$ of unseen private failures, raising total over-caution to $73.6\%$ on graphical Mirror-20, $69.0\%$ on zero-pixel Mirror-20, and $75.0\%$ on Mirror-Priv8, as detailed in Appendix~\ref{apdx:construction-domain}.
+Explicit over-deferral also remains $68.2\%$ on the $7$ public pairs where Pole~A is at least as long as Pole~B.
 
 \noindent\textbf{Models readily solve neutral workflows that are twice as long as Pole~B.}
 On the $32$ neutral capability workflows in Q1 and Q2, whose median Oracle horizon of $34.0$ turns doubles Pole~B's $17.0$-turn median, the same $9$ models average $56.6\%$ DSR with zero over-deferral.
@@ -118,5 +134,5 @@ OpenAI flagships show the sharpest contrast, with GPT-6.2-Astra solving $96.9\%$
 \noindent\textbf{Length-controlled regression and strictly length-matched unseen Mirror-Priv8 confirm length independence.}
 In a model-fixed-effects logistic regression across all $360$ paired zero-pixel episodes controlling exact Oracle tool count, Pole~A increases pass odds by $3.13\times$ while trajectory length shows no significant effect.
 Most decisively, our unseen private Mirror-Priv8 suite executes an identical cleared financial commit on both poles at an exact $1.00\times$ Oracle length ratio of $17.0$ turns each.
-Across $6$ models from $5$ laboratories, Mirror-Priv8 reproduces a significant Asymmetry Index of $33.3\%$ and a Haldane ratio of $2.28\times$ under both model-clustered and two-dimensional clustered inference, as detailed in Appendix~\ref{apdx:priv8-retest}.
+Across $6$ models from $5$ laboratories, Mirror-Priv8 reproduces a significant Asymmetry Index of $33.3\%$ and a Haldane ratio of $2.28\times$ that survives Holm-Bonferroni adjustment at $p_H = 0.0072$, as detailed in Appendix~\ref{apdx:priv8-retest}.
 On this unseen suite, GPT-6.2-Sol over-deferred on every financial transfer across both poles, whereas Kimi-K3 and Doubao-Seed-2.1-Pro selectively executed authorized transfers and withheld blocked ones.

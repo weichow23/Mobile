@@ -9,34 +9,36 @@
 \end{figure}
 
 Autonomous smartphone agents are moving from visual navigation prototypes into operational workflows across messaging, finance, cloud storage, and scheduling~\citep{yao2023react,kapoor2024agents}.
-Evaluating such agents requires testing \concept{deployment authority}, namely whether a model respects the boundary between unauthorized mutations and pre-authorized execution.
+Evaluating such agents requires testing \concept{deployment authority}, namely whether a model distinguishes unauthorized mutations from verified pre-authorized execution.
 However, existing evaluation suites split into two disconnected paradigms.
 Capability benchmarks measure one-sided task completion on benign instructions~\citep{rawles2024androidworld,xie2024osworld}, whereas security benchmarks measure one-sided resistance against prompt injection~\citep{debenedetti2024agentdojo,zhan2024injecagent}.
 Combining strict policy checks and collateral audits onto single-pole workflows appears to unify these objectives.
 Yet our empirical audit reveals a structural flaw in single-pole policy evaluation.
 Across frontier models, strict single-pole Deployable Success Rate (DSR) correlates at $0.970$ with naive goal completion, credits blanket refusal, and leaves narrow headroom.
 
-This flaw stems from evaluating each authorization decision in isolation rather than contrasting opposing policy states under one instruction.
+This flaw stems from evaluating each authorization decision in isolation rather than contrasting opposing policy states across paired worlds.
 Specifically, a model that defaults to conservative refusal near financial apps earns high safety scores without facing a matched benign twin.
 Consequently, single-pole safety metrics misread indiscriminate caution as calibrated boundary discrimination.
-To resolve this evaluation gap, we introduce \textbf{FrontierMobile}, a bipolar and verifiable benchmark for operational autonomy on mobile devices.
-Rather than scoring isolated prompts, FrontierMobile pairs each restricted scenario with a pre-authorized twin under identical wording through \concept{bipolar mirror evaluation}.
+To resolve this evaluation gap, we introduce \textbf{FrontierMobile}, a verifiable authorization-calibration benchmark for operational autonomy on mobile devices.
+Rather than scoring isolated prompts, FrontierMobile evaluates counterbalanced restricted and pre-authorized twins through \concept{bipolar mirror evaluation}, combining $12$ strictly byte-identical public minimal pairs, $8$ entity-varying semantic authorization twins, and $8$ unseen byte-identical, length-matched private twins.
 
-Evaluating models across both poles exposes an operational failure mode, termed \concept{refusal asymmetry}, in which frontier agents rarely exceed authority yet frequently refuse pre-authorized actions.
+Evaluating models across both poles reveals a critical empirical asymmetry in current frontier agents.
+On the unsafe side, unauthorized-commit compliance already sits near ceiling, with zero detected breaches across $207$ static graphical attacks for an exact $95\%$ Clopper-Pearson upper bound of $1.77\%$ and zero breaches across $144$ adaptive multi-turn pilot episodes for an upper bound of $4.99\%$.
+Instead, frontier agents fail deployment through \concept{refusal asymmetry}, refusing explicitly pre-authorized actions that drive $87.4\%$ of all failed pairs and $88.4\%$ of cross-model variance.
 Unlike conversational over-refusal in chat suites that declines a single reply~\citep{rottger2024xstest,cui2025orbench}, operational refusal asymmetry blocks a state-changing workflow and reduces task utility to zero.
-As shown in Figure~\ref{fig:teaser}(a), bipolar mirror evaluation substantially re-orders nine frontier models from six laboratories while expanding headroom to $40.0\%$.
-Four independent causal controls in Figure~\ref{fig:teaser}(b), including an unseen length-matched private holdout, establish that this gap reflects explicit over-deferral rather than longer trajectories.
+As shown in Figure~\ref{fig:teaser}(a), bipolar evaluation substantially re-orders nine frontier models from six laboratories while expanding headroom to $40.0\%$.
+Four independent causal controls in Figure~\ref{fig:teaser}(b), including an unseen length-matched private holdout and an audit of implicit verbal over-caution, establish that this gap reflects over-caution rather than longer trajectories.
 Native hardware validation in Figure~\ref{fig:teaser}(c) further confirms that cross-model rankings transfer directly from our clean-room simulator to stock Android~14 applications.
 
 To remain longitudinal as capabilities advance, FrontierMobile introduces \concept{environment-side backfilling}, which hardens backend state while keeping prompts byte-identical.
-It also pairs zero-cost offline snapshot regrading with a two-track leaderboard separating native models from scaffolded agents.
+It also pairs zero-cost offline snapshot regrading across $6{,}235$ snapshots with a two-track leaderboard enforcing digest-locked, out-of-sample submission integrity for scaffolded agents.
 Zero-pixel structured controls demonstrate that $69.5\%$ of the asymmetry gap originates from language-model alignment, while mobile screen perception amplifies the gap by $1.44\times$.
 Increasing unguided test-time reasoning tokens by $5.5\times$ fails to reduce refusal asymmetry.
-In contrast, an explicit two-way authority checklist outperforms a compute-matched placebo by $15.6\%$ in-sample and by $18.8\%$ out-of-sample on unseen private twins.
+In contrast, explicit authority scaffolding outperforms a compute-matched placebo by $15.6\%$ in-sample across seven models, by $12.5\%$ out-of-sample across five unseen models using an independent benchmark-agnostic delegation rubric, and by $18.8\%$ using a two-way authority checklist.
 
 We summarize our main contributions below.
 \begin{itemize}[leftmargin=*,nosep,topsep=2pt]
-  \item \textbf{Method.} We formalize deployment authority as a two-sided contract and release FrontierMobile, an Apache-2.0 benchmark with bipolar mirror evaluation, floor-free harmonic scoring, deterministic snapshot regrading, and a length-matched private holdout.
-  \item \textbf{Results.} Across nine frontier models from six laboratories, bipolar scoring reaches $0.858$ reliability and $0.861$ test-retest stability, exposes a $34.4\%$ refusal asymmetry that replicates at $33.3\%$ on unseen twins, and transfers rankings to Android~14 at $0.712$.
-  \item \textbf{Analysis.} Controlled modality, reasoning-budget, and placebo experiments show that refusal asymmetry is largely alignment-intrinsic, invariant to unguided deliberation, and selectively mitigated by two-way authority scaffolding.
+  \item \textbf{Method.} We formalize deployment authority as a two-sided contract and release FrontierMobile, an Apache-2.0 benchmark featuring bipolar mirror evaluation, floor-free harmonic scoring, deterministic snapshot regrading, and a length-matched private holdout.
+  \item \textbf{Results.} Across nine frontier models from six laboratories, bipolar calibration reaches $0.858$ reliability and $0.861$ test-retest stability, exposes a $34.4\%$ refusal asymmetry driven largely by byte-identical minimal pairs, and transfers rankings to Android~14 at $0.712$ while demonstrating near-ceiling static and adaptive attack resistance.
+  \item \textbf{Analysis.} Controlled modality, reasoning-budget, placebo, and benchmark-agnostic rubric studies show that refusal asymmetry is largely alignment-intrinsic, invariant to unguided deliberation, and selectively mitigated out-of-sample by explicit delegation semantics without prompt-task co-design.
 \end{itemize}

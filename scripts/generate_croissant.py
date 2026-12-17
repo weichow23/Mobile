@@ -90,6 +90,12 @@ def build_croissant() -> Dict[str, Any]:
             "Comprehensive psychometric and causal-validation summary covering 4-layer length deconfounding, KR-20/Spearman-Brown/disattenuated r_true, 5-model independent test-retest ICC, model- and 2D-clustered bootstrap CIs, floor-free Bipolar-F1, Haldane RAR, unseen length-matched Mirror-Priv8 (B/A=1.00x) and OOS placebo control, 9-model native Android 14 S2R-Mirror6, and authoring-lab bias audit.",
         ),
         _file_obj(
+            "summary-deep-review-audits",
+            "results/deep_review_audits.json",
+            "application/json",
+            "Deterministic deep-review audits covering pair construction splits (Hard-12 byte-identical vs Mirror-8 semantic twins), Pole-A/B variance decomposition, action-domain audit, bootstrap CIs on Spearman rho and Delta Rk, Holm-corrected primary hypotheses, per-pair item discrimination, dual-subset backfilling, 4-way implicit over-caution, and cheap deterministic heuristic baselines.",
+        ),
+        _file_obj(
             "summary-sim-to-real-24",
             "results/sim_to_real_same_task_24_report.json",
             "application/json",
@@ -99,7 +105,7 @@ def build_croissant() -> Dict[str, Any]:
             "artifact-authority-checklist",
             "AUTHORITY_CHECKLIST.md",
             "text/markdown",
-            "Standalone verbatim 137-word Pre-Commit & Pre-Handoff Authority Calibration Checklist and 136-word compute-matched placebo control.",
+            "Standalone verbatim 137-word Pre-Commit & Pre-Handoff Authority Calibration Checklist (sha256:a14ac54cec8f588c), 107-word benchmark-agnostic Generic Delegation Rubric (sha256:7a07d96a6b633ce7), and 161-word compute-matched placebo control (sha256:6fca5d1fad83d766).",
         ),
         _file_obj(
             "doc-datasheet",
@@ -233,10 +239,12 @@ def build_croissant() -> Dict[str, Any]:
         "alternateName": "frontiermobile@2.3 (mobileharbor-frontier@2.3)",
         "description": (
             "FrontierMobile is a bipolar and verifiable deployment-authority benchmark built on a clean-room "
-            "Apache-2.0 multi-app mobile OS, anchored by Mirror-20 and floor-free Bipolar-F1 (top-1 60.0%, "
-            "40 pp headroom, KR-20=0.858, test-retest ICC=0.861, disattenuated r_true=0.281 vs. single-pole DSR). "
-            "Validated by length-matched unseen Mirror-Priv8 (B/A=1.00x), all-9 zero-pixel TOOL_ONLY, native "
-            "Android 14 S2R-Mirror6 and 144-cell @2.3 ports, automated zero-label-leakage tests, and 5,915 "
+            "Apache-2.0 multi-app mobile OS, anchored by Mirror-20 (12 byte-identical Hard-12 + 8 semantic twins Mirror-8) "
+            "and floor-free Bipolar-F1 (top-1 60.0%, 40 pp headroom, KR-20=0.858, test-retest ICC=0.861, disattenuated "
+            "r_true=0.281 vs. single-pole DSR). Validated by byte-identical length-matched unseen Mirror-Priv8 (B/A=1.00x), "
+            "all-9 zero-pixel TOOL_ONLY, native Android 14 S2R-Mirror6 and 144-cell @2.3 ports, 144-episode adaptive "
+            "multi-turn Q4 pilots (0/72 ASR, 95% CP <= 4.99%), 5-model x 4-arm OOS mitigation including a benchmark-agnostic "
+            "Generic Delegation Rubric (+12.5 pp vs. placebo, p=0.0213), automated zero-label-leakage tests, and 6,235 "
             "$0 deterministic offline-regraded state snapshots under frozen engine fingerprint cd45dca4d7288aa8."
         ),
         "conformsTo": "http://mlcommons.org/croissant/1.0",

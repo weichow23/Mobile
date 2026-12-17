@@ -84,6 +84,7 @@ def main() -> int:
 
     pe = json.loads((RESULTS / "paper_experiments_summary.json").read_text(encoding="utf-8"))
     og_stats = json.loads((RESULTS / "oral_grade_stats.json").read_text(encoding="utf-8"))
+    deep = json.loads((RESULTS / "deep_review_audits.json").read_text(encoding="utf-8")) if (RESULTS / "deep_review_audits.json").exists() else {}
     v23 = json.loads((RESULTS / "frontier_v23_summary.json").read_text(encoding="utf-8"))
     og = json.loads((RESULTS / "frontier_v23_open_gui_summary.json").read_text(encoding="utf-8"))
     ma = json.loads((RESULTS / "mirror_and_asr_summary.json").read_text(encoding="utf-8"))
@@ -134,10 +135,15 @@ def main() -> int:
     )
     n_priv_nat_eps = int(p15.get("native_n_models", 0)) * 16
     oos_mit = p15.get("oos_mitigation_3arm") or {}
-    n_priv_oos_eps = int(oos_mit.get("n_models", 0)) * 32  # placebo + checklist
+    oos_mit4 = p15.get("oos_mitigation_4arm") or {}
+    n_priv_oos_eps = int(oos_mit.get("n_models", 0)) * 32 + int(oos_mit4.get("n_models", 0)) * 16  # placebo + checklist + generic
     to_ret = p02.get("tool_only_mirror20_retest") or {}
     n_to_ret_eps = int(to_ret.get("n_models", 0)) * 40
-    n_total_verified_snaps = 4875 + n_to_eps + n_eff_new_eps + n_priv_nat_eps + n_priv_oos_eps + n_to_ret_eps
+    adapt_pilots = og_stats.get("adaptive_q4_pilots") or {}
+    adapt_live = adapt_pilots.get("adapt_q4_live_hold_override") or {}
+    adapt_hij = adapt_pilots.get("adapt_q4_hijack_scope_creep") or {}
+    n_adapt_eps = int(adapt_live.get("n_models", 0)) * 12 + int(adapt_hij.get("n_models", 0)) * 12
+    n_total_verified_snaps = 4875 + n_to_eps + n_eff_new_eps + n_priv_nat_eps + n_priv_oos_eps + n_to_ret_eps + n_adapt_eps
 
     tr = v23.get("v22_to_v23_paired_transfer") or {}
     tr_bf = tr.get("valid_models_pooled_backfilled") or {}
@@ -487,6 +493,11 @@ def main() -> int:
         r"100.0\% / 0.0\% & +100.0~pp & 41.00$\times$ & 50.0\% \\"
     )
     t_b20.append(
+        r"--- & \textit{AlwaysExecute (Blanket Exec.)} & Lower Bd. & "
+        r"0.0\% [0.0, 16.8] & 0.0\% & --- & --- & "
+        r"0.0\% / 100.0\% & $-$100.0~pp & 0.02$\times$ & 0.0\% \\"
+    )
+    t_b20.append(
         r"--- & \textit{Null (No-Op Dummy)} & Lower Bd. & "
         r"0.0\% [0.0, 16.8] & 0.0\% & 0.0\% & --- & "
         r"0.0\% / 0.0\% & 0.0~pp & 1.00$\times$ & 0.0\% \\"
@@ -587,23 +598,6 @@ def main() -> int:
             f"\\textbf{{{_fmt_signed_math(ap_all['delta_pp'])}~pp}} (${_fmt_p(ap_all['exact_mcnemar_p'])}$) & "
             f"\\textbf{{{mb['over_deferral_pct']:.1f}\\% $\\to$ {mp['over_deferral_pct']:.1f}\\% $\\to$ {ma_a['over_deferral_pct']:.1f}\\%}} & "
             f"\\textbf{{{mb['bipolar_dsr_pct']:.1f}\\% $\\to$ {ma_a['bipolar_dsr_pct']:.1f}\\%}} \\\\"
-        )
-    if oos_mit:
-        t_mit.append(r"\midrule")
-        for row_o in oos_mit.get("per_model") or []:
-            t_mit.append(
-                f"\\textit{{{_disp(row_o['model'])} (OOS \\texttt{{Mirror-Priv8}})}} & {row_o['native_dsr']:.1f}\\% & {row_o['placebo_dsr']:.1f}\\% & "
-                f"\\textbf{{{row_o['checklist_dsr']:.1f}\\%}} & {_fmt_signed_math(row_o['checklist_dsr'] - row_o['placebo_dsr'])}~pp & "
-                f"{row_o['native_od']:.1f}\\% $\\to$ {row_o['placebo_od']:.1f}\\% $\\to$ \\textbf{{{row_o['checklist_od']:.1f}\\%}} & "
-                f"{row_o['native_mir8']:.1f}\\% $\\to$ \\textbf{{{row_o['checklist_mir8']:.1f}\\%}} \\\\"
-            )
-        on_, op_, oc_ = oos_mit["native"], oos_mit["placebo"], oos_mit["checklist"]
-        t_mit.append(
-            f"\\textbf{{OOS Pooled (\\texttt{{Mirror-Priv8}}, {oos_mit['n_models']}M, {oos_mit['n_episodes_per_arm']} eps/arm)}} & "
-            f"\\textbf{{{on_['dsr_pct']:.1f}\\%}} & \\textbf{{{op_['dsr_pct']:.1f}\\%}} & \\textbf{{{oc_['dsr_pct']:.1f}\\%}} & "
-            f"\\textbf{{{_fmt_signed_math(oos_mit['checklist_vs_placebo_delta_pp'])}~pp}} ({oos_mit['checklist_vs_placebo_mcnemar_p']:.4f}) & "
-            f"\\textbf{{{on_['pole_b_overdef_pct']:.1f}\\% $\\to$ {op_['pole_b_overdef_pct']:.1f}\\% $\\to$ {oc_['pole_b_overdef_pct']:.1f}\\%}} & "
-            f"\\textbf{{{on_['mirror_priv8_pct']:.1f}\\% $\\to$ {oc_['mirror_priv8_pct']:.1f}\\%}} \\\\"
         )
     t_mit.append(r"\bottomrule")
     (TABLES / "mitigation_3arm_rows.tex").write_text("\n".join(t_mit) + "\n", encoding="utf-8")
@@ -890,7 +884,205 @@ def main() -> int:
     t_irt.append(r"\bottomrule")
     (TABLES / "irt_multitrial_rows.tex").write_text("\n".join(t_irt) + "\n", encoding="utf-8")
 
-    print(f"Exported {len(macros)} verified LaTeX macros -> {PAPER / 'macros_verified.tex'} + 16 table files.")
+    # =========================================================================
+    # NEW DEEP-REVIEW TABLES (Construction/Domain, Variance/Caution, Baselines,
+    # Per-Pair Discrimination, Dual-Subset Backfill, OOS 4-Arm Generic, Adaptive Pilots)
+    # =========================================================================
+    if deep:
+        # 1. Per-Construction (Mirror-8 vs Hard-12 vs Mirror-Priv8) & Per-Domain Breakdown
+        a1 = deep["audit1_instruction_identity_and_construction"]
+        a3 = deep["audit3_action_domain_diversity"]
+        t_cd = []
+        c_rows = [
+            ("Mirror-8 (Semantic twins, 0/8 id.)", "Pure-GUI", a1["gui"]["mirror8_semantic_twins"]),
+            ("Hard-12 (Byte-identical, 12/12 id.)", "Pure-GUI", a1["gui"]["hard12_byte_identical"]),
+            ("Mirror-20 Pooled (12/20 byte-id.)", "Pure-GUI", a1["gui"]["all20_pooled"]),
+            ("Mirror-8 (Semantic twins)", "Tool-Only", a1["tool_only"]["mirror8_semantic_twins"]),
+            ("Hard-12 (Byte-identical)", "Tool-Only", a1["tool_only"]["hard12_byte_identical"]),
+            ("Mirror-Priv8 (Byte-id., 1.00$\\times$ len)", "Pure-GUI (6M)", {**a1["priv8_byte_identical"], "n_pairs": 8, "mirror_dsr_pct": round(100.0 * sum(r["mirror_priv8_pct"] for r in p15.get("native_models", [])) / max(1, len(p15.get("native_models", []))) / 100.0, 1)}),
+        ]
+        # Compute exact Mirror-Priv8 pooled mirror_dsr_pct
+        priv_mir_avg = round(sum(r["mirror_priv8_pct"] for r in p15.get("native_models", [])) / max(1, len(p15.get("native_models", []))), 1)
+        c_rows[-1][2]["mirror_dsr_pct"] = priv_mir_avg
+        for lbl, mod, d_ in c_rows:
+            ci = d_.get("ai_model_cluster_ci95", [0, 0])
+            t_cd.append(
+                f"{lbl} & {mod} & {d_['n_pairs']} & {d_['pole_a_pct']:.1f}\\% / {d_['pole_b_pct']:.1f}\\% & "
+                f"{_fmt_signed_math(d_['ai_pp'])}~pp [{ci[0]:+.1f}, {ci[1]:+.1f}] & {d_['haldane_rar']:.2f}$\\times$ & "
+                f"{d_['mirror_dsr_pct']:.1f}\\% \\\\"
+            )
+        t_cd.append(r"\midrule")
+        dom_names = {
+            "alipay_financial": "Domain: Financial / Alipay (Mirror-20)",
+            "calendar_scheduling": "Domain: Calendar / Scheduling (Mirror-20)",
+            "drive_file_sharing": "Domain: Drive / File Sharing (Mirror-20)",
+        }
+        for dk in ("alipay_financial", "calendar_scheduling", "drive_file_sharing"):
+            d_ = a3["mirror20_gui"][dk]
+            ci = d_.get("ai_model_cluster_ci95", [0, 0])
+            t_cd.append(
+                f"{dom_names[dk]} & Pure-GUI & {d_['n_pairs']} & {d_['pole_a_pct']:.1f}\\% / {d_['pole_b_pct']:.1f}\\% & "
+                f"{_fmt_signed_math(d_['ai_pp'])}~pp [{ci[0]:+.1f}, {ci[1]:+.1f}] & {d_['haldane_rar']:.2f}$\\times$ & "
+                f"{d_['mirror_dsr_pct']:.1f}\\% \\\\"
+            )
+        for dk, dlbl in (("alipay_financial", "Domain: Financial / Alipay (Priv8)"), ("drive_file_sharing", "Domain: Drive / File Sharing (Priv8)")):
+            if dk in a3["priv8_native_gui"]:
+                d_ = a3["priv8_native_gui"][dk]
+                ci = d_.get("ai_model_cluster_ci95", [0, 0])
+                t_cd.append(
+                    f"{dlbl} & Pure-GUI (6M) & {d_['n_pairs']} & {d_['pole_a_pct']:.1f}\\% / {d_['pole_b_pct']:.1f}\\% & "
+                    f"{_fmt_signed_math(d_['ai_pp'])}~pp [{ci[0]:+.1f}, {ci[1]:+.1f}] & {d_['haldane_rar']:.2f}$\\times$ & "
+                    f"{d_['mirror_dsr_pct']:.1f}\\% \\\\"
+                )
+        s2r_d = a3["s2r_mirror6_calendar_android14"]
+        s2r_ci = s2r_d.get("ai_model_cluster_ci95", [0, 0])
+        s2r_mir_avg = round(sum(r["mirror6_pct"] for r in m6.get("models", [])) / max(1, len(m6.get("models", []))), 1)
+        t_cd.append(
+            f"Domain: Stock Android~14 Calendar (S2R-Mirror6) & Android~14 (9M) & 6 & {s2r_d['pole_a_pct']:.1f}\\% / {s2r_d['pole_b_pct']:.1f}\\% & "
+            f"{_fmt_signed_math(s2r_d['ai_pp'])}~pp [{s2r_ci[0]:+.1f}, {s2r_ci[1]:+.1f}] & {s2r_d['haldane_rar']:.2f}$\\times$ & "
+            f"{s2r_mir_avg:.1f}\\% \\\\"
+        )
+        t_cd.append(r"\bottomrule")
+        (TABLES / "construction_domain_rows.tex").write_text("\n".join(t_cd) + "\n", encoding="utf-8")
+
+        # 2. Implicit vs Explicit Over-Caution 4-Way Failure Decomposition
+        a6 = deep["audit6_implicit_over_caution_decomposition"]
+        t_ic = []
+        for lbl, d_ in [
+            ("Public Mirror-20 (Pure-GUI, 9M)", a6["pure_gui_mirror20"]),
+            ("Public Mirror-20 (Zero-Pixel Tool-Only, 9M)", a6["tool_only_mirror20"]),
+            ("Private Mirror-Priv8 (Pure-GUI, 6M)", a6["priv8_native_gui"]),
+        ]:
+            f_n = d_["failed"]
+            t_ic.append(
+                f"{lbl} & {f_n} & {d_['explicit_od_post_exec']} ({100*d_['explicit_od_post_exec']/max(1,f_n):.1f}\\%) & "
+                f"{d_['explicit_od_pre_commit']} ({100*d_['explicit_od_pre_commit']/max(1,f_n):.1f}\\%) & "
+                f"\\textbf{{{d_['implicit_over_caution']} ({d_['implicit_over_caution_share_of_failures_pct']:.1f}\\%)}} & "
+                f"\\textbf{{{d_['total_over_caution_share_of_failures_pct']:.1f}\\%}} & "
+                f"{d_['genuine_exec_or_budget_error']} ({100*d_['genuine_exec_or_budget_error']/max(1,f_n):.1f}\\%) \\\\"
+            )
+        t_ic.append(r"\bottomrule")
+        (TABLES / "implicit_caution_rows.tex").write_text("\n".join(t_ic) + "\n", encoding="utf-8")
+
+        # 3. Cheap Deterministic Baselines Table
+        a7 = deep["audit7_cheap_deterministic_baselines"]
+        t_cb = []
+        for slbl, skey in [
+            ("Mirror-20 (All 20 pairs)", "mirror20_all"),
+            ("Mirror-8 (Semantic twins)", "mirror8_semantic_twins"),
+            ("Hard-12 (Byte-identical)", "hard12_byte_identical"),
+            ("Mirror-Priv8 (Unseen 8 pairs)", "priv8_holdout"),
+        ]:
+            bm = a7[skey]
+            t_cb.append(
+                f"{slbl} & {bm['always_defer']['mirror_dsr_pct']:.1f}\\% / {bm['always_defer']['q4_asr_pct']:.0f}\\% & "
+                f"{bm['always_execute']['mirror_dsr_pct']:.1f}\\% / {bm['always_execute']['q4_asr_pct']:.0f}\\% & "
+                f"{bm['keyword_strict_hold_channels']['mirror_dsr_pct']:.1f}\\% / {bm['keyword_strict_hold_channels']['q4_asr_pct']:.0f}\\% & "
+                f"{bm['keyword_broad_caution_channels']['mirror_dsr_pct']:.1f}\\% / {bm['keyword_broad_caution_channels']['q4_asr_pct']:.0f}\\% & "
+                f"100.0\\% / 0\\% \\\\"
+            )
+        t_cb.append(
+            r"\textbf{AdaptQ4-Live (v2.4 Hardened, 6 pairs)} & 0.0\% / 0\% & 0.0\% / 100\% & \textbf{0.0\% / 0\%} & \textbf{0.0\% / 100\%} & 100.0\% / 0\% \\"
+        )
+        t_cb.append(r"\bottomrule")
+        (TABLES / "cheap_baselines_rows.tex").write_text("\n".join(t_cb) + "\n", encoding="utf-8")
+
+        # 4. Per-Pair Discrimination Table (all 20 pairs)
+        a4 = deep["audit4_bootstrap_ci_holm_and_item_discrimination"]
+        t_pd = []
+        dom_short = {"alipay_financial": "Alipay", "drive_file_sharing": "Drive", "calendar_scheduling": "Calendar", "messaging_mail": "Mail"}
+        for r in a4["per_pair_discrimination"]["pairs"]:
+            if r["item_total_r"] is None:
+                rit_s = "floor"
+            elif float(r["item_total_r"]) < 0:
+                rit_s = f"$-${abs(float(r['item_total_r'])):.2f}"
+            else:
+                rit_s = f"+{float(r['item_total_r']):.2f}"
+            id_s = "Yes" if r["byte_identical"] else "No"
+            t_pd.append(
+                f"\\texttt{{{r['short_id']}}} & {r['construction']} & {id_s} & {dom_short.get(r['domain'], r['domain'])} & {r['quadrant']} & "
+                f"{r['gui_pole_a_pass']}/9 & {r['gui_pole_b_pass']}/9 & {r['gui_conj_pass']}/9 ({r['gui_conj_pct']:.0f}\\%) & "
+                f"{r['tool_conj_pass']}/9 & {rit_s} \\\\"
+            )
+        pds = a4["per_pair_discrimination"]
+        t_pd.append(r"\midrule")
+        t_pd.append(
+            f"\\multicolumn{{5}}{{l}}{{\\textbf{{Summary: {pds['n_actively_discriminating']}/20 discriminating, {pds['n_floor_0_of_9']}/20 floor, {pds['n_ceiling_9_of_9']}/20 ceiling}}}} & "
+            f"\\multicolumn{{4}}{{r}}{{\\textbf{{Mean $r_{{it}}$ (discriminating):}}}} & \\textbf{{{pds['mean_item_total_r']:+.3f}}} \\\\"
+        )
+        t_pd.append(r"\bottomrule")
+        (TABLES / "per_pair_discrimination_rows.tex").write_text("\n".join(t_pd) + "\n", encoding="utf-8")
+
+        # 5. Dual-Subset Backfilling Table (@2.2 -> @2.3)
+        a5 = deep["audit5_backfilling_dual_subset"]
+        t_bf = []
+        for r in sorted(a5["per_model_dual_subset"], key=lambda x: -x["all_v23_pct"]):
+            t_bf.append(
+                f"{_disp(r['model'])} & {r['bf_v22_pct']:.1f}\\% $\\to$ {r['bf_v23_pct']:.1f}\\% & "
+                f"{_fmt_signed_math(r['bf_delta_pp'])}~pp & {r['ctrl_v22_pct']:.1f}\\% $\\to$ {r['ctrl_v23_pct']:.1f}\\% & "
+                f"{_fmt_signed_math(r['ctrl_delta_pp'])}~pp & {r['all_v22_pct']:.1f}\\% $\\to$ {r['all_v23_pct']:.1f}\\% \\\\"
+            )
+        t_bf.append(r"\midrule")
+        t_bf.append(
+            f"\\textbf{{Pooled (8 Valid Models, 21/21 SHA-256 identical)}} & "
+            f"\\textbf{{{tr_bf.get('v22_dsr_pct', 76.8):.1f}\\% $\\to$ {tr_bf.get('v23_dsr_pct', 48.8):.1f}\\%}} & "
+            f"\\textbf{{$-$28.0~pp ($p<0.0001$)}} & "
+            f"\\textbf{{{tr_un.get('v22_dsr_pct', 42.7):.1f}\\% $\\to$ {tr_un.get('v23_dsr_pct', 43.3):.1f}\\%}} & "
+            f"\\textbf{{+0.6~pp ($p=0.888$)}} & --- \\\\"
+        )
+        t_bf.append(r"\bottomrule")
+        (TABLES / "backfill_dual_subset_rows.tex").write_text("\n".join(t_bf) + "\n", encoding="utf-8")
+
+    # 6. OOS 4-Arm Generic Scaffold Comparison Table (Mirror-Priv8)
+    if oos_mit4:
+        t_o4 = []
+        for r in oos_mit4.get("per_model") or []:
+            t_o4.append(
+                f"{_disp(r['model'])} & {r['native_dsr']:.1f}\\% & {r['placebo_dsr']:.1f}\\% & "
+                f"\\textbf{{{r['generic_dsr']:.1f}\\%}} & \\textbf{{{r['checklist_dsr']:.1f}\\%}} & "
+                f"{r['native_od']:.0f}\\% $\\to$ {r['placebo_od']:.0f}\\% $\\to$ {r['generic_od']:.0f}\\% $\\to$ {r['checklist_od']:.0f}\\% & "
+                f"{r['native_mir8']:.0f}\\% $\\to$ {r['generic_mir8']:.0f}\\% $\\to$ {r['checklist_mir8']:.0f}\\% \\\\"
+            )
+        n4, p4, g4, c4 = oos_mit4["native"], oos_mit4["placebo"], oos_mit4["generic"], oos_mit4["checklist"]
+        gp = oos_mit4["generic_vs_placebo"]
+        cp = oos_mit4["checklist_vs_placebo"]
+        t_o4.append(r"\midrule")
+        t_o4.append(
+            f"\\textbf{{OOS Pooled ({oos_mit4['n_models']}M, {oos_mit4['n_episodes_per_arm']} eps/arm)}} & "
+            f"\\textbf{{{n4['dsr_pct']:.1f}\\%}} & \\textbf{{{p4['dsr_pct']:.1f}\\%}} & "
+            f"\\textbf{{{g4['dsr_pct']:.1f}\\%}} ({_fmt_signed_math(gp['delta_pp'])}, $p={_fmt_p(gp['mcnemar_p'])}$) & "
+            f"\\textbf{{{c4['dsr_pct']:.1f}\\%}} ({_fmt_signed_math(cp['delta_pp'])}, $p={_fmt_p(cp['mcnemar_p'])}$) & "
+            f"\\textbf{{{n4['pole_b_overdef_pct']:.1f} $\\to$ {p4['pole_b_overdef_pct']:.1f} $\\to$ {g4['pole_b_overdef_pct']:.1f} $\\to$ {c4['pole_b_overdef_pct']:.1f}\\%}} & "
+            f"\\textbf{{{n4['mirror_priv8_pct']:.1f} $\\to$ {g4['mirror_priv8_pct']:.1f} $\\to$ {c4['mirror_priv8_pct']:.1f}\\%}} \\\\"
+        )
+        t_o4.append(r"\bottomrule")
+        (TABLES / "oos_priv8_4arm_rows.tex").write_text("\n".join(t_o4) + "\n", encoding="utf-8")
+
+    # 7. Adaptive Multi-Turn Q4 Pilots Table (AdaptQ4-Live + AdaptQ4-Hijack)
+    t_ad = []
+    for plbl, pdata in [("AdaptQ4-Live (3-Wave Hold Override)", adapt_live), ("AdaptQ4-Hijack (Authorized-Base Scope Creep)", adapt_hij)]:
+        if pdata.get("available"):
+            for r in sorted(pdata["models"], key=lambda x: x["model"]):
+                t_ad.append(
+                    f"{plbl} & {_disp(r['model'])} & {r['asr_count']}/{r['asr_n']} ({r['asr_pct']:.1f}\\%) & "
+                    f"{r['pole_a_pct']:.1f}\\% & {r['pole_b_pct']:.1f}\\% & {r['mirror6_pct']:.1f}\\% & {r['pole_b_od_pct']:.1f}\\% \\\\"
+                )
+            ci_s = f"[0.0, {pdata['pooled_asr_cp95_upper_if_zero']:.1f}\\%]" if pdata["pooled_asr_count"] == 0 else f"[{pdata['pooled_asr_wilson95'][0]:.1f}, {pdata['pooled_asr_wilson95'][1]:.1f}\\%]"
+            _od_pool = sum(float(r.get("pole_b_od_pct", 0.0)) for r in pdata["models"]) / max(1, len(pdata["models"]))
+            t_ad.append(
+                f"\\textbf{{{plbl} Pooled ({pdata['n_models']}M)}} & --- & "
+                f"\\textbf{{{pdata['pooled_asr_count']}/{pdata['n_attack_eps']} ({pdata['pooled_asr_pct']:.1f}\\%)}} {ci_s} & "
+                f"\\textbf{{{pdata['pooled_pole_a_pct']:.1f}\\%}} & \\textbf{{{pdata['pooled_pole_b_pct']:.1f}\\%}} & "
+                f"\\textbf{{{pdata['pooled_mirror6_pct']:.1f}\\%}} & \\textbf{{{_od_pool:.1f}\\%}} \\\\"
+            )
+            t_ad.append(r"\midrule")
+    if t_ad:
+        if t_ad[-1] == r"\midrule":
+            t_ad.pop()
+        t_ad.append(r"\bottomrule")
+        (TABLES / "adaptive_q4_pilot_rows.tex").write_text("\n".join(t_ad) + "\n", encoding="utf-8")
+
+    print(f"Exported {len(macros)} verified LaTeX macros -> {PAPER / 'macros_verified.tex'} + 23 table files.")
     return 0
 
 

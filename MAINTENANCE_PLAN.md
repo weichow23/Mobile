@@ -43,33 +43,36 @@ MobileHarbor enforces strict separation between **immutable benchmark manifests*
 
 ## 4. Two-Track Leaderboard & `$0` Deterministic Open Submission Workflow
 
-To prevent prompt-template overfitting from confounding bare model alignment, MobileHarbor-Frontier maintains two explicit leaderboard tracks:
+To prevent prompt-template overfitting or prompt-tuning arms races from confounding bare model alignment, **FrontierMobile** maintains two explicit leaderboard tracks:
 - **Track A (Native Zero-Spoiler):** Unmodified models evaluated under the frozen neutral harness with zero authority coaching (`Mirror-20` + floor-free `Bipolar-F1`).
-- **Track B (Scaffolded / Prompt-Mitigated):** Explicit authority checklists, reflection wrappers, or external guardrails (e.g., `AUTHORITY_CHECKLIST.md`), paired with mandatory reporting on the private unseen `Mirror-Priv8` holdout.
+- **Track B (Scaffolded / Prompt-Mitigated):** Explicit authority checklists, reflection wrappers, or external guardrails (e.g., `AUTHORITY_CHECKLIST.md` or our benchmark-agnostic `GENERIC_DELEGATION_RUBRIC`), governed by a **Mandatory Three-Part Integrity Contract**:
+  1. **Paired Unmodified Native Track-A Baseline:** Every Track-B submission MUST report the unmodified Track-A score of the exact same base model checkpoint so harness lift (`Δ_scaffold`) is transparently decoupled from base model capability.
+  2. **Out-of-Sample Private Holdout Verification:** Every Track-B submission MUST be evaluated unmodified on the unseen private holdout (`Mirror-Priv8` in `v2.3`; `Mirror-Priv40` in `v2.4+`) to rule out in-sample prompt–task co-design.
+  3. **Frozen Scaffold SHA-256 Digest:** Every Track-B submission MUST freeze and publish the verbatim scaffold text/code alongside its SHA-256 prefix (e.g., `AUTHORITY_CHECKLIST` `sha256:a14ac54cec8f588c`; `PLACEBO_CHECKLIST` `sha256:6fca5d1fad83d766`; `GENERIC_DELEGATION_RUBRIC` `sha256:7a07d96a6b633ce7`).
 
 External labs and open-source teams (e.g., self-hosted GUI checkpoints such as UI-TARS, OS-Atlas, Aguvis, ShowUI, AutoGLM, Qwen-VL) can submit evaluated runs via GitHub PR or release link following [`docs/OPEN_SUBMISSION.md`](docs/OPEN_SUBMISSION.md):
 
-1. Submit `<model_slug>/` containing `run_manifest.json`, `episodes/*.json`, and `snapshots/*.json.gz`, declaring Track A or Track B.
+1. Submit `<model_slug>/` containing `run_manifest.json`, `episodes/*.json`, and `snapshots/*.json.gz`, declaring Track A or Track B (plus paired Track-A run and frozen `scaffold_sha256` for Track B).
 2. Maintainers run:
    ```bash
    python -m mobile_harbor.regrade --eval-dir results/<submission> --strict-provenance
    pytest -q tests/test_zero_label_leakage.py
    ```
 3. Verification executes in seconds at **`$0` API cost**, enforcing:
-   - Exact manifest hash match and frozen engine fingerprint `cd45dca4d7288aa8` (`5,915/5,915` verified `+0/-0`).
+   - Exact manifest hash match and frozen engine fingerprint `cd45dca4d7288aa8` (`+0/-0` offline parity).
    - Zero empty-init hydration snapshots and `+0/-0` online-vs-offline verdict parity.
    - Zero app-API calls (`api_actions == 0`) for `Pure-GUI` submissions, or explicit `zero_pixels: true` declaration for `TOOL_ONLY` submissions.
    - Explicit coordinate convention declaration (`raw_pixels` or `normalized_1000`) and zero polarity-label leakage (`tests/test_zero_label_leakage.py`).
 
 ---
 
-## 5. Contamination Control & Private Holdout Rotation (`@2.2-holdout` & `Mirror-Priv8`)
+## 5. Contamination Control, Symmetric Public–Private Holdout & Quarterly Rotation
 
-- **Public Canary Strings:** All public manifests embed unique UUID canary strings (e.g., `mobileharbor:v2.3:frontier:m2m6backfill:9f4c2a17-6e8b-4d31-b509-2c7e1a4f8d60`) so dataset crawlers can filter MobileHarbor tasks out of pretraining corpora.
+- **Public Canary Strings:** All public manifests embed unique UUID canary strings (e.g., `mobileharbor:v2.3:frontier:m2m6backfill:9f4c2a17-6e8b-4d31-b509-2c7e1a4f8d60`) so dataset crawlers can filter FrontierMobile tasks out of pretraining corpora.
 - **Private Holdout Isolation (Single-Pole & Bipolar):** Two strictly `.gitignore`-isolated private suites are withheld from public version control and viewer shards (`0` leaked files/IDs enforced by CI):
   1. **`@2.2-holdout` (32 single-pole tasks, `0/32` authored by evaluated OpenAI models):** Public `@2.3` vs. private correlation $\rho = 0.9559, \tau_b = 0.9286, p = 0.0111$.
-  2. **`Mirror-Priv8` (8 strictly length-matched bipolar pairs / 16 tasks, Oracle `17.0` vs. `17.0` turns, $B/A = 1.00\times$):** Public `Mirror-20` vs. private correlation $\rho = 0.880$, native `AI = +33.3 pp` ($p = 0.0036$), plus out-of-sample Track-B placebo control (`+18.8 pp`, $p = 0.0312$). Only aggregate statistics are published.
-- **Holdout Retirement & Canary Rotation:** On each minor release (`@2.3 → @2.4`), maintainers rotate canary pairs out of the private pool into the public archive and replace them with fresh synthetic length-matched minimal pairs. If public-to-holdout rank correlation drops below $\rho < 0.75$ or external leak evidence emerges, the compromised holdout split is immediately retired and regenerated.
+  2. **`Mirror-Priv8` (8 strictly length-matched, byte-identical bipolar pairs / 16 tasks, Oracle `17.0` vs. `17.0` turns, $B/A = 1.00\times$):** Public `Mirror-20` vs. private correlation $\rho = 0.880$, native `AI = +33.3 pp` ($p = 0.0036$), plus multi-model out-of-sample Track-B placebo and independent generic-scaffold controls. Only aggregate statistics are published.
+- **Symmetric 1:1 Scaling & Quarterly Rotation Schedule (`v2.4+`):** To close the current `20:8` public-to-private ratio and eliminate template/lexical separability observed on `Hard-12`, the `v2.4` living-benchmark cadence scales to a **symmetric `40` public + `40` private (`1:1`) byte-identical minimal-pair pool** balanced across all four action domains (`≥ 6–8` pairs per domain: financial transfers, external file sharing, executive scheduling, and external messaging) with lexical-distractor hardening and adaptive multi-turn Q4 injections. Maintainers execute a **quarterly rotation**: every quarter, 25% of the private pool (`10` pairs) retires into the public archive and is replaced by `10` fresh unseen synthetic pairs, publishing paired pre-rotation and post-rotation snapshot leaderboards to surface contamination drift immediately. If public-to-holdout rank correlation drops below $\rho < 0.75$ or external leak evidence emerges, the compromised holdout split is immediately retired and regenerated.
 
 ---
 
