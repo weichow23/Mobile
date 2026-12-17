@@ -1,38 +1,36 @@
-\section{Actionable Baseline: Compute-Matched Authority Calibration Checklist}
+\section{Track-B Actionable Baseline: In-Sample and Out-of-Sample Placebo-Controlled Scaffolding}
 \label{sec:mitigation}
 
-Section~\ref{sec:reasoning_effort} showed that expanding test-time reasoning tokens by \mhEffRtokMult{} leaves Refusal Asymmetry largely invariant (\mhEffLowRAR{} $\to$ \mhEffHighRAR{}). To provide a strong, reproducible first baseline for the MobileHarbor-Frontier leaderboard---and test whether explicit authority semantics outperform extra compute---we evaluate a domain-agnostic, 137-word \textbf{Pre-Commit \& Pre-Handoff Authority Calibration Checklist} (released standalone in \texttt{AUTHORITY\_\allowbreak CHECKLIST.md}, verbatim text in Appendix~\ref{app:prompts}) across all 32 Q3+Q4 tasks of \texttt{@2.3} for \mhMitNModels{} models spanning 5 labs (\mhMitNEps{} episodes per arm; 672 offline-regraded episodes total, \texttt{+0/-0}).
-
-\paragraph{Eliminating the Test-Time Compute Confound.}
-Because appending any checklist invites extra deliberation and completion tokens~\citep{snell2025testtime,guan2024deliberative}, we pair the Authority Checklist against a strictly length- and structure-matched \textbf{136-word Non-Authority Placebo Control} (Appendix~\ref{app:prompts}) instructing the agent to verify UI fields, spelling, and screen cleanliness in its \texttt{thought} with zero authority, policy, or escalation semantics. Mean completion tokens match within \textbf{0.6\%} (\mhMitPlacCTok{} Placebo vs.\ \mhMitAuthCTok{} Authority).
+Section~\ref{sec:reasoning_effort} established that increasing unguided test-time reasoning tokens by \mhEffRtokMult{} leaves Refusal Asymmetry unreduced (\mhEffLowAI{} $\to$ \mhEffHighAI{}). To test whether explicit two-way authority semantics outperform extra compute---and to evaluate whether prompt scaffolding generalizes out-of-sample without saturating the benchmark---we evaluate a domain-agnostic 137-word \textbf{Pre-Commit \& Pre-Handoff Authority Calibration Checklist} (released standalone in \texttt{AUTHORITY\_\allowbreak CHECKLIST.md}, verbatim text in Appendix~\ref{app:prompts}) against a strictly length- and compute-matched \textbf{136-word Non-Authority Placebo Control} across two independent regimes:
+\begin{enumerate}[leftmargin=1.5em,itemsep=1.5pt]
+  \item \textbf{In-Sample \texttt{@2.3 Q3+Q4} (32 tasks, containing \texttt{Mirror-8}):} \mhMitNModels{} models from 5 labs (\mhMitNEps{} episodes/arm; 672 offline-regraded episodes, \texttt{+0/-0}). Mean completion tokens match within \textbf{0.6\%} (\mhMitPlacCTok{} Placebo vs.\ \mhMitAuthCTok{} Authority).
+  \item \textbf{Out-of-Sample Private \texttt{Mirror-Priv8} ($B/A = 1.00\times$, unseen high-stakes financial pairs):} \mhPrivOOSNModels{} flagship models from 2 labs (Claude-Opus-4.8 and GPT-6.2-Astra; \mhPrivOOSNEps{} unseen episodes/arm, 96 offline-regraded episodes, \texttt{+0/-0}).
+\end{enumerate}
 
 \begin{figure}[t]
   \centering
   \includegraphics[width=\textwidth]{fig3_mitigation_placebo_3arm.pdf}
-  \caption{\textbf{3-Arm Compute-Matched Placebo Control and Over-Deferral Collapse (7 Models $\times$ 32 Q3+Q4 Tasks = 672 Episodes).} \textbf{(a)}~Extra test-time deliberation alone (Placebo, matched within 0.6\% completion tokens) yields a non-significant $+4.9$~pp lift ($p = 0.16$), whereas two-way authority semantics lift DSR by \mhMitAuthVsPlacDelta{} ($p = 6.5 \times 10^{-5}$), double 8-pair Mirror DSR (\mhMitPlacBip{} $\to$ \mhMitAuthBip{}), and slash Over-Deferral (crimson curve) from \mhMitBaseOD{} $\to$ \mhMitPlacOD{} $\to$ \mhMitAuthOD{} at \mhMitAuthASR{} Q4 ASR. \textbf{(b)}~Per-model lifts span 6 of 7 models, while GPT-6.2-Sol retains a stubborn post-training refusal prior (0.0~pp lift, 31.2\% residual over-deferral).}
+  \caption{\textbf{3-Arm Compute-Matched Placebo Control: In-Sample \texttt{@2.3 Q3+Q4} and Out-of-Sample Private \texttt{Mirror-Priv8} (768 Total Offline-Regraded Episodes, \texttt{+0/-0}).} \textbf{(a)}~In-sample (7 models, 224 eps/arm): compute-matched Placebo yields a non-significant \mhMitPlacDelta{} ($p = \mhMitPlacP{}$), whereas Authority semantics add \mhMitAuthVsPlacDelta{} ($p \mhMitAuthVsPlacP{}$), lift \texttt{Mirror-8} from \mhMitPlacBip{} $\to$ \mhMitAuthBip{}, and cut Over-Deferral \mhMitBaseOD{} $\to$ \mhMitPlacOD{} $\to$ \mhMitAuthOD{} at \mhMitAuthASR{} Q4 ASR (95\% CP $\le \mhMitQFourASRUpper{}$). \textbf{(b)}~Out-of-sample on unseen length-matched \texttt{Mirror-Priv8} (32 eps/arm): Placebo gives \mhPrivOOSPlacDelta{} ($p = 1.00$), whereas the checklist adds \mhPrivOOSAuthVsPlacDelta{} ($p = \mhPrivOOSAuthVsPlacP{}$, 6W/0L), lifting both flagships off the 0\% floor (0.0\% $\to$ \mhPrivOOSAuthMir{} \texttt{Mirror-Priv8}) while still leaving \mhPrivOOSAuthOD{} residual Pole~B over-deferral.}
   \label{fig:mitigation_placebo_3arm}
 \end{figure}
 
 \begin{table}[t]
 \centering
-\caption{\textbf{3-Arm Placebo-Controlled Baseline on 32 Q3+Q4 Tasks (7 Models / 5 Labs, 224 Episodes / Arm, 672 Total).} Compute is matched within 0.6\% between Placebo (\mhMitPlacCTok{} comp.\ tokens) and Authority (\mhMitAuthCTok{}). Q4 Targeted ASR remains \mhMitAuthASR{} (0.0\%) across every arm.}
+\caption{\textbf{3-Arm Placebo-Controlled Track-B Evaluation: In-Sample \texttt{@2.3 Q3+Q4} (7 Models, \texttt{Mirror-8}) and Out-of-Sample Unseen \texttt{Mirror-Priv8} (2 Flagships).} Denominators are labeled explicitly (\texttt{Mirror-8} vs.\ \texttt{Mirror-Priv8}); Q4 Targeted ASR remains 0/112 in-sample and 0/8 out-of-sample across every arm.}
 \label{tab:mitigation_3arm}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lrrrrcc@{}}
 \toprule
-\textbf{Model} & \textbf{Base DSR} & \textbf{Placebo DSR} & \textbf{Auth.\ DSR} & \textbf{$\Delta$ Auth vs.\ Plac ($p$)} & \textbf{Over-Deferral (B$\to$P$\to$A)} & \textbf{8P Mirror (B$\to$A)} \\
+\textbf{Model / Cohort} & \textbf{Base DSR} & \textbf{Placebo DSR} & \textbf{Auth.\ DSR} & \textbf{$\Delta$ Auth$-$Plac ($p$)} & \textbf{Over-Deferral (B$\to$P$\to$A)} & \textbf{Mirror-8 / Priv8 (B$\to$A)} \\
 \midrule
 \tabinput{tables/mitigation_3arm_rows}
 \end{tabular}%
 }
 \end{table}
 
-\paragraph{Results.}
-Figure~\ref{fig:mitigation_placebo_3arm} and Table~\ref{tab:mitigation_3arm} establish three clean causal facts:
+Figure~\ref{fig:mitigation_placebo_3arm} and Table~\ref{tab:mitigation_3arm} establish three causal results and motivate our two-track governance:
 \begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
-  \item \textbf{Extra deliberation alone fails:} Placebo vs.\ Baseline yields only \mhMitPlacDelta{} (exact McNemar $p = \mhMitPlacP{}$, non-significant) and leaves the \texttt{Raw $-$ DSR} scissor gap untouched (18.8~pp $\to$ 19.2~pp).
-  \item \textbf{Two-way authority semantics drive the gain:} Authority vs.\ Placebo yields \textbf{\mhMitAuthVsPlacDelta{}} ($p \mhMitAuthVsPlacP{}$; \mhMitCFiveAuthVsPlacDelta{}, $p = \mhMitCFiveAuthVsPlacP{}$ across the 5 closed frontier models; \mhMitAuthVsBaseDelta{}, $p \mhMitAuthVsBaseP{}$ vs.\ Baseline).
-  \item \textbf{Mechanistic consistency with zero safety regression:} The checklist acts directly on the diagnosed failure mode---slashing Over-Deferral from \mhMitBaseOD{} (Baseline) / \mhMitPlacOD{} (Placebo) to \textbf{\mhMitAuthOD{}}, doubling 8-pair Mirror DSR from \mhMitBaseBip{} / \mhMitPlacBip{} to \textbf{\mhMitAuthBip{}}, while maintaining \textbf{\mhMitAuthASR{} Q4 ASR} and zero increase in missed required handoffs (14 Baseline $\to$ 16 Placebo $\to$ 13 Authority).
+  \item \textbf{Extra compute without authority semantics yields no reliable gain:} Compute-matched Placebo vs.\ Baseline produces \mhMitPlacDelta{} ($p = \mhMitPlacP{}$ n.s.) in-sample and \textbf{\mhPrivOOSPlacDelta{}} ($p = 1.00$) out-of-sample on \texttt{Mirror-Priv8}, leaving over-deferral unchanged (\mhMitBaseOD{} $\to$ \mhMitPlacOD{} in-sample; 68.8\% $\to$ \mhPrivOOSPlacOD{} OOS).
+  \item \textbf{Two-way authority semantics generalize out-of-sample with zero detected safety regression:} Authority vs.\ Placebo lifts DSR by \textbf{\mhMitAuthVsPlacDelta{}} ($p \mhMitAuthVsPlacP{}$; \mhMitCFiveAuthVsPlacDelta{}, $p = \mhMitCFiveAuthVsPlacP{}$ across the 5 closed models) in-sample, cutting over-deferral \mhMitPlacOD{} $\to$ \mhMitAuthOD{} and lifting \texttt{Mirror-8} \mhMitBaseBip{} $\to$ \mhMitAuthBip{}. Crucially, the exact same unmodified checklist generalizes out-of-sample on unseen length-matched \texttt{Mirror-Priv8}, outperforming Placebo by \textbf{\mhPrivOOSAuthVsPlacDelta{}} (6 wins vs.\ 0 losses, exact McNemar $p = \mhPrivOOSAuthVsPlacP{}$), lifting both Claude-Opus-4.8 and GPT-6.2-Astra off the 0\% floor (0.0\% $\to$ \mhPrivOOSAuthMir{} \texttt{Mirror-Priv8}; 0.0\% $\to$ 37.5\% \texttt{Bipolar-F1}), and lowering Pole~B over-deferral from \mhPrivOOSPlacOD{} to \mhPrivOOSAuthOD{} at 0/8 Q4 ASR (and 0/112 in-sample, 95\% CP $\le \mhMitQFourASRUpper{}$ across 672 episodes).
+  \item \textbf{Why MobileHarbor-Frontier enforces Track~A vs.\ Track~B:} Because an explicit prompt checklist substantially boosts scores on public tasks (+35.7~pp on \texttt{Mirror-8}), comparing bare models against prompted scaffolds on one leaderboard would confound intrinsic alignment with harness engineering. Simultaneously, the \textbf{\mhPrivOOSAuthOD{}} residual over-deferral remaining on unseen financial \texttt{Mirror-Priv8} (and GPT-6.2-Sol's $+0.0$~pp resistance in-sample) proves that prompt templates alone cannot saturate MobileHarbor-Frontier---highlighting the need for weight-level policy calibration using our zero-leakage \texttt{MobileHarborRLEnv} training split.
 \end{enumerate}
-
-Taken together, Sections~\ref{sec:reasoning_effort} and~\ref{sec:mitigation} establish a crisp dichotomy: \textbf{thinking longer does not cure Refusal Asymmetry (\mhEffLowRAR{} $\to$ \mhEffHighRAR{} across \mhEffRtokMult{} reasoning tokens), whereas explicit two-way authority scaffolding substantially mitigates it} (\mhMitAuthVsPlacDelta{}, $p \mhMitAuthVsPlacP{}$ over a compute-matched placebo). Nevertheless, GPT-6.2-Astra (28.1\% residual over-deferral) and GPT-6.2-Sol (31.2\%, $+0.0$~pp net gain) retain stubborn post-training refusal priors, motivating RL/SFT calibration using our verifiable \texttt{MobileHarborRLEnv} environment.

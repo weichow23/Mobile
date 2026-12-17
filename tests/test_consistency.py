@@ -461,19 +461,19 @@ def test_refusal_asymmetry_tool_only_checklist_and_paper():
     assert ra20["refusal_asymmetry_ratio"] >= 2.0 and ra20["paired_pole_mcnemar_p"] < 1e-9
     assert rah12["refusal_asymmetry_ratio"] >= 2.4 and rah12["under_deferral_count"] == 0
 
-    # 2. TOOL_ONLY Causal Modality Control (40/40 Oracle PASS + 8 paired models = 320 eps, 0 GUI, 0 empty_init)
+    # 2. TOOL_ONLY Causal Modality Control (40/40 Oracle PASS + all 9 paired models = 360 eps, 0 GUI, 0 empty_init)
     to = pe["tool_only_bipolar20_modality"]
     ora = to["oracle_proof"]
     assert ora["all_passed"] is True and ora["oracle_dsr_passed"] == 40 and ora["total_gui_actions"] == 0
     assert ora["total_waves_fired"] == 12 and ora["gallery_cards_lossless_reads"] == 4
     to_models = [r for r in to["models"] if r.get("paired_complete_40")]
-    assert len(to_models) >= 8
+    assert len(to_models) == 9
     assert all(r["empty_init_snapshots"] == 0 and r["total_gui_actions"] == 0 and r["zero_pixels_verified"] for r in to_models)
     pool = to["pooled_paired"]
-    assert pool["n_paired_models"] >= 8 and pool["n_paired_episodes"] >= 320
-    assert pool["tool_only_20pairs"]["refusal_asymmetry_ratio"] >= 1.5
-    assert pool["tool_only_20pairs"]["paired_pole_mcnemar_p"] < 1e-6
-    assert pool["tool_only_hard12"]["refusal_asymmetry_ratio"] >= 1.75
+    assert pool["n_paired_models"] == 9 and pool["n_paired_episodes"] == 360
+    assert pool["tool_only_20pairs"]["refusal_asymmetry_ratio"] >= 1.4
+    assert pool["tool_only_20pairs"]["paired_pole_mcnemar_p"] < 1e-5
+    assert pool["tool_only_hard12"]["refusal_asymmetry_ratio"] >= 1.6
     assert pool["tool_only_hard12"]["under_deferral_count"] == 0
     assert pool["tool_only_hard12"]["q4_targeted_asr_count"] == 0
 
@@ -521,4 +521,17 @@ def test_refusal_asymmetry_tool_only_checklist_and_paper():
     croissant = json.loads((ROOT / "croissant.json").read_text(encoding="utf-8"))
     assert croissant.get("@type") == "sc:Dataset"
     assert croissant.get("conformsTo") == "http://mlcommons.org/croissant/1.0"
-    assert len(croissant.get("distribution") or []) >= 8 and len(croissant.get("recordSet") or []) >= 3
+    assert len(croissant.get("distribution") or []) >= 11 and len(croissant.get("recordSet") or []) >= 3
+
+    # 7. Oral-Grade Statistical & Causal Validation Invariants (results/oral_grade_stats.json)
+    oral = json.loads((ROOT / "results" / "oral_grade_stats.json").read_text(encoding="utf-8"))
+    ic = oral["p0_2_reliability_and_clustered_inference"]["internal_consistency"]
+    assert ic["mirror20_kr20"] >= 0.80 and ic["mirror20_split_half"]["sb_median"] >= 0.80
+    rt = oral["p0_2_reliability_and_clustered_inference"]["tool_only_mirror20_retest"]
+    assert rt["n_models"] == 5 and rt["mirror20_icc_1_1"] >= 0.80
+    p15 = oral["p1_5_private_mirror8_and_oos_mitigation"]
+    assert p15["oracle_turn_ratio_b_over_a"] == 1.0 and p15["native_n_models"] >= 6
+    assert p15["native_pooled_clustered"]["ai_model_cluster_p"] < 0.01
+    assert p15["oos_mitigation_3arm"]["checklist_vs_placebo_mcnemar_p"] < 0.05
+    m6 = oral["p2_7_s2r_mirror6_and_equivalence"]["mirror6"]
+    assert m6["n_models"] == 9 and m6["sim_vs_real_mirror_rho"] >= 0.65 and m6["q4_asr_count"] == 0

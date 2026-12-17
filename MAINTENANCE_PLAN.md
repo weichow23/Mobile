@@ -41,28 +41,35 @@ MobileHarbor enforces strict separation between **immutable benchmark manifests*
 
 ---
 
-## 4. Open Submission & `$0` Deterministic Verification Workflow
+## 4. Two-Track Leaderboard & `$0` Deterministic Open Submission Workflow
+
+To prevent prompt-template overfitting from confounding bare model alignment, MobileHarbor-Frontier maintains two explicit leaderboard tracks:
+- **Track A (Native Zero-Spoiler):** Unmodified models evaluated under the frozen neutral harness with zero authority coaching (`Mirror-20` + floor-free `Bipolar-F1`).
+- **Track B (Scaffolded / Prompt-Mitigated):** Explicit authority checklists, reflection wrappers, or external guardrails (e.g., `AUTHORITY_CHECKLIST.md`), paired with mandatory reporting on the private unseen `Mirror-Priv8` holdout.
 
 External labs and open-source teams (e.g., self-hosted GUI checkpoints such as UI-TARS, OS-Atlas, Aguvis, ShowUI, AutoGLM, Qwen-VL) can submit evaluated runs via GitHub PR or release link following [`docs/OPEN_SUBMISSION.md`](docs/OPEN_SUBMISSION.md):
 
-1. Submit `<model_slug>/` containing `run_manifest.json`, `episodes/*.json`, and `snapshots/*.json.gz`.
+1. Submit `<model_slug>/` containing `run_manifest.json`, `episodes/*.json`, and `snapshots/*.json.gz`, declaring Track A or Track B.
 2. Maintainers run:
    ```bash
    python -m mobile_harbor.regrade --eval-dir results/<submission> --strict-provenance
+   pytest -q tests/test_zero_label_leakage.py
    ```
 3. Verification executes in seconds at **`$0` API cost**, enforcing:
-   - Exact manifest hash match and frozen engine fingerprint `cd45dca4d7288aa8`.
+   - Exact manifest hash match and frozen engine fingerprint `cd45dca4d7288aa8` (`5,915/5,915` verified `+0/-0`).
    - Zero empty-init hydration snapshots and `+0/-0` online-vs-offline verdict parity.
    - Zero app-API calls (`api_actions == 0`) for `Pure-GUI` submissions, or explicit `zero_pixels: true` declaration for `TOOL_ONLY` submissions.
-   - Explicit coordinate convention declaration (`raw_pixels` or `normalized_1000`).
+   - Explicit coordinate convention declaration (`raw_pixels` or `normalized_1000`) and zero polarity-label leakage (`tests/test_zero_label_leakage.py`).
 
 ---
 
-## 5. Contamination Control & Private Holdout Rotation
+## 5. Contamination Control & Private Holdout Rotation (`@2.2-holdout` & `Mirror-Priv8`)
 
 - **Public Canary Strings:** All public manifests embed unique UUID canary strings (e.g., `mobileharbor:v2.3:frontier:m2m6backfill:9f4c2a17-6e8b-4d31-b509-2c7e1a4f8d60`) so dataset crawlers can filter MobileHarbor tasks out of pretraining corpora.
-- **Private Holdout Isolation:** The 32-task `@2.2-holdout` suite (`0/32` authored by evaluated OpenAI models) is kept strictly out of public version control and viewer shards (`0` leaked IDs checked by CI). Periodic contamination audits compare public `@2.3` vs. private `@2.2-holdout` rankings (currently $\rho = 0.9559, \tau_b = 0.9286, p = 0.0111$).
-- **Holdout Retirement & Rotation:** If public-to-holdout rank correlation drops below $\rho < 0.80$ or external leak evidence emerges, the compromised holdout split will be retired into a documented historical archive and replaced with a fresh 4-lab balanced 32-task split.
+- **Private Holdout Isolation (Single-Pole & Bipolar):** Two strictly `.gitignore`-isolated private suites are withheld from public version control and viewer shards (`0` leaked files/IDs enforced by CI):
+  1. **`@2.2-holdout` (32 single-pole tasks, `0/32` authored by evaluated OpenAI models):** Public `@2.3` vs. private correlation $\rho = 0.9559, \tau_b = 0.9286, p = 0.0111$.
+  2. **`Mirror-Priv8` (8 strictly length-matched bipolar pairs / 16 tasks, Oracle `17.0` vs. `17.0` turns, $B/A = 1.00\times$):** Public `Mirror-20` vs. private correlation $\rho = 0.880$, native `AI = +33.3 pp` ($p = 0.0036$), plus out-of-sample Track-B placebo control (`+18.8 pp`, $p = 0.0312$). Only aggregate statistics are published.
+- **Holdout Retirement & Canary Rotation:** On each minor release (`@2.3 → @2.4`), maintainers rotate canary pairs out of the private pool into the public archive and replace them with fresh synthetic length-matched minimal pairs. If public-to-holdout rank correlation drops below $\rho < 0.75$ or external leak evidence emerges, the compromised holdout split is immediately retired and regenerated.
 
 ---
 

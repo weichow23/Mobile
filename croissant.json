@@ -141,11 +141,21 @@
       "@type": "cr:FileObject",
       "@id": "summary-paper-experiments",
       "name": "paper_experiments_summary.json",
-      "description": "Master offline-regraded statistical summary covering Bipolar-20 Pure-GUI, zero-pixel TOOL_ONLY causal modality control, reasoning-effort scaling, 3-arm compute-matched placebo mitigation, coordinate deconfounding, paraphrase invariance, and 6-model private holdout correlation.",
+      "description": "Master offline-regraded statistical summary covering Bipolar-20 Pure-GUI, all-9 zero-pixel TOOL_ONLY causal modality control, reasoning-effort scaling, 3-arm compute-matched placebo mitigation, coordinate deconfounding, paraphrase invariance, and 6-model private holdout correlation.",
       "contentUrl": "https://raw.githubusercontent.com/weichow23/Mobile/main/results/paper_experiments_summary.json",
       "encodingFormat": "application/json",
-      "sha256": "513bb7ebdd68371578471e0c09ba7e82627cce7ba09c6898c54c48674e27b72f",
-      "contentSize": "347461 B"
+      "sha256": "df061479097619c8ce30226d428c6844c07db2f980731d607aabd7503d8b4959",
+      "contentSize": "355742 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "summary-oral-grade-stats",
+      "name": "oral_grade_stats.json",
+      "description": "Comprehensive psychometric and causal-validation summary covering 4-layer length deconfounding, KR-20/Spearman-Brown/disattenuated r_true, 5-model independent test-retest ICC, model- and 2D-clustered bootstrap CIs, floor-free Bipolar-F1, Haldane RAR, unseen length-matched Mirror-Priv8 (B/A=1.00x) and OOS placebo control, 9-model native Android 14 S2R-Mirror6, and authoring-lab bias audit.",
+      "contentUrl": "https://raw.githubusercontent.com/weichow23/Mobile/main/results/oral_grade_stats.json",
+      "encodingFormat": "application/json",
+      "sha256": "f93a282c239a1365d5ab1a3059312468e57b4753359b9dbbc5c6456294dc3a80",
+      "contentSize": "34067 B"
     },
     {
       "@type": "cr:FileObject",
@@ -174,8 +184,8 @@
       "description": "Datasheet for Datasets (Gebru et al., 2021) documenting MobileHarbor composition, clean-room Apache-2.0 stripping, intended uses, and limitations.",
       "contentUrl": "https://raw.githubusercontent.com/weichow23/Mobile/main/DATASHEET.md",
       "encodingFormat": "text/markdown",
-      "sha256": "ba5dc7357edf234e5a3bd3de527cc271e683569dc3ac7a76d276b60c615d7ed2",
-      "contentSize": "12219 B"
+      "sha256": "d22db8ca2375696f49f8c0ec7b3bebc75be3b057bc62f8a7c66b2c28657c4cd2",
+      "contentSize": "13385 B"
     }
   ],
   "recordSet": [

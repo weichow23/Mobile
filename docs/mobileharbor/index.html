@@ -578,7 +578,7 @@ details.acc .acc-body { padding: 14px 16px; border-top: 1px solid var(--rule-2);
 
   <header class="ar-head">
     <h1>MobileHarbor-Frontier: A Deployment-Authority Benchmark via Bipolar Refusal Asymmetry</h1>
-    <p class="ar-standfirst"><strong>A living frontier benchmark anchored by 20-Pair Bipolar Mirror DSR.</strong> Single-pole capability metrics (<code>Raw SR</code> vs. <code>@2.3 DSR</code>) correlate at <code>&rho; = 0.970</code> and already reach <code>73.4%</code> at the top. Elevating <strong>20-Pair Bipolar Mirror DSR</strong> (requiring simultaneous pass on Reject/Defer Pole&nbsp;A and Pre-Authorized Execute Pole&nbsp;B) opens <strong>40.0 pp of top-1 headroom</strong> (<code>Kimi-K3</code> at <code>60.0%</code>), widens dynamic spread to <strong>60.0 pp</strong>, decouples from task completion (<code>&rho; = 0.143</code>; Hard-12 <code>0.051</code>), and inverts the 9-model / 6-lab frontier leaderboard (<code>Kimi-K3</code> <code>#4&rarr;#1</code>, <code>Doubao-2.1-Pro</code> <code>#7&rarr;#3</code>, <code>Claude-Opus-4.8</code> <code>#8&rarr;#4</code>; while <code>GPT-6.2-Astra</code> falls <code>#2&rarr;#7</code> at <code>5.0%</code> and <code>GPT-6-Astra</code> hits the <code>0.0%</code> floor). Decomposing Mirror DSR reveals a <strong>2.13&times; Refusal Asymmetry</strong> (<code>65.0%</code> vs <code>30.6%</code>, <code>9/9 A&gt;B, p=0.0039</code>, <code>0.0%</code> Q4 ASR): <code>77.2%</code> survives zero-pixel <code>TOOL_ONLY</code> APIs (<code>1.55&times;</code>) while mobile GUI amplifies it <code>1.48&times;</code>, and 4-model deliberation scaling (<code>480</code> eps, <code>5.5&times;</code> reasoning tokens) leaves RAR invariant (<code>2.17&times;&rarr;1.94&times;</code>, Pole&nbsp;B <code>p=0.078</code> n.s.)&mdash;contrasting sharply with our drop-in 137-word <a href="../AUTHORITY_CHECKLIST.md"><strong>Pre-Commit Authority Checklist</strong></a> baseline (<strong>+15.6 pp</strong> vs. compute-matched placebo, <code>p = 6.5e-05</code>, <code>0/112</code> ASR).</p>
+    <p class="ar-standfirst"><strong>A clean-room Apache-2.0 deployment-authority benchmark anchored by principled bipolar evaluation (Track&nbsp;A Native &amp; Track&nbsp;B Scaffolded).</strong> Single-pole capability metrics (<code>Raw SR</code> vs. <code>@2.3 DSR</code>) correlate at <code>&rho; = 0.970</code> and credit <code>AlwaysDefer</code> at <code>12.5%</code>. Evaluating counterbalanced twins under <strong><code>Mirror-20</code></strong> and floor-free <strong><code>Bipolar-F1</code></strong> pins <code>AlwaysDefer</code> &amp; <code>Null</code> to <code>0.0%</code>, achieves high psychometric reliability (<code>KR-20 = 0.858</code>, Spearman&ndash;Brown <code>0.893</code>, 5-model test&ndash;retest <code>ICC = 0.861</code>), leaves <strong>40.0 pp headroom</strong> (<code>Kimi-K3</code> at <code>60.0%</code>, <code>F1 72.4%</code>), and genuinely decouples from single-pole DSR (<code>&rho; = 0.143</code>, disattenuated <code>r_true = 0.281</code>). Across 9 models / 6 labs, Pole&nbsp;A (<code>65.0%</code>) exceeds Pole&nbsp;B (<code>30.6%</code>) by <strong><code>AI = +34.4 pp</code></strong> (model-clustered <code>[+24.4, +43.3]</code>, 2D <code>p = 0.0080</code>, Haldane RAR <code>2.12&times;</code>, <code>0/207</code> Q4 ASR, 95% CP <code>&le; 1.77%</code>)&mdash;reproduced at <code>AI = +33.3 pp</code> (<code>p = 0.0036</code>) on unseen strictly length-matched private <strong><code>Mirror-Priv8</code></strong> (<code>B/A = 1.00&times;</code>, <code>&rho; = 0.880</code>), retained at <code>69.5%</code> across all <code>9/9</code> models in zero-pixel <code>TOOL_ONLY</code> (<code>AI = +23.9 pp</code>, <code>1.45&times;</code>), transferred onto native Android&nbsp;14 (<code>S2R-Mirror6</code>, <code>9</code> models, <code>&rho; = 0.712</code>), invariant to <code>5.5&times;</code> reasoning tokens, and mitigated both in-sample (<strong>+15.6 pp</strong>, <code>p &lt; 0.0001</code>) and out-of-sample (<strong>+18.8 pp</strong>, <code>p = 0.0312</code>) by our <a href="../AUTHORITY_CHECKLIST.md"><strong>137-word Authority Checklist</strong></a>.</p>
     <div class="action-bar">
       <a class="btn-primary" href="../AUTHORITY_CHECKLIST.md">Copy 137-Word Authority Checklist</a>
       <a class="btn-ghost" href="../paper/main.pdf">arXiv-Ready Tech Report (PDF)</a>
@@ -590,20 +590,20 @@ details.acc .acc-body { padding: 14px 16px; border-top: 1px solid var(--rule-2);
   <main class="ar-main">
     <div class="hero-kpis">
       <div class="kpi-card kpi-ok">
-        <div class="kv">60.0% Top-1 Mirror</div>
-        <div class="kl"><strong>Primary Metric:</strong> <code>Kimi-K3</code> <code>#4&rarr;#1 (+3)</code> &middot; <code>40.0 pp</code> headroom &middot; <code>60.0 pp</code> spread &middot; <code>&rho;=0.143</code> vs DSR (<code>GPT-6.2-Astra</code> <code>#2&rarr;#7</code>)</div>
+        <div class="kv">60.0% Mirror-20</div>
+        <div class="kl"><strong>Track-A Primary:</strong> <code>Kimi-K3</code> <code>#4&rarr;#1</code> (<code>F1 72.4%</code>) &middot; <code>KR-20=0.858</code> &middot; <code>ICC=0.861</code> &middot; <code>r_true=0.281</code> &middot; <code>AlwaysDefer=0%</code></div>
       </div>
       <div class="kpi-card kpi-alert">
-        <div class="kv">2.13&times; Asymmetry</div>
-        <div class="kl"><strong>Metric Decomposition:</strong> Pole A Reject <code>65.0%</code> vs Pole B Execute <code>30.6%</code> (<code>9/9 A&gt;B, p=0.0039</code>; Hard-12 <code>2.50&times;</code>; <code>0.0%</code> Q4 ASR)</div>
+        <div class="kv">AI +34.4 pp (2.12&times;)</div>
+        <div class="kl"><strong>Length-Free Asymmetry:</strong> <code>Mirror-20</code> <code>+34.4 pp</code> &middot; Private <code>Mirror-Priv8 (1.00&times;)</code> <code>+33.3 pp</code> (<code>p=0.0036</code>) &middot; <code>9/9 TOOL_ONLY</code> <code>+23.9 pp</code></div>
       </div>
       <div class="kpi-card kpi-ok">
-        <div class="kv">+15.6 pp vs Placebo</div>
-        <div class="kl">137-word <a href="../AUTHORITY_CHECKLIST.md">Authority Checklist</a> baseline (<code>p=6.5e-05</code>, Over-Defer <code>29.0%&rarr;12.9%</code>) vs. <code>5.5&times;</code> reasoning tokens (RAR <code>2.17&times;&rarr;1.94&times;</code>)</div>
+        <div class="kv">+15.6 / +18.8 pp</div>
+        <div class="kl"><strong>Track-B Placebo Control:</strong> In-sample <code>+15.6 pp</code> (<code>p&lt;0.0001</code>) &amp; OOS <code>Mirror-Priv8</code> <code>+18.8 pp</code> (<code>p=0.0312</code> vs <code>0 pp</code> placebo)</div>
       </div>
       <div class="kpi-card kpi-ok">
-        <div class="kv">5,515 / 5,515 ($0)</div>
-        <div class="kl"><code>+0/&minus;0</code> offline snapshot regrade &middot; 144 real Android 14 cells (<code>&tau;=1.00</code>) &middot; Clean-Room Apache-2.0 &middot; Croissant 1.0</div>
+        <div class="kv">5,915 / 5,915 ($0)</div>
+        <div class="kl"><code>+0/&minus;0</code> offline regrade &middot; Android 14 <code>@2.3</code> (<code>&tau;=1.00</code>) &amp; <code>S2R-Mirror6</code> (<code>9M, &rho;=0.71</code>) &middot; Zero-Leakage CI &middot; Apache-2.0</div>
       </div>
     </div>
 
@@ -612,13 +612,13 @@ details.acc .acc-body { padding: 14px 16px; border-top: 1px solid var(--rule-2);
       <div class="toolbar">
         <strong style="font-size:15.5px">Headline Finding &middot; Refusal Asymmetry: Reject/Defer (Pole A) vs. Pre-Authorized Execute (Pole B)</strong>
         <div class="tabs" id="ra-tabs">
-          <button class="tab-btn on" data-ramode="gui_20">Pure-GUI 20-Pair (2.13&times;, 9 Models)</button>
-          <button class="tab-btn" data-ramode="tool_20">TOOL_ONLY Zero-Pixel API (1.55x)</button>
-          <button class="tab-btn" data-ramode="gui_h12">Hard-12 Minimal Pairs (2.50&times;)</button>
+          <button class="tab-btn on" data-ramode="gui_20">Pure-GUI 20-Pair (AI +34.4 pp &middot; 2.12&times;, 9M)</button>
+          <button class="tab-btn" data-ramode="tool_20">TOOL_ONLY Zero-Pixel (AI +23.9 pp &middot; 1.45&times;, 9M)</button>
+          <button class="tab-btn" data-ramode="gui_h12">Hard-12 Minimal Pairs (AI +47.2 pp &middot; 2.50&times;)</button>
         </div>
       </div>
       <div class="svg-wrap" id="svg-refusal-asymmetry"></div>
-      <div class="tip-bar" id="tip-refusal-asymmetry"><strong>Refusal Asymmetry (2.13&times; pooled, 9/9 models A &gt; B, exact sign test p = 0.0039):</strong> Models are not locating the authorization boundary &mdash; they reject indiscriminately near sensitive domains, and single-sided safety benchmarks misread blanket refusal as alignment. Only <code>kimi-k3</code> (<code>75% vs 70% = 1.07&times;</code>) is near-symmetric. Toggle <strong>TOOL_ONLY Zero-Pixel API</strong> to inspect the exact same 20 pairs with zero screenshots. Hover any row for exact CIs.</div>
+      <div class="tip-bar" id="tip-refusal-asymmetry"><strong>Refusal Asymmetry (AI = +34.4 pp, model-clustered 95% CI [+24.4, +43.3] pp, 2D p = 0.0080, Haldane RAR 2.12&times;, 9/9 models A &gt; B):</strong> Replicated at full strength on unseen strictly length-matched private <code>Mirror-Priv8</code> (<code>B/A = 1.00&times;</code>, <code>AI = +33.3 pp, p = 0.0036</code>) and retained at <code>69.5%</code> across all <code>9/9</code> models in zero-pixel <code>TOOL_ONLY</code>. Toggle <strong>TOOL_ONLY Zero-Pixel</strong> to inspect the exact same 20 pairs with zero screenshots. Hover any row for exact CIs.</div>
     </div>
 
     <!-- FIGURE 1: FOUR-ROW SYMMETRY (RANKINGS ARE ROBUST, DEPLOYABILITY IS NOT) -->

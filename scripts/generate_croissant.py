@@ -81,7 +81,13 @@ def build_croissant() -> Dict[str, Any]:
             "summary-paper-experiments",
             "results/paper_experiments_summary.json",
             "application/json",
-            "Master offline-regraded statistical summary covering Bipolar-20 Pure-GUI, zero-pixel TOOL_ONLY causal modality control, reasoning-effort scaling, 3-arm compute-matched placebo mitigation, coordinate deconfounding, paraphrase invariance, and 6-model private holdout correlation.",
+            "Master offline-regraded statistical summary covering Bipolar-20 Pure-GUI, all-9 zero-pixel TOOL_ONLY causal modality control, reasoning-effort scaling, 3-arm compute-matched placebo mitigation, coordinate deconfounding, paraphrase invariance, and 6-model private holdout correlation.",
+        ),
+        _file_obj(
+            "summary-oral-grade-stats",
+            "results/oral_grade_stats.json",
+            "application/json",
+            "Comprehensive psychometric and causal-validation summary covering 4-layer length deconfounding, KR-20/Spearman-Brown/disattenuated r_true, 5-model independent test-retest ICC, model- and 2D-clustered bootstrap CIs, floor-free Bipolar-F1, Haldane RAR, unseen length-matched Mirror-Priv8 (B/A=1.00x) and OOS placebo control, 9-model native Android 14 S2R-Mirror6, and authoring-lab bias audit.",
         ),
         _file_obj(
             "summary-sim-to-real-24",

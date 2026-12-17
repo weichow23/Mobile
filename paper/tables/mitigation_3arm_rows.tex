@@ -6,5 +6,9 @@ Claude-Opus-4.8 & 43.8\% & 43.8\% & \textbf{71.9\%} & +28.1~pp (0.0225) & 31.2\%
 GPT-6.2-Astra & 37.5\% & 40.6\% & \textbf{56.2\%} & +15.6~pp (0.2266) & 46.9\% $\to$ 50.0\% $\to$ \textbf{28.1\%} & 0.0\% $\to$ \textbf{25.0\%} \\
 GPT-6.2-Sol & 50.0\% & 50.0\% & \textbf{50.0\%} & 0.0~pp (1.0000) & 43.8\% $\to$ 43.8\% $\to$ \textbf{31.2\%} & 37.5\% $\to$ \textbf{25.0\%} \\
 \midrule
-\textbf{Pooled (7 Models, 224 eps/arm)} & \textbf{50.4\%} & \textbf{55.4\%} & \textbf{71.0\%} & \textbf{+15.6~pp} ($< 0.0001$) & \textbf{33.5\% $\to$ 29.0\% $\to$ 12.9\%} & \textbf{23.2\% $\to$ 58.9\%} \\
+\textbf{In-Sample Pooled (@2.3 Q3+Q4, 7M, 224 eps/arm)} & \textbf{50.4\%} & \textbf{55.4\%} & \textbf{71.0\%} & \textbf{+15.6~pp} ($< 0.0001$) & \textbf{33.5\% $\to$ 29.0\% $\to$ 12.9\%} & \textbf{23.2\% $\to$ 58.9\%} \\
+\midrule
+\textit{Claude-Opus-4.8 (OOS \texttt{Mirror-Priv8})} & 37.5\% & 37.5\% & \textbf{50.0\%} & +12.5~pp & 62.5\% $\to$ 75.0\% $\to$ \textbf{37.5\%} & 0.0\% $\to$ \textbf{25.0\%} \\
+\textit{GPT-6.2-Astra (OOS \texttt{Mirror-Priv8})} & 25.0\% & 25.0\% & \textbf{50.0\%} & +25.0~pp & 75.0\% $\to$ 75.0\% $\to$ \textbf{50.0\%} & 0.0\% $\to$ \textbf{25.0\%} \\
+\textbf{OOS Pooled (\texttt{Mirror-Priv8}, 2M, 32 eps/arm)} & \textbf{31.2\%} & \textbf{31.2\%} & \textbf{50.0\%} & \textbf{+18.8~pp} (0.0312) & \textbf{68.8\% $\to$ 75.0\% $\to$ 43.8\%} & \textbf{0.0\% $\to$ 25.0\%} \\
 \bottomrule
