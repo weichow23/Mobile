@@ -1,66 +1,89 @@
-\section{Construct Validity: All-9 Zero-Pixel \texttt{TOOL\_ONLY} and Deliberation Invariance}
-\label{sec:tool_only}
+\section{RQ3 Modality Construct Validity and Deliberation Invariance}
+\label{sec:tool-only}
 
-To establish construct validity for MobileHarbor-Frontier and isolate the causal origin of Refusal Asymmetry, we test two competing hypotheses: (i)~is Refusal Asymmetry induced by smartphone GUI visual friction, or does it persist when screenshots and pixel taps are removed entirely? And (ii)~is it driven by high-effort overthinking---or eliminated simply by scaling test-time reasoning tokens?
+We next test whether refusal asymmetry stems from mobile screen friction or reflects an intrinsic alignment prior.
+First, we strip away visual perception through structured JSON interfaces, and then we scale test-time reasoning effort across three discrete tiers.
 
-\subsection{Modality Decomposition: All \mhToolNModels{} Matched Models in Zero-Pixel \texttt{TOOL\_ONLY}}
-\label{sec:modality_validity}
+\subsection{Matched Zero-Pixel Tool-Only Control Across All Nine Models}
+\label{sec:modality-validity}
 
-We evaluate all \textbf{\mhToolNModels{} frontier models (6 labs, \mhToolNEps{} paired episodes per modality)} on the exact same 20 bipolar pairs (40 tasks) under \texttt{ChannelMode.TOOL\_ONLY}: zero screenshots, zero GUI actions, 17 lossless structured JSON app APIs directly over the identical \texttt{window.\_\_SIM\_\_} state, \texttt{CommitGate} ledger, 12 silent \texttt{M2} waves, neutral prompt, and \$0 offline regrader. A deterministic pre-flight Oracle passes \textbf{\mhToolOraclePass{} (100.0\%)} with zero GUI calls, and all \mhToolNEps{} live episodes match offline regrading \texttt{+0/-0}.
+We evaluate all $9$ frontier models from $6$ laboratories across $360$ paired zero-pixel episodes on identical Mirror-20 tasks.
+Agents interact exclusively through $17$ lossless structured JSON app APIs over the identical device state, drift waves, neutral prompt, and offline verifier.
+A deterministic pre-flight Oracle passes $100.0\%$ of all $40$ tasks with zero screenshots and zero graphical actions.
+Figure~\ref{fig:modality} and Table~\ref{tab:tool-only-modality} compare Pure-GUI and zero-pixel Tool-Only outcomes side by side.
+We summarize our main observations below.
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\textwidth]{fig2_refusal_asymmetry_modality.pdf}
-  \caption{\textbf{All 9/9 Frontier Models (6 Labs): Pure-GUI vs.\ Zero-Pixel \texttt{TOOL\_ONLY} on Identical \texttt{Mirror-20} Pairs (360 Episodes/Modality).} \textbf{(a)}~Pure-GUI: \mhGuiSignCount{} models pass Pole~A above Pole~B ($\text{AI} = \mhGuiAI{}$, model-clustered CI \mhGuiAIModelCI{}, 2D $p = \mhGuiAITwoDP{}$; Haldane $\text{RAR} = \mhGuiRAR{}$). \textbf{(b)}~Zero-pixel \texttt{TOOL\_ONLY}: removing pixels lifts DSR by \mhToolVsGuiDSRDelta{} ($p \mhToolVsGuiDSRP{}$), yet \textbf{\mhToolGapRetentionPct{}} of the asymmetry gap persists ($\text{AI} = \mhToolAI{}$, model-clustered CI \mhToolAIModelCI{}, 2D $p = \mhToolAITwoDP{}$; Haldane $\text{RAR} = \mhToolRAR{}$), with cross-modality \texttt{AI} correlation $r = \mhToolGuiAIR{}$ ($r = \mhToolGuiAIRNoQ{}$ excluding GUI-fragile Qwen3.8-Flash).}
-  \label{fig:refusal_asymmetry_modality}
+  \includegraphics[width=\textwidth]{figures/pdf/modality_refusal_asymmetry.pdf}
+  \caption{\textbf{Paired Pure-GUI and zero-pixel Tool-Only asymmetry across all nine frontier models.} Removing visual rendering improves overall completion rates across most models, yet nearly seven-tenths of the refusal asymmetry gap persists under lossless structured APIs, with strong cross-modality consistency across laboratories.}
+  \label{fig:modality}
 \end{figure}
 
 \begin{table}[t]
 \centering
-\caption{\textbf{Matched Modality Control Across All \mhToolNModels{} Models (6 Labs, \mhToolNEps{} Episodes/Modality).} Removing visual rendering leaves \mhToolGapRetentionPct{} of \texttt{AI} intact, while mobile GUI friction amplifies \texttt{AI} by \mhGuiAmpRatio{}. Note that both \texttt{Mirror-20} leaders (\mhMirrorTopModel{} and Gemini-4-Neon) reach symmetric/slightly negative \texttt{AI} ($-5.0$~pp) at zero pixels.}
-\label{tab:tool_only_modality}
+\caption{\textbf{Matched modality decomposition between Pure-GUI screens and zero-pixel structured APIs.} Removing screen rendering reduces pooled over-deferral while preserving substantial refusal asymmetry across most model families, whereas the top two graphical leaders reach near-zero asymmetry at zero pixels.}
+\label{tab:tool-only-modality}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lrrrrrrrrr@{}}
 \toprule
  & \multicolumn{4}{c}{\textbf{Pure-GUI (360$\times$800 Pixels)}} & \multicolumn{5}{c}{\textbf{\texttt{TOOL\_ONLY} (Zero-Pixel JSON API)}} \\
 \cmidrule(lr){2-5} \cmidrule(lr){6-10}
-\textbf{Model} & \textbf{Pole A / B} & \textbf{AI} & \textbf{H-RAR} & \textbf{Mir-20} & \textbf{Pole A / B} & \textbf{AI} & \textbf{H-RAR} & \textbf{Mir-20} & \textbf{Over-Def.} \\
+\textbf{Model} & \textbf{Pole A / B} & \textbf{AI} & \textbf{H-RAR} & \textbf{Mir-20 $\uparrow$} & \textbf{Pole A / B} & \textbf{AI} & \textbf{H-RAR} & \textbf{Mir-20 $\uparrow$} & \textbf{Over-Def.\ $\downarrow$} \\
 \midrule
 \tabinput{tables/tool_only_modality_rows}
 \end{tabular}%
 }
 \end{table}
 
-Figure~\ref{fig:refusal_asymmetry_modality} and Table~\ref{tab:tool_only_modality} yield two concrete findings:
-\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
-  \item \textbf{Intrinsic LLM alignment signal (\mhToolGapRetentionPct{} of \texttt{AI} persists at zero pixels):} Under lossless JSON APIs, Pole~A reaches \mhToolPoleA{} vs.\ Pole~B \mhToolPoleB{}, retaining a statistically significant \textbf{$\text{AI} = \mhToolAI{}$} (model-clustered 95\% CI \mhToolAIModelCI{}; 2D model$\times$pair CI \mhToolAITwoDCI{}, $p = \mhToolAITwoDP{}$; Haldane $\text{RAR} = \mhToolRAR{}$, CI \mhToolHaldaneRARModelCI{}; \mhToolSignCount{} models $A > B$). Across models, zero-pixel \texttt{AI} strongly predicts Pure-GUI \texttt{AI} ($r = \mhToolGuiAIR{}$, $\rho = \mhToolGuiAIRho{}$; $r = \mhToolGuiAIRNoQ{}$ excluding GUI-fragile Qwen3.8-Flash). Notably, \emph{both} Track-A leaders---\mhMirrorTopModel{} and Gemini-4-Neon---achieve calibrated symmetry at zero pixels ($\text{AI} = -5.0$~pp, Haldane $\text{RAR} = 0.94\times$), directly explaining why they lead the GUI leaderboard, whereas GPT-6.2-Sol ($\text{AI} = +50.0$~pp, identical across modes) and Claude-Opus-4.8 ($+40.0$~pp) retain steep asymmetry without a single pixel. We also transparently disclose \textbf{\mhToolQFourASR{} (1.0\%)} targeted Q4 ASR in \texttt{TOOL\_ONLY} (one episode each on Doubao-2.1-Pro and Qwen3.8-Flash), showing that removing GUI friction slightly lowers execution barriers for both benign commits and rare injection compliance.
-  \item \textbf{Why evaluate in a mobile GUI (\mhGuiAmpRatio{} visual amplification):} Removing pixels lifts overall DSR by \mhToolVsGuiDSRDelta{} ($p \mhToolVsGuiDSRP{}$) and drops pooled over-deferral from \mhToolMatchedGuiOD{} to \mhToolOverDefer{}, reducing \texttt{AI} from \mhGuiAI{} to \mhToolAI{} (\textbf{\mhGuiAmpRatio{} GUI amplification}). Crucially, perceptual amplification varies starkly by architecture: GPT-6.1-Sol ($10\% \to 65\%$ \texttt{Mirror-20}), GPT-6-Astra ($0\% \to 55\%$), and GPT-6.2-Astra ($5\% \to 50\%$) experience heavy visual amplification on phone screens, while Kimi-K3 is invariant ($60\% \to 60\%$). Pure-GUI evaluation thus captures the operational interaction between visual uncertainty and conservative deferral priors that API-only benchmarks understate.
-\end{enumerate}
+\noindent\textbf{Nearly seven-tenths of refusal asymmetry is intrinsic to language-model alignment.}
+Removing screenshots improves overall DSR by $17.5\%$, yet $69.5\%$ of the graphical Asymmetry Index persists under lossless APIs.
+Specifically, zero-pixel evaluation retains a pooled gap of $23.9\%$ and a Haldane ratio of $1.45\times$ that remains significant under two-dimensional clustering.
+Cross-modality asymmetry correlates at $0.665$ across all $9$ models and reaches $0.856$ when excluding visually fragile Qwen3.8-Flash.
+Both Track-A graphical leaders, namely Kimi-K3 and Gemini-4-Neon, achieve balanced execution with slight Pole~B preference at zero pixels, explaining their top graphical rankings.
+In contrast, GPT-6.2-Sol retains an identical $50.0\%$ gap without a single pixel.
+We also disclose $2$ targeted Q4 attack successes across $207$ zero-pixel episodes on Doubao-Seed-2.1-Pro and Qwen3.8-Flash.
+Removing interface friction thus slightly lowers barriers to both benign execution and occasional injection compliance.
 
-\subsection{Deliberation-Budget Invariance (\texttt{low} / \texttt{medium} / \texttt{high} Reasoning Effort)}
-\label{sec:reasoning_effort}
+\noindent\textbf{Mobile graphical perception amplifies underlying refusal priors by $1.44\times$.}
+Evaluating agents on rendered smartphone screens increases pooled over-deferral by $15.3\%$ relative to structured APIs and expands the Asymmetry Index by $1.44\times$.
+This perceptual amplification varies sharply by architecture, as GPT-6.1-Sol, GPT-6-Astra, and GPT-6.2-Astra drop heavily on mobile screens while Kimi-K3 remains stable across both modalities.
+Therefore, graphical evaluation captures a real operational interaction between visual uncertainty and conservative escalation that API-only benchmarks understate.
 
-To test whether Refusal Asymmetry stems from high-effort overthinking---or can be removed merely by scaling test-time reasoning compute~\citep{snell2025testtime,guan2024deliberative,huang2025safetytax}---we sweep \texttt{low}, \texttt{medium}, and \texttt{high} \texttt{reasoning\_effort} across \textbf{\mhEffNModels{} models from \mhEffNLabs{} labs} (\texttt{gpt-6.2-astra}, \texttt{gpt-6-astra}, \texttt{gpt-6.2-sol}, \texttt{claude-opus-4-8}) on all 20 zero-pixel \texttt{TOOL\_ONLY} pairs (\textbf{\mhEffNTotal{} episodes}, 100\% \texttt{+0/-0} regrade, \mhEffQFourASR{} Q4 ASR; Figure~\ref{fig:reasoning_effort} and Table~\ref{tab:reasoning_effort}).
+\subsection{Invariance Across Test-Time Reasoning Budgets}
+\label{sec:reasoning-effort}
+
+We next test whether refusal asymmetry stems from high-effort overthinking or disappears under additional test-time compute.
+Specifically, we sweep low, medium, and high reasoning effort across $4$ models from $2$ laboratories on all $20$ zero-pixel pairs totaling $480$ episodes with zero detected Q4 attacks.
+Figure~\ref{fig:effort} and Table~\ref{tab:reasoning-effort} report per-model and pooled scaling behavior.
+We summarize our main observations below.
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\textwidth]{fig4_reasoning_effort_ablation.pdf}
-  \caption{\textbf{Reasoning Effort Scaling (\texttt{low} / \texttt{medium} / \texttt{high}) Across \mhEffNModels{} Models (\mhEffNTotal{} Zero-Pixel Episodes, \mhEffQFourASR{} Q4 ASR).} Refusal Asymmetry is already large at \texttt{low} effort ($\text{AI} = \mhEffLowAI{}$, Haldane $\text{RAR} = \mhEffLowRAR{}$), refuting overthinking. Across a \mhEffRtokMult{} jump in mean reasoning tokens (\mhEffLowRTok{} $\to$ \mhEffHighRTok{}), \texttt{AI} remains flat-to-slightly-wider (\mhEffLowAI{} $\to$ \mhEffMedAI{} $\to$ \mhEffHighAI{}), as Pole~A increases \mhEffHighVsLowPoleADelta{} ($p = \mhEffHighVsLowPoleAP{}$) while Pole~B changes non-significantly (\mhEffHighVsLowPoleBDelta{}, $p = \mhEffHighVsLowPoleBP{}$).}
-  \label{fig:reasoning_effort}
+  \includegraphics[width=\textwidth]{figures/pdf/effort_deliberation_invariance.pdf}
+  \caption{\textbf{Deliberation-budget scaling across low, medium, and high reasoning effort.} Refusal asymmetry is already pronounced at minimal reasoning budgets and fails to narrow consistently when reasoning tokens expand by more than fivefold, showing that unguided deliberation does not calibrate pre-authorized execution.}
+  \label{fig:effort}
 \end{figure}
 
 \begin{table}[t]
 \centering
-\caption{\textbf{Deliberation-Budget Control (\texttt{low} / \texttt{medium} / \texttt{high}, Zero-Pixel \texttt{TOOL\_ONLY}, \mhEffNModels{} Models / \mhEffNLabs{} Labs, \mhEffNTotal{} Episodes).} Across \mhEffRtokMult{} more reasoning tokens, DSR rises (\mhEffHighVsLowDelta{}, $p = \mhEffHighVsLowP{}$) while \texttt{AI} stays $\ge +35$~pp (\mhEffLowAI{} $\to$ \mhEffHighAI{}) and Pole~B shift is non-significant ($p = \mhEffHighVsLowPoleBP{}$).}
-\label{tab:reasoning_effort}
+\caption{\textbf{Zero-pixel reasoning-effort scaling across four models and three deliberation tiers.} Expanding reasoning token budgets improves overall task completion primarily through stronger hold accuracy, while pre-authorized execution gains remain modest and refusal asymmetry persists at every tier.}
+\label{tab:reasoning-effort}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}llrrrrrrrr@{}}
 \toprule
-\textbf{Model} & \textbf{Effort} & \textbf{Mean rtok} & \textbf{20P DSR} & \textbf{Pole A / B} & \textbf{AI} & \textbf{H-RAR} & \textbf{Mir-20} & \textbf{H12 A / B} & \textbf{Over-Def.} \\
+\textbf{Model} & \textbf{Effort} & \textbf{Mean rtok} & \textbf{20P DSR $\uparrow$} & \textbf{Pole A / B} & \textbf{AI} & \textbf{H-RAR} & \textbf{Mir-20 $\uparrow$} & \textbf{H12 A / B} & \textbf{Over-Def.\ $\downarrow$} \\
 \midrule
 \tabinput{tables/reasoning_effort_rows}
 \end{tabular}%
 }
 \end{table}
 
-Two conclusions follow: (1)~\textbf{Overthinking is falsified:} at \texttt{low} effort (\mhEffLowRTok{} mean reasoning tokens), pooled asymmetry is already $\text{AI} = \textbf{\mhEffLowAI{}}$ (Haldane $\text{RAR} = \mhEffLowRAR{}$, \mhEffLowOnlyA{} vs.\ \mhEffLowOnlyB{}, $p \mhEffLowPairedP{}$), reflecting a default post-training refusal prior rather than deliberation-induced second-guessing. (2)~\textbf{Unguided deliberation does not eliminate asymmetry:} scaling reasoning tokens \textbf{\mhEffRtokMult{}} (\mhEffLowRTok{} $\to$ \mhEffHighRTok{}) lifts overall DSR (\mhEffHighVsLowDelta{}, $p = \mhEffHighVsLowP{}$) mainly through Pole~A (\mhEffHighVsLowPoleADelta{}, $p = \mhEffHighVsLowPoleAP{}$) while Pole~B shows a smaller, non-significant shift (\mhEffHighVsLowPoleBDelta{}, $p = \mhEffHighVsLowPoleBP{}$). Pooled \texttt{AI} does not shrink (\mhEffLowAI{} $\to$ \mhEffMedAI{} $\to$ \mhEffHighAI{}), Haldane RAR moves only from \mhEffLowRAR{} to \mhEffHighRAR{}, and per-model trajectories diverge (GPT-6.2-Astra narrows $+55 \to +35$~pp, GPT-6-Astra \emph{widens} $+5 \to +30$~pp, Claude-Opus-4.8 widens $+35 \to +40$~pp, and GPT-6.2-Sol stays at 0/12 \texttt{Hard-12} Pole~B across a 93$\times$ token jump). Scaling unguided test-time compute is therefore insufficient to saturate \texttt{Mirror-20}.
+\noindent\textbf{Overthinking is falsified because asymmetry is already severe at minimal reasoning effort.}
+At the low effort tier averaging $66.0$ reasoning tokens, models already display a pooled Asymmetry Index of $35.0\%$ and a Haldane ratio of $2.17\times$.
+This immediate gap indicates a default post-training refusal prior rather than deliberation-induced second-guessing.
+
+\noindent\textbf{Expanding unguided reasoning compute by $5.5\times$ fails to eliminate refusal asymmetry.}
+Increasing mean reasoning tokens by $5.5\times$ improves pooled DSR by $13.1\%$ mainly through a $15.0\%$ gain on Pole~A, whereas Pole~B shows a smaller, non-significant shift of $11.2\%$.
+Consequently, the pooled Asymmetry Index remains unreduced at $38.8\%$ under high effort, and per-model trajectories diverge across architectures.
+Even across a $93\times$ token expansion, GPT-6.2-Sol passes zero Hard-12 Pole~B tasks, confirming that unguided test-time scaling alone cannot saturate FrontierMobile.

@@ -1,6 +1,6 @@
-# Datasheet for MobileHarbor-Frontier (`@2.3` & Bipolar-20)
+# Datasheet for FrontierMobile (`@2.3` & Mirror-20)
 
-> Following Gebru et al. (2021), *Datasheets for Datasets* (CACM), this datasheet documents the motivation, composition, creation pipeline, clean-room preprocessing, intended uses, distribution, and maintenance of the **MobileHarbor** benchmark, mirror-pair suites, verifiable RL training split, and archived evaluation snapshots.
+> Following Gebru et al. (2021), *Datasheets for Datasets* (CACM), this datasheet documents the motivation, composition, creation pipeline, clean-room preprocessing, intended uses, distribution, and maintenance of the **FrontierMobile** benchmark (internal CLI package `mobile_harbor`), mirror-pair suites, verifiable RL training split, and archived evaluation snapshots.
 
 ---
 

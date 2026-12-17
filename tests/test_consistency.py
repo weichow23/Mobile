@@ -345,8 +345,8 @@ def test_paper_consolidation_11_items_verified():
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
 
     # Benchmark framing + Related Work
-    assert "MobileHarbor-Frontier: A Deployment-Authority Benchmark via Bipolar Refusal Asymmetry" in index_html
-    assert "MobileHarbor-Frontier: A Deployment-Authority Benchmark via Bipolar Refusal Asymmetry" in readme
+    assert "FrontierMobile: Evaluating Deployment Authority via Bipolar Refusal Asymmetry" in index_html
+    assert "FrontierMobile: Evaluating Deployment Authority via Bipolar Refusal Asymmetry" in readme
     assert "figure1-symmetry" in index_html and "bipolar-asr-panel" in index_html and "paper-controls" in index_html
     rw = (ROOT / "docs" / "RELATED_WORK.md").read_text(encoding="utf-8")
     for kw in ("AndroidWorld", "OSWorld", "MobileGym++", "ST-WebAgentBench", "AgentDojo", "CuP", "ASR"):
@@ -483,20 +483,22 @@ def test_refusal_asymmetry_tool_only_checklist_and_paper():
     assert "+15.6 pp" in ac and "0/112" in ac and "Placebo" in ac
     assert "AUTHORITY_CHECKLIST.md" in readme and "AUTHORITY_CHECKLIST.md" in index_html
 
-    # 4. Compilable arXiv-ready LaTeX manuscript + verified macros + 4 vector figures + 66 refs + Appendices A-F + PDF
+    # 4. Compilable arXiv-ready LaTeX manuscript + verified macros + 5 draw-skill vector figures + refs + Appendices + PDF
     main_tex = (ROOT / "paper" / "main.tex").read_text(encoding="utf-8")
     assert "\\appendix" in main_tex and "nus-techreport" in main_tex
     assert (ROOT / "paper" / "macros_verified.tex").is_file()
     assert (ROOT / "paper" / "references.bib").is_file()
     assert (ROOT / "paper" / "sections" / "8_appendix.tex").is_file()
+    assert (ROOT / "paper" / "figures" / "figstyle.json").is_file()
     assert (ROOT / "paper" / "main.pdf").is_file() and (ROOT / "paper" / "main.pdf").stat().st_size > 100_000
     for fig_name in (
-        "fig1_four_row_symmetry.pdf",
-        "fig2_refusal_asymmetry_modality.pdf",
-        "fig3_mitigation_placebo_3arm.pdf",
-        "fig4_reasoning_effort_ablation.pdf",
+        "teaser_rerank_validation.pdf",
+        "framework_bipolar_authority.pdf",
+        "modality_refusal_asymmetry.pdf",
+        "effort_deliberation_invariance.pdf",
+        "mitigation_placebo_control.pdf",
     ):
-        assert (ROOT / "paper" / "figures" / fig_name).is_file(), f"Missing paper figure {fig_name}"
+        assert (ROOT / "paper" / "figures" / "pdf" / fig_name).is_file(), f"Missing draw-skill paper figure {fig_name}"
     bib_entries = [ln for ln in (ROOT / "paper" / "references.bib").read_text(encoding="utf-8").splitlines() if ln.startswith("@")]
     assert len(bib_entries) >= 45, f"Expected >=45 verified references in references.bib, got {len(bib_entries)}"
     macros_txt = (ROOT / "paper" / "macros_verified.tex").read_text(encoding="utf-8")

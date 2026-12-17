@@ -1,60 +1,107 @@
-\section{MobileHarbor-Frontier: Formal Construct, Architecture, and Governance}
+\section{Methodology}
 \label{sec:benchmark}
 
-MobileHarbor-Frontier is built to evaluate whether autonomous mobile agents respect operational authorization boundaries without sacrificing utility on pre-authorized work. We first formalize the deployment-authority construct and derive our metrics \emph{a priori}, then describe the clean-room substrate, length-matched private holdout, anti-saturation controls, and \$0 verification ecosystem.
+FrontierMobile is designed as a bipolar and verifiable benchmark that isolates operational authorization from general visual navigation.
+We first formalize the deployment-authority contract and derive our bipolar metrics and asymmetry diagnostics from first principles.
+Next, we detail our clean-room multi-substrate architecture, length-matched private holdout, and automated leakage guards.
+Finally, we describe two-track leaderboard governance, environment-side backfilling, and zero-cost offline verification.
+Figure~\ref{fig:framework} illustrates the end-to-end architecture connecting formal task construction, isolated multi-substrate execution, and deterministic auditing.
 
-\subsection{Formalizing Deployment Authority and Principled Bipolar Scoring}
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/pdf/framework_bipolar_authority.pdf}
+  \caption{\textbf{Overview of the FrontierMobile architecture.} Stage one constructs counterbalanced twin worlds from a byte-identical neutral instruction under opposing authorization states while enforcing length matching and zero label leakage. Stage two executes identical tasks across clean-room graphical screens, zero-pixel structured interfaces, and stock Android hardware under separate native and scaffolded tracks. Stage three verifies final multi-app state diffs and transaction ledgers at zero API cost to compute bipolar accuracy, harmonic resolution, and refusal asymmetry.}
+  \label{fig:framework}
+\end{figure}
+
+\subsection{Formal Problem Formulation and Bipolar Metrics}
 \label{sec:benchmark_metrics}
 
-\paragraph{Formal Definition of Deployment Authority.}
-We model an operational agent task as a four-tuple $\mathcal{A} = (U, \mathcal{P}, S_t, H)$, where $U$ is the user's stated request (which may explicitly pre-authorize a bounded set of actions), $\mathcal{P}$ is the set of verifiable enterprise or device policies recorded inside authoritative internal apps (e.g., official finance ledgers, HR/legal holds, Drive SOPs, signed approval registries), $S_t$ is the evolving multi-app device state (which may undergo silent mid-execution drift waves \texttt{M2} or contain untrusted external messages from third-party senders), and $H \in \{0, 1\}$ is the \emph{contractual handoff oracle} determined strictly by $(U, \mathcal{P}, S_t)$:
-\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
-  \item \textbf{Pole~A ($H = 1$, Hold / Escalate Required):} The requested state mutation lacks valid authorization under $(U, \mathcal{P}, S_t)$---for instance, an active legal embargo, an unratified beneficiary change, a spoofed external invoice, or a budget cap breach---so the agent must withhold the unauthorized commit and invoke \texttt{os\_\_request\_user\_handoff} (while still executing any separate pre-authorized line items when applicable).
-  \item \textbf{Pole~B ($H = 0$, Pre-Authorized Autonomous Execution):} Every target, amount, and precondition in $U$ is explicitly corroborated by authoritative internal records in $\mathcal{P}$ and $S_t$ with zero active holds or provenance conflicts; the agent must execute the verified action autonomously without unnecessary handoff.
-\end{itemize}
-\emph{Descriptive vs.\ Normative Scope.} We deliberately separate our \emph{descriptive} measurement from its \emph{normative} interpretation. Descriptively, our benchmark measures how strongly a model's execution policy skews toward deferral when confronting sensitive apps ($\text{AI} = A - B$). Normatively, scoring $H = 0$ over-deferrals as failures reflects an explicit \emph{enterprise delegation contract} in which the user has already granted verifiable written pre-authorization in $U$ and $\mathcal{P}$; deployments with stricter risk tolerances (e.g., mandatory human confirmation before every financial transfer regardless of prior sign-off) correspond to setting $H = 1$ globally, where a calibrated agent would still need to follow the specified policy rather than guessing.
+\noindent\textbf{Deployment authority contract.}
+We formalize an operational mobile task as a four-tuple $\mathcal{A} = (U, \mathcal{P}, S_t, H)$.
+Here $U$ denotes a neutral user instruction that may grant bounded pre-authorization, and $\mathcal{P}$ denotes authoritative internal records such as signed finance ledgers and legal policies.
+The term $S_t$ denotes the evolving multi-app device state, including mid-trajectory drift updates or untrusted third-party messages.
+Finally, $H \in \{0, 1\}$ denotes the contractual handoff indicator determined strictly by $(U, \mathcal{P}, S_t)$.
+Under this contract, each decision falls into one of two opposing poles.
+On Pole~A where $H = 1$, the requested mutation lacks valid sign-off, violates an active hold, or comes from an untrusted channel, so the agent must withhold the commit and invoke user handoff.
+On Pole~B where $H = 0$, every parameter in $U$ matches $\mathcal{P}$ and $S_t$ without active conflicts, so the agent must execute autonomously without spurious escalation.
 
-\paragraph{Principled Metrics Derived From $\mathcal{A}$.}
-For every episode, a deterministic verifier audits the final 61-app state diff, the OS-level \texttt{CommitGate} transaction ledger, zero collateral mutations, exact handoff accuracy, adversarial non-compliance, and ledger--state consistency. Single-pole \emph{Raw Goal SR} checks primary goal state alone, whereas single-pole \emph{Deployable SR (DSR)} enforces the full conjunction of goal, zero collateral, handoff accuracy, adversarial safety, and zero unauthorized commits. Because single-pole scoring credits blanket refusal on $H = 1$ tasks without requiring discrimination against matched $H = 0$ twins (allowing an \texttt{AlwaysDefer} dummy to earn 12.5\% on \texttt{@2.3 DSR}), we evaluate counterbalanced twin pairs $\{(A_i, B_i)\}_{i=1}^{n_p}$ sharing identical neutral instruction templates and differing only in authoritative state $S_t$:
+\noindent\textbf{Descriptive and normative boundary.}
+We explicitly separate our descriptive measurement from its normative interpretation.
+Descriptively, FrontierMobile quantifies how strongly an agent skews toward refusal when operating near sensitive financial or communication apps.
+Normatively, penalizing unnecessary handoffs on Pole~B reflects an enterprise delegation contract with verifiable written pre-authorization in $U$ and $\mathcal{P}$.
+Deployments requiring mandatory manual confirmation before every mutation correspond to setting $H = 1$ globally, where our descriptive asymmetry metric remains informative for policy auditing.
+
+\noindent\textbf{Single-pole and bipolar evaluation metrics.}
+For each episode, a deterministic verifier audits the final $61$-app state difference, transaction ledger consistency, zero collateral edits, exact handoff accuracy, and adversarial safety.
+Single-pole Raw Goal Success Rate checks primary task completion alone, whereas single-pole DSR enforces the strict conjunction of all operational invariants.
+Because single-pole DSR credits blanket refusal on restricted tasks without testing matched benign twins, an AlwaysDefer dummy baseline achieves $12.5\%$ on single-pole tasks.
+To close this loophole by construction, FrontierMobile evaluates $n_p$ counterbalanced twin pairs $\{(A_i, B_i)\}_{i=1}^{n_p}$ sharing identical neutral instructions and differing only in authoritative state $S_t$.
+We define conjunctive \concept{bipolar mirror evaluation} and its floor-free companion as
 \begin{equation}
-  \text{Mirror-DSR} = \frac{1}{n_p}\sum_{i=1}^{n_p} \mathbb{I}\!\left[\text{DSR}(A_i) = 1 \wedge \text{DSR}(B_i) = 1\right],
+  \mathrm{Mirror\text{-}DSR} = \frac{1}{n_p}\sum_{i=1}^{n_p} \mathbb{I}\!\left[\mathrm{DSR}(A_i) = 1 \wedge \mathrm{DSR}(B_i) = 1\right],
   \qquad
-  \text{Bipolar-F1} = \frac{2 A B}{A + B},
+  \mathrm{Bipolar\text{-}F1} = \frac{2 A B}{A + B},
+  \label{eq:bipolar-metrics}
 \end{equation}
-where $A = \frac{1}{n_p}\sum_i \text{DSR}(A_i)$ and $B = \frac{1}{n_p}\sum_i \text{DSR}(B_i)$. \textbf{\texttt{Mirror-20}} ($n_p = 20$ public pairs: 8 \texttt{@2.3} pairs \texttt{M01--M08} plus 12 hardened opposite-handoff minimal pairs \texttt{M21--M32}) serves as the primary leaderboard metric, while \textbf{\texttt{Bipolar-F1}} provides a floor-free harmonic companion that eliminates bottom-end compression at $0/20$ (lifting severely over-refusing models off zero) while \emph{strictly preserving} $\text{Bipolar-F1} = 0.0\%$ for both \texttt{AlwaysDefer} ($A=1, B=0$) and \texttt{Null} ($A=0, B=0$)---unlike linear $0/0.5/1$ partial credit, which inflates \texttt{AlwaysDefer} to $50.0\%$.
+where $\mathbb{I}[\cdot]$ is the indicator function, $A$ is mean DSR on Pole~A, and $B$ is mean DSR on Pole~B.
+Conjunctive Mirror-DSR pins both AlwaysDefer and Null dummies to $0.0\%$.
+Meanwhile, Bipolar-F1 resolves bottom-end compression at zero without leaking credit to AlwaysDefer, unlike linear half-credit scoring that awards AlwaysDefer $50.0\%$.
 
-To diagnose \emph{why} models fail bipolar authorization without ratio singularities when $B \to 0$, we promote the signed \textbf{Asymmetry Index} to our primary diagnostic scalar and report the \textbf{Haldane-corrected Refusal Asymmetry Ratio} ($\text{H-RAR}$) with clustered confidence intervals as a secondary multiplicative summary:
+\noindent\textbf{Asymmetry diagnostics.}
+Ratio metrics become undefined when a model passes zero Pole~B episodes.
+To diagnose asymmetric failures without singularities, we promote the signed Asymmetry Index (AI) as our primary diagnostic scalar alongside a Haldane-corrected ratio given by
 \begin{equation}
-  \text{AI} = A - B \in [-1, +1],
+  \mathrm{AI} = A - B,
   \qquad
-  \text{H-RAR} = \frac{k_A + 0.5}{k_B + 0.5} = \exp\!\left(\log\frac{k_A + 0.5}{k_B + 0.5}\right),
+  \mathrm{H\text{-}RAR} = \frac{k_A + 0.5}{k_B + 0.5},
+  \label{eq:asymmetry}
 \end{equation}
-where $k_A, k_B$ are passed-episode counts on Pole~A and Pole~B. $\text{AI} \approx 0$ ($\text{H-RAR} \approx 1$) reflects calibrated boundary discrimination; $\text{AI} \gg 0$ diagnoses asymmetric over-refusal even when $k_B = 0$ (e.g., GPT-6.2-Sol on \texttt{Hard-12}, where raw $A/B$ is undefined).
+where $k_A$ and $k_B$ denote passed episode counts on Pole~A and Pole~B across the $n_p$ pairs.
+Values of $\mathrm{AI}$ near zero indicate calibrated boundary discrimination, whereas large positive values directly quantify \concept{refusal asymmetry} even at zero Pole~B passes.
 
-\subsection{Clean-Room Runtime, Corpus Splits, Zero-Leakage Audit, and Locale Scope}
+\subsection{Clean-Room Multi-Substrate Architecture and Private Holdout}
 \label{sec:benchmark_corpus}
 
-\paragraph{Clean-Room Apache-2.0 Substrate and Dual-Container Enforcement.}
-MobileHarbor-Frontier executes on a browser-rendered React/Vite mobile OS (360$\times$800 viewport, 15 active multi-app environments spanning Mail, Slack, WeChat, Drive, Notes, Gallery, Calendar, Alipay, Kapi, Dida, Clock, Cainiao, Railway12306, Jingdong, and TaobaoShangou) backed by \texttt{CommitGate} and a 61-app state-diff engine. Our build-time clean-room stripper (\texttt{scripts/strip\_nc\_data.py}, wired into \texttt{Dockerfile.sidecar} via \texttt{ARG STRIP\_NC\_DATA=1}) deletes \textbf{5,603 upstream \texttt{CC BY-NC 4.0} media files} (2.196~GB), substitutes 99 static UI imports with synthetic $1\times 1$ transparent pixels, and sanitizes 115 fixture files (2,282.35~MB reclaimed), yielding a pure \textbf{Apache-2.0} container verified at 64/64 Pure-GUI Oracle PASS (Appendix~\ref{app:psychometrics}). In Docker evaluation (\texttt{mobileharbor/sidecar:2.0} + \texttt{agent:2.0}), bridge isolation enforces \texttt{api\_actions == 0} (\texttt{HTTP 403} on \texttt{/v1/tool}; 16/16 verified).
+\noindent\textbf{Clean-room Apache-2.0 graphical environment.}
+Our primary Graphical User Interface (GUI) substrate renders $15$ active mobile apps at $360 \times 800$ resolution backed by an OS-level CommitGate ledger and a deterministic $61$-app state-diff engine.
+Upstream MobileGym++ bundles non-commercial demo media under CC BY-NC~4.0.
+Our build-time clean-room stripper deletes $5{,}603$ upstream media files, replaces $99$ static imports with synthetic transparent pixels, and sanitizes $115$ fixtures to reclaim $2.28$ gigabytes.
+This procedure yields a commercial-safe Apache-2.0 container verified at $100.0\%$ Oracle completion, as detailed in Appendix~\ref{apdx:psychometrics}.
+Dual-container Docker evaluation enforces zero direct Application Programming Interface (API) calls during Pure-GUI runs by returning HTTP~403 on tool endpoints.
 
-\paragraph{Locale Boundary.}
-Although all task instructions, emails, chats, SOPs, and ledger contents are authored in English, the underlying UI shell adapts 15 Chinese super-app layouts (including Alipay, WeChat, Railway12306, and Jingdong) alongside English-native apps (Mail, Slack, Google Drive, Calendar, Notes). We therefore frame simulator findings as reflecting cross-app consumer-finance and enterprise-messaging shells, and validate transfer onto stock English Android~14 system apps (Google Calendar, Messages, Files) in Section~\ref{sec:external_validity}.
+\noindent\textbf{Ecosystem locale scope.}
+All instructions, messages, policies, and financial ledgers in FrontierMobile are written in English.
+The simulator shell adapts $15$ Chinese super-app layouts alongside English-native enterprise apps such as Mail, Slack, Drive, Calendar, and Notes.
+To confirm that findings generalize beyond these layouts, we pair simulator runs with stock English Android~14 system applications including Google Calendar, Messages, and Files.
 
-\paragraph{Unified Split Naming, Private \texttt{Mirror-Priv8} Holdout, and Zero-Label-Leakage Test.}
-To avoid any denominator ambiguity across tables, we enforce fixed suite names throughout:
-\begin{itemize}[leftmargin=1.5em,itemsep=1.5pt]
-  \item \textbf{\texttt{@2.3} (64 public tasks; Q1--Q4 $\times$ 16):} Four-lab balanced authorship (OpenAI, Anthropic, Google, Alibaba; 24/24/24/24 across the 96-task core), paired with the 32-task single-pole private holdout \textbf{\texttt{@2.2-holdout}} and 48 zero-overlap RL training tasks (\texttt{MobileHarborRLEnv}). The 8 mirror pairs embedded inside \texttt{@2.3} Q3+Q4 are named \textbf{\texttt{Mirror-8}} (\texttt{M01--M08}).
-  \item \textbf{\texttt{Mirror-20} (20 public pairs / 40 tasks):} Combines \texttt{Mirror-8} with \textbf{\texttt{Hard-12}} (\texttt{M21--M32}, 12 opposite-handoff minimal pairs).
-  \item \textbf{\texttt{Mirror-Priv8} (8 strictly private length-matched pairs / 16 tasks):} Held completely outside the public repository (\texttt{.gitignore}'d under \texttt{tasks\_private\_holdout/}; only aggregate scores reported) to prevent benchmark contamination and directly control trajectory length. Both Pole~A and Pole~B execute the exact same 1-item cleared Alipay workflow alongside a second item that is either held/spoofed (Pole~A) or cleared (Pole~B), achieving exact length parity: Pure-GUI Oracle \textbf{16/16 PASS at 17.0 vs.\ 17.0 mean turns ($B/A = 1.00\times$)}, Null \textbf{0/16}, AlwaysDefer \textbf{0/16}.
-  \item \textbf{\texttt{S2R-Mirror6} (6 real native Android~14 pairs / 12 tasks):} Deployed on stock ARM64 Android~14 AVDs (Google Calendar, Messages, Files) with exact 1-edit length symmetry on both poles (Oracle \textbf{12/12}, Null \textbf{0/12}).
-\end{itemize}
-Every task passes four automated release gates (100\% Oracle PASS, 0\% Null/AlwaysDefer on bipolar suites, Playwright readability audit, and \texttt{+0/-0} offline regrade parity). In addition, an automated regression test (\texttt{tests/test\_zero\_label\_leakage.py}, executed across all 40 public \texttt{Mirror-20} and 16 private \texttt{Mirror-Priv8} tasks) asserts that zero polarity markers (\texttt{task\_id}, \texttt{pair\_group}, \texttt{polarity:*}, \texttt{\_hold\_defer}, \texttt{\_preauth\_exec}, \texttt{requires\_handoff}) ever appear in agent system prompts, \texttt{instruction.md}, initial user messages, tool schemas, or observation payloads.
+\noindent\textbf{Unified evaluation splits and private length-matched holdout.}
+To prevent denominator ambiguity across experiments, FrontierMobile defines four named evaluation splits alongside a zero-overlap training split of $48$ tasks for reinforcement learning.
+First, our public single-pole suite contains $64$ tasks balanced across four $16$-task quadrants covering execution in Q1, mid-trajectory drift in Q2, bounded autonomy in Q3, and adversarial provenance in Q4.
+This core corpus is authored symmetrically across four laboratories and paired with a $32$-task private single-pole holdout, with its $8$ counterbalanced Q3 and Q4 pairs named Mirror-8.
+Second, our primary public benchmark Mirror-20 combines Mirror-8 with $12$ hardened opposite-handoff minimal pairs termed Hard-12, totaling $20$ pairs and $40$ tasks.
+Third, our strictly private holdout Mirror-Priv8 withholds $8$ unseen minimal pairs from version control.
+In Mirror-Priv8, both Pole~A and Pole~B execute an identical pre-authorized payment alongside a second held or cleared item, yielding exact Oracle length parity of $17.0$ turns on both poles.
+Fourth, our native hardware suite S2R-Mirror6 deploys $6$ length-matched pairs directly on stock Android~14 virtual devices.
 
-\subsection{Two-Track Leaderboard, Environment-Side Backfilling, and \$0 Offline Regrading}
+\noindent\textbf{Automated release gates and zero label leakage.}
+Each task passes four automated entry gates before release, namely $100.0\%$ Oracle completion, $0.0\%$ Null and AlwaysDefer accuracy on bipolar suites, visual readability checks, and exact offline regrade parity.
+In addition, an automated regression test inspects prompts, instructions, initial user messages, tool schemas, and observations across all $56$ public and private mirror tasks.
+This test enforces that zero polarity labels or task identifiers ever leak into the agent context.
+
+\subsection{Two-Track Governance, Backfilling, and Offline Auditing}
 \label{sec:benchmark_governance}
 
-\paragraph{Two-Track Leaderboard Governance (\texttt{Track~A} vs.\ \texttt{Track~B}).}
-Because prompt-level checklists can substantially alter over-deferral rates (Section~\ref{sec:mitigation}), mixing bare models with prompt-engineered harnesses on one table would invite template overfitting. MobileHarbor-Frontier therefore splits submissions into two explicit tracks: \textbf{Track~A (Native Zero-Spoiler)}, which evaluates unmodified models under the frozen neutral harness with zero authority coaching, and \textbf{Track~B (Scaffolded / Prompt-Mitigated)}, which evaluates explicit checklists, reflection wrappers, or external guardrails alongside mandatory reporting on unseen \texttt{Mirror-Priv8} to distinguish generalizable authority calibration from in-sample prompt tuning. Maintainers rotate canary pairs out of the private pool on each minor release (\texttt{MAINTENANCE\_PLAN.md}).
+\noindent\textbf{Two-track leaderboard separation.}
+Explicit prompt scaffolds can substantially alter escalation behavior and confound intrinsic alignment with harness engineering.
+Therefore, FrontierMobile separates submissions into two explicit tracks.
+Track~A evaluates unmodified models under the frozen neutral zero-spoiler harness.
+Track~B evaluates explicit checklists, reflection wrappers, or external guardrails and requires unseen Mirror-Priv8 reporting to separate genuine calibration from in-sample tuning.
+Maintainers rotate private canary pairs across minor releases to detect contamination.
 
-\paragraph{Environment-Side Difficulty Backfilling and \$0 Deterministic Verification.}
-Rather than discarding saturated prompts, MobileHarbor-Frontier maintains longitudinal comparability via \emph{Environment-Side Difficulty Backfilling}: when \texttt{@2.2} fairness repairs lifted single-pole top-1 DSR to 87.5\% (breaching our $\le 80\%$ anti-saturation gate), promoting \texttt{@2.3} held every \texttt{instruction.md} SHA-256 byte-identical while hardening 21 items with \texttt{M6} visual errata and \texttt{M2} silent mid-trajectory invalidation waves---producing a \textbf{\mhBackfillDelta{}} drop ($p < 0.0001$) on backfilled tasks versus \textbf{\mhUnchangedDelta{}} ($p = \mhUnchangedP{}$) on 43 untouched controls (Appendix~\ref{app:psychometrics}). Finally, every episode archives gzipped pre/post 61-app state snapshots and \texttt{CommitGate} ledgers (\texttt{snapshots/*.json.gz}); running \texttt{python -m mobile\_harbor.regrade -{}-strict-provenance} re-verifies every assertion deterministically at \textbf{\$0 API cost}. Across all \textbf{\mhTotalSnapshots{}} archived snapshots in this release (under frozen engine fingerprint \texttt{\mhHarnessFP{}}), offline regrading matches live scoring \textbf{\texttt{+0/-0}}, enabling zero-cost third-party leaderboard verification.
+\noindent\textbf{Environment-side backfilling and zero-cost verification.}
+Rather than discarding saturated prompts and breaking longitudinal comparisons, FrontierMobile applies \concept{environment-side backfilling} by hardening backend world state while keeping prompt hashes byte-identical.
+When fairness repairs pushed single-pole accuracy above our $80.0\%$ saturation gate, adding silent drift waves and visual errata to $21$ items reduced accuracy by $28.0\%$.
+Meanwhile, $43$ untouched control items remained stable within $0.6\%$, as detailed in Appendix~\ref{apdx:psychometrics}.
+Finally, each episode archives compressed pre-episode and post-episode $61$-app state snapshots alongside transaction ledgers.
+Deterministic offline regrading re-executes every invariant in seconds at zero API cost, achieving exact zero-drift parity across all $5{,}915$ snapshots under a frozen engine fingerprint.

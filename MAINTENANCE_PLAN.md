@@ -1,6 +1,6 @@
-# MobileHarbor Maintenance & Governance Plan
+# FrontierMobile Maintenance & Governance Plan
 
-> This document specifies the long-term hosting, versioning, errata handling, open-submission verification, anti-contamination governance, and deprecation policy for **MobileHarbor** (aligned with NeurIPS Datasets & Benchmarks submission requirements).
+> This document specifies the long-term hosting, versioning, errata handling, open-submission verification, anti-contamination governance, and deprecation policy for **FrontierMobile** (aligned with NeurIPS Datasets & Benchmarks submission requirements).
 
 ---
 

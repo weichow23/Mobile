@@ -229,19 +229,19 @@ def build_croissant() -> Dict[str, Any]:
             "transform": "cr:transform",
         },
         "@type": "sc:Dataset",
-        "name": "MobileHarbor-Frontier",
-        "alternateName": "mobileharbor-frontier@2.3",
+        "name": "FrontierMobile",
+        "alternateName": "frontiermobile@2.3 (mobileharbor-frontier@2.3)",
         "description": (
-            "MobileHarbor-Frontier is a living deployment-authority benchmark and deterministic verification "
-            "suite anchored by 20-Pair Bipolar Mirror DSR (top-1 60.0%, 40 pp headroom, 60 pp spread, "
-            "rho=0.14 vs. single-pole DSR). Built on a clean-room Apache-2.0 multi-app mobile OS, a 144-cell "
-            "native Android 14 validation twin, and a zero-pixel TOOL_ONLY construct-validity control, it "
-            "diagnoses Refusal Asymmetry and supports $0 deterministic offline snapshot regrading under frozen "
-            "engine fingerprint cd45dca4d7288aa8."
+            "FrontierMobile is a bipolar and verifiable deployment-authority benchmark built on a clean-room "
+            "Apache-2.0 multi-app mobile OS, anchored by Mirror-20 and floor-free Bipolar-F1 (top-1 60.0%, "
+            "40 pp headroom, KR-20=0.858, test-retest ICC=0.861, disattenuated r_true=0.281 vs. single-pole DSR). "
+            "Validated by length-matched unseen Mirror-Priv8 (B/A=1.00x), all-9 zero-pixel TOOL_ONLY, native "
+            "Android 14 S2R-Mirror6 and 144-cell @2.3 ports, automated zero-label-leakage tests, and 5,915 "
+            "$0 deterministic offline-regraded state snapshots under frozen engine fingerprint cd45dca4d7288aa8."
         ),
         "conformsTo": "http://mlcommons.org/croissant/1.0",
         "version": "2.3.0",
-        "datePublished": "2026-12-15",
+        "datePublished": "2026-12-17",
         "isLiveDataset": False,
         "inLanguage": "en",
         "url": REPO_URL,
@@ -267,8 +267,8 @@ def build_croissant() -> Dict[str, Any]:
             }
         ],
         "citeAs": (
-            "@article{chow2026mobileharbor,\n"
-            "  title={MobileHarbor-Frontier: A Deployment-Authority Benchmark via Bipolar Refusal Asymmetry},\n"
+            "@article{chow2026frontiermobile,\n"
+            "  title={FrontierMobile for Evaluating Deployment Authority: Measuring and Mitigating Bipolar Refusal Asymmetry},\n"
             "  author={Chow, Wei},\n"
             "  journal={arXiv preprint},\n"
             "  year={2026},\n"

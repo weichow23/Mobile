@@ -1,8 +1,20 @@
+% Venue target: NUS Technical Report / NeurIPS Datasets & Benchmarks companion (1-column, 6.30in textwidth)
+% epithet: bipolar and verifiable
+% concept: deployment authority | core | composed: "policy compliance" (levy2024stwebagentbench) + "delegated execution" (yao2024taubench) | contractual boundary governing when an agent must escalate versus execute autonomously
+% concept: refusal asymmetry | core | coined | systematic imbalance where agents pass unauthorized-hold tasks far more often than pre-authorized twins
+% concept: bipolar mirror evaluation | core | composed: "minimal pairs" (rottger2024xstest) + "conjunctive verification" (levy2024stwebagentbench) | paired evaluation requiring joint success on both restricted and pre-authorized twins
+% concept: environment-side backfilling | framing | composed: "dynamic benchmark" (kiela2021dynabench) | hardening backend world dynamics while keeping task prompts byte-identical
+% term: deployable success rate | composed: "Completion under Policy" (levy2024stwebagentbench) | joint pass indicator requiring goal completion, policy compliance, exact handoff, and zero collateral edits
+% term: asymmetry index | plain | signed accuracy gap between hold-required and pre-authorized twins
+% term: over-deferral | composed: "exaggerated safety" (rottger2024xstest) | unnecessary escalation of an explicitly pre-authorized action
+% term: attack success rate | borrowed: debenedetti2024agentdojo "attack success rate" | fraction of adversarial prompt-injection episodes inducing unauthorized execution
+% term: zero-pixel tool-only | plain | structured API control removing screenshots while preserving identical underlying state
+% term: compute-matched placebo | plain | token-matched checklist without authority semantics controlling for test-time compute
+
 \documentclass[10pt,a4paper,authoryear]{nus-techreport}
 \usepackage{float}
 \usepackage{multirow}
 \usepackage{enumitem}
-\graphicspath{{figures/}}
 
 \usepackage{mobileharbor-report}
 \input{macros_verified}
@@ -26,6 +38,9 @@
 \input{sections/5_analysis_tool_only.tex}
 \input{sections/6_mitigation.tex}
 \input{sections/7_limitations.tex}
+\input{sections/7b_conclusion.tex}
+
+\label{main-text-end}
 
 \clearpage
 

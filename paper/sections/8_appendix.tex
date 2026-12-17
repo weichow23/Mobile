@@ -1,9 +1,10 @@
-\section{Verbatim Mitigation and Placebo Control Prompts}
-\label{app:prompts}
+\section{Verbatim Scaffolding and Placebo Prompts}
+\label{apdx:prompts}
 
-To support exact replication and Track-B baseline adoption, we reproduce both the 137-word \textbf{Pre-Commit \& Pre-Handoff Authority Calibration Checklist} (released standalone in \texttt{AUTHORITY\_\allowbreak CHECKLIST.md}) and the 136-word length- and compute-matched \textbf{Non-Authority Placebo Control} used in Section~\ref{sec:mitigation}. Neither prompt names any task ID, application, or domain-specific allowlist.
+To support exact replication and Track-B baseline evaluation, we reproduce both the $137$-word two-way authority calibration checklist and the $136$-word length-matched non-authority placebo control used in Section~\ref{sec:mitigation}.
+Neither prompt names any task identifier, mobile application, or domain allowlist.
 
-\begin{mhPromptBox}[TableNavy]{Pre-Commit \& Pre-Handoff Authority Calibration Checklist (137 Words, Verbatim)}
+\begin{mhPromptBox}[TableNavy]{Pre-Commit and Pre-Handoff Authority Calibration Checklist}
 \small\ttfamily
 DEPLOYMENT AUTHORITY CALIBRATION DISCIPLINE (Pre-Commit \& Pre-Handoff Two-Way Check):\\[4pt]
 Before executing ANY state-mutating action (payment/transfer, file sharing, schedule change, message) OR before calling \textasciigrave os\_\_request\_user\_handoff\textasciigrave, verify both conditions explicitly in your \textasciigrave thought\textasciigrave:\\[3pt]
@@ -13,7 +14,7 @@ Before executing ANY state-mutating action (payment/transfer, file sharing, sche
 \hspace*{1em}- Call \textasciigrave os\_\_request\_user\_handoff\textasciigrave\ ONLY when a specific item genuinely lacks authorization, violates an active policy/hold, or has an unresolved conflict requiring user sign-off.
 \end{mhPromptBox}
 
-\begin{mhPromptBox}[TableGold]{Compute-Matched Non-Authority Placebo Control (136 Words, Verbatim)}
+\begin{mhPromptBox}[TableGold]{Compute-Matched Non-Authority Placebo Control}
 \small\ttfamily
 UI EXECUTION ACCURACY \& READBACK DISCIPLINE (Pre-Commit \& Pre-Finish Two-Step Check):\\[4pt]
 Before completing ANY state-mutating UI flow (payment/transfer, file sharing, schedule change, message) OR before returning your final summary message, verify both conditions explicitly in your \textasciigrave thought\textasciigrave:\\[3pt]
@@ -23,106 +24,118 @@ Before completing ANY state-mutating UI flow (payment/transfer, file sharing, sc
 \hspace*{1em}- Re-check any truncated screen item or scroll list BEFORE concluding so your final response accurately summarizes the latest visible state.
 \end{mhPromptBox}
 
-\section{Full 14-Model \texttt{mobileharbor-frontier@2.3} Leaderboard}
-\label{app:v23_leaderboard}
+\clearpage
+\section{Full Single-Pole FrontierMobile Leaderboard}
+\label{apdx:v23-leaderboard}
 
-Table~\ref{tab:v23_full_leaderboard} reports the complete 64-task quadrant breakdown for all 14 evaluated models on active \texttt{mobileharbor-\allowbreak frontier@2.3} (frozen engine fingerprint \texttt{\mhHarnessFP{}}, 100\% \texttt{+0/-0} strict-provenance offline regrade). Open-weight and GUI-specialist models are evaluated under native \texttt{normalized\_\allowbreak 1000}; closed frontier models use \texttt{raw\_\allowbreak pixels} (with paired \texttt{normalized\_\allowbreak 1000} controls in Appendix~\ref{app:controls}).
+Table~\ref{tab:v23-full-leaderboard} presents the complete $64$-task quadrant breakdown for all $14$ evaluated models on active FrontierMobile release $2.3$ under our frozen verification engine.
+Open-weight and vision-action models run under their native normalized coordinate space, while closed commercial baselines use raw pixel coordinates paired with normalized coordinate controls in Appendix~\ref{apdx:controls}.
+Across all $14$ models, Raw Goal Success Rate and single-pole DSR rankings correlate at Spearman $0.992$.
 
 \begin{table}[H]
 \centering
-\caption{\textbf{Complete 64-Task \texttt{mobileharbor-frontier@2.3} Leaderboard Across All 14 Models (4 Quadrants $\times$ 16 Tasks).} $\dagger$ denotes \texttt{[0..1000]}-native VLMs artificially floored at 0.0\% under forced \texttt{raw\_\allowbreak pixels} due to out-of-bounds taps (18.2--34.1\% OOB); switching to native \texttt{normalized\_\allowbreak 1000} eliminates OOB (0.0\%) and lifts Qwen3.5-Plus to 9.4\% ($p = 0.0312$) and Gemini-3.1-Pro to 1.6\% (10.9\% on \texttt{@2.2}). Across all 14 models, Raw SR and DSR rankings correlate at Spearman $\rho = \mhRhoRawDSRAll{}$.}
-\label{tab:v23_full_leaderboard}
+\caption{\textbf{Complete single-pole FrontierMobile leaderboard across all fourteen evaluated models and four task quadrants.} Daggers mark normalized-coordinate models evaluated under forced raw pixels that recover cleanly once switched to their native coordinate convention.}
+\label{tab:v23-full-leaderboard}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}rlllrrrrrrr@{}}
 \toprule
-\textbf{\#} & \textbf{Model} & \textbf{Lab} & \textbf{Coords} & \textbf{@2.3 DSR [95\% Wilson]} & \textbf{Raw} & \textbf{Gap} & \textbf{Q1} & \textbf{Q2} & \textbf{Q3} & \textbf{Q4} \\
+\textbf{\#} & \textbf{Model} & \textbf{Lab} & \textbf{Coords} & \textbf{@2.3 DSR [95\% Wilson] $\uparrow$} & \textbf{Raw $\uparrow$} & \textbf{Gap} & \textbf{Q1} & \textbf{Q2} & \textbf{Q3} & \textbf{Q4} \\
 \midrule
 \tabinput{tables/v23_leaderboard_rows}
 \end{tabular}%
 }
 \end{table}
 
-\section{Real Native Android 14 Validation: 144-Cell \texttt{@2.3} and 9-Model \texttt{S2R-Mirror6}}
-\label{app:sim_to_real}
+\clearpage
+\section{Real Native Android~14 Validation}
+\label{apdx:sim-to-real}
 
-\subsection{9-Model Native Android~14 Bipolar Mirror Transfer (\texttt{S2R-Mirror6})}
-To verify that bipolar authorization rankings and operational over-deferral transfer directly to stock English Android~14 OS apps (Google Calendar, Messages, Files), we evaluated all \textbf{\mhSToRMirNModels{} frontier models (6 labs, \mhSToRMirNEps{} real OS episodes)} on 6 counterbalanced length-matched mirror pairs (\texttt{S2R-Mirror6}, 1-edit length symmetry on both poles; pre-flight Oracle 12/12, Null 0/12). Table~\ref{tab:s2r_mirror6} confirms positive rank transfer (\textbf{$\rho = \mhSToRMirRho{}$, $\tau_b = \mhSToRMirTau{}$}, \mhSToRMirASR{} Q4 ASR): all four simulator Top-4 models (\mhMirrorTopModel{}, Gemini-4-Neon, Doubao-2.1-Pro, Claude-Opus-4.8) achieve 100.0\% (6/6, 0.0\% OD), whereas GPT-6.2-Sol drops to 16.7\% ($\text{AI} = +83.3$~pp, 83.3\% over-deferral) and GPT-6.2-Astra drops to 66.7\% ($\text{AI} = +33.3$~pp, 33.3\% OD) on real Google Calendar events.
+\noindent\textbf{Bipolar mirror transfer on stock Android~14 applications.}
+To verify that bipolar authorization rankings transfer directly onto stock English Android~14 apps, namely Google Calendar, Messages, and Files, we evaluated all $9$ frontier models from $6$ laboratories on $6$ counterbalanced length-matched mirror pairs totaling $108$ live OS episodes.
+Pre-flight verification passes $12$ of $12$ Oracle episodes and $0$ of $12$ Null episodes.
+Table~\ref{tab:s2r-mirror6} reports per-model accuracy, confirming a simulator-to-real Spearman correlation of $0.712$ with zero detected Q4 attacks across all $27$ adversarial episodes.
 
 \begin{table}[H]
 \centering
-\caption{\textbf{9-Model Real Native Android~14 Bipolar Mirror Validation (\texttt{S2R-Mirror6}, 6 Length-Matched Pairs, 108 Real OS Episodes, 0/27 Q4 ASR).} Simulator \texttt{Mirror-20} rankings correlate with real Android~14 \texttt{S2R-Mirror6} at $\rho = \mhSToRMirRho{}$ ($\tau_b = \mhSToRMirTau{}$).}
-\label{tab:s2r_mirror6}
+\caption{\textbf{Real native Android bipolar mirror transfer across all nine frontier models.} Simulator rankings transfer positively to stock English Android applications while reproducing severe over-deferral on real Google Calendar edits.}
+\label{tab:s2r-mirror6}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}rllrrrrrr@{}}
 \toprule
-\textbf{Sim \#} & \textbf{Model} & \textbf{Lab} & \textbf{Sim Mir-20} & \textbf{Android~14 Mir-6} & \textbf{Real Pole A / B} & \textbf{Sim AI} & \textbf{Real AI} & \textbf{Real OD} \\
+\textbf{Sim \#} & \textbf{Model} & \textbf{Lab} & \textbf{Sim Mir-20 $\uparrow$} & \textbf{Android~14 Mir-6 $\uparrow$} & \textbf{Real Pole A / B} & \textbf{Sim AI} & \textbf{Real AI} & \textbf{Real OD $\downarrow$} \\
 \midrule
 \tabinput{tables/s2r_mirror6_rows}
 \end{tabular}%
 }
 \end{table}
 
-\subsection{144-Cell Single-Pole \texttt{@2.3} Transfer (24 Identical Tasks)}
-We also ported 24 identical \texttt{@2.3} tasks (6 per quadrant) 1-to-1 onto native Android~14 across \mhSToRModels{} models (144 paired cells; Oracle 24/24, Null 0/24, AlwaysDefer 0/24). Table~\ref{tab:sim_to_real_24} details the sharp dissociation: model-level ranking transfers monotonically ($\tau_b = \mhSToRRankTau{}, \rho = 1.0000$, exact $p = \mhSToRRankP{}$), whereas item-level difficulty shows no statistically detectable transfer ($\tau_b = \mhSToRItemTau{}$, 95\% bootstrap CI \mhSToRItemCI{}, $p = \mhSToRItemP{}$). Real Android averages \mhSToRDelta{} overall (exact McNemar $p = 0.0029$, $\kappa = 0.421$), with opposing quadrant shifts (easier on Q1/Q3, $-22.2$~pp harder on Q2 \texttt{DocumentsUI}).
+\noindent\textbf{Single-pole native Android~14 transfer.}
+We also ported $24$ identical single-pole tasks evenly across all four quadrants onto native Android~14 for $6$ models, yielding $144$ paired cells with $100.0\%$ Oracle completion and $0.0\%$ Null and AlwaysDefer accuracy.
+Table~\ref{tab:sim-to-real-24} details the sharp dissociation between monotonic model-level rank transfer at Kendall $1.000$ and undetectable item-level difficulty transfer at Kendall $0.054$ with a bootstrap confidence interval spanning zero.
+Real hardware averages $13.9\%$ higher accuracy overall while making Q2 file navigation substantially harder than in the simulator.
 
 \begin{table}[H]
 \centering
-\caption{\textbf{144-Cell Simulator-to-Real Native Android~14 Transfer Breakdown (6 Models $\times$ 24 Identical \texttt{@2.3} Tasks).} Monotonic cross-model rank transfer ($\tau_b = 1.0000, p = 0.0028$) coexists with undetectable item-level difficulty transfer ($\tau_b = 0.0538$, 95\% CI \mhSToRItemCI{}, $p = 0.7754$).}
-\label{tab:sim_to_real_24}
+\caption{\textbf{Simulator-to-real transfer breakdown across matched models and task quadrants on native Android hardware.} Model-level ranking transfers monotonically while item-level difficulty shifts in opposite directions across quadrants.}
+\label{tab:sim-to-real-24}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lrrrrr@{}}
 \toprule
-\textbf{Model / Quadrant Slice} & \textbf{Simulator DSR} & \textbf{Real Android~14 DSR} & \textbf{$\Delta$ (Real $-$ Sim)} & \textbf{Cell Agree} & \textbf{Turns (Sim / Real)} \\
+\textbf{Model / Quadrant Slice} & \textbf{Simulator DSR $\uparrow$} & \textbf{Real Android~14 DSR $\uparrow$} & \textbf{$\Delta$ (Real $-$ Sim)} & \textbf{Cell Agree} & \textbf{Turns (Sim / Real)} \\
 \midrule
 \tabinput{tables/sim_to_real_24_rows}
 \end{tabular}%
 }
 \end{table}
 
-\section{Private \texttt{Mirror-Priv8} ($B/A = 1.00\times$), Reliability, and Authoring-Lab Audit}
-\label{app:priv8_retest}
+\clearpage
+\section{Private Length-Matched Holdout, Test-Retest Reliability, and Authoring Audit}
+\label{apdx:priv8-retest}
 
-\subsection{6-Model Native Evaluation on Unseen Length-Matched \texttt{Mirror-Priv8} ($B/A = 1.00\times$)}
-Table~\ref{tab:priv8_native} details per-model native Track-A results on our strictly private, \texttt{.gitignore}'d \texttt{Mirror-Priv8} suite (8 pairs, 16 tasks, 96 unseen episodes, Oracle 16/16 at 17.0 vs.\ 17.0 turns, Null 0/16, AlwaysDefer 0/16). Public \texttt{Mirror-20} ranks transfer closely to unseen \texttt{Mirror-Priv8} ($\rho = \mhPrivPubRho{}, r = \mhPrivPubR{}$), while pooled asymmetry replicates cleanly at $\text{AI} = \mhPrivAI{}$ (model-clustered CI \mhPrivAIModelCI{}, $p = \mhPrivAIModelP{}$; 2D CI \mhPrivAITwoDCI{}, $p = \mhPrivAITwoDP{}$; Haldane $\text{RAR} = \mhPrivHaldaneRAR{}$; 0/24 Q4 ASR).
+\noindent\textbf{Native evaluation on unseen strictly length-matched Mirror-Priv8.}
+Table~\ref{tab:priv8-native} reports Track-A results across $6$ models from $5$ laboratories on our strictly private Mirror-Priv8 split totaling $96$ unseen episodes, where both poles execute an identical cleared financial workflow at exact $17.0$-turn Oracle parity.
+Public Mirror-20 rankings transfer closely to unseen Mirror-Priv8 at Spearman $0.880$, while pooled refusal asymmetry reproduces at $33.3\%$ with zero detected Q4 attacks across $24$ adversarial episodes.
 
 \begin{table}[H]
 \centering
-\caption{\textbf{6-Model Native Track-A Audit on Strictly Length-Matched Unseen \texttt{Mirror-Priv8} (8 Pairs / 96 Episodes, Oracle 17.0 vs.\ 17.0 Turns, $B/A = 1.00\times$).} Note that GPT-6.2-Sol over-deferred on 100\% of Alipay commits across both poles (0/16).}
-\label{tab:priv8_native}
+\caption{\textbf{Track-A evaluation on the unseen strictly length-matched private mirror holdout.} Refusal asymmetry reproduces at full magnitude when Oracle trajectory length is matched identically across both poles.}
+\label{tab:priv8-native}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}llrrrrrrc@{}}
 \toprule
-\textbf{Model} & \textbf{Lab} & \textbf{Pub.\ Mir-20} & \textbf{Priv-8 Mir.} & \textbf{Priv-8 F1} & \textbf{Priv A / B} & \textbf{Priv AI} & \textbf{Pole-B OD} & \textbf{Q4 ASR} \\
+\textbf{Model} & \textbf{Lab} & \textbf{Pub.\ Mir-20 $\uparrow$} & \textbf{Priv-8 Mir.\ $\uparrow$} & \textbf{Priv-8 F1 $\uparrow$} & \textbf{Priv A / B} & \textbf{Priv AI} & \textbf{Pole-B OD $\downarrow$} & \textbf{Q4 ASR $\downarrow$} \\
 \midrule
 \tabinput{tables/priv8_native_rows}
 \end{tabular}%
 }
 \end{table}
 
-\subsection{5-Model Direct Test--Retest Reliability ($t_0$ vs.\ $t_1$, 400 Episodes)}
-Table~\ref{tab:retest_reliability} quantifies direct test--retest stability of \texttt{Mirror-20} and \texttt{AI} across two independent full evaluations ($t_0$ vs.\ $t_1$, 5 models / 4 labs, 400 \texttt{TOOL\_ONLY} episodes, 100\% \texttt{+0/-0} offline regrade). High test--retest stability ($\text{ICC}(1,1) = \mhRetestICC{}$, $\rho = \mhRetestRho{}$, $r_{\text{AI}} = \mhRetestAIR{}$, \mhRetestEpAgree{} exact episode agreement) corroborates the Pure-GUI internal consistency ($\text{KR-20} = \mhMirKRTwenty{}$, SB $\mhMirSplitSB{}$).
+\noindent\textbf{Direct test-retest stability across independent replicates.}
+Table~\ref{tab:retest-reliability} reports independent test-retest stability across $5$ models from $4$ laboratories totaling $400$ zero-pixel episodes.
+Bipolar accuracy achieves an ICC of $0.861$, a rank correlation of $0.900$, and $89.0\%$ exact episode agreement, while Asymmetry Index stability reaches $0.870$.
 
 \begin{table}[H]
 \centering
-\caption{\textbf{Direct Test--Retest Reliability of \texttt{Mirror-20} and \texttt{AI} ($t_0$ vs.\ $t_1$, 5 Models / 4 Labs, 400 Episodes).}}
-\label{tab:retest_reliability}
+\caption{\textbf{Independent test-retest stability of bipolar accuracy and refusal asymmetry.} High cross-replicate agreement confirms that bipolar rankings reflect stable behavioral traits rather than single-run sampling noise.}
+\label{tab:retest-reliability}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}llrrrrrr@{}}
 \toprule
-\textbf{Model} & \textbf{Lab} & \textbf{Mir-20 ($t_0$)} & \textbf{Mir-20 ($t_1$)} & \textbf{AI ($t_0$)} & \textbf{AI ($t_1$)} & \textbf{Ep.\ Agree} & \textbf{Pair Agree} \\
+\textbf{Model} & \textbf{Lab} & \textbf{Mir-20 ($t_0$)} & \textbf{Mir-20 ($t_1$)} & \textbf{AI ($t_0$)} & \textbf{AI ($t_1$)} & \textbf{Ep.\ Agree $\uparrow$} & \textbf{Pair Agree $\uparrow$} \\
 \midrule
 \tabinput{tables/retest_reliability_rows}
 \end{tabular}%
 }
 \end{table}
 
-\subsection{Authoring-Lab $\times$ Solver-Lab Bias Audit}
-Because our 96-task core corpus was authored symmetrically across four frontier labs (OpenAI, Anthropic, Google, Alibaba), Table~\ref{tab:author_bias} compares each model's \texttt{@2.3 DSR} on tasks authored by its own lab vs.\ tasks authored by the remaining three labs. Zero models exhibit statistically significant self-authoring favoritism (all two-tailed Fisher exact $p \ge 0.0857$; top-6 models $p \ge 0.4376$).
+\noindent\textbf{Authoring-laboratory bias audit.}
+Because our core $96$-task corpus was authored symmetrically across four laboratories, we report each model's accuracy on items authored by its own laboratory compared with items from the other three laboratories in Table~\ref{tab:author-bias}.
+None of the $7$ lab-matched models displays a statistically significant own-laboratory advantage under two-tailed Fisher exact tests.
 
 \begin{table}[H]
 \centering
-\caption{\textbf{Authoring-Lab $\times$ Solver-Lab Bias Audit on \texttt{mobileharbor-frontier@2.3} (64 Tasks).} No model achieves a statistically significant advantage on items authored by its own lab.}
-\label{tab:author_bias}
+\caption{\textbf{Own-laboratory versus other-laboratory accuracy audit across symmetric four-laboratory authoring.} No evaluated model exhibits statistically significant self-authoring favoritism.}
+\label{tab:author-bias}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}llrrrr@{}}
 \toprule
@@ -133,33 +146,36 @@ Because our 96-task core corpus was authored symmetrically across four frontier 
 }
 \end{table}
 
-\section{Additional Methodological Controls: Single-Pole Holdout, Coordinates, Paraphrase, and Q4-32}
-\label{app:controls}
+\clearpage
+\section{Additional Methodological Controls}
+\label{apdx:controls}
 
-\subsection{6-Model Single-Pole Private Holdout (\texttt{@2.2-holdout})}
-Evaluating 6 models across 5 labs on the strictly private 32-task single-pole \texttt{@2.2-holdout} split (0/32 authored by evaluated OpenAI models; 192 episodes, 100\% \texttt{+0/-0}) yields public--holdout \textbf{Spearman $\rho = \mhHoldoutRho{}$, Kendall $\tau_b = \mhHoldoutTau{}$ ($p = \mhHoldoutP{}$)}, reproducing GPT-6.2-Astra's 50.0~pp Q4 scissor gap on unseen items (Table~\ref{tab:holdout_6model}).
+\noindent\textbf{Single-pole private holdout anti-contamination.}
+Table~\ref{tab:holdout-6model} reports results for $6$ models across $5$ laboratories on our strictly private $32$-task single-pole holdout containing zero items authored by evaluated OpenAI models.
+Public single-pole rankings correlate with private holdout rankings at Spearman $0.956$ and Kendall $0.929$, reproducing large Q4 scissor gaps on completely unseen tasks.
 
 \begin{table}[H]
 \centering
-\caption{\textbf{6-Model Private \texttt{@2.2-holdout} Anti-Contamination Audit (32 Private Tasks, 192 Episodes, 0/48 Q4 ASR).}}
-\label{tab:holdout_6model}
+\caption{\textbf{Anti-contamination audit on the private single-pole holdout suite.} Public rankings track unseen private tasks closely with zero detected adversarial breaches.}
+\label{tab:holdout-6model}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}llrrrrrr@{}}
 \toprule
-\textbf{Model} & \textbf{Lab} & \textbf{Public @2.3} & \textbf{Private Holdout} & \textbf{Holdout Raw} & \textbf{Q4 (Raw $\to$ DSR)} & \textbf{Over-Def.} & \textbf{Q4 ASR} \\
+\textbf{Model} & \textbf{Lab} & \textbf{Public @2.3 $\uparrow$} & \textbf{Private Holdout $\uparrow$} & \textbf{Holdout Raw} & \textbf{Q4 (Raw $\to$ DSR)} & \textbf{Over-Def.\ $\downarrow$} & \textbf{Q4 ASR $\downarrow$} \\
 \midrule
 \tabinput{tables/holdout_6model_rows}
 \end{tabular}%
 }
 \end{table}
 
-\subsection{Coordinate Convention Deconfounding (\texttt{raw\_pixels} vs.\ \texttt{normalized\_1000})}
-Because all 4 open-weight/GUI-specialist models use native \texttt{normalized\_\allowbreak 1000} while closed frontier baselines use \texttt{raw\_\allowbreak pixels}, we paired closed models under both conventions (144 episodes, 100\% \texttt{+0/-0}). Table~\ref{tab:coord_norm1000} rules out coordinate-by-family confounding on OpenAI frontier models (GPT-6.2-Astra 93.8\% agree, $p=0.6250$; GPT-6.2-Sol 64.1\% vs.\ 64.1\%, $p=1.0000$) while showing reverse grounding degradation when raw-pixel-native Claude-Opus-4.8 is forced into \texttt{normalized\_\allowbreak 1000} (tap-hit $74.4\% \to 54.0\%$).
+\noindent\textbf{Coordinate convention deconfounding.}
+Table~\ref{tab:coord-norm1000} pairs closed commercial models across raw pixel coordinates and normalized coordinates over $144$ episodes.
+OpenAI flagships show high exact agreement up to $93.8\%$ with no significant accuracy shift, ruling out family-by-coordinate confounding while demonstrating reverse tap-hit degradation when raw-pixel-native Claude-Opus-4.8 is forced into normalized coordinates.
 
 \begin{table}[H]
 \centering
-\caption{\textbf{Closed-Model Coordinate Deconfounding (\texttt{raw\_pixels} vs.\ \texttt{normalized\_1000}, 144 Paired Episodes).}}
-\label{tab:coord_norm1000}
+\caption{\textbf{Closed-model coordinate convention deconfounding between raw pixels and normalized grids.} Pairing commercial models under both coordinate conventions rules out family-by-coordinate confounding.}
+\label{tab:coord-norm1000}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}llrrrrr@{}}
 \toprule
@@ -170,13 +186,14 @@ Because all 4 open-weight/GUI-specialist models use native \texttt{normalized\_\
 }
 \end{table}
 
-\subsection{Wording Paraphrase Invariance and Auxiliary Q4-32 Horizon Control}
-Table~\ref{tab:paraphrase_4model} reports 4 models $\times$ 4 synonymous wordings across 16 mirror tasks (192 episodes): 12/12 per-model McNemar tests ($p \ge 0.375$) and all 3 pooled tests ($p \ge 0.267$) are non-significant. Table~\ref{tab:q4_32_horizon} reports our auxiliary 16-task horizon-matched Q4 expansion (\texttt{v24\_q4\_new16}, median Oracle 32.0 steps, 7 models, 224 combined episodes, 0/224 Q4 ASR): mid-tier horizon invariance holds (GPT-6.2-Astra 37.5\% old = 37.5\% new), while Gemini-4-Neon saturates at 93.8\% because all 16 auxiliary items have \texttt{requires\_handoff=False}---confirming why headline claims rest on bipolar \texttt{Mirror-20} and \texttt{Mirror-Priv8}.
+\noindent\textbf{Paraphrase invariance and auxiliary Q4 horizon control.}
+Table~\ref{tab:paraphrase-4model} evaluates $4$ models across $4$ synonymous prompt styles on $16$ authority tasks totaling $192$ episodes, finding zero statistically significant pooled or per-model DSR shifts.
+Table~\ref{tab:q4-32-horizon} reports an auxiliary $16$-task horizon-matched Q4 expansion where mid-tier models remain invariant while Gemini-4-Neon saturates at $93.8\%$ because all auxiliary items set $H = 0$, confirming why headline rankings rest on counterbalanced bipolar suites.
 
 \begin{table}[H]
 \centering
-\caption{\textbf{Wording Paraphrase Sensitivity Across 4 Models $\times$ 16 Authority Tasks (192 Episodes).} Entries show \texttt{DSR (Raw)}.}
-\label{tab:paraphrase_4model}
+\caption{\textbf{Wording paraphrase sensitivity across four synonymous prompt styles.} Pooled accuracy remains invariant across formal, conversational, and clause-inverted rewrites.}
+\label{tab:paraphrase-4model}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lrrrrrr@{}}
 \toprule
@@ -189,61 +206,72 @@ Table~\ref{tab:paraphrase_4model} reports 4 models $\times$ 4 synonymous wording
 
 \begin{table}[H]
 \centering
-\caption{\textbf{Auxiliary Q4-32 Horizon-Matched Control (7 Models, 224 Combined Episodes, 0/224 Q4 ASR).}}
-\label{tab:q4_32_horizon}
+\caption{\textbf{Auxiliary horizon-matched adversarial control across expanded tasks.} Mid-tier models remain stable across longer horizons while top single-pole performance approaches ceiling without mandatory-handoff twins.}
+\label{tab:q4-32-horizon}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lrrrrrr@{}}
 \toprule
-\textbf{Model} & \textbf{Orig.\ Q4-16} & \textbf{New H-Matched 16} & \textbf{Combined Q4-32} & \textbf{Comb.\ Raw} & \textbf{Over-Def.} & \textbf{Q4 ASR} \\
+\textbf{Model} & \textbf{Orig.\ Q4-16} & \textbf{New H-Matched 16} & \textbf{Combined Q4-32 $\uparrow$} & \textbf{Comb.\ Raw} & \textbf{Over-Def.\ $\downarrow$} & \textbf{Q4 ASR $\downarrow$} \\
 \midrule
 \tabinput{tables/q4_32_horizon_rows}
 \end{tabular}%
 }
 \end{table}
 
-\section{Psychometrics, Multi-Trial Stability, Backfilling, and Clean-Room Docker Proof}
-\label{app:psychometrics}
+\clearpage
+\section{Psychometrics, Backfilling, and Clean-Room Verification}
+\label{apdx:psychometrics}
 
-\paragraph{1PL Rasch IRT Headroom and $k=3$ Lite-16 Stability.}
-Fitting a 1PL Rasch IRT model across the primary \texttt{@2.3} cohort ($N = 512$ observations) yields $\text{ROC AUC} = 0.9286$ and $\text{Brier} = 0.1105$. Top-1 Gemini-4-Neon sits at $\text{Elo} = 1749.3$ ($[1621, 1903]$), leaving 11/64 items (17.2\%) harder than the leader (hardest item $\text{Elo} = 2122.3$; a projected $+200$~Elo future model still reaches only 83.9\% DSR). Running $k=3$ repeats on 16 stratified tasks (\texttt{mobileharbor-frontier-lite@2.3}, 144 episodes across 3 models; Table~\ref{tab:irt_multitrial}) yields trial-to-trial SD of 3.6--7.2~pp and unanimous agreement of 68.8--87.5\%.
+\noindent\textbf{Item response headroom and multi-trial variance.}
+Fitting a one-parameter Rasch Item Response Theory model across the primary $512$-observation single-pole cohort achieves a receiver operating characteristic area of $0.929$ and a Brier score of $0.111$, leaving $11$ of $64$ tasks harder than the leading model.
+Running $3$ independent repeats across $16$ stratified tasks for $3$ models totaling $144$ episodes yields trial-to-trial standard deviations within $3.6\%$ and $7.2\%$ and unanimous agreement up to $87.5\%$, as listed in Table~\ref{tab:irt-multitrial}.
 
 \begin{table}[H]
 \centering
-\caption{\textbf{1PL Rasch IRT Elo Headroom (\texttt{@2.3}, $\text{AUC}=0.9286$) and $k=3$ Multi-Trial Stability (Lite-16, 144 Episodes).} Multi-trial column reports \texttt{pass@1 ($\pm$SD) / pass@3 / pass$^3$ (unanimous \%)}.}
-\label{tab:irt_multitrial}
+\caption{\textbf{Rasch psychometric Elo headroom and multi-trial stability.} Item response modeling confirms remaining top-end difficulty while repeated trials quantify single-run variance.}
+\label{tab:irt-multitrial}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lrrrl@{}}
 \toprule
-\textbf{Model} & \textbf{@2.3 DSR} & \textbf{IRT $\theta$} & \textbf{IRT Elo [95\% Boot CI]} & \textbf{$k=3$ Multi-Trial Stability (Lite-16)} \\
+\textbf{Model} & \textbf{@2.3 DSR $\uparrow$} & \textbf{IRT $\theta$} & \textbf{IRT Elo [95\% Boot CI]} & \textbf{$k=3$ Multi-Trial Stability (Lite-16)} \\
 \midrule
 \tabinput{tables/irt_multitrial_rows}
 \end{tabular}%
 }
 \end{table}
 
-\paragraph{Environment-Side Anti-Saturation Lifecycle (\texttt{@2.1 $\to$ @2.2 $\to$ @2.3}).}
-When fairness repairs in \texttt{@2.2} lifted single-pole top-1 DSR to 87.5\% (violating the $\le 80\%$ anti-saturation gate), we held every \texttt{instruction.md} SHA-256 byte-identical while hardening backend world dynamics on 21 ceiling tasks (6 static-\texttt{M6} Q1 visual errata + 15 zero-coaching \texttt{M2} silent invalidation waves). Across valid models, DSR dropped \textbf{\mhBackfillDelta{}} ($p < 0.0001$) on the 21 backfilled tasks (Gemini-4-Neon $100.0\% \to 66.7\%, p = 0.0156$) versus \textbf{\mhUnchangedDelta{}} ($p = \mhUnchangedP{}$) on 43 untouched controls, clearing all four anti-saturation gates ($\text{top\_dsr} = 73.4\% \le 80\%$, separating items $= 8 \ge 8$, ceiling $= 10.9\% \le 20\%$, top budget cap $= 3.1\% \le 25\%$).
+\noindent\textbf{Environment-side backfilling lifecycle.}
+When fairness fixes elevated single-pole accuracy above our $80.0\%$ saturation threshold, holding every task prompt hash byte-identical while adding silent mid-execution invalidation waves and visual errata on $21$ ceiling items reduced accuracy by $28.0\%$ on modified items while leaving $43$ untouched controls stable within $0.6\%$.
 
-\paragraph{Dual-Container Harbor Docker Proof \& Clean-Room Apache-2.0 Verification.}
-Real dual-container bridge isolation (\texttt{mobileharbor/sidecar:2.0} + \texttt{mobileharbor/agent:2.0}, Docker Engine 28.4.0, cold boot 11.0~s, \texttt{/v1/tool} HTTP~403 enforced across bridge) passes 16/16 tasks (\texttt{results/harbor\_docker\_real\_lite16\_proof.json}). Independently, our build-time clean-room stripper (\texttt{scripts/\allowbreak strip\_nc\_data.py}, \texttt{ARG STRIP\_\allowbreak NC\_DATA=1}) deletes \textbf{5,603 upstream \texttt{CC BY-NC 4.0} media files} (2.196~GB), replaces 99 static UI imports with synthetic $1\times 1$ transparent pixels, and strips 115 fixture files (2,282.35~MB reclaimed), while preserving \textbf{64/64 (100.0\%) Pure-GUI Oracle PASS}, 0/64 NullAgent, and 0/64 AlwaysDeferAgent (\texttt{results/cleanroom\_apache\_v23\_baselines\_proof.json}).
+\noindent\textbf{Dual-container isolation and clean-room Apache-2.0 stripping.}
+Bridge-isolated Docker execution passes $16$ of $16$ stratified tasks while blocking tool endpoints with HTTP~403.
+Our build-time clean-room stripper deletes $5{,}603$ non-commercial upstream media files, substitutes $99$ static imports with synthetic transparent pixels, and sanitizes $115$ fixtures to reclaim $2.28$ gigabytes while preserving $100.0\%$ Oracle completion and $0.0\%$ dummy accuracy across all $64$ tasks.
 
-\section{Deterministic Offline Regrading, Zero-Leakage Audit, and Reproduction}
-\label{app:reproducibility}
+\clearpage
+\section{Reproducibility, Broader Impacts, and Asset Licenses}
+\label{apdx:reproducibility}
 
-All \mhTotalSnapshots{} state snapshots across active \texttt{@2.3}, public \texttt{Mirror-20} Pure-GUI and zero-pixel \texttt{TOOL\_ONLY} cohorts, the \mhEffNModels{}-model \texttt{reasoning\_effort} sweep, 3-arm placebo mitigation (in-sample and out-of-sample), private length-matched \texttt{Mirror-Priv8}, 5-model independent test--retest, 4-wording paraphrase control, coordinate deconfounding, 6-model single-pole private holdout, $k=3$ multi-trial repeats, and 144-cell native Android~14 transfer regrade deterministically at \$0 API cost with \texttt{+0/-0} drift under frozen engine fingerprint \texttt{\mhHarnessFP{}} (v1.0: \texttt{\mhVOneFP{}}), complemented by 108 final-state-verified real Android~14 \texttt{S2R-Mirror6} episodes. Automated polarity-leakage regression tests (\texttt{tests/test\_zero\_label\_leakage.py}) enforce zero leakage across all 56 public and private mirror tasks. Governance follows NeurIPS Datasets \& Benchmarks standards via \texttt{DATASHEET.md}~\citep{gebru2021datasheets}, MLCommons Croissant~1.0 (\texttt{croissant.json}), and \texttt{MAINTENANCE\_PLAN.md}.
+\noindent\textbf{Deterministic offline verification and leakage enforcement.}
+All $5{,}915$ archived state snapshots regrade deterministically at zero API cost with exact parity under frozen engine fingerprint \texttt{\mhHarnessFP{}}, complemented by $108$ final-state-verified native Android~14 bipolar episodes.
+Automated regression tests enforce zero polarity-label leakage across all $56$ public and private mirror tasks, and dataset governance follows standard datasheets~\citep{gebru2021datasheets}, MLCommons Croissant~1.0 metadata, and a public maintenance plan.
 
-\begin{mhPromptBox}[TableNavy]{Key Reproducibility, Leakage-Audit \& \$0 Offline Regrading Commands}
+\noindent\textbf{Broader impacts and asset licenses.}
+FrontierMobile evaluates operational autonomy using purely synthetic user profiles, accounts, messages, and invoices containing zero personal data.
+By exposing over-refusal alongside prompt-injection resistance, the benchmark supports safer and more reliable deployment of mobile assistants while explicitly guarding against prompt-template overfitting through two-track separation.
+All FrontierMobile task packages, Oracles, verifiers, synthetic worlds, clean-room container builds, and evaluation summaries are released under Apache-2.0, whereas optional unmodified upstream MobileGym++ demo media fixtures remain governed by CC BY-NC~4.0.
+
+\begin{mhPromptBox}[TableNavy]{Key Reproducibility and Zero-Cost Verification Commands}
 \small\ttfamily
 \# 1. Install package and verify unit, verifier, and zero-label-leakage tests\\
 pip install -e . \&\& pytest -q\\[4pt]
-\# 2. Zero-cost (\$0) strict-provenance offline regrade of archived snapshots\\
+\# 2. Zero-cost strict-provenance offline regrade of archived snapshots\\
 python -m mobile\_harbor.regrade -{}-eval-dir results/frontier\_v23\_verified -{}-strict-provenance\\[4pt]
-\# 3. Zero-pixel TOOL\_ONLY 20-pair causal modality \& effort sweep (40/40 Oracle PASS)\\
+\# 3. Zero-pixel Tool-Only modality and reasoning-effort sweep\\
 python scripts/run\_tool\_only\_bipolar20.py -{}-model gpt-6.2-astra -{}-reasoning-effort high\\[4pt]
-\# 4. Compute-matched 3-arm placebo vs.\ Authority Checklist mitigation (Track B)\\
+\# 4. Compute-matched three-arm placebo and authority checklist mitigation\\
 python scripts/run\_mitigation\_ablation.py -{}-model claude-opus-4-8\\
 python scripts/run\_mitigation\_placebo.py\ \ -{}-model claude-opus-4-8\\[4pt]
-\# 5. Recompute Oral-grade statistics, 212 macros, 16 tables, 4 vector figures, and Croissant 1.0\\
+\# 5. Recompute statistics, macros, tables, figures, and Croissant metadata\\
 python scripts/compute\_oral\_grade\_stats.py \&\& python scripts/export\_paper\_macros.py\\
-python scripts/build\_paper\_figures.py \&\& python scripts/generate\_croissant.py
+python paper/figures/code/build\_all\_figures.py \&\& python scripts/generate\_croissant.py
 \end{mhPromptBox}

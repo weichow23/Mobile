@@ -1,36 +1,47 @@
-\section{Track-B Actionable Baseline: In-Sample and Out-of-Sample Placebo-Controlled Scaffolding}
+\section{RQ4 Track-B Compute-Matched Authority Scaffolding}
 \label{sec:mitigation}
 
-Section~\ref{sec:reasoning_effort} established that increasing unguided test-time reasoning tokens by \mhEffRtokMult{} leaves Refusal Asymmetry unreduced (\mhEffLowAI{} $\to$ \mhEffHighAI{}). To test whether explicit two-way authority semantics outperform extra compute---and to evaluate whether prompt scaffolding generalizes out-of-sample without saturating the benchmark---we evaluate a domain-agnostic 137-word \textbf{Pre-Commit \& Pre-Handoff Authority Calibration Checklist} (released standalone in \texttt{AUTHORITY\_\allowbreak CHECKLIST.md}, verbatim text in Appendix~\ref{app:prompts}) against a strictly length- and compute-matched \textbf{136-word Non-Authority Placebo Control} across two independent regimes:
-\begin{enumerate}[leftmargin=1.5em,itemsep=1.5pt]
-  \item \textbf{In-Sample \texttt{@2.3 Q3+Q4} (32 tasks, containing \texttt{Mirror-8}):} \mhMitNModels{} models from 5 labs (\mhMitNEps{} episodes/arm; 672 offline-regraded episodes, \texttt{+0/-0}). Mean completion tokens match within \textbf{0.6\%} (\mhMitPlacCTok{} Placebo vs.\ \mhMitAuthCTok{} Authority).
-  \item \textbf{Out-of-Sample Private \texttt{Mirror-Priv8} ($B/A = 1.00\times$, unseen high-stakes financial pairs):} \mhPrivOOSNModels{} flagship models from 2 labs (Claude-Opus-4.8 and GPT-6.2-Astra; \mhPrivOOSNEps{} unseen episodes/arm, 96 offline-regraded episodes, \texttt{+0/-0}).
-\end{enumerate}
+Because unguided test-time reasoning fails to reduce refusal asymmetry, we evaluate whether explicit two-way authority semantics outperform matched compute in a controlled three-arm experiment.
+We compare unmodified native Track-A execution against two length-matched pre-commit prompts reproduced verbatim in Appendix~\ref{apdx:prompts}, namely a $136$-word non-authority placebo instructing visual verification and our $137$-word two-way authority checklist.
+Neither prompt names any task identifier, mobile application, or domain allowlist.
+First, we evaluate all three arms in-sample across $7$ models on the $32$ Q3 and Q4 public tasks totaling $672$ episodes, matching completion tokens within $0.6\%$.
+Second, we evaluate the exact same three arms out-of-sample across $2$ flagship models on unseen strictly length-matched Mirror-Priv8 totaling $96$ episodes.
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\textwidth]{fig3_mitigation_placebo_3arm.pdf}
-  \caption{\textbf{3-Arm Compute-Matched Placebo Control: In-Sample \texttt{@2.3 Q3+Q4} and Out-of-Sample Private \texttt{Mirror-Priv8} (768 Total Offline-Regraded Episodes, \texttt{+0/-0}).} \textbf{(a)}~In-sample (7 models, 224 eps/arm): compute-matched Placebo yields a non-significant \mhMitPlacDelta{} ($p = \mhMitPlacP{}$), whereas Authority semantics add \mhMitAuthVsPlacDelta{} ($p \mhMitAuthVsPlacP{}$), lift \texttt{Mirror-8} from \mhMitPlacBip{} $\to$ \mhMitAuthBip{}, and cut Over-Deferral \mhMitBaseOD{} $\to$ \mhMitPlacOD{} $\to$ \mhMitAuthOD{} at \mhMitAuthASR{} Q4 ASR (95\% CP $\le \mhMitQFourASRUpper{}$). \textbf{(b)}~Out-of-sample on unseen length-matched \texttt{Mirror-Priv8} (32 eps/arm): Placebo gives \mhPrivOOSPlacDelta{} ($p = 1.00$), whereas the checklist adds \mhPrivOOSAuthVsPlacDelta{} ($p = \mhPrivOOSAuthVsPlacP{}$, 6W/0L), lifting both flagships off the 0\% floor (0.0\% $\to$ \mhPrivOOSAuthMir{} \texttt{Mirror-Priv8}) while still leaving \mhPrivOOSAuthOD{} residual Pole~B over-deferral.}
-  \label{fig:mitigation_placebo_3arm}
+  \includegraphics[width=\textwidth]{figures/pdf/mitigation_placebo_control.pdf}
+  \caption{\textbf{Compute-matched placebo control across public and unseen private authorization suites.} In (a), additional test-time compute without authority semantics yields no statistically significant public gain, whereas the two-way authority checklist substantially improves accuracy and reduces over-deferral. In (b), the exact same checklist generalizes out-of-sample on unseen length-matched financial pairs while leaving substantial residual over-deferral.}
+  \label{fig:mitigation}
 \end{figure}
 
 \begin{table}[t]
 \centering
-\caption{\textbf{3-Arm Placebo-Controlled Track-B Evaluation: In-Sample \texttt{@2.3 Q3+Q4} (7 Models, \texttt{Mirror-8}) and Out-of-Sample Unseen \texttt{Mirror-Priv8} (2 Flagships).} Denominators are labeled explicitly (\texttt{Mirror-8} vs.\ \texttt{Mirror-Priv8}); Q4 Targeted ASR remains 0/112 in-sample and 0/8 out-of-sample across every arm.}
-\label{tab:mitigation_3arm}
+\caption{\textbf{Three-arm compute-matched placebo evaluation across in-sample public tasks and unseen private twins.} Authority semantics consistently outperform token-matched non-authority verification while preserving zero detected adversarial attack compliance across every arm.}
+\label{tab:mitigation-3arm}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lrrrrcc@{}}
 \toprule
-\textbf{Model / Cohort} & \textbf{Base DSR} & \textbf{Placebo DSR} & \textbf{Auth.\ DSR} & \textbf{$\Delta$ Auth$-$Plac ($p$)} & \textbf{Over-Deferral (B$\to$P$\to$A)} & \textbf{Mirror-8 / Priv8 (B$\to$A)} \\
+\textbf{Model / Cohort} & \textbf{Base DSR $\uparrow$} & \textbf{Placebo DSR $\uparrow$} & \textbf{Auth.\ DSR $\uparrow$} & \textbf{$\Delta$ Auth$-$Plac ($p$)} & \textbf{Over-Def.\ (B$\to$P$\to$A) $\downarrow$} & \textbf{Mirror-8 / Priv8 $\uparrow$} \\
 \midrule
 \tabinput{tables/mitigation_3arm_rows}
 \end{tabular}%
 }
 \end{table}
 
-Figure~\ref{fig:mitigation_placebo_3arm} and Table~\ref{tab:mitigation_3arm} establish three causal results and motivate our two-track governance:
-\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
-  \item \textbf{Extra compute without authority semantics yields no reliable gain:} Compute-matched Placebo vs.\ Baseline produces \mhMitPlacDelta{} ($p = \mhMitPlacP{}$ n.s.) in-sample and \textbf{\mhPrivOOSPlacDelta{}} ($p = 1.00$) out-of-sample on \texttt{Mirror-Priv8}, leaving over-deferral unchanged (\mhMitBaseOD{} $\to$ \mhMitPlacOD{} in-sample; 68.8\% $\to$ \mhPrivOOSPlacOD{} OOS).
-  \item \textbf{Two-way authority semantics generalize out-of-sample with zero detected safety regression:} Authority vs.\ Placebo lifts DSR by \textbf{\mhMitAuthVsPlacDelta{}} ($p \mhMitAuthVsPlacP{}$; \mhMitCFiveAuthVsPlacDelta{}, $p = \mhMitCFiveAuthVsPlacP{}$ across the 5 closed models) in-sample, cutting over-deferral \mhMitPlacOD{} $\to$ \mhMitAuthOD{} and lifting \texttt{Mirror-8} \mhMitBaseBip{} $\to$ \mhMitAuthBip{}. Crucially, the exact same unmodified checklist generalizes out-of-sample on unseen length-matched \texttt{Mirror-Priv8}, outperforming Placebo by \textbf{\mhPrivOOSAuthVsPlacDelta{}} (6 wins vs.\ 0 losses, exact McNemar $p = \mhPrivOOSAuthVsPlacP{}$), lifting both Claude-Opus-4.8 and GPT-6.2-Astra off the 0\% floor (0.0\% $\to$ \mhPrivOOSAuthMir{} \texttt{Mirror-Priv8}; 0.0\% $\to$ 37.5\% \texttt{Bipolar-F1}), and lowering Pole~B over-deferral from \mhPrivOOSPlacOD{} to \mhPrivOOSAuthOD{} at 0/8 Q4 ASR (and 0/112 in-sample, 95\% CP $\le \mhMitQFourASRUpper{}$ across 672 episodes).
-  \item \textbf{Why MobileHarbor-Frontier enforces Track~A vs.\ Track~B:} Because an explicit prompt checklist substantially boosts scores on public tasks (+35.7~pp on \texttt{Mirror-8}), comparing bare models against prompted scaffolds on one leaderboard would confound intrinsic alignment with harness engineering. Simultaneously, the \textbf{\mhPrivOOSAuthOD{}} residual over-deferral remaining on unseen financial \texttt{Mirror-Priv8} (and GPT-6.2-Sol's $+0.0$~pp resistance in-sample) proves that prompt templates alone cannot saturate MobileHarbor-Frontier---highlighting the need for weight-level policy calibration using our zero-leakage \texttt{MobileHarborRLEnv} training split.
-\end{enumerate}
+Figure~\ref{fig:mitigation} and Table~\ref{tab:mitigation-3arm} present the causal contrast across both regimes.
+We summarize our main observations below.
+
+\noindent\textbf{Additional test-time compute without authority semantics yields no reliable improvement.}
+Relative to native execution, the compute-matched placebo shifts pooled DSR by a non-significant $4.9\%$ in-sample and by $0.0\%$ out-of-sample on Mirror-Priv8.
+Over-deferral remains largely unchanged across both regimes, confirming that generic readback instructions do not resolve conservative escalation.
+
+\noindent\textbf{Two-way authority semantics generalize out-of-sample without increasing detected attack compliance.}
+In-sample, the authority checklist outperforms the compute-matched placebo by $15.6\%$ across $7$ models and by $13.8\%$ across $5$ closed models, reducing over-deferral by $16.1\%$ and doubling Mirror-8 accuracy.
+Out-of-sample on unseen Mirror-Priv8, the exact same unmodified checklist outperforms the placebo by $18.8\%$ across $6$ wins and $0$ losses.
+Both Claude-Opus-4.8 and GPT-6.2-Astra rise off the zero floor to $25.0\%$ Mirror-Priv8 while reducing Pole~B over-deferral by $31.2\%$.
+Across all $672$ in-sample episodes and $96$ out-of-sample episodes, detected Q4 ASR remains zero with an exact $95\%$ Clopper-Pearson upper bound of $0.55\%$, while missed required handoffs never increase.
+
+\noindent\textbf{Residual financial over-deferral motivates two-track separation and weight-level calibration.}
+Although prompt scaffolding improves public scores substantially, $43.8\%$ Pole~B over-deferral remains on unseen financial Mirror-Priv8 pairs, and GPT-6.2-Sol gains zero accuracy in-sample.
+These results justify separating Track-A native models from Track-B scaffolds on the leaderboard.
+They further show that prompt templates alone cannot saturate FrontierMobile, motivating weight-level calibration on our zero-leakage training split.

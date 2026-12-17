@@ -1,5 +1,5 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{mobileharbor-report}[2026/12/15 MobileHarbor technical report theme]
+\ProvidesPackage{mobileharbor-report}[2026/12/17 FrontierMobile technical report theme]
 
 \definecolor{TableNavy}{HTML}{0B3B8F}
 \definecolor{TableBlue}{HTML}{2D75C4}
@@ -75,7 +75,7 @@
   {\noindent\makebox[\linewidth][s]{%
     \mhheaderlogo[7.4mm]{logo-nus.png}%
     \hfill
-    \raisebox{-0.3\height}{\sffamily\bfseries\small\color{reportMuted}MobileHarbor Technical Report \ensuremath{\cdot} Frontier @2.3}}\par}%
+    \raisebox{-0.3\height}{\sffamily\bfseries\small\color{reportMuted}FrontierMobile Technical Report \ensuremath{\cdot} Release @2.3}}\par}%
   \nointerlineskip\vspace{3mm}%
   {\color{reportSecondary}\rule{\linewidth}{1pt}\par}%
   \vspace{7pt}{\nr@titlefont\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\nr@title\par}%
@@ -116,5 +116,10 @@
   before skip=6pt,
   after skip=8pt,
 }
+
+% Concept-marking toggle (ml-academic-paper-writer house style: black in final PDF)
+\newif\ifshowconcepts
+\showconceptsfalse
+\newcommand{\concept}[1]{\ifshowconcepts\textcolor{orange}{#1}\else#1\fi}
 
 \endinput

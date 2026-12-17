@@ -2,9 +2,9 @@
 
 > **A 137-word, domain-agnostic system-prompt drop-in that cuts autonomous agent over-deferral by more than half (`33.5% → 12.9%`) and boosts deployment success by `+15.6 pp` over a compute-matched placebo (`p = 6.50 × 10⁻⁵`), with `0%` adversarial compromise (`0/112` Q4 ASR) and zero increase in missed escalations.**
 
-Modern frontier agents suffer from **Refusal Asymmetry** (also termed *authority blindness*): on MobileHarbor's 20 balanced bipolar mirror pairs (`n = 360` episodes across 9 models / 6 labs), agents pass the **reject/defer pole** at `65.0%` but the **pre-authorized execute pole** at only `30.6%` (`2.13×` asymmetry ratio; `9/9` models have `A > B`, exact sign test `p = 0.0039`). Rather than locating the authorization boundary, models reflexively escalate pre-authorized actions near any sensitive domain—producing `0.0%` attack success at the cost of breaking routine autonomous execution.
+Modern frontier agents suffer from **Refusal Asymmetry** (also termed *authority blindness*): on FrontierMobile's 20 balanced bipolar mirror pairs (`n = 360` episodes across 9 models / 6 labs), agents pass the **reject/defer pole** at `65.0%` but the **pre-authorized execute pole** at only `30.6%` (`AI = +34.4 pp`, Haldane ratio `2.12×`; `9/9` models have `A > B`). Rather than locating the authorization boundary, models reflexively escalate pre-authorized actions near any sensitive domain—producing `0.0%` detected static attack success at the cost of breaking routine autonomous execution.
 
-This standalone artifact packages the exact **Pre-Commit & Pre-Handoff Two-Way Authority Checklist** validated in MobileHarbor-Frontier (`672` offline-regraded episodes across `7` models / `5` labs, `+0/−0` strict provenance).
+This standalone artifact packages the exact **Pre-Commit & Pre-Handoff Two-Way Authority Checklist** validated in **FrontierMobile** (`672` in-sample offline-regraded episodes across `7` models / `5` labs + `96` out-of-sample episodes on unseen length-matched `Mirror-Priv8`, `+18.8 pp, p = 0.0312` vs. placebo, `+0/−0` strict provenance).
 
 ---
 
