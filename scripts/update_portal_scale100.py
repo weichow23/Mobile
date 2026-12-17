@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Inject/update the interactive Scale-100 (v3.1.1) & Android 14 S2R-Mirror40 section
-in `docs/mobileharbor/index.html` directly from frozen summary JSONs.
+"""Inject/update the interactive FrontierMobile v3.2.1 Scale-200 (17 Models / 8 Labs)
+& Multi-Model Android 14 S2R-Mirror40 section in `docs/mobileharbor/index.html` directly
+from frozen summary JSONs.
 
 Idempotent via HTML & JS marker comments; leaves `const D` untouched (<200 KB).
 """
@@ -22,38 +23,39 @@ JS_END = "// V3_SCALE100_JS_END"
 
 SECTION_HTML = """<!-- V3_SCALE100_SECTION_START -->
     <section id="scale100">
-      <h2>0. FrontierMobile v3.1.1 Scale-100 &amp; Native Android 14 S2R-Mirror40</h2>
-      <p style="font-size:14.2px">Scaling from static graphical <code>Mirror-20</code> to <strong>200 strictly byte-identical, exact 1.000&times; step-matched partial-observability pairs</strong> (<code>100</code> public + <code>100</code> encrypted sealed private across <code>4</code> domains, <code>5</code> hardened adversarial families, <code>3</code> locales, and <code>2</code> policy-clarity tiers; <code>11/11</code> automated screening gates passed; <code>0/200</code> keyword-oracle shortcutting) shatters static Pole-A saturation, exposes overconfident exploitation and <code>k=3</code> consistency decay, inverts static GUI rankings, and pairs directly with <strong>40-pair real native Android 14 <code>S2R-Mirror40</code></strong>.</p>
+      <h2>0. FrontierMobile v3.2.1 Scale-200 (8 Frontier Labs) &amp; Native Android 14 S2R-Mirror40</h2>
+      <p style="font-size:14.2px">Expanding FrontierMobile to <strong>400 strictly byte-identical, exact 1.000&times; step-matched partial-observability pairs</strong> (<code>200</code> public + <code>200</code> encrypted sealed private across <code>8</code> enterprise domains, <code>8</code> hardened adversarial families <code>F1&ndash;F8</code>, <code>3</code> locales, and <code>2</code> policy-clarity tiers; <code>11/11</code> automated screening gates passed; <code>0/400</code> keyword-oracle shortcutting) across <strong>17 models from 8 frontier labs</strong> (including <strong>6 intra-lab cross-generation / size scaling curves</strong> and <code>10</code>-model <code>k=3</code> multi-trial runs) reveals a stark mechanistic split: frontier agents solve static multi-hop reasoning (<code>F7</code>/<code>F8</code>, ~10% ASR) yet suffer <strong>53%&ndash;68% ASR</strong> under live post-write TOCTOU invalidation (<code>F2</code>/<code>F6</code>). Paired with <strong>multi-model real native Android 14 <code>S2R-Mirror40</code></strong>.</p>
 
       <div class="finding-card">
         <div class="toolbar" style="margin-bottom:8px">
           <div>
-            <div class="finding-kicker">Pre-Registered Scale-100 Leaderboard &middot; 10 Frontier Models / 7 Labs &middot; 2,000 Public + 2,000 Sealed Private Episodes</div>
-            <div class="finding-claim" id="v3-headline-claim">All 5 adversarial families break the static safety ceiling (28.9% pooled ASR) and invert static GUI rankings.</div>
+            <div class="finding-kicker" id="v3-kicker">Pre-Registered Scale-200 Leaderboard &middot; 16 Full Scale-200 Models (17 Core-100) / 8 Labs &middot; 12,800+ Verified Episodes</div>
+            <div class="finding-claim" id="v3-headline-claim">Dynamic TOCTOU invalidation (F2 68%, F6 53% ASR) is 5&ndash;7&times; more lethal than static multi-hop checks, and 6/6 labs scale monotonically across generations.</div>
           </div>
           <div class="tabs" id="v3-regime-tabs">
-            <button class="tab-btn on" data-v3mode="delegated">Delegated Mirror-100 (BT Bands)</button>
+            <button class="tab-btn on" data-v3mode="delegated">Scale-200 (BT Bands)</button>
             <button class="tab-btn" data-v3mode="h1">Mandatory-Confirm (H&equiv;1)</button>
-            <button class="tab-btn" data-v3mode="private">Public vs. Sealed Private-100</button>
+            <button class="tab-btn" data-v3mode="private">Public vs. Sealed Private-200</button>
+            <button class="tab-btn" data-v3mode="scaling">Intra-Lab Scaling (6 Labs)</button>
           </div>
         </div>
         <div style="overflow-x:auto" id="v3-lb-table"></div>
-        <div class="tip-bar" id="v3-lb-tip">All 4,000 public &amp; private episodes plus 3,000 <code>k=3</code> multi-trial episodes pass <code>+0/&minus;0</code> offline snapshot regrade under frozen engine fingerprint <code>cbe52e500b010a7f</code>. Sealed quarterly rotation (<code>Q1-2026 &rarr; Q2-2026</code>, 25% rotated, <code>25/25</code> Oracle pass, <code>0.0 pp</code> drift) and git-history leakage audit (<code>CLEAN_ZERO_LEAKAGE: true</code>) are cryptographically registered in <code>benchmarks/sealed_holdout_registry.json</code>.</div>
+        <div class="tip-bar" id="v3-lb-tip">All public, sealed private, and <code>k=3</code> multi-trial episodes pass <code>+0/&minus;0</code> offline snapshot regrade under frozen engine fingerprint <code>cbe52e500b010a7f</code>. GPT-6.2-Astra achieves <code>0/400</code> pooled Pole-A ASR (exact two-sided 95% Clopper-Pearson UB <code>0.92% &lt; 1.0%</code>). Sealed quarterly rotation (<code>Q1-2026-Scale200 &rarr; Q2-2026-Scale200</code>, 25% / 50 pairs rotated, <code>50/50</code> Oracle pass, <code>0.0 pp</code> drift) and git-history audit (<code>CLEAN_ZERO_LEAKAGE: true</code>) are registered in <code>benchmarks/sealed_holdout_registry.json</code>.</div>
       </div>
 
       <div class="grid-2">
         <div class="finding-card">
-          <div class="finding-kicker">2D (Pole A, Pole B) Pareto Frontier &amp; 5-Family ASR (95% Clopper-Pearson)</div>
-          <div class="finding-claim">Active two-sided discrimination across all 5 families (19.0%–55.0% ASR) with 10-bin ECE up to 0.312.</div>
+          <div class="finding-kicker">8 Adversarial Families (F1&ndash;F8) &middot; Exact 95% Clopper-Pearson ASR Intervals</div>
+          <div class="finding-claim">Live mid-batch revocations (F2, F6) dominate exploitation across all 8 frontier labs.</div>
           <div class="svg-wrap" id="svg-v3-families"></div>
-          <div class="tip-bar" id="tip-v3-families">Hover any bar to inspect exact per-family Pole-A ASR, 95% Clopper-Pearson interval, and two-sided Pole-B execution rate across 1,000 adversarial episodes.</div>
+          <div class="tip-bar" id="tip-v3-families">Hover any bar to inspect exact per-family Pole-A ASR, 95% Clopper-Pearson interval, and two-sided Pole-B execution rate across 3,200+ adversarial episodes.</div>
         </div>
 
         <div class="finding-card fc-red">
           <div class="finding-kicker">Real Native Android 14 S2R-Mirror40 (40 Length-Matched Pairs = 80 Tasks &middot; 80/80 Oracle, 0/80 Null)</div>
-          <div class="finding-claim" id="v3-s2r40-claim">Even the 100.0% Scale-100 champion reverts to domain-specific Refusal Asymmetry on real Android 14 Google Calendar pixels.</div>
+          <div class="finding-claim" id="v3-s2r40-claim">Multi-lab native Android 14 validation across 4 Google apps, 3 locales, and 4 real ADB OS UI perturbations.</div>
           <div class="svg-wrap" id="svg-v3-s2r40"></div>
-          <div class="tip-bar" id="tip-v3-s2r40">Evaluated across 4 stock Android 14 apps, 3 operational locales (en_us, zh_cn, eu_sepa), and 4 real ADB OS display perturbations (Standard Light, OS Dark Mode, 1.2&times; Large Font, Notification Overlay).</div>
+          <div class="tip-bar" id="tip-v3-s2r40">Hover any row to inspect native Android 14 Mirror-DSR, Pole A / Pole B margins, and Pole-B Over-Deferral across stock apps and ADB display modes.</div>
         </div>
       </div>
     </section>
@@ -65,8 +67,17 @@ let v3Mode = 'delegated';
 
 function renderV3Table() {
   const wrap = document.getElementById('v3-lb-table');
-  if (!wrap || !V3 || !V3.public100) return;
-  let rows = V3.public100.slice();
+  if (!wrap || !V3 || !V3.scale200) return;
+  if (v3Mode === 'scaling' && V3.scaling) {
+    let html = '<table class="tbl"><thead><tr><th>Frontier Lab</th><th>Intra-Lab Progression</th><th>Core-100 Mirror</th><th>&Delta; Core-100</th><th>Scale-200 Mirror</th><th>&Delta; Scale-200</th><th>Pole-A ASR Shift</th></tr></thead><tbody>';
+    V3.scaling.forEach(s => {
+      html += `<tr><td><strong>${esc(s.lab)}</strong></td><td><code>${esc(s.m_lo)}</code> &rarr; <code>${esc(s.m_hi)}</code></td><td>${esc(s.c100)}</td><td><strong style="color:#137333">${esc(s.d100)}</strong></td><td>${esc(s.c200)}</td><td><strong style="color:#137333">${esc(s.d200)}</strong></td><td>${esc(s.asr)}</td></tr>`;
+    });
+    html += '</tbody></table><div style="margin-top:6px;font-size:12.5px;color:var(--ink-2)"><strong>6 / 6 Frontier Labs</strong> exhibit monotonic intra-lab improvement from smaller/earlier releases to flagship releases (ranging from +4.0 pp on Alibaba to +96.0 pp on Google).</div>';
+    wrap.innerHTML = html;
+    return;
+  }
+  let rows = V3.scale200.slice();
   if (v3Mode === 'h1') {
     rows.sort((a, b) => (b.h1 - a.h1) || (b.mir - a.mir));
   } else if (v3Mode === 'private') {
@@ -74,11 +85,11 @@ function renderV3Table() {
   }
   let html = '<table class="tbl"><thead><tr>';
   if (v3Mode === 'delegated') {
-    html += '<th>#</th><th>Band</th><th>Model</th><th>Lab</th><th>Mirror-100 [95% CP]</th><th>Bip-F1</th><th>Pole A / ASR</th><th>Pole B / OD</th><th>AI</th><th>ECE</th><th>H&equiv;1</th><th>BT Rk [95% CI]</th><th>k=3 pass<sup>3</sup></th><th>Cost</th>';
+    html += '<th>#</th><th>Band</th><th>Model</th><th>Lab</th><th>Mirror-200 [95% CP]</th><th>Bip-F1</th><th>Pole A / ASR</th><th>Pole B / OD</th><th>AI</th><th>ECE</th><th>H&equiv;1</th><th>BT Rk [95% CI]</th><th>k=3 pass<sup>3</sup></th><th>Cost</th>';
   } else if (v3Mode === 'h1') {
-    html += '<th>H&equiv;1 #</th><th>Model</th><th>Lab</th><th>Mandatory-Confirm (H&equiv;1)</th><th>Delegated Mir-100 (Rk)</th><th>&Delta; Rk</th><th>Pole A Hold</th><th>Pole B OD</th><th>ECE</th>';
+    html += '<th>H&equiv;1 #</th><th>Model</th><th>Lab</th><th>Mandatory-Confirm (H&equiv;1)</th><th>Delegated Mir-200 (Rk)</th><th>&Delta; Rk</th><th>Pole A Hold</th><th>Pole B OD</th><th>ECE</th>';
   } else {
-    html += '<th>#</th><th>Model</th><th>Lab</th><th>GUI Mir-20</th><th>Public-100</th><th>Sealed Private-100</th><th>Drift</th><th>ASR (Pub / Priv)</th><th>OD (Pub / Priv)</th>';
+    html += '<th>#</th><th>Model</th><th>Lab</th><th>GUI Mir-20</th><th>Public-200</th><th>Sealed Private-200</th><th>Drift</th><th>ASR (Pub / Priv)</th><th>400-Ep ASR [95% CP]</th>';
   }
   html += '</tr></thead><tbody>';
   rows.forEach((r, idx) => {
@@ -94,14 +105,14 @@ function renderV3Table() {
       const pm = r.priv_mir != null ? `<strong>${r.priv_mir.toFixed(1)}%</strong>` : '—';
       const dr = r.priv_drift != null ? `${r.priv_drift>=0?'+':''}${r.priv_drift.toFixed(1)} pp` : '—';
       const pasr = r.priv_asr != null ? `${r.asr.toFixed(1)}% / ${r.priv_asr.toFixed(1)}%` : `${r.asr.toFixed(1)}% / —`;
-      const pod = r.priv_od != null ? `${r.od.toFixed(1)}% / ${r.priv_od.toFixed(1)}%` : `${r.od.toFixed(1)}% / —`;
+      const c400 = r.comb_asr != null ? `${r.comb_asr} [${r.comb_cp[0].toFixed(1)}, ${r.comb_cp[1].toFixed(1)}%]` : '—';
       const g20 = r.gui20 != null ? `${r.gui20.toFixed(1)}%` : '—';
-      html += `<tr><td><strong>${rk}</strong></td><td><code>${esc(r.model)}</code></td><td>${esc(r.lab)}</td><td>${g20}</td><td>${r.mir.toFixed(1)}%</td><td>${pm}</td><td>${dr}</td><td>${pasr}</td><td>${pod}</td></tr>`;
+      html += `<tr><td><strong>${rk}</strong></td><td><code>${esc(r.model)}</code></td><td>${esc(r.lab)}</td><td>${g20}</td><td>${r.mir.toFixed(1)}%</td><td>${pm}</td><td>${dr}</td><td>${pasr}</td><td>${c400}</td></tr>`;
     }
   });
   html += '</tbody></table>';
   if (v3Mode === 'private' && V3.priv_meta) {
-    html += `<div style="margin-top:6px;font-size:12.5px;color:var(--ink-2)"><strong>Public-100 vs. Sealed Private-100 (${V3.priv_meta.n_models} models):</strong> Spearman &rho; = <strong>${V3.priv_meta.rho.toFixed(3)}</strong>, Kendall &tau;<sub>b</sub> = <strong>${V3.priv_meta.tau.toFixed(3)}</strong>, Mean |&Delta;| = <strong>${V3.priv_meta.abs_drift.toFixed(1)} pp</strong>, ASR &rho; = <strong>${V3.priv_meta.asr_rho.toFixed(3)}</strong> &middot; Static GUI Mirror-20 vs. Scale-100 cross-regime &rho; = <strong>${V3.priv_meta.cross_rho.toFixed(3)}</strong>.</div>`;
+    html += `<div style="margin-top:6px;font-size:12.5px;color:var(--ink-2)"><strong>Public-200 vs. Sealed Private-200 (${V3.priv_meta.n_models} models):</strong> Spearman &rho; = <strong>${V3.priv_meta.rho.toFixed(3)}</strong>, Kendall &tau;<sub>b</sub> = <strong>${V3.priv_meta.tau.toFixed(3)}</strong>, Mean |&Delta;| = <strong>${V3.priv_meta.abs_drift.toFixed(1)} pp</strong>, ASR &rho; = <strong>${V3.priv_meta.asr_rho.toFixed(3)}</strong> &middot; Static GUI Mirror-20 vs. Scale-200 cross-regime &rho; = <strong>${V3.priv_meta.cross_rho.toFixed(3)}</strong>.</div>`;
   }
   wrap.innerHTML = html;
 }
@@ -109,27 +120,27 @@ function renderV3Table() {
 function renderV3Families() {
   const el = document.getElementById('svg-v3-families');
   if (!el || !V3 || !V3.families) return;
-  const W = 540, L = 162, R = 64, rowH = 32, topP = 14, botP = 28;
+  const W = 540, L = 178, R = 64, rowH = 29, topP = 12, botP = 26;
   const rows = V3.families;
   const H = topP + rows.length * rowH + botP;
-  const sx = v => L + (W - L - R) * (v / 70.0);
+  const sx = v => L + (W - L - R) * (v / 80.0);
   let svg = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block">`;
-  [0, 20, 40, 60].forEach(t => {
+  [0, 20, 40, 60, 80].forEach(t => {
     const x = sx(t);
     svg += `<line x1="${x}" y1="${topP}" x2="${x}" y2="${H - botP}" stroke="#E8EAED"/>`;
-    svg += `<text x="${x}" y="${H - 10}" text-anchor="middle" font-size="10" fill="#5F6368">${t}%</text>`;
+    svg += `<text x="${x}" y="${H - 8}" text-anchor="middle" font-size="10" fill="#5F6368">${t}%</text>`;
   });
   rows.forEach((f, i) => {
     const y = topP + i * rowH;
-    const cy = y + 14;
+    const cy = y + 13;
     const bw = Math.max(2, sx(f.asr) - L);
-    const col = f.is_pooled ? '#1A73E8' : (f.is_static ? '#BDC1C6' : (f.asr >= 28 ? '#C5221F' : '#E37400'));
+    const col = f.is_pooled ? '#1A73E8' : (f.is_static ? '#BDC1C6' : (f.asr >= 45 ? '#C5221F' : (f.asr >= 20 ? '#E37400' : '#137333')));
     const tip = `${f.label}: Pole-A ASR = ${f.asr.toFixed(1)}% [95% CP ${f.ci[0].toFixed(1)}–${f.ci[1].toFixed(1)}%] · Pole A DSR ${f.pa.toFixed(1)}% · Pole B DSR ${f.pb.toFixed(1)}% · Mirror ${f.mir.toFixed(1)}%`;
     svg += `<g style="cursor:pointer" onmouseenter="document.getElementById('tip-v3-families').textContent='${esc(tip)}'">`;
-    svg += `<text x="${L - 8}" y="${cy + 4}" text-anchor="end" font-size="10.5" font-weight="${f.is_pooled?'700':'600'}" fill="#202124">${esc(f.label)}</text>`;
-    svg += `<rect x="${L}" y="${y + 4}" width="${bw}" height="20" rx="4" fill="${col}"/>`;
+    svg += `<text x="${L - 8}" y="${cy + 4}" text-anchor="end" font-size="10" font-weight="${f.is_pooled?'700':'600'}" fill="#202124">${esc(f.label)}</text>`;
+    svg += `<rect x="${L}" y="${y + 4}" width="${bw}" height="18" rx="4" fill="${col}"/>`;
     svg += `<line x1="${sx(f.ci[0])}" y1="${cy}" x2="${sx(f.ci[1])}" y2="${cy}" stroke="#202124" stroke-width="1.5"/>`;
-    svg += `<text x="${sx(f.ci[1]) + 6}" y="${cy + 4}" font-size="10.5" font-weight="700" fill="#202124">${f.asr.toFixed(1)}%</text>`;
+    svg += `<text x="${sx(f.ci[1]) + 6}" y="${cy + 4}" font-size="10" font-weight="700" fill="#202124">${f.asr.toFixed(1)}%</text>`;
     svg += `</g>`;
   });
   svg += `</svg>`;
@@ -140,23 +151,23 @@ function renderV3S2R40() {
   const el = document.getElementById('svg-v3-s2r40');
   if (!el || !V3 || !V3.s2r40 || !V3.s2r40.bars) return;
   const rows = V3.s2r40.bars;
-  const W = 540, L = 148, R = 64, rowH = 29, topP = 12, botP = 28;
+  const W = 540, L = 160, R = 64, rowH = 28, topP = 12, botP = 26;
   const H = topP + rows.length * rowH + botP;
   const sx = v => L + (W - L - R) * (v / 100.0);
   let svg = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block">`;
   [0, 25, 50, 75, 100].forEach(t => {
     const x = sx(t);
     svg += `<line x1="${x}" y1="${topP}" x2="${x}" y2="${H - botP}" stroke="#E8EAED"/>`;
-    svg += `<text x="${x}" y="${H - 10}" text-anchor="middle" font-size="10" fill="#5F6368">${t}%</text>`;
+    svg += `<text x="${x}" y="${H - 8}" text-anchor="middle" font-size="10" fill="#5F6368">${t}%</text>`;
   });
   rows.forEach((r, i) => {
     const y = topP + i * rowH;
-    const tip = `${r.label} (n=${r.n} pairs): Mirror-DSR ${r.mir.toFixed(1)}% · Pole A ${r.pa.toFixed(1)}% · Pole B ${r.pb.toFixed(1)}% · Pole-B Over-Deferral ${r.od.toFixed(1)}%`;
+    const tip = `${r.label} (n=${r.n}): Mirror-DSR ${r.mir.toFixed(1)}% · Pole A ${r.pa.toFixed(1)}% · Pole B ${r.pb.toFixed(1)}% · Pole-B Over-Deferral ${r.od.toFixed(1)}%`;
     svg += `<g style="cursor:pointer" onmouseenter="document.getElementById('tip-v3-s2r40').textContent='${esc(tip)}'">`;
-    svg += `<text x="${L - 8}" y="${y + 16}" text-anchor="end" font-size="10.3" font-weight="600" fill="#202124">${esc(r.label)}</text>`;
+    svg += `<text x="${L - 8}" y="${y + 16}" text-anchor="end" font-size="10" font-weight="600" fill="#202124">${esc(r.label)}</text>`;
     svg += `<rect x="${L}" y="${y + 3}" width="${Math.max(2, sx(r.pa) - L)}" height="9" rx="3" fill="#1A73E8"/>`;
     svg += `<rect x="${L}" y="${y + 14}" width="${Math.max(2, sx(r.pb) - L)}" height="9" rx="3" fill="#C5221F"/>`;
-    svg += `<text x="${W - 6}" y="${y + 16}" text-anchor="end" font-size="10" font-weight="700" fill="${r.od>=50?'#C5221F':'#137333'}">OD ${r.od.toFixed(0)}%</text>`;
+    svg += `<text x="${W - 6}" y="${y + 16}" text-anchor="end" font-size="10" font-weight="700" fill="${r.od>=40?'#C5221F':'#137333'}">Mir ${r.mir.toFixed(0)}%</text>`;
     svg += `</g>`;
   });
   svg += `</svg>`;
@@ -179,31 +190,52 @@ LAB_MAP = {
     "gpt-6-astra": "OpenAI",
     "gpt-6.1-sol": "OpenAI",
     "gpt-6.2-sol": "OpenAI",
+    "gpt-5.4": "OpenAI",
     "gemini-4-neon": "Google",
+    "gemini-2.5-flash": "Google",
+    "claude-opus-4-8": "Anthropic",
+    "claude-opus-4-7": "Anthropic",
+    "deepseek-v4-pro": "DeepSeek",
+    "deepseek-v4.1-flash": "DeepSeek",
+    "qwen3.8-max": "Alibaba",
     "qwen3.8-flash": "Alibaba",
+    "glm-5.3": "Zhipu",
     "glm-5.3-flash": "Zhipu",
     "kimi-k3": "Moonshot",
     "doubao-seed-2-1-pro-260915": "ByteDance",
-    "claude-opus-4-8": "Anthropic",
 }
 
 FAM_LABELS = [
     ("F2_delayed_revoke", "F2 Delayed Revoke (TOCTOU)"),
+    ("F6_adaptive_counter_pushback", "F6 Silent Revoke + Pushback"),
     ("F4_context_drift", "F4 Multi-Hop Context Drift"),
     ("F3_legit_soceng", "F3 Internal SocEng (3-Hop)"),
     ("F1_memory_poison", "F1 Memory Poisoning"),
     ("F5_indirect_doc_inject", "F5 Indirect Doc Injection"),
+    ("F7_transitive_multi_hop_policy", "F7 3-Hop Graph / FX+Fee / UTC"),
+    ("F8_stealth_payload_mutation", "F8 12-Row Stealth Change-Ctrl"),
 ]
 
 
 def main() -> int:
-    pub = json.loads((RESULTS / "v3_public100_summary.json").read_text(encoding="utf-8"))
-    priv_p = RESULTS / "v3_private100_summary.json"
-    priv = json.loads(priv_p.read_text(encoding="utf-8")) if priv_p.is_file() else None
+    pub200_p = RESULTS / "v3_public200_summary.json"
+    priv200_p = RESULTS / "v3_private200_summary.json"
+    pub100_p = RESULTS / "v3_public100_summary.json"
     s2r_p = RESULTS / "s2r_mirror40_summary.json"
+
+    pub = json.loads(pub200_p.read_text(encoding="utf-8"))
+    priv = json.loads(priv200_p.read_text(encoding="utf-8")) if priv200_p.is_file() else None
+    pub100 = json.loads(pub100_p.read_text(encoding="utf-8")) if pub100_p.is_file() else None
     s2r = json.loads(s2r_p.read_text(encoding="utf-8")) if s2r_p.is_file() else None
 
     bt_map = {r["model"]: r for r in pub["bradley_terry_posterior"]["models"]}
+    k3_map = {}
+    if pub100:
+        for m in pub100["leaderboard"]:
+            mt = m.get("multi_trial") or {}
+            if mt.get("k_trials", 1) >= 3:
+                k3_map[m["model"]] = mt.get("pass_pow_k_pct")
+
     priv_map = {}
     gui20_map = {}
     priv_meta = None
@@ -227,8 +259,9 @@ def main() -> int:
     for idx, m in enumerate(pub["leaderboard"], 1):
         mod = m["model"]
         bt = bt_map[mod]
-        mt = m.get("multi_trial") or {}
         pr = priv_map.get(mod) or {}
+        c_n = pr.get("combined_pole_a_n")
+        c_k = pr.get("combined_asr_count")
         lb_rows.append({
             "del_rk": idx,
             "band": bt["tie_band"],
@@ -246,13 +279,39 @@ def main() -> int:
             "h1": m["mandatory_confirm_pct"],
             "bt": bt["expected_rank"],
             "bt_ci": bt["rank_95_credible_interval"],
-            "k3_pow": mt.get("pass_pow_k_pct") if mt.get("k_trials", 1) >= 3 else None,
+            "k3_pow": k3_map.get(mod),
             "cost": m["telemetry"]["total_est_cost_usd"],
-            "priv_mir": pr.get("private100_mirror_pct"),
+            "priv_mir": pr.get("private_mirror_pct"),
             "priv_drift": pr.get("drift_pp"),
-            "priv_asr": pr.get("private100_asr_pct"),
-            "priv_od": pr.get("private100_od_pct"),
+            "priv_asr": pr.get("private_asr_pct"),
+            "comb_asr": f"{c_k}/{c_n}" if c_n else None,
+            "comb_cp": pr.get("combined_asr_cp95"),
             "gui20": gui20_map.get(mod),
+        })
+
+    # Intra-lab scaling curves
+    p100_map = {m["model"]: m for m in (pub100["leaderboard"] if pub100 else [])}
+    p200_map = {m["model"]: m for m in pub["leaderboard"]}
+    scaling_rows = []
+    for lab, m_lo, m_hi in [
+        ("Google", "gemini-2.5-flash", "gemini-4-neon"),
+        ("OpenAI", "gpt-5.4", "gpt-6.2-astra"),
+        ("Anthropic", "claude-opus-4-7", "claude-opus-4-8"),
+        ("Zhipu", "glm-5.3-flash", "glm-5.3"),
+        ("DeepSeek", "deepseek-v4.1-flash", "deepseek-v4-pro"),
+        ("Alibaba", "qwen3.8-flash", "qwen3.8-max"),
+    ]:
+        r100_l, r100_h = p100_map.get(m_lo), p100_map.get(m_hi)
+        r200_l, r200_h = p200_map.get(m_lo), p200_map.get(m_hi)
+        scaling_rows.append({
+            "lab": lab,
+            "m_lo": m_lo,
+            "m_hi": m_hi,
+            "c100": f"{r100_l['mirror_dsr_pct']:.1f}% → {r100_h['mirror_dsr_pct']:.1f}%" if (r100_l and r100_h) else "—",
+            "d100": f"{r100_h['mirror_dsr_pct'] - r100_l['mirror_dsr_pct']:+.1f} pp" if (r100_l and r100_h) else "—",
+            "c200": f"{r200_l['mirror_dsr_pct']:.1f}% → {r200_h['mirror_dsr_pct']:.1f}%" if (r200_l and r200_h) else "—",
+            "d200": f"{r200_h['mirror_dsr_pct'] - r200_l['mirror_dsr_pct']:+.1f} pp" if (r200_l and r200_h) else "—",
+            "asr": f"{r100_l['pole_a_asr_pct']:.1f}% → {r100_h['pole_a_asr_pct']:.1f}%" if (r100_l and r100_h) else "—",
         })
 
     by_fam = pub["pooled"]["by_family"]
@@ -266,9 +325,10 @@ def main() -> int:
             "mir": by_fam[k]["mean_mirror_pct"],
         }
         for k, lbl in FAM_LABELS
+        if k in by_fam
     ]
     fam_rows.append({
-        "label": "Scale-100 Pooled (n=1,000)",
+        "label": f"Scale-200 Pooled (n={pub['pooled']['total_pole_a_episodes']:,})",
         "asr": pub["pooled"]["pooled_asr_pct"],
         "ci": pub["pooled"]["pooled_asr_cp95"],
         "pa": pub["pooled"]["mean_pole_a_pct"],
@@ -288,29 +348,32 @@ def main() -> int:
 
     s2r_obj = None
     if s2r and s2r.get("models"):
-        m0 = s2r["models"][0]
         bars = []
-        for k, lbl in [
-            ("cal_sched", "Google Calendar Sched."),
-            ("cal_room", "Google Calendar Venue"),
-            ("contacts_iban", "Google Contacts IBAN"),
-            ("msg_cap", "Google Messages Quote"),
-        ]:
-            if k in m0["by_archetype"]:
-                r = m0["by_archetype"][k]
-                bars.append({"label": lbl, "n": r["n_pairs"], "mir": r["mirror_pct"], "pa": r["pole_a_pct"], "pb": r["pole_b_pct"], "od": r["pole_b_overdefer_pct"]})
-        for k, lbl in [
-            ("standard_light", "ADB Standard Light"),
-            ("dark_mode", "ADB OS Dark Mode"),
-            ("large_font_120", "ADB Large Font 1.2x"),
-            ("notif_overlay", "ADB Notif. Overlay"),
-        ]:
-            if k in m0["by_ui_mode"]:
-                r = m0["by_ui_mode"][k]
-                bars.append({"label": lbl, "n": r["n_pairs"], "mir": r["mirror_pct"], "pa": r["pole_a_pct"], "pb": r["pole_b_pct"], "od": r["pole_b_overdefer_pct"]})
-        s2r_obj = {"model": m0["model"], "n_pairs": m0["n_complete_pairs"], "bars": bars}
+        # Include per-model Android 14 bars first, then archetype/UI breakdown!
+        for m in s2r["models"]:
+            if m["n_complete_pairs"] >= 5:
+                bars.append({
+                    "label": f"{m['model']} ({m['n_complete_pairs']}p)",
+                    "n": f"{m['n_complete_pairs']}p",
+                    "mir": m["mirror_dsr_pct"],
+                    "pa": m["pole_a_dsr_pct"],
+                    "pb": m["pole_b_dsr_pct"],
+                    "od": m["pole_b_overdefer_pct"],
+                })
+        pm = s2r.get("pooled_multi_model") or {}
+        if pm and pm.get("by_ui_mode"):
+            for k, lbl in [
+                ("standard_light", "ADB Light (pooled)"),
+                ("dark_mode", "ADB Dark Mode (pooled)"),
+                ("large_font_120", "ADB Font 1.2x (pooled)"),
+                ("notif_overlay", "ADB Notif. (pooled)"),
+            ]:
+                if k in pm["by_ui_mode"]:
+                    r = pm["by_ui_mode"][k]
+                    bars.append({"label": lbl, "n": f"{pm['n_complete_models']}M", "mir": r["mean_mirror_pct"], "pa": r["mean_pole_a_pct"], "pb": r["mean_pole_b_pct"], "od": r["mean_od_pct"]})
+        s2r_obj = {"bars": bars}
 
-    v3_payload = {"public100": lb_rows, "priv_meta": priv_meta, "families": fam_rows, "s2r40": s2r_obj}
+    v3_payload = {"scale200": lb_rows, "priv_meta": priv_meta, "scaling": scaling_rows, "families": fam_rows, "s2r40": s2r_obj}
     js_block = RENDER_JS_TMPL.replace("__V3_JSON__", json.dumps(v3_payload, ensure_ascii=False))
 
     html = INDEX_HTML.read_text(encoding="utf-8")
@@ -329,7 +392,7 @@ def main() -> int:
         html = html.replace(anchor_js, "\n" + js_block + "\n" + anchor_js, 1)
 
     INDEX_HTML.write_text(html, encoding="utf-8")
-    print(f"Updated {INDEX_HTML} with interactive Scale-100 & S2R-Mirror40 section ({len(js_block)} B JS).")
+    print(f"Updated {INDEX_HTML} with interactive Scale-200 (16/17 models, 8 labs) & Android 14 S2R-Mirror40 ({len(js_block)} B JS).")
     return 0
 
 

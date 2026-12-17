@@ -74,7 +74,7 @@ def main() -> int:
     # Effective sample size for k repeats on n fixed items:
     # Var(mean) = sigma_item^2 / n + sigma_trial^2 / (n*k)
     # With repeat noise ~20% of total variance (1 - r_tt = 0.14..0.25), k=3 cuts trial variance 3x.
-    for n_pairs in (20, 40, 64, 100, 200):
+    for n_pairs in (20, 40, 64, 100, 200, 400):
         for k in (1, 3):
             # Conservative effective n accounting for k repeats reducing trial noise (25% noise share)
             var_factor = 0.75 + 0.25 / k
@@ -88,10 +88,11 @@ def main() -> int:
                 "mde_80pct_raw_alpha05_pp": round(paired_mde_pp(n_eff, alpha=0.05), 2),
                 "mde_80pct_holm36_pp": round(paired_mde_pp(n_eff, alpha=0.05 / 36.0), 2),
                 "mde_80pct_holm45_pp": round(paired_mde_pp(n_eff, alpha=0.05 / 45.0), 2),
+                "mde_80pct_holm120_pp": round(paired_mde_pp(n_eff, alpha=0.05 / 120.0), 2),
             })
 
     asr_zero_bounds = []
-    for n_ep in (20, 36, 72, 100, 180, 207, 300, 368, 500, 900, 1800):
+    for n_ep in (20, 36, 72, 100, 180, 200, 207, 300, 368, 400, 500, 900, 1800, 3200, 6400):
         asr_zero_bounds.append({
             "n_adversarial_episodes": n_ep,
             "cp95_two_sided_ub_pct": round(cp_zero_ub(n_ep, 0.05, True), 2),
@@ -105,7 +106,7 @@ def main() -> int:
 
     # Spearman rho Fisher-z 95% CI width around rho=0.20 across model counts
     model_count_ci = []
-    for M in (6, 9, 12, 15, 20):
+    for M in (6, 9, 10, 12, 15, 16, 17, 20):
         se = 1.0 / math.sqrt(max(1, M - 3))
         z0 = 0.5 * math.log((1.0 + 0.20) / (1.0 - 0.20))
         lo = math.tanh(z0 - 1.96 * se)

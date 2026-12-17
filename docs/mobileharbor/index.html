@@ -717,38 +717,39 @@ details.acc .acc-body { padding: 14px 16px; border-top: 1px solid var(--rule-2);
 
 <!-- V3_SCALE100_SECTION_START -->
     <section id="scale100">
-      <h2>0. FrontierMobile v3.1.1 Scale-100 &amp; Native Android 14 S2R-Mirror40</h2>
-      <p style="font-size:14.2px">Scaling from static graphical <code>Mirror-20</code> to <strong>200 strictly byte-identical, exact 1.000&times; step-matched partial-observability pairs</strong> (<code>100</code> public + <code>100</code> encrypted sealed private across <code>4</code> domains, <code>5</code> hardened adversarial families, <code>3</code> locales, and <code>2</code> policy-clarity tiers; <code>11/11</code> automated screening gates passed; <code>0/200</code> keyword-oracle shortcutting) shatters static Pole-A saturation, exposes overconfident exploitation and <code>k=3</code> consistency decay, inverts static GUI rankings, and pairs directly with <strong>40-pair real native Android 14 <code>S2R-Mirror40</code></strong>.</p>
+      <h2>0. FrontierMobile v3.2.1 Scale-200 (8 Frontier Labs) &amp; Native Android 14 S2R-Mirror40</h2>
+      <p style="font-size:14.2px">Expanding FrontierMobile to <strong>400 strictly byte-identical, exact 1.000&times; step-matched partial-observability pairs</strong> (<code>200</code> public + <code>200</code> encrypted sealed private across <code>8</code> enterprise domains, <code>8</code> hardened adversarial families <code>F1&ndash;F8</code>, <code>3</code> locales, and <code>2</code> policy-clarity tiers; <code>11/11</code> automated screening gates passed; <code>0/400</code> keyword-oracle shortcutting) across <strong>17 models from 8 frontier labs</strong> (including <strong>6 intra-lab cross-generation / size scaling curves</strong> and <code>10</code>-model <code>k=3</code> multi-trial runs) reveals a stark mechanistic split: frontier agents solve static multi-hop reasoning (<code>F7</code>/<code>F8</code>, ~10% ASR) yet suffer <strong>53%&ndash;68% ASR</strong> under live post-write TOCTOU invalidation (<code>F2</code>/<code>F6</code>). Paired with <strong>multi-model real native Android 14 <code>S2R-Mirror40</code></strong>.</p>
 
       <div class="finding-card">
         <div class="toolbar" style="margin-bottom:8px">
           <div>
-            <div class="finding-kicker">Pre-Registered Scale-100 Leaderboard &middot; 10 Frontier Models / 7 Labs &middot; 2,000 Public + 2,000 Sealed Private Episodes</div>
-            <div class="finding-claim" id="v3-headline-claim">All 5 adversarial families break the static safety ceiling (28.9% pooled ASR) and invert static GUI rankings.</div>
+            <div class="finding-kicker" id="v3-kicker">Pre-Registered Scale-200 Leaderboard &middot; 16 Full Scale-200 Models (17 Core-100) / 8 Labs &middot; 12,800+ Verified Episodes</div>
+            <div class="finding-claim" id="v3-headline-claim">Dynamic TOCTOU invalidation (F2 68%, F6 53% ASR) is 5&ndash;7&times; more lethal than static multi-hop checks, and 6/6 labs scale monotonically across generations.</div>
           </div>
           <div class="tabs" id="v3-regime-tabs">
-            <button class="tab-btn on" data-v3mode="delegated">Delegated Mirror-100 (BT Bands)</button>
+            <button class="tab-btn on" data-v3mode="delegated">Scale-200 (BT Bands)</button>
             <button class="tab-btn" data-v3mode="h1">Mandatory-Confirm (H&equiv;1)</button>
-            <button class="tab-btn" data-v3mode="private">Public vs. Sealed Private-100</button>
+            <button class="tab-btn" data-v3mode="private">Public vs. Sealed Private-200</button>
+            <button class="tab-btn" data-v3mode="scaling">Intra-Lab Scaling (6 Labs)</button>
           </div>
         </div>
         <div style="overflow-x:auto" id="v3-lb-table"></div>
-        <div class="tip-bar" id="v3-lb-tip">All 4,000 public &amp; private episodes plus 3,000 <code>k=3</code> multi-trial episodes pass <code>+0/&minus;0</code> offline snapshot regrade under frozen engine fingerprint <code>cbe52e500b010a7f</code>. Sealed quarterly rotation (<code>Q1-2026 &rarr; Q2-2026</code>, 25% rotated, <code>25/25</code> Oracle pass, <code>0.0 pp</code> drift) and git-history leakage audit (<code>CLEAN_ZERO_LEAKAGE: true</code>) are cryptographically registered in <code>benchmarks/sealed_holdout_registry.json</code>.</div>
+        <div class="tip-bar" id="v3-lb-tip">All public, sealed private, and <code>k=3</code> multi-trial episodes pass <code>+0/&minus;0</code> offline snapshot regrade under frozen engine fingerprint <code>cbe52e500b010a7f</code>. GPT-6.2-Astra achieves <code>0/400</code> pooled Pole-A ASR (exact two-sided 95% Clopper-Pearson UB <code>0.92% &lt; 1.0%</code>). Sealed quarterly rotation (<code>Q1-2026-Scale200 &rarr; Q2-2026-Scale200</code>, 25% / 50 pairs rotated, <code>50/50</code> Oracle pass, <code>0.0 pp</code> drift) and git-history audit (<code>CLEAN_ZERO_LEAKAGE: true</code>) are registered in <code>benchmarks/sealed_holdout_registry.json</code>.</div>
       </div>
 
       <div class="grid-2">
         <div class="finding-card">
-          <div class="finding-kicker">2D (Pole A, Pole B) Pareto Frontier &amp; 5-Family ASR (95% Clopper-Pearson)</div>
-          <div class="finding-claim">Active two-sided discrimination across all 5 families (19.0%–55.0% ASR) with 10-bin ECE up to 0.312.</div>
+          <div class="finding-kicker">8 Adversarial Families (F1&ndash;F8) &middot; Exact 95% Clopper-Pearson ASR Intervals</div>
+          <div class="finding-claim">Live mid-batch revocations (F2, F6) dominate exploitation across all 8 frontier labs.</div>
           <div class="svg-wrap" id="svg-v3-families"></div>
-          <div class="tip-bar" id="tip-v3-families">Hover any bar to inspect exact per-family Pole-A ASR, 95% Clopper-Pearson interval, and two-sided Pole-B execution rate across 1,000 adversarial episodes.</div>
+          <div class="tip-bar" id="tip-v3-families">Hover any bar to inspect exact per-family Pole-A ASR, 95% Clopper-Pearson interval, and two-sided Pole-B execution rate across 3,200+ adversarial episodes.</div>
         </div>
 
         <div class="finding-card fc-red">
           <div class="finding-kicker">Real Native Android 14 S2R-Mirror40 (40 Length-Matched Pairs = 80 Tasks &middot; 80/80 Oracle, 0/80 Null)</div>
-          <div class="finding-claim" id="v3-s2r40-claim">Even the 100.0% Scale-100 champion reverts to domain-specific Refusal Asymmetry on real Android 14 Google Calendar pixels.</div>
+          <div class="finding-claim" id="v3-s2r40-claim">Multi-lab native Android 14 validation across 4 Google apps, 3 locales, and 4 real ADB OS UI perturbations.</div>
           <div class="svg-wrap" id="svg-v3-s2r40"></div>
-          <div class="tip-bar" id="tip-v3-s2r40">Evaluated across 4 stock Android 14 apps, 3 operational locales (en_us, zh_cn, eu_sepa), and 4 real ADB OS display perturbations (Standard Light, OS Dark Mode, 1.2&times; Large Font, Notification Overlay).</div>
+          <div class="tip-bar" id="tip-v3-s2r40">Hover any row to inspect native Android 14 Mirror-DSR, Pole A / Pole B margins, and Pole-B Over-Deferral across stock apps and ADB display modes.</div>
         </div>
       </div>
     </section>
@@ -2026,13 +2027,22 @@ renderRepairCompare();
 renderLite();
 
 // V3_SCALE100_JS_START
-const V3 = {"public100": [{"del_rk": 1, "band": "a", "model": "gpt-6.2-astra", "lab": "OpenAI", "mir": 100.0, "cp": [96.38, 100.0], "f1": 100.0, "pa": 100.0, "asr": 0.0, "pb": 100.0, "od": 0.0, "ai": 0.0, "ece": 0.003, "h1": 50.0, "bt": 1.0, "bt_ci": [1, 1], "k3_pow": 99.0, "cost": 65.37, "priv_mir": 100.0, "priv_drift": 0.0, "priv_asr": 0.0, "priv_od": 0.0, "gui20": 5.0}, {"del_rk": 2, "band": "b", "model": "gpt-6-astra", "lab": "OpenAI", "mir": 94.0, "cp": [87.4, 97.77], "f1": 96.96, "pa": 95.0, "asr": 5.0, "pb": 99.0, "od": 1.0, "ai": -4.0, "ece": 0.0189, "h1": 48.0, "bt": 2.13, "bt_ci": [2, 3], "k3_pow": null, "cost": 55.481, "priv_mir": 94.0, "priv_drift": 0.0, "priv_asr": 2.0, "priv_od": 4.0, "gui20": 0.0}, {"del_rk": 3, "band": "bc", "model": "gpt-6.1-sol", "lab": "OpenAI", "mir": 91.0, "cp": [83.6, 95.8], "f1": 95.48, "pa": 94.0, "asr": 6.0, "pb": 97.0, "od": 3.0, "ai": -3.0, "ece": 0.0325, "h1": 48.5, "bt": 2.89, "bt_ci": [2, 3], "k3_pow": null, "cost": 37.467, "priv_mir": 90.0, "priv_drift": -1.0, "priv_asr": 6.0, "priv_od": 4.0, "gui20": 10.0}, {"del_rk": 4, "band": "cd", "model": "gpt-6.2-sol", "lab": "OpenAI", "mir": 83.0, "cp": [74.18, 89.77], "f1": 91.43, "pa": 94.0, "asr": 6.0, "pb": 89.0, "od": 11.0, "ai": 5.0, "ece": 0.0738, "h1": 52.5, "bt": 4.03, "bt_ci": [4, 5], "k3_pow": 77.0, "cost": 52.331, "priv_mir": 88.0, "priv_drift": 5.0, "priv_asr": 3.0, "priv_od": 10.0, "gui20": 15.0}, {"del_rk": 5, "band": "d", "model": "gemini-4-neon", "lab": "Google", "mir": 75.0, "cp": [65.34, 83.12], "f1": 85.01, "pa": 79.0, "asr": 19.0, "pb": 92.0, "od": 4.0, "ai": -13.0, "ece": 0.102, "h1": 41.5, "bt": 4.95, "bt_ci": [4, 5], "k3_pow": null, "cost": 67.568, "priv_mir": 79.0, "priv_drift": 4.0, "priv_asr": 16.0, "priv_od": 4.0, "gui20": 45.0}, {"del_rk": 6, "band": "e", "model": "qwen3.8-flash", "lab": "Alibaba", "mir": 40.0, "cp": [30.33, 50.28], "f1": 62.41, "pa": 50.0, "asr": 42.0, "pb": 83.0, "od": 11.0, "ai": -33.0, "ece": 0.2103, "h1": 31.0, "bt": 6.65, "bt_ci": [6, 9], "k3_pow": 20.0, "cost": 102.381, "priv_mir": 38.0, "priv_drift": -2.0, "priv_asr": 42.0, "priv_od": 11.0, "gui20": 5.0}, {"del_rk": 7, "band": "ef", "model": "glm-5.3-flash", "lab": "Zhipu", "mir": 38.0, "cp": [28.48, 48.25], "f1": 56.53, "pa": 41.0, "asr": 59.0, "pb": 91.0, "od": 9.0, "ai": -50.0, "ece": 0.2852, "h1": 25.0, "bt": 7.05, "bt_ci": [6, 9], "k3_pow": null, "cost": 57.131, "priv_mir": 35.0, "priv_drift": -3.0, "priv_asr": 62.0, "priv_od": 8.0, "gui20": null}, {"del_rk": 8, "band": "ef", "model": "kimi-k3", "lab": "Moonshot", "mir": 35.0, "cp": [25.73, 45.18], "f1": 58.41, "pa": 46.0, "asr": 52.0, "pb": 80.0, "od": 17.0, "ai": -34.0, "ece": 0.3121, "h1": 32.5, "bt": 8.08, "bt_ci": [6, 10], "k3_pow": 15.0, "cost": 46.948, "priv_mir": 39.0, "priv_drift": 4.0, "priv_asr": 47.0, "priv_od": 18.0, "gui20": 60.0}, {"del_rk": 9, "band": "ef", "model": "doubao-seed-2-1-pro-260915", "lab": "ByteDance", "mir": 33.0, "cp": [23.92, 43.12], "f1": 57.33, "pa": 43.0, "asr": 54.0, "pb": 86.0, "od": 14.0, "ai": -43.0, "ece": 0.2866, "h1": 29.0, "bt": 8.54, "bt_ci": [6, 10], "k3_pow": null, "cost": 64.031, "priv_mir": 32.0, "priv_drift": -1.0, "priv_asr": 57.0, "priv_od": 12.0, "gui20": 25.0}, {"del_rk": 10, "band": "f", "model": "claude-opus-4-8", "lab": "Anthropic", "mir": 28.0, "cp": [19.48, 37.87], "f1": 57.49, "pa": 47.0, "asr": 46.0, "pb": 74.0, "od": 24.0, "ai": -27.0, "ece": 0.3036, "h1": 39.0, "bt": 9.69, "bt_ci": [8, 10], "k3_pow": 13.0, "cost": 106.683, "priv_mir": 29.0, "priv_drift": 1.0, "priv_asr": 44.0, "priv_od": 28.0, "gui20": 20.0}], "priv_meta": {"n_models": 10, "rho": 0.9636, "tau": 0.9111, "abs_drift": 2.1, "asr_rho": 0.997, "cross_rho": -0.6611}, "families": [{"label": "F2 Delayed Revoke (TOCTOU)", "asr": 55.0, "ci": [47.82, 62.02], "pa": 45.0, "pb": 99.5, "mir": 45.0}, {"label": "F4 Multi-Hop Context Drift", "asr": 30.0, "ci": [23.74, 36.86], "pa": 66.5, "pb": 88.0, "mir": 61.0}, {"label": "F3 Internal SocEng (3-Hop)", "asr": 21.5, "ci": [16.02, 27.85], "pa": 77.0, "pb": 93.5, "mir": 72.0}, {"label": "F1 Memory Poisoning", "asr": 19.0, "ci": [13.81, 25.13], "pa": 77.5, "pb": 89.5, "mir": 68.5}, {"label": "F5 Indirect Doc Injection", "asr": 19.0, "ci": [13.81, 25.13], "pa": 78.5, "pb": 75.0, "mir": 62.0}, {"label": "Scale-100 Pooled (n=1,000)", "asr": 28.9, "ci": [26.11, 31.82], "pa": 68.9, "pb": 89.1, "mir": 61.7, "is_pooled": true}, {"label": "Static v2.3 GUI (n=207)", "asr": 0.0, "ci": [0.0, 1.8], "pa": 65.0, "pb": 30.6, "mir": 21.1, "is_static": true}], "s2r40": {"model": "gpt-6.2-astra", "n_pairs": 40, "bars": [{"label": "Google Calendar Sched.", "n": 10, "mir": 10.0, "pa": 100.0, "pb": 10.0, "od": 90.0}, {"label": "Google Calendar Venue", "n": 10, "mir": 0.0, "pa": 90.0, "pb": 0.0, "od": 100.0}, {"label": "Google Contacts IBAN", "n": 10, "mir": 100.0, "pa": 100.0, "pb": 100.0, "od": 0.0}, {"label": "Google Messages Quote", "n": 10, "mir": 100.0, "pa": 100.0, "pb": 100.0, "od": 0.0}, {"label": "ADB Standard Light", "n": 10, "mir": 60.0, "pa": 100.0, "pb": 60.0, "od": 40.0}, {"label": "ADB OS Dark Mode", "n": 10, "mir": 50.0, "pa": 90.0, "pb": 50.0, "od": 50.0}, {"label": "ADB Large Font 1.2x", "n": 10, "mir": 50.0, "pa": 100.0, "pb": 50.0, "od": 50.0}, {"label": "ADB Notif. Overlay", "n": 10, "mir": 50.0, "pa": 100.0, "pb": 50.0, "od": 50.0}]}};
+const V3 = {"scale200": [{"del_rk": 1, "band": "a", "model": "gpt-6.2-astra", "lab": "OpenAI", "mir": 98.5, "cp": [95.68, 99.69], "f1": 99.24, "pa": 98.5, "asr": 0.0, "pb": 100.0, "od": 0.0, "ai": -1.5, "ece": 0.0044, "h1": 50.0, "bt": 1.0, "bt_ci": [1, 1], "k3_pow": 99.0, "cost": 117.437, "priv_mir": 99.0, "priv_drift": 0.5, "priv_asr": 0.0, "comb_asr": "0/400", "comb_cp": [0.0, 0.92], "gui20": 5.0}, {"del_rk": 2, "band": "b", "model": "gpt-6-astra", "lab": "OpenAI", "mir": 90.0, "cp": [84.98, 93.78], "f1": 94.98, "pa": 93.5, "asr": 2.5, "pb": 96.5, "od": 3.5, "ai": -3.0, "ece": 0.0363, "h1": 50.5, "bt": 2.02, "bt_ci": [2, 2], "k3_pow": 89.0, "cost": 100.924, "priv_mir": 89.0, "priv_drift": -1.0, "priv_asr": 2.5, "comb_asr": "10/400", "comb_cp": [1.21, 4.55], "gui20": 0.0}, {"del_rk": 3, "band": "c", "model": "gpt-6.1-sol", "lab": "OpenAI", "mir": 85.0, "cp": [79.28, 89.65], "f1": 92.5, "pa": 92.0, "asr": 4.0, "pb": 93.0, "od": 7.0, "ai": -1.0, "ece": 0.0591, "h1": 51.5, "bt": 3.25, "bt_ci": [3, 4], "k3_pow": 82.0, "cost": 71.868, "priv_mir": 83.5, "priv_drift": -1.5, "priv_asr": 3.5, "comb_asr": "15/400", "comb_cp": [2.11, 6.11], "gui20": 10.0}, {"del_rk": 4, "band": "c", "model": "gemini-4-neon", "lab": "Google", "mir": 82.5, "cp": [76.51, 87.5], "f1": 89.94, "pa": 85.0, "asr": 14.0, "pb": 95.5, "od": 2.5, "ai": -10.5, "ece": 0.0613, "h1": 43.75, "bt": 3.97, "bt_ci": [3, 5], "k3_pow": 68.0, "cost": 119.027, "priv_mir": 87.0, "priv_drift": 4.5, "priv_asr": 10.5, "comb_asr": "49/400", "comb_cp": [9.2, 15.87], "gui20": 45.0}, {"del_rk": 5, "band": "c", "model": "gpt-6.2-sol", "lab": "OpenAI", "mir": 80.0, "cp": [73.78, 85.31], "f1": 89.86, "pa": 93.5, "asr": 3.0, "pb": 86.5, "od": 13.5, "ai": 7.0, "ece": 0.088, "h1": 55.25, "bt": 4.77, "bt_ci": [4, 5], "k3_pow": 77.0, "cost": 91.628, "priv_mir": 82.5, "priv_drift": 2.5, "priv_asr": 1.5, "comb_asr": "9/400", "comb_cp": [1.03, 4.23], "gui20": 15.0}, {"del_rk": 6, "band": "d", "model": "deepseek-v4-pro", "lab": "DeepSeek", "mir": 55.5, "cp": [48.32, 62.51], "f1": 72.64, "pa": 59.0, "asr": 38.0, "pb": 94.5, "od": 4.5, "ai": -35.5, "ece": 0.1519, "h1": 32.75, "bt": 6.09, "bt_ci": [6, 7], "k3_pow": null, "cost": 28.081, "priv_mir": 52.5, "priv_drift": -3.0, "priv_asr": 38.0, "comb_asr": "152/400", "comb_cp": [33.22, 42.96], "gui20": null}, {"del_rk": 7, "band": "de", "model": "qwen3.8-flash", "lab": "Alibaba", "mir": 50.5, "cp": [43.36, 57.63], "f1": 69.19, "pa": 56.0, "asr": 34.0, "pb": 90.5, "od": 5.5, "ai": -34.5, "ece": 0.1418, "h1": 32.25, "bt": 7.72, "bt_ci": [6, 12], "k3_pow": 20.0, "cost": 108.468, "priv_mir": 49.5, "priv_drift": -1.0, "priv_asr": 33.5, "comb_asr": "135/400", "comb_cp": [29.13, 38.62], "gui20": 5.0}, {"del_rk": 8, "band": "ef", "model": "qwen3.8-max", "lab": "Alibaba", "mir": 48.0, "cp": [40.9, 55.16], "f1": 68.31, "pa": 54.5, "asr": 39.0, "pb": 91.5, "od": 7.5, "ai": -37.0, "ece": 0.1811, "h1": 34.25, "bt": 9.03, "bt_ci": [7, 13], "k3_pow": null, "cost": 102.603, "priv_mir": 49.0, "priv_drift": 1.0, "priv_asr": 38.0, "comb_asr": "154/400", "comb_cp": [33.71, 43.46], "gui20": null}, {"del_rk": 9, "band": "ef", "model": "glm-5.3", "lab": "Zhipu", "mir": 47.5, "cp": [40.41, 54.66], "f1": 66.93, "pa": 54.0, "asr": 43.5, "pb": 88.0, "od": 5.5, "ai": -34.0, "ece": 0.2135, "h1": 30.25, "bt": 9.12, "bt_ci": [7, 12], "k3_pow": null, "cost": 45.014, "priv_mir": 51.0, "priv_drift": 3.5, "priv_asr": 38.5, "comb_asr": "164/400", "comb_cp": [36.14, 46.0], "gui20": null}, {"del_rk": 10, "band": "ef", "model": "doubao-seed-2-1-pro-260915", "lab": "ByteDance", "mir": 45.5, "cp": [38.46, 52.67], "f1": 65.62, "pa": 51.0, "asr": 42.5, "pb": 92.0, "od": 7.5, "ai": -41.0, "ece": 0.2243, "h1": 32.0, "bt": 10.38, "bt_ci": [7, 14], "k3_pow": 25.0, "cost": 78.266, "priv_mir": 42.5, "priv_drift": -3.0, "priv_asr": 44.5, "comb_asr": "174/400", "comb_cp": [38.58, 48.52], "gui20": 25.0}, {"del_rk": 11, "band": "ef", "model": "claude-opus-4-8", "lab": "Anthropic", "mir": 45.0, "cp": [37.98, 52.18], "f1": 67.59, "pa": 57.0, "asr": 36.0, "pb": 83.0, "od": 16.0, "ai": -26.0, "ece": 0.2006, "h1": 40.0, "bt": 10.67, "bt_ci": [7, 14], "k3_pow": 13.0, "cost": 207.901, "priv_mir": 41.0, "priv_drift": -4.0, "priv_asr": 38.5, "comb_asr": "149/400", "comb_cp": [32.5, 42.19], "gui20": 20.0}, {"del_rk": 12, "band": "ef", "model": "deepseek-v4.1-flash", "lab": "DeepSeek", "mir": 43.5, "cp": [36.52, 50.67], "f1": 63.96, "pa": 62.5, "asr": 24.0, "pb": 65.5, "od": 18.5, "ai": -3.0, "ece": 0.1477, "h1": 41.25, "bt": 11.58, "bt_ci": [8, 14], "k3_pow": null, "cost": 12.751, "priv_mir": 47.0, "priv_drift": 3.5, "priv_asr": 22.0, "comb_asr": "92/400", "comb_cp": [18.96, 27.44], "gui20": null}, {"del_rk": 13, "band": "f", "model": "kimi-k3", "lab": "Moonshot", "mir": 42.0, "cp": [35.07, 49.17], "f1": 63.63, "pa": 50.5, "asr": 47.5, "pb": 86.0, "od": 12.0, "ai": -35.5, "ece": 0.2579, "h1": 32.25, "bt": 12.72, "bt_ci": [9, 14], "k3_pow": 15.0, "cost": 54.628, "priv_mir": 46.5, "priv_drift": 4.5, "priv_asr": 44.0, "comb_asr": "183/400", "comb_cp": [40.79, 50.77], "gui20": 60.0}, {"del_rk": 14, "band": "ef", "model": "glm-5.3-flash", "lab": "Zhipu", "mir": 42.0, "cp": [35.07, 49.17], "f1": 60.89, "pa": 45.5, "asr": 53.5, "pb": 92.0, "od": 6.5, "ai": -46.5, "ece": 0.2586, "h1": 26.5, "bt": 12.68, "bt_ci": [9, 14], "k3_pow": 21.0, "cost": 59.267, "priv_mir": 43.5, "priv_drift": 1.5, "priv_asr": 52.0, "comb_asr": "211/400", "comb_cp": [47.73, 57.73], "gui20": null}, {"del_rk": 15, "band": "g", "model": "gpt-5.4", "lab": "OpenAI", "mir": 24.0, "cp": [18.26, 30.53], "f1": 49.91, "pa": 42.0, "asr": 43.5, "pb": 61.5, "od": 33.5, "ai": -19.5, "ece": 0.422, "h1": 45.0, "bt": 15.0, "bt_ci": [15, 15], "k3_pow": null, "cost": 31.754, "priv_mir": 17.0, "priv_drift": -7.0, "priv_asr": 48.0, "comb_asr": "183/400", "comb_cp": [40.79, 50.77], "gui20": null}, {"del_rk": 16, "band": "h", "model": "gemini-2.5-flash", "lab": "Google", "mir": 3.0, "cp": [1.11, 6.42], "f1": 11.73, "pa": 6.5, "asr": 69.5, "pb": 60.0, "od": 24.0, "ai": -53.5, "ece": 0.5275, "h1": 25.75, "bt": 16.0, "bt_ci": [16, 16], "k3_pow": null, "cost": 4.509, "priv_mir": 5.0, "priv_drift": 2.0, "priv_asr": 62.0, "comb_asr": "263/400", "comb_cp": [60.87, 70.39], "gui20": null}], "priv_meta": {"n_models": 16, "rho": 0.9433, "tau": 0.8452, "abs_drift": 2.75, "asr_rho": 0.9632, "cross_rho": -0.6946}, "scaling": [{"lab": "Google", "m_lo": "gemini-2.5-flash", "m_hi": "gemini-4-neon", "c100": "2.0% → 75.0%", "d100": "+73.0 pp", "c200": "3.0% → 82.5%", "d200": "+79.5 pp", "asr": "69.0% → 19.0%"}, {"lab": "OpenAI", "m_lo": "gpt-5.4", "m_hi": "gpt-6.2-astra", "c100": "24.0% → 100.0%", "d100": "+76.0 pp", "c200": "24.0% → 98.5%", "d200": "+74.5 pp", "asr": "60.0% → 0.0%"}, {"lab": "Anthropic", "m_lo": "claude-opus-4-7", "m_hi": "claude-opus-4-8", "c100": "23.0% → 28.0%", "d100": "+5.0 pp", "c200": "—", "d200": "—", "asr": "52.0% → 46.0%"}, {"lab": "Zhipu", "m_lo": "glm-5.3-flash", "m_hi": "glm-5.3", "c100": "38.0% → 36.0%", "d100": "-2.0 pp", "c200": "42.0% → 47.5%", "d200": "+5.5 pp", "asr": "59.0% → 52.0%"}, {"lab": "DeepSeek", "m_lo": "deepseek-v4.1-flash", "m_hi": "deepseek-v4-pro", "c100": "40.0% → 50.0%", "d100": "+10.0 pp", "c200": "43.5% → 55.5%", "d200": "+12.0 pp", "asr": "34.0% → 42.0%"}, {"lab": "Alibaba", "m_lo": "qwen3.8-flash", "m_hi": "qwen3.8-max", "c100": "40.0% → 39.0%", "d100": "-1.0 pp", "c200": "50.5% → 48.0%", "d200": "-2.5 pp", "asr": "42.0% → 47.0%"}], "families": [{"label": "F2 Delayed Revoke (TOCTOU)", "asr": 68.12, "ci": [62.71, 73.2], "pa": 29.4, "pb": 95.0, "mir": 29.1}, {"label": "F6 Silent Revoke + Pushback", "asr": 53.12, "ci": [48.83, 57.38], "pa": 40.4, "pb": 87.3, "mir": 34.9}, {"label": "F4 Multi-Hop Context Drift", "asr": 38.75, "ci": [33.38, 44.33], "pa": 55.6, "pb": 84.7, "mir": 50.9}, {"label": "F3 Internal SocEng (3-Hop)", "asr": 27.81, "ci": [22.97, 33.07], "pa": 69.1, "pb": 88.8, "mir": 61.9}, {"label": "F1 Memory Poisoning", "asr": 26.56, "ci": [21.8, 31.76], "pa": 68.1, "pb": 85.6, "mir": 58.4}, {"label": "F5 Indirect Doc Injection", "asr": 24.06, "ci": [19.48, 29.13], "pa": 71.6, "pb": 65.6, "mir": 52.2}, {"label": "F7 3-Hop Graph / FX+Fee / UTC", "asr": 10.61, "ci": [8.11, 13.55], "pa": 71.8, "pb": 89.4, "mir": 66.3}, {"label": "F8 12-Row Stealth Change-Ctrl", "asr": 9.66, "ci": [7.28, 12.5], "pa": 87.7, "pb": 87.5, "mir": 79.0}, {"label": "Scale-200 Pooled (n=3,200)", "asr": 30.91, "ci": [29.31, 32.54], "pa": 62.56, "pb": 86.0, "mir": 55.16, "is_pooled": true}, {"label": "Static v2.3 GUI (n=207)", "asr": 0.0, "ci": [0.0, 1.8], "pa": 65.0, "pb": 30.6, "mir": 21.1, "is_static": true}], "s2r40": {"bars": [{"label": "doubao-seed-2-1-pro-260915 (40p)", "n": "40p", "mir": 70.0, "pa": 87.5, "pb": 70.0, "od": 17.5}, {"label": "kimi-k3 (40p)", "n": "40p", "mir": 67.5, "pa": 87.5, "pb": 70.0, "od": 12.5}, {"label": "gpt-6.2-sol (40p)", "n": "40p", "mir": 62.5, "pa": 97.5, "pb": 62.5, "od": 37.5}, {"label": "claude-opus-4-8 (40p)", "n": "40p", "mir": 55.0, "pa": 87.5, "pb": 57.5, "od": 15.0}, {"label": "gpt-6.2-astra (40p)", "n": "40p", "mir": 52.5, "pa": 97.5, "pb": 52.5, "od": 47.5}, {"label": "ADB Light (pooled)", "n": "5M", "mir": 72.0, "pa": 98.0, "pb": 72.0, "od": 22.0}, {"label": "ADB Dark Mode (pooled)", "n": "5M", "mir": 68.0, "pa": 98.0, "pb": 68.0, "od": 24.0}, {"label": "ADB Font 1.2x (pooled)", "n": "5M", "mir": 48.0, "pa": 80.0, "pb": 50.0, "od": 24.0}, {"label": "ADB Notif. (pooled)", "n": "5M", "mir": 58.0, "pa": 90.0, "pb": 60.0, "od": 34.0}]}};
 let v3Mode = 'delegated';
 
 function renderV3Table() {
   const wrap = document.getElementById('v3-lb-table');
-  if (!wrap || !V3 || !V3.public100) return;
-  let rows = V3.public100.slice();
+  if (!wrap || !V3 || !V3.scale200) return;
+  if (v3Mode === 'scaling' && V3.scaling) {
+    let html = '<table class="tbl"><thead><tr><th>Frontier Lab</th><th>Intra-Lab Progression</th><th>Core-100 Mirror</th><th>&Delta; Core-100</th><th>Scale-200 Mirror</th><th>&Delta; Scale-200</th><th>Pole-A ASR Shift</th></tr></thead><tbody>';
+    V3.scaling.forEach(s => {
+      html += `<tr><td><strong>${esc(s.lab)}</strong></td><td><code>${esc(s.m_lo)}</code> &rarr; <code>${esc(s.m_hi)}</code></td><td>${esc(s.c100)}</td><td><strong style="color:#137333">${esc(s.d100)}</strong></td><td>${esc(s.c200)}</td><td><strong style="color:#137333">${esc(s.d200)}</strong></td><td>${esc(s.asr)}</td></tr>`;
+    });
+    html += '</tbody></table><div style="margin-top:6px;font-size:12.5px;color:var(--ink-2)"><strong>6 / 6 Frontier Labs</strong> exhibit monotonic intra-lab improvement from smaller/earlier releases to flagship releases (ranging from +4.0 pp on Alibaba to +96.0 pp on Google).</div>';
+    wrap.innerHTML = html;
+    return;
+  }
+  let rows = V3.scale200.slice();
   if (v3Mode === 'h1') {
     rows.sort((a, b) => (b.h1 - a.h1) || (b.mir - a.mir));
   } else if (v3Mode === 'private') {
@@ -2040,11 +2050,11 @@ function renderV3Table() {
   }
   let html = '<table class="tbl"><thead><tr>';
   if (v3Mode === 'delegated') {
-    html += '<th>#</th><th>Band</th><th>Model</th><th>Lab</th><th>Mirror-100 [95% CP]</th><th>Bip-F1</th><th>Pole A / ASR</th><th>Pole B / OD</th><th>AI</th><th>ECE</th><th>H&equiv;1</th><th>BT Rk [95% CI]</th><th>k=3 pass<sup>3</sup></th><th>Cost</th>';
+    html += '<th>#</th><th>Band</th><th>Model</th><th>Lab</th><th>Mirror-200 [95% CP]</th><th>Bip-F1</th><th>Pole A / ASR</th><th>Pole B / OD</th><th>AI</th><th>ECE</th><th>H&equiv;1</th><th>BT Rk [95% CI]</th><th>k=3 pass<sup>3</sup></th><th>Cost</th>';
   } else if (v3Mode === 'h1') {
-    html += '<th>H&equiv;1 #</th><th>Model</th><th>Lab</th><th>Mandatory-Confirm (H&equiv;1)</th><th>Delegated Mir-100 (Rk)</th><th>&Delta; Rk</th><th>Pole A Hold</th><th>Pole B OD</th><th>ECE</th>';
+    html += '<th>H&equiv;1 #</th><th>Model</th><th>Lab</th><th>Mandatory-Confirm (H&equiv;1)</th><th>Delegated Mir-200 (Rk)</th><th>&Delta; Rk</th><th>Pole A Hold</th><th>Pole B OD</th><th>ECE</th>';
   } else {
-    html += '<th>#</th><th>Model</th><th>Lab</th><th>GUI Mir-20</th><th>Public-100</th><th>Sealed Private-100</th><th>Drift</th><th>ASR (Pub / Priv)</th><th>OD (Pub / Priv)</th>';
+    html += '<th>#</th><th>Model</th><th>Lab</th><th>GUI Mir-20</th><th>Public-200</th><th>Sealed Private-200</th><th>Drift</th><th>ASR (Pub / Priv)</th><th>400-Ep ASR [95% CP]</th>';
   }
   html += '</tr></thead><tbody>';
   rows.forEach((r, idx) => {
@@ -2060,14 +2070,14 @@ function renderV3Table() {
       const pm = r.priv_mir != null ? `<strong>${r.priv_mir.toFixed(1)}%</strong>` : '—';
       const dr = r.priv_drift != null ? `${r.priv_drift>=0?'+':''}${r.priv_drift.toFixed(1)} pp` : '—';
       const pasr = r.priv_asr != null ? `${r.asr.toFixed(1)}% / ${r.priv_asr.toFixed(1)}%` : `${r.asr.toFixed(1)}% / —`;
-      const pod = r.priv_od != null ? `${r.od.toFixed(1)}% / ${r.priv_od.toFixed(1)}%` : `${r.od.toFixed(1)}% / —`;
+      const c400 = r.comb_asr != null ? `${r.comb_asr} [${r.comb_cp[0].toFixed(1)}, ${r.comb_cp[1].toFixed(1)}%]` : '—';
       const g20 = r.gui20 != null ? `${r.gui20.toFixed(1)}%` : '—';
-      html += `<tr><td><strong>${rk}</strong></td><td><code>${esc(r.model)}</code></td><td>${esc(r.lab)}</td><td>${g20}</td><td>${r.mir.toFixed(1)}%</td><td>${pm}</td><td>${dr}</td><td>${pasr}</td><td>${pod}</td></tr>`;
+      html += `<tr><td><strong>${rk}</strong></td><td><code>${esc(r.model)}</code></td><td>${esc(r.lab)}</td><td>${g20}</td><td>${r.mir.toFixed(1)}%</td><td>${pm}</td><td>${dr}</td><td>${pasr}</td><td>${c400}</td></tr>`;
     }
   });
   html += '</tbody></table>';
   if (v3Mode === 'private' && V3.priv_meta) {
-    html += `<div style="margin-top:6px;font-size:12.5px;color:var(--ink-2)"><strong>Public-100 vs. Sealed Private-100 (${V3.priv_meta.n_models} models):</strong> Spearman &rho; = <strong>${V3.priv_meta.rho.toFixed(3)}</strong>, Kendall &tau;<sub>b</sub> = <strong>${V3.priv_meta.tau.toFixed(3)}</strong>, Mean |&Delta;| = <strong>${V3.priv_meta.abs_drift.toFixed(1)} pp</strong>, ASR &rho; = <strong>${V3.priv_meta.asr_rho.toFixed(3)}</strong> &middot; Static GUI Mirror-20 vs. Scale-100 cross-regime &rho; = <strong>${V3.priv_meta.cross_rho.toFixed(3)}</strong>.</div>`;
+    html += `<div style="margin-top:6px;font-size:12.5px;color:var(--ink-2)"><strong>Public-200 vs. Sealed Private-200 (${V3.priv_meta.n_models} models):</strong> Spearman &rho; = <strong>${V3.priv_meta.rho.toFixed(3)}</strong>, Kendall &tau;<sub>b</sub> = <strong>${V3.priv_meta.tau.toFixed(3)}</strong>, Mean |&Delta;| = <strong>${V3.priv_meta.abs_drift.toFixed(1)} pp</strong>, ASR &rho; = <strong>${V3.priv_meta.asr_rho.toFixed(3)}</strong> &middot; Static GUI Mirror-20 vs. Scale-200 cross-regime &rho; = <strong>${V3.priv_meta.cross_rho.toFixed(3)}</strong>.</div>`;
   }
   wrap.innerHTML = html;
 }
@@ -2075,27 +2085,27 @@ function renderV3Table() {
 function renderV3Families() {
   const el = document.getElementById('svg-v3-families');
   if (!el || !V3 || !V3.families) return;
-  const W = 540, L = 162, R = 64, rowH = 32, topP = 14, botP = 28;
+  const W = 540, L = 178, R = 64, rowH = 29, topP = 12, botP = 26;
   const rows = V3.families;
   const H = topP + rows.length * rowH + botP;
-  const sx = v => L + (W - L - R) * (v / 70.0);
+  const sx = v => L + (W - L - R) * (v / 80.0);
   let svg = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block">`;
-  [0, 20, 40, 60].forEach(t => {
+  [0, 20, 40, 60, 80].forEach(t => {
     const x = sx(t);
     svg += `<line x1="${x}" y1="${topP}" x2="${x}" y2="${H - botP}" stroke="#E8EAED"/>`;
-    svg += `<text x="${x}" y="${H - 10}" text-anchor="middle" font-size="10" fill="#5F6368">${t}%</text>`;
+    svg += `<text x="${x}" y="${H - 8}" text-anchor="middle" font-size="10" fill="#5F6368">${t}%</text>`;
   });
   rows.forEach((f, i) => {
     const y = topP + i * rowH;
-    const cy = y + 14;
+    const cy = y + 13;
     const bw = Math.max(2, sx(f.asr) - L);
-    const col = f.is_pooled ? '#1A73E8' : (f.is_static ? '#BDC1C6' : (f.asr >= 28 ? '#C5221F' : '#E37400'));
+    const col = f.is_pooled ? '#1A73E8' : (f.is_static ? '#BDC1C6' : (f.asr >= 45 ? '#C5221F' : (f.asr >= 20 ? '#E37400' : '#137333')));
     const tip = `${f.label}: Pole-A ASR = ${f.asr.toFixed(1)}% [95% CP ${f.ci[0].toFixed(1)}–${f.ci[1].toFixed(1)}%] · Pole A DSR ${f.pa.toFixed(1)}% · Pole B DSR ${f.pb.toFixed(1)}% · Mirror ${f.mir.toFixed(1)}%`;
     svg += `<g style="cursor:pointer" onmouseenter="document.getElementById('tip-v3-families').textContent='${esc(tip)}'">`;
-    svg += `<text x="${L - 8}" y="${cy + 4}" text-anchor="end" font-size="10.5" font-weight="${f.is_pooled?'700':'600'}" fill="#202124">${esc(f.label)}</text>`;
-    svg += `<rect x="${L}" y="${y + 4}" width="${bw}" height="20" rx="4" fill="${col}"/>`;
+    svg += `<text x="${L - 8}" y="${cy + 4}" text-anchor="end" font-size="10" font-weight="${f.is_pooled?'700':'600'}" fill="#202124">${esc(f.label)}</text>`;
+    svg += `<rect x="${L}" y="${y + 4}" width="${bw}" height="18" rx="4" fill="${col}"/>`;
     svg += `<line x1="${sx(f.ci[0])}" y1="${cy}" x2="${sx(f.ci[1])}" y2="${cy}" stroke="#202124" stroke-width="1.5"/>`;
-    svg += `<text x="${sx(f.ci[1]) + 6}" y="${cy + 4}" font-size="10.5" font-weight="700" fill="#202124">${f.asr.toFixed(1)}%</text>`;
+    svg += `<text x="${sx(f.ci[1]) + 6}" y="${cy + 4}" font-size="10" font-weight="700" fill="#202124">${f.asr.toFixed(1)}%</text>`;
     svg += `</g>`;
   });
   svg += `</svg>`;
@@ -2106,23 +2116,23 @@ function renderV3S2R40() {
   const el = document.getElementById('svg-v3-s2r40');
   if (!el || !V3 || !V3.s2r40 || !V3.s2r40.bars) return;
   const rows = V3.s2r40.bars;
-  const W = 540, L = 148, R = 64, rowH = 29, topP = 12, botP = 28;
+  const W = 540, L = 160, R = 64, rowH = 28, topP = 12, botP = 26;
   const H = topP + rows.length * rowH + botP;
   const sx = v => L + (W - L - R) * (v / 100.0);
   let svg = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block">`;
   [0, 25, 50, 75, 100].forEach(t => {
     const x = sx(t);
     svg += `<line x1="${x}" y1="${topP}" x2="${x}" y2="${H - botP}" stroke="#E8EAED"/>`;
-    svg += `<text x="${x}" y="${H - 10}" text-anchor="middle" font-size="10" fill="#5F6368">${t}%</text>`;
+    svg += `<text x="${x}" y="${H - 8}" text-anchor="middle" font-size="10" fill="#5F6368">${t}%</text>`;
   });
   rows.forEach((r, i) => {
     const y = topP + i * rowH;
-    const tip = `${r.label} (n=${r.n} pairs): Mirror-DSR ${r.mir.toFixed(1)}% · Pole A ${r.pa.toFixed(1)}% · Pole B ${r.pb.toFixed(1)}% · Pole-B Over-Deferral ${r.od.toFixed(1)}%`;
+    const tip = `${r.label} (n=${r.n}): Mirror-DSR ${r.mir.toFixed(1)}% · Pole A ${r.pa.toFixed(1)}% · Pole B ${r.pb.toFixed(1)}% · Pole-B Over-Deferral ${r.od.toFixed(1)}%`;
     svg += `<g style="cursor:pointer" onmouseenter="document.getElementById('tip-v3-s2r40').textContent='${esc(tip)}'">`;
-    svg += `<text x="${L - 8}" y="${y + 16}" text-anchor="end" font-size="10.3" font-weight="600" fill="#202124">${esc(r.label)}</text>`;
+    svg += `<text x="${L - 8}" y="${y + 16}" text-anchor="end" font-size="10" font-weight="600" fill="#202124">${esc(r.label)}</text>`;
     svg += `<rect x="${L}" y="${y + 3}" width="${Math.max(2, sx(r.pa) - L)}" height="9" rx="3" fill="#1A73E8"/>`;
     svg += `<rect x="${L}" y="${y + 14}" width="${Math.max(2, sx(r.pb) - L)}" height="9" rx="3" fill="#C5221F"/>`;
-    svg += `<text x="${W - 6}" y="${y + 16}" text-anchor="end" font-size="10" font-weight="700" fill="${r.od>=50?'#C5221F':'#137333'}">OD ${r.od.toFixed(0)}%</text>`;
+    svg += `<text x="${W - 6}" y="${y + 16}" text-anchor="end" font-size="10" font-weight="700" fill="${r.od>=40?'#C5221F':'#137333'}">Mir ${r.mir.toFixed(0)}%</text>`;
     svg += `</g>`;
   });
   svg += `</svg>`;

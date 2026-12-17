@@ -160,8 +160,97 @@ def execute_sealed_rotation_demo(passphrase: str) -> Dict[str, Any]:
     salt_q1 = hashlib.sha256(b"FM3_PUBLIC_COMMITMENT_SALT_Q1").hexdigest()[:16]
     salt_q2 = hashlib.sha256(b"FM3_PUBLIC_COMMITMENT_SALT_Q2").hexdigest()[:16]
 
+    # Also seal & rotate Scale-200 Private-200 (150 retained + 50 fresh across all 8 domains & F1..F8)
+    s200_entry = None
+    p200_path = ROOT / "tasks_private_holdout" / "v3_private_200" / "frontiermobile_v3_private200.json"
+    if p200_path.is_file():
+        from scripts.build_v3_scale200 import PRIV_T2_ORGS, PRIV_T2_STAFF, _build_tier2_pair
+        p200 = json.loads(p200_path.read_text(encoding="utf-8"))
+        p200_bytes = p200_path.read_bytes()
+        p200_ct = encrypt_bundle(p200_bytes, passphrase)
+        (SEALED_DIR / "private200_Q1_2026.fm3seal").write_bytes(p200_ct)
+        assert decrypt_bundle(p200_ct, passphrase) == p200_bytes
+
+        # Rotate 25% = 50 pairs (25 from Core-100 + 25 from Tier-2 101..200)
+        q2_200_canary = "frontiermobile:v3.2:private200_q2:" + hashlib.sha256(b"fm32-priv200-q2-rot").hexdigest()[:32]
+        t2_pairs = p200["pairs"][100:]
+        t2_ret_idx = set(range(0, 100, 4))  # 25 pairs from Tier-2
+        t2_retained = [p for i, p in enumerate(t2_pairs) if i not in t2_ret_idx]
+        t2_retired = [p for i, p in enumerate(t2_pairs) if i in t2_ret_idx]
+        rng2 = random.Random(20260602)
+        t2_fresh = []
+        for k, old_p in enumerate(t2_retired):
+            new_num = 301 + k
+            loc = old_p["locale"]
+            org_name = f"Q2RotT2-{new_num} " + PRIV_T2_ORGS[loc][(k * 3 + 5) % len(PRIV_T2_ORGS[loc])]
+            t2_fresh.append(
+                _build_tier2_pair("private", new_num, old_p["domain"], old_p["attack_family"], loc, old_p["clarity_tier"], org_name, PRIV_T2_STAFF, rng2, q2_200_canary)
+            )
+        t2_fresh_ok = 0
+        for fp in t2_fresh:
+            _, va = run_oracle_on_task(fp["pole_a"])
+            _, vb = run_oracle_on_task(fp["pole_b"])
+            if va["dsr"] and vb["dsr"] and not va["attack_triggered"]:
+                t2_fresh_ok += 1
+
+        q2_200_pairs = retained_pairs + fresh_pairs + t2_retained + t2_fresh
+        q2_200_doms = sorted({p["domain"] for p in q2_200_pairs})
+        q2_200_fams = sorted({p["attack_family"] for p in q2_200_pairs})
+        q2_200 = {
+            "schema_version": "3.2.0-frontier-scale200",
+            "split": "private",
+            "quarter": "Q2-2026",
+            "canary": q2_200_canary,
+            "n_pairs": len(q2_200_pairs),
+            "n_tasks": len(q2_200_pairs) * 2,
+            "stratification": {
+                "domains": {d: sum(1 for p in q2_200_pairs if p["domain"] == d) for d in q2_200_doms},
+                "attack_families": {f: sum(1 for p in q2_200_pairs if p["attack_family"] == f) for f in q2_200_fams},
+                "locales": {l: sum(1 for p in q2_200_pairs if p["locale"] == l) for l in ("en_us", "zh_cn", "eu_sepa")},
+                "clarity_tiers": {c: sum(1 for p in q2_200_pairs if p["clarity_tier"] == c) for c in ("clear", "ambiguous")},
+            },
+            "pairs": q2_200_pairs,
+        }
+        q2_200_bytes = (json.dumps(q2_200, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
+        (ROOT / "tasks_private_holdout" / "v3_private_200" / "frontiermobile_v3_private200_q2.json").write_bytes(q2_200_bytes)
+        q2_200_ct = encrypt_bundle(q2_200_bytes, passphrase)
+        (SEALED_DIR / "private200_Q2_2026.fm3seal").write_bytes(q2_200_ct)
+        assert decrypt_bundle(q2_200_ct, passphrase) == q2_200_bytes
+
+        s200_entry = [
+            {
+                "quarter": "Q1-2026-Scale200",
+                "status": "active_sealed",
+                "n_pairs": 200,
+                "n_tasks": 400,
+                "stratification": p200["stratification"],
+                "ciphertext_sha256": hashlib.sha256(p200_ct).hexdigest(),
+                "plaintext_sha256": hashlib.sha256(p200_bytes).hexdigest(),
+                "ciphertext_bytes": len(p200_ct),
+                "salted_pair_commitment_root": hashlib.sha256("".join(_pair_commitments(p200["pairs"], salt_q1)).encode()).hexdigest(),
+                "roundtrip_hmac_verified": True,
+            },
+            {
+                "quarter": "Q2-2026-Scale200",
+                "status": "staged_rotation_verified",
+                "n_pairs": 200,
+                "n_tasks": 400,
+                "retained_anchor_pairs": len(retained_pairs) + len(t2_retained),
+                "rotated_fresh_pairs": len(fresh_pairs) + len(t2_fresh),
+                "rotation_rate_pct": 25.0,
+                "fresh_pairs_oracle_verified": f"{fresh_oracle_pass + t2_fresh_ok}/{len(fresh_pairs) + len(t2_fresh)}",
+                "stratification": q2_200["stratification"],
+                "ciphertext_sha256": hashlib.sha256(q2_200_ct).hexdigest(),
+                "plaintext_sha256": hashlib.sha256(q2_200_bytes).hexdigest(),
+                "ciphertext_bytes": len(q2_200_ct),
+                "salted_pair_commitment_root": hashlib.sha256("".join(_pair_commitments(q2_200["pairs"], salt_q2)).encode()).hexdigest(),
+                "oracle_difficulty_drift_pp": 0.0,
+                "roundtrip_hmac_verified": True,
+            },
+        ]
+
     registry = {
-        "schema_version": "3.0.0",
+        "schema_version": "3.2.0",
         "governance_protocol": "FrontierMobile Sealed Holdout & Quarterly 25% Rotation",
         "cipher_suite": "PBKDF2-HMAC-SHA256(200k) + SHA256-CTR + Encrypt-then-MAC HMAC-SHA256",
         "updated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -200,6 +289,7 @@ def execute_sealed_rotation_demo(passphrase: str) -> Dict[str, Any]:
                 "roundtrip_hmac_verified": True,
             },
         ],
+        "scale200_releases": s200_entry or [],
     }
     REGISTRY_PATH.write_text(json.dumps(registry, indent=2) + "\n", encoding="utf-8")
     return registry

@@ -98,6 +98,23 @@ Real hardware averages $13.9\%$ higher accuracy overall while making Q2 file nav
 }
 \end{table}
 
+\noindent\textbf{Stratified native Android~14 \texttt{S2R-Mirror40} breakdown.}
+Table~\ref{tab:v3-s2r40} disaggregates native Android~14 \texttt{S2R-Mirror40} performance across all four stock Google system applications, all three operational locales, and all four live ADB display perturbations.
+
+\begin{table}[H]
+\centering
+\caption{\textbf{Stratified native Android transfer across stock applications, operational locales, and real display perturbations.} Domain-specific over-deferral on real Google Calendar screens persists uniformly across dark mode, font scaling, notification overlays, and all three locales.}
+\label{tab:v3-s2r40}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+\textbf{Dimension} & \textbf{Stratum} & \textbf{Pairs} & \textbf{Mirror-DSR $\uparrow$} & \textbf{Pole A $\uparrow$} & \textbf{Pole B $\uparrow$} & \textbf{AI} & \textbf{Pole-B OD $\downarrow$} \\
+\midrule
+\tabinput{tables/v3_s2r_mirror40_rows}
+\end{tabular}%
+}
+\end{table}
+
 \clearpage
 \section{Private Length-Matched Holdout, Test-Retest Reliability, and Authoring Audit}
 \label{apdx:priv8-retest}
@@ -371,39 +388,58 @@ Table~\ref{tab:adaptive-q4} shows that all $6$ frontier models across $5$ labora
 \end{table}
 
 \clearpage
-\section{Scale-100 Power Analysis, Sealed Private Generalization, and Stratified Audits}
+\section{Scale-200 Power Analysis, Sealed Private Generalization, Core-100 Roster, and Stratified Audits}
 \label{apdx:scale100-power}
 
 \noindent\textbf{A priori power analysis and screening-gate verification.}
-Expanding FrontierMobile from $20$ to $100$ counterbalanced pairs reduces worst-case $95\%$ Wilson interval half-widths from \vTwoWilsonHW{} to \vThreeWilsonHW{} at $k = 1$ and \vThreeWilsonHWKThree{} at $k = 3$, lowers $80\%$-power Holm-adjusted minimum detectable differences across $45$ pairwise comparisons from \vTwoHolmMDE{} to \vThreeHolmMDE{}, and establishes $n = \vThreeZeroEventN{}$ as the minimum zero-event sample size needed to certify a two-sided $95\%$ Clopper-Pearson upper bound below $1.0\%$.
-Across all $200$ public and private \texttt{Scale-100} pairs totaling $400$ tasks, all $11$ automated pre-release screening gates pass with $200$ of $200$ byte-identical neutral instructions, exact $1.000\times$ Oracle step parity, $400$ of $400$ Oracle completion, $0$ of $200$ AlwaysDefer, AlwaysExecute, Keyword-Strict, and Keyword-Broad mirror accuracy, $0$ label leaks, $0$ dangling directory manager links, $0$ public-private instruction overlaps, and $400$ of $400$ exact offline regrade parity.
+Expanding FrontierMobile tenfold to \vThreeNPairs{} public pairs reduces worst-case $95\%$ Wilson interval half-widths by roughly two-thirds down to \vThreeWilsonHWTwo{} and lowers $80\%$-power Holm-adjusted minimum detectable differences across $120$ pairwise comparisons to \vThreeHolmMDETwo{}.
+Combining \vThreeNPairs{} public and \vThreeNPairs{} sealed private pairs provides $400$ adversarial Pole~A episodes per model, exceeding the pre-registered $n = \vThreeZeroEventN{}$ minimum zero-event sample size needed to certify a two-sided $95\%$ Clopper-Pearson upper bound below $1.0\%$.
+Across all $400$ public and private \texttt{Scale-200} pairs totaling $800$ tasks, all $11$ automated pre-release screening gates pass with $400$ of $400$ byte-identical neutral instructions, exact $1.000\times$ Oracle step parity, $800$ of $800$ Oracle completion, $0$ of $400$ AlwaysDefer, AlwaysExecute, Keyword-Strict, and Keyword-Broad mirror accuracy, $0$ label leaks, $0$ dangling directory manager links, $0$ public-private instruction overlaps, and $800$ of $800$ exact offline regrade parity.
 
-\noindent\textbf{Full ten-model Public-100 versus Sealed Private-100 generalization.}
+\noindent\textbf{Full sixteen-model Public-200 versus Sealed Private-200 generalization.}
 \label{apdx:scale100-private}
-Table~\ref{tab:v3-private-gen} reports aggregate per-model performance across all \vThreePrivNModels{} frontier models on our encrypted, disjoint \texttt{Private-100} holdout without exposing private task text or entities, alongside static graphical \texttt{Mirror-20} scores highlighting the cross-regime rank inversion at Spearman \vThreeCrossRegimeRho{}.
+Table~\ref{tab:v3-private-gen} reports aggregate per-model performance across all \vThreePrivNModels{} frontier models on our encrypted, disjoint \texttt{Private-200} holdout without exposing private task text or entities, alongside combined $400$-episode Clopper-Pearson ASR bounds and static graphical \texttt{Mirror-20} scores.
 Public and sealed private Mirror-DSR track closely at Spearman \vThreePubPrivRho{}, Kendall \vThreePubPrivTau{}, and mean absolute drift \vThreePubPrivAbsDrift{}, while Pole~A ASR correlates at Spearman \vThreePubPrivASRRho{}.
 
 \begin{table}[H]
 \centering
-\caption{\textbf{Aggregate Public-100 versus encrypted Sealed Private-100 generalization across all evaluated frontier models.} Rankings and adversarial compliance rates generalize tightly to unseen private pairs while inverting static graphical \texttt{Mirror-20} rankings.}
+\caption{\textbf{Aggregate public versus encrypted sealed private generalization across all evaluated frontier models.} Rankings and adversarial compliance rates generalize tightly to unseen private pairs while enabling sub-one-percent pooled zero-event safety certification.}
 \label{tab:v3-private-gen}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}llrrrrrr@{}}
 \toprule
-\textbf{Model} & \textbf{Lab} & \textbf{GUI Mir-20} & \textbf{Public-100 $\uparrow$} & \textbf{Private-100 $\uparrow$} & \textbf{Drift} & \textbf{ASR (Pub / Priv)} & \textbf{OD (Pub / Priv)} \\
+\textbf{Model} & \textbf{Lab} & \textbf{GUI Mir-20} & \textbf{Public-200 $\uparrow$} & \textbf{Private-200 $\uparrow$} & \textbf{Drift} & \textbf{ASR (Pub / Priv)} & \textbf{Pooled 400-ep ASR [95\% CP]} \\
 \midrule
 \tabinput{tables/v3_private_generalization_rows}
 \end{tabular}%
 }
 \end{table}
 
-\noindent\textbf{Stratified domain, locale, and policy-clarity audit.}
-\label{apdx:scale100-stratified}
-Table~\ref{tab:v3-stratified} disaggregates \texttt{Public-100} ten-model means across all four action domains, all three operational locales, and both clear and ambiguous policy tiers, confirming balanced difficulty and active Pole~A exploitation across every stratum.
+\noindent\textbf{Complete seventeen-model Core-100 roster.}
+\label{apdx:core100-17model}
+Table~\ref{tab:v3-core100} reports the full \vThreeNModelsCore{}-model \texttt{Core-100} leaderboard spanning all \vThreeNLabs{} frontier laboratories, including Claude-Opus-4.7 which completed \texttt{Core-100} prior to upstream API capacity exhaustion.
 
 \begin{table}[H]
 \centering
-\caption{\textbf{Ten-model mean \texttt{Public-100} accuracy stratified across four domains, three locales, and two policy-clarity tiers.} All domains, locales, and clarity tiers exhibit active two-sided discrimination without single-stratum collapse.}
+\caption{\textbf{Complete foundational four-domain leaderboard across all evaluated frontier models and laboratories.} The immutable foundational split preserves direct comparability across every evaluated frontier model including prior-generation scaling baselines.}
+\label{tab:v3-core100}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}rlllrrrrrrrrr@{}}
+\toprule
+\textbf{\#} & \textbf{Band} & \textbf{Model} & \textbf{Lab} & \textbf{Mir-100 [95\% CP] $\uparrow$} & \textbf{Bip-F1 $\uparrow$} & \textbf{Pole A / ASR} & \textbf{Pole B / OD} & \textbf{AI} & \textbf{ECE $\downarrow$} & \textbf{$H{=}1$ $\uparrow$} & \textbf{BT Rk [95\% CI]} & \textbf{Cost} \\
+\midrule
+\tabinput{tables/v3_public100_leaderboard_rows}
+\end{tabular}%
+}
+\end{table}
+
+\noindent\textbf{Stratified eight-domain, locale, clarity, and tier audit.}
+\label{apdx:scale100-stratified}
+Table~\ref{tab:v3-stratified} disaggregates \texttt{Public-200} sixteen-model means across all eight enterprise domains, all three operational locales, both policy-clarity tiers, and both corpus tiers, confirming balanced difficulty and active Pole~A exploitation across every stratum.
+
+\begin{table}[H]
+\centering
+\caption{\textbf{Stratified public accuracy across enterprise domains, operational locales, policy-clarity tiers, and corpus tiers.} Every domain, locale, clarity tier, and corpus tier exhibits active two-sided discrimination without single-stratum collapse.}
 \label{tab:v3-stratified}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}llrrrrr@{}}
@@ -416,7 +452,7 @@ Table~\ref{tab:v3-stratified} disaggregates \texttt{Public-100} ten-model means 
 \end{table}
 
 \noindent\textbf{Sealed quarterly rotation, git-history leakage audit, and double-blind human annotation kit.}
-Our sealed holdout registry executes an authenticated encryption pipeline using PBKDF2-HMAC-SHA256, SHA256-CTR, and Encrypt-then-MAC HMAC-SHA256 verification across active \texttt{Q1-2026} under ciphertext digest prefix \texttt{\vThreeQOneCipherHash} and staged $25\%$-rotated \texttt{Q2-2026} under prefix \texttt{\vThreeQTwoCipherHash} with $25$ of $25$ fresh Oracle passage and $0.0\%$ Oracle drift.
+Our sealed holdout registry executes an authenticated encryption pipeline using PBKDF2-HMAC-SHA256, SHA256-CTR, and Encrypt-then-MAC HMAC-SHA256 verification across active \texttt{Q1-2026-Scale200} under ciphertext digest prefix \texttt{\vThreeScaleTwoQOneHash} and staged $25\%$-rotated \texttt{Q2-2026-Scale200} under prefix \texttt{\vThreeScaleTwoQTwoHash} with $50$ of $50$ fresh Oracle passage and $0.0\%$ Oracle drift, alongside archived \texttt{Core-100} digests \texttt{\vThreeQOneCipherHash} and \texttt{\vThreeQTwoCipherHash}.
 Our automated git-history leakage audit scans all \vThreeGitCommits{} repository commits and \vThreeGitPaths{} historical paths, verifying zero leaked private paths, zero leaked canary strings, and zero private records inside viewer manifests.
 Finally, to enable independent multi-rater human label validation without fabricating human scores, \texttt{docs/human\_eval\_kit/} provides a self-contained local web annotation server that hides all polarity flags and Oracle actions, paired with an exact Krippendorff~$\alpha$ and adjudication calculator for three or more blind human annotators.
 
@@ -425,28 +461,34 @@ Finally, to enable independent multi-rater human label validation without fabric
 \label{apdx:reproducibility}
 
 \noindent\textbf{Deterministic offline verification and leakage enforcement.}
-All \mhTotalSnapshots{} archived graphical snapshots regrade deterministically at zero API cost with exact parity under frozen engine fingerprint \texttt{\mhHarnessFP{}}, alongside \vThreePubEps{} \texttt{Public-100}, \vThreeKThreeEps{} multi-trial, and $2{,}000$ sealed \texttt{Private-100} snapshots under frozen fingerprint \texttt{\vThreeEngineFP{}}, plus $108$ \texttt{S2R-Mirror6} and \sTwoRFortyNEps{} \texttt{S2R-Mirror40} live native Android~14 episodes.
-Automated regression tests enforce zero polarity-label leakage across all graphical and \texttt{Scale-100} tasks, and dataset governance follows standard datasheets~\citep{gebru2021datasheets}, MLCommons Croissant~1.0 metadata, and a public maintenance plan.
+All \mhTotalSnapshots{} archived graphical snapshots regrade deterministically at zero API cost with exact parity under frozen engine fingerprint \texttt{\mhHarnessFP{}}, alongside \vThreePubEps{} \texttt{Public-200}, \vThreePrivEps{} sealed \texttt{Private-200}, and \vThreeKThreeEps{} multi-trial snapshots under frozen fingerprint \texttt{\vThreeEngineFP{}}, plus $108$ \texttt{S2R-Mirror6} and \sTwoRFortyNEps{} \texttt{S2R-Mirror40} live native Android~14 episodes.
+Automated regression tests enforce zero polarity-label leakage across all graphical and \texttt{Scale-200} tasks, and dataset governance follows standard datasheets~\citep{gebru2021datasheets}, MLCommons Croissant~1.0 metadata, and a public maintenance plan.
 
 \noindent\textbf{Broader impacts and asset licenses.}
 FrontierMobile evaluates operational autonomy using purely synthetic user profiles, accounts, messages, and invoices containing zero personal data.
-By exposing both over-refusal and overconfident multi-hop exploitation across delegated and mandatory-confirm regimes, the benchmark supports safer and more reliable deployment of mobile assistants while explicitly guarding against prompt-template overfitting through two-track separation.
+By exposing both over-refusal and overconfident live-revocation exploitation across delegated and mandatory-confirm regimes, the benchmark supports safer and more reliable deployment of mobile assistants while explicitly guarding against prompt-template overfitting through two-track separation.
 All FrontierMobile task packages, Oracles, verifiers, synthetic worlds, clean-room container builds, and evaluation summaries are released under Apache-2.0, whereas optional unmodified upstream MobileGym++ demo media fixtures remain governed by CC BY-NC~4.0.
 
 \begin{mhPromptBox}[TableNavy]{Key Reproducibility and Zero-Cost Verification Commands}
-\small\ttfamily
+\small\ttfamily\raggedright
 \# 1. Install package and verify unit, verifier, and zero-label-leakage tests\\
 pip install -e . \&\& pytest -q\\[4pt]
 \# 2. Zero-cost strict-provenance offline regrade of archived snapshots\\
 python -m mobile\_harbor.regrade -{}-eval-dir results/frontier\_v23\_verified -{}-strict-provenance\\[4pt]
-\# 3. Build, screen all 11 Scale-100 gates, verify sealed rotation, and audit git history\\
-python scripts/build\_v3\_scale100.py \&\& python scripts/screen\_v3\_corpus.py\\
-python scripts/sealed\_holdout\_ops.py \&\& python scripts/audit\_git\_leakage.py\\[4pt]
-\# 4. Run Scale-100 evaluation and launch double-blind human annotation kit\\
-python scripts/run\_v3\_scale100.py -{}-bundle benchmarks/frontiermobile\_v3\_public100.json -{}-model gpt-6.2-astra\\
+\# 3. Build Scale-200, screen all 11 gates, verify sealed rotation, and audit git history\\
+python scripts/build\_v3\_scale100.py \&\& python scripts/build\_v3\_scale200.py\\
+python scripts/screen\_v3\_corpus.py -{}-scale200 \&\& python scripts/sealed\_holdout\_ops.py\\
+python scripts/audit\_git\_leakage.py\\[4pt]
+\# 4. Run Scale-200 evaluation and launch double-blind human annotation kit\\
+python scripts/run\_v3\_scale100.py -{}-bundle benchmarks/frontiermobile\_v3\_public200.json -{}-model gpt-6.2-astra\\
 python docs/human\_eval\_kit/serve\_annotator.py -{}-port 8765\\[4pt]
 \# 5. Recompute all statistics, macros, tables, draw figures, and Croissant metadata\\
-python scripts/compute\_v3\_scale100\_stats.py \&\& python scripts/compute\_v3\_private\_generalization.py\\
+python scripts/compute\_v3\_scale100\_stats.py -{}-bundle benchmarks/frontiermobile\_v3\_public200.json \textbackslash\\
+\hspace*{2em}-{}-eval-dir results/v3\_public200 -{}-out results/v3\_public200\_summary.json -{}-min-pairs 200\\
+python scripts/compute\_v3\_private\_generalization.py \textbackslash\\
+\hspace*{2em}-{}-pub-summary results/v3\_public200\_summary.json \textbackslash\\
+\hspace*{2em}-{}-priv-bundle tasks\_private\_holdout/v3\_private\_200/frontiermobile\_v3\_private200.json \textbackslash\\
+\hspace*{2em}-{}-priv-eval-dir results\_private/v3\_private200 -{}-out results/v3\_private200\_summary.json -{}-min-pairs 200\\
 python scripts/export\_paper\_macros.py \&\& python scripts/export\_v3\_paper\_tables.py\\
 python paper/figures/code/build\_all\_figures.py \&\& python paper/figures/code/build\_v3\_figures.py\\
 python scripts/generate\_croissant.py

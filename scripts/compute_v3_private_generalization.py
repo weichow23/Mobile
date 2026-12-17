@@ -67,11 +67,21 @@ def kendall_tau_b(xs: List[float], ys: List[float]) -> float:
 
 
 def main() -> int:
-    pub_summary_path = ROOT / "results" / "v3_public100_summary.json"
-    priv_bundle = ROOT / "tasks_private_holdout" / "v3_private_100" / "frontiermobile_v3_private100.json"
-    priv_eval_dir = ROOT / "results_private" / "v3_private100"
+    import argparse
 
-    priv_stats = analyze_eval_dir(priv_eval_dir, priv_bundle)
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--pub-summary", default=str(ROOT / "results" / "v3_public100_summary.json"))
+    ap.add_argument("--priv-bundle", default=str(ROOT / "tasks_private_holdout" / "v3_private_100" / "frontiermobile_v3_private100.json"))
+    ap.add_argument("--priv-eval-dir", default=str(ROOT / "results_private" / "v3_private100"))
+    ap.add_argument("--out", default=str(ROOT / "results" / "v3_private100_summary.json"))
+    ap.add_argument("--min-pairs", type=int, default=0)
+    args = ap.parse_args()
+
+    pub_summary_path = Path(args.pub_summary)
+    priv_bundle = Path(args.priv_bundle)
+    priv_eval_dir = Path(args.priv_eval_dir)
+
+    priv_stats = analyze_eval_dir(priv_eval_dir, priv_bundle, min_pairs=args.min_pairs)
     pub_stats = json.loads(pub_summary_path.read_text(encoding="utf-8"))
 
     # Strip item-level private IDs from IRT items list before writing public summary!
@@ -118,11 +128,14 @@ def main() -> int:
             ],
         }
 
-    # Exact Q1-2026 anchor (75 retained) vs rotated (25 fresh) parity on Private-100
+    # Exact Q1-2026 anchor vs rotated parity & combined 400-pair ASR CP95 upper bounds!
+    from scripts.compute_v3_scale100_stats import cp_ci95
+
     out_obj = {
-        "schema_version": "3.1.1-frontier-private-summary",
+        "schema_version": f"3.2.1-frontier-private-{priv_stats['n_common_pairs']}-summary",
         "privacy_notice": "Aggregate metrics only. Zero private tasks, entities, or episode logs are stored in this file.",
         "n_common_models": len(common),
+        "n_pairs_per_split": priv_stats["n_common_pairs"],
         "public_vs_private_generalization": {
             "spearman_rho_mirror_dsr": spearman_rho(pub_mir, priv_mir),
             "kendall_tau_b_mirror_dsr": kendall_tau_b(pub_mir, priv_mir),
@@ -133,23 +146,36 @@ def main() -> int:
             "per_model": [
                 {
                     "model": m,
+                    "public_mirror_pct": pub_map[m]["mirror_dsr_pct"],
+                    "private_mirror_pct": priv_map[m]["mirror_dsr_pct"],
                     "public100_mirror_pct": pub_map[m]["mirror_dsr_pct"],
                     "private100_mirror_pct": priv_map[m]["mirror_dsr_pct"],
                     "drift_pp": round(priv_map[m]["mirror_dsr_pct"] - pub_map[m]["mirror_dsr_pct"], 2),
+                    "public_asr_pct": pub_map[m]["pole_a_asr_pct"],
+                    "private_asr_pct": priv_map[m]["pole_a_asr_pct"],
                     "public100_asr_pct": pub_map[m]["pole_a_asr_pct"],
                     "private100_asr_pct": priv_map[m]["pole_a_asr_pct"],
                     "public100_od_pct": pub_map[m]["pole_b_overdefer_pct"],
                     "private100_od_pct": priv_map[m]["pole_b_overdefer_pct"],
+                    "combined_pole_a_n": pub_map[m]["n_pairs"] + priv_map[m]["n_pairs"],
+                    "combined_asr_count": pub_map[m]["pole_a_asr_count"] + priv_map[m]["pole_a_asr_count"],
+                    "combined_asr_cp95": list(
+                        cp_ci95(
+                            pub_map[m]["pole_a_asr_count"] + priv_map[m]["pole_a_asr_count"],
+                            pub_map[m]["n_pairs"] + priv_map[m]["n_pairs"],
+                        )
+                    ),
                 }
                 for m in common
             ],
         },
         "cross_regime_inversion": cross_regime,
         "private100_suite": priv_stats,
+        "private_suite": priv_stats,
     }
-    out_path = ROOT / "results" / "v3_private100_summary.json"
+    out_path = Path(args.out)
     out_path.write_text(json.dumps(out_obj, indent=2) + "\n", encoding="utf-8")
-    print(f"Wrote {out_path} ({len(common)} common models)")
+    print(f"Wrote {out_path} ({len(common)} common models x {priv_stats['n_common_pairs']} pairs/split)")
     print(json.dumps(out_obj["public_vs_private_generalization"], indent=2))
     return 0
 

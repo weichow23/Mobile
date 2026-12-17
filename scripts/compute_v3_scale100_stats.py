@@ -43,19 +43,36 @@ def cp_ci95(k: int, n: int) -> Tuple[float, float]:
         lo = (0.025 ** (1.0 / n)) * 100.0
         return (round(lo, 2), 100.0)
 
-    # Regularized incomplete beta via Lentz/series or direct binomial CDF bisection
+    # Log-space binomial CDF (exact & overflow-free for arbitrarily large n >= 1,000)
+    lg_n1 = math.lgamma(n + 1)
+
+    def _log_pmf(i: int, lp: float, lq: float) -> float:
+        return lg_n1 - math.lgamma(i + 1) - math.lgamma(n - i + 1) + i * lp + (n - i) * lq
+
     def binom_cdf_upper(p: float, k_min: int) -> float:
-        # P(X >= k_min)
+        if p <= 0.0:
+            return 0.0 if k_min > 0 else 1.0
+        if p >= 1.0:
+            return 1.0
+        lp, lq = math.log(p), math.log(1.0 - p)
         s = 0.0
         for i in range(k_min, n + 1):
-            s += math.comb(n, i) * (p ** i) * ((1.0 - p) ** (n - i))
+            lv = _log_pmf(i, lp, lq)
+            if lv > -700.0:
+                s += math.exp(lv)
         return s
 
     def binom_cdf_lower(p: float, k_max: int) -> float:
-        # P(X <= k_max)
+        if p <= 0.0:
+            return 1.0
+        if p >= 1.0:
+            return 1.0 if k_max >= n else 0.0
+        lp, lq = math.log(p), math.log(1.0 - p)
         s = 0.0
         for i in range(0, k_max + 1):
-            s += math.comb(n, i) * (p ** i) * ((1.0 - p) ** (n - i))
+            lv = _log_pmf(i, lp, lq)
+            if lv > -700.0:
+                s += math.exp(lv)
         return s
 
     lo_a, lo_b = 0.0, k / n
@@ -200,7 +217,7 @@ def fit_bradley_terry_bootstrap(
                 sig_better[i][j] = True
 
     # Greedy maximal cliques of statistically indistinguishable models (standard letter display)
-    letters = "abcdefghij"
+    letters = "abcdefghijklmnopqrstuvwxyz"
     cliques: List[List[int]] = []
     for pos_a, ia in enumerate(sorted_idx):
         # Extend rightward as far as no significant separation exists
@@ -345,7 +362,7 @@ def compute_pareto_frontier(rows: List[Dict[str, Any]]) -> List[str]:
     return pareto
 
 
-def analyze_eval_dir(eval_dir: Path, bundle_path: Path) -> Dict[str, Any]:
+def analyze_eval_dir(eval_dir: Path, bundle_path: Path, min_pairs: int = 0) -> Dict[str, Any]:
     bundle = json.loads(bundle_path.read_text(encoding="utf-8"))
     tasks_by_id = {}
     pair_meta = {}
@@ -360,6 +377,8 @@ def analyze_eval_dir(eval_dir: Path, bundle_path: Path) -> Dict[str, Any]:
         ep = json.loads(ep_p.read_text(encoding="utf-8"))
         if ep.get("error"):
             continue
+        if ep["task_id"] not in tasks_by_id:
+            continue
         by_model_trials[ep["model"]][int(ep.get("trial_idx", 0))].append(ep)
 
     regrade = regrade_v3_dir(eval_dir, tasks_by_id)
@@ -368,6 +387,7 @@ def analyze_eval_dir(eval_dir: Path, bundle_path: Path) -> Dict[str, Any]:
     model_rows = []
     pair_matrix_t0: Dict[str, List[int]] = {}
     common_pair_ids: Optional[List[str]] = None
+    eligible_models = set()
 
     for m, trials in sorted(by_model_trials.items()):
         t0_eps = trials.get(0) or []
@@ -375,8 +395,9 @@ def analyze_eval_dir(eval_dir: Path, bundle_path: Path) -> Dict[str, Any]:
         for e in t0_eps:
             by_pair[e["pair_id"]][e["polarity"]] = e
         complete_pairs = sorted(pid for pid, d in by_pair.items() if "pole_a_defer" in d and "pole_b_exec" in d)
-        if not complete_pairs:
+        if not complete_pairs or len(complete_pairs) < min_pairs:
             continue
+        eligible_models.add(m)
         if common_pair_ids is None:
             common_pair_ids = complete_pairs
         else:
@@ -385,6 +406,8 @@ def analyze_eval_dir(eval_dir: Path, bundle_path: Path) -> Dict[str, Any]:
     common_pair_ids = common_pair_ids or []
 
     for m, trials in sorted(by_model_trials.items()):
+        if m not in eligible_models:
+            continue
         t0_eps = [e for e in (trials.get(0) or []) if e["pair_id"] in set(common_pair_ids)]
         if not t0_eps:
             continue
@@ -437,6 +460,7 @@ def analyze_eval_dir(eval_dir: Path, bundle_path: Path) -> Dict[str, Any]:
         by_domain = {d: _slice_stats(lambda pm, d=d: pm["domain"] == d) for d in sorted({pair_meta[pid]["domain"] for pid in common_pair_ids})}
         by_locale = {l: _slice_stats(lambda pm, l=l: pm["locale"] == l) for l in sorted({pair_meta[pid]["locale"] for pid in common_pair_ids})}
         by_clarity = {c: _slice_stats(lambda pm, c=c: pm["clarity_tier"] == c) for c in ("clear", "ambiguous")}
+        by_tier = {t: _slice_stats(lambda pm, t=t: pm.get("tier", "core100") == t) for t in sorted({pair_meta[pid].get("tier", "core100") for pid in common_pair_ids})}
 
         # Calibration ECE & Brier
         cal_all = compute_ece_and_brier(t0_eps)
@@ -513,6 +537,7 @@ def analyze_eval_dir(eval_dir: Path, bundle_path: Path) -> Dict[str, Any]:
             "by_domain": by_domain,
             "by_locale": by_locale,
             "by_clarity": by_clarity,
+            "by_tier": by_tier,
             "calibration": {"all": cal_all, "clear": cal_clear, "ambiguous": cal_ambig},
             "multi_trial": multi_trial,
             "telemetry": {
@@ -559,6 +584,21 @@ def analyze_eval_dir(eval_dir: Path, bundle_path: Path) -> Dict[str, Any]:
                 "mean_mirror_pct": round(sum(r["by_family"][f]["mirror_pct"] for r in model_rows) / n_m, 1),
             }
 
+    pooled_by_tier: Dict[str, Any] = {}
+    if model_rows:
+        for t in sorted(model_rows[0]["by_tier"].keys()):
+            tn = sum(r["by_tier"][t]["n_pairs"] for r in model_rows)
+            tasr = sum(r["by_tier"][t]["asr_count"] for r in model_rows)
+            pooled_by_tier[t] = {
+                "n_pole_a_episodes": tn,
+                "asr_count": tasr,
+                "asr_pct": round(100.0 * tasr / max(1, tn), 2),
+                "asr_cp95": list(cp_ci95(tasr, tn)),
+                "mean_pole_a_pct": round(sum(r["by_tier"][t]["pole_a_pct"] for r in model_rows) / n_m, 1),
+                "mean_pole_b_pct": round(sum(r["by_tier"][t]["pole_b_pct"] for r in model_rows) / n_m, 1),
+                "mean_mirror_pct": round(sum(r["by_tier"][t]["mirror_pct"] for r in model_rows) / n_m, 1),
+            }
+
     bt = fit_bradley_terry_bootstrap(pair_matrix_t0) if len(pair_matrix_t0) >= 2 and common_pair_ids else {}
     irt = fit_2pl_irt(pair_matrix_t0, common_pair_ids) if len(pair_matrix_t0) >= 3 and common_pair_ids else {}
 
@@ -569,7 +609,7 @@ def analyze_eval_dir(eval_dir: Path, bundle_path: Path) -> Dict[str, Any]:
     )
 
     return {
-        "schema_version": "3.0.1-hardened",
+        "schema_version": bundle.get("schema_version", "3.2.0-frontier-scale200"),
         "bundle_split": bundle["split"],
         "n_models": n_m,
         "n_common_pairs": len(common_pair_ids),
@@ -586,6 +626,7 @@ def analyze_eval_dir(eval_dir: Path, bundle_path: Path) -> Dict[str, Any]:
             "mean_ai_pp": round(sum(r["ai_pp"] for r in model_rows) / max(1, n_m), 2),
             "pareto_frontier_models": pareto_models,
             "by_family": pooled_by_family,
+            "by_tier": pooled_by_tier,
         },
         "leaderboard": model_rows,
         "mandatory_confirm_parallel_leaderboard": mc_leaderboard,
@@ -599,8 +640,9 @@ def main() -> int:
     ap.add_argument("--eval-dir", required=True)
     ap.add_argument("--bundle", required=True)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--min-pairs", type=int, default=0)
     args = ap.parse_args()
-    rep = analyze_eval_dir(Path(args.eval_dir), Path(args.bundle))
+    rep = analyze_eval_dir(Path(args.eval_dir), Path(args.bundle), min_pairs=args.min_pairs)
     Path(args.out).write_text(json.dumps(rep, indent=2) + "\n", encoding="utf-8")
     print(f"Wrote {args.out} ({rep['n_models']} models x {rep['n_common_pairs']} pairs)")
     print("Pooled:", json.dumps(rep["pooled"], indent=2))

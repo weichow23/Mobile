@@ -37,6 +37,14 @@ PUBLIC_LIST_RATES_USD_PER_1M: Dict[str, Tuple[float, float]] = {
     "gemini-3.1-pro-preview": (2.00, 12.00),
     "gemini-2.5-flash": (0.30, 2.50),
     "qwen3.5-plus": (0.40, 1.20),
+    "qwen3.8-max": (1.60, 6.40),
+    "qwen3.8-flash": (0.20, 1.20),
+    "deepseek-v4-pro": (0.55, 2.19),
+    "deepseek-v4.1-flash": (0.14, 0.56),
+    "glm-5.3": (1.00, 4.00),
+    "glm-5.3-flash": (0.15, 0.60),
+    "kimi-k3": (0.60, 2.50),
+    "doubao-seed-2-1-pro-260915": (0.80, 3.20),
 }
 
 DEFAULT_RATE_USD_PER_1M: Tuple[float, float] = (3.00, 15.00)

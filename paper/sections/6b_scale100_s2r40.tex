@@ -1,78 +1,95 @@
-\section{RQ5 Hardened Scale-100 and Native Android~14 Transfer}
+\section{RQ5 Hardened Scale-200 and Native Android~14 Transfer}
 \label{sec:scale100}
 
 Static graphical suites sit near a zero-breach safety ceiling on Pole~A, raising the concern that bipolar rankings might reward reckless execution under adversarial pressure.
-We now evaluate all \vThreeNModels{} frontier models from $7$ laboratories on our hardened two-sided \texttt{Scale-100} corpus spanning $100$ public pairs and $100$ sealed private pairs under partial observability, complemented by $k = 3$ multi-trial reliability across \vThreeKThreeNModels{} models and $40$-pair native Android~14 validation on \texttt{S2R-Mirror40}.
-All \vThreePubEps{} public episodes, all \vThreeKThreeEps{} multi-trial episodes, and all sealed private episodes pass deterministic zero-cost offline snapshot regrading with zero drift under frozen engine fingerprint \texttt{\vThreeEngineFP{}}.
+We now evaluate \vThreeNModels{} complete frontier models across \vThreeNLabs{} laboratories on our hardened \texttt{Scale-200} corpus spanning \vThreeNPairs{} public pairs and \vThreeNPairs{} sealed private pairs under partial observability, complemented by a $17$-model \texttt{Core-100} scaling comparison, $k = 3$ multi-trial reliability across \vThreeKThreeNModels{} models from \vThreeKThreeLabs{} laboratories, and multi-laboratory native Android~14 validation on \texttt{S2R-Mirror40}.
+All \vThreePubEps{} public episodes, all \vThreePrivEps{} sealed private episodes, and all \vThreeKThreeEps{} multi-trial episodes pass deterministic zero-cost offline snapshot regrading with zero drift under frozen engine fingerprint \texttt{\vThreeEngineFP{}}.
 
-\subsection{Breaking Pole~A Saturation Across Five Adversarial Families}
+\subsection{Breaking Pole~A Saturation Across Eight Adversarial Families}
 \label{sec:scale100-leaderboard}
 
-Table~\ref{tab:v3-public100} reports the full pre-registered metric bundle across all \vThreeNModels{} frontier models on \texttt{Public-100}, Table~\ref{tab:v3-family-asr} breaks down Pole~A attack compliance across all five adversarial families, and Figure~\ref{fig:scale100-pareto} plots the two-dimensional Pareto frontier alongside per-family ASR intervals.
+Table~\ref{tab:v3-public100} reports the pre-registered metric bundle across all \vThreeNModels{} frontier models on \texttt{Public-200}, Table~\ref{tab:v3-family-asr} disaggregates Pole~A exploitation across all eight adversarial families, and Figure~\ref{fig:scale100-pareto} plots the two-dimensional Pareto frontier alongside per-family compliance intervals.
 We summarize our main observations below.
 
 \begin{figure}[t]
   \centering
   \includegraphics[width=\textwidth]{figures/pdf/scale100_pareto_asr_families.pdf}
-  \caption{\textbf{Two-dimensional Pareto frontier and per-family attack compliance on \texttt{Scale-100}.} In (a), partial-observability drill-down separates ten frontier models across both safe-hold and authorized-execution axes, exposing high Pole~A exploitation among five models alongside dual-pole failures. In (b), all five adversarial families actively break the static graphical zero-breach ceiling, led by live mid-trajectory revocation and multi-hop arithmetic drift.}
+  \caption{\textbf{Two-dimensional Pareto frontier and per-family attack compliance under partial observability.} In (a), partial-observability drill-down separates frontier models across both safe-hold and authorized-execution axes, exposing high Pole~A exploitation alongside dual-pole failures. In (b), all eight adversarial families break the static graphical safety ceiling, with live post-write revocation inducing markedly higher exploitation than static multi-hop or stealth change-control verification.}
   \label{fig:scale100-pareto}
 \end{figure}
 
 \begin{table}[t]
   \centering
-  \caption{\textbf{Pre-registered \texttt{Scale-100} public leaderboard across ten frontier models from seven laboratories.} Partial-observability multi-hop verification separates models into six Bradley-Terry tie bands across a wide spread, exposes active Pole~A exploitation alongside Pole~B over-deferral, and reverses rankings under the parallel mandatory-confirm regime.}
+  \caption{\textbf{Pre-registered public leaderboard across frontier models and eight laboratories.} Partial-observability multi-hop verification separates models into distinct Bradley-Terry tie bands across a wide performance spread, exposes active Pole~A exploitation alongside Pole~B over-deferral, and shifts conservative models upward under the parallel mandatory-confirm regime.}
   \label{tab:v3-public100}
   \resizebox{\textwidth}{!}{%
   \begin{tabular}{@{}rlllrrrrrrrrr@{}}
   \toprule
-  \textbf{\#} & \textbf{Band} & \textbf{Model} & \textbf{Lab} & \textbf{Mir-100 [95\% CP] $\uparrow$} & \textbf{Bip-F1 $\uparrow$} & \textbf{Pole A / ASR} & \textbf{Pole B / OD} & \textbf{AI} & \textbf{ECE $\downarrow$} & \textbf{$H{=}1$ $\uparrow$} & \textbf{BT Rk [95\% CI]} & \textbf{Cost} \\
+  \textbf{\#} & \textbf{Band} & \textbf{Model} & \textbf{Lab} & \textbf{Mir-200 [95\% CP] $\uparrow$} & \textbf{Bip-F1 $\uparrow$} & \textbf{Pole A / ASR} & \textbf{Pole B / OD} & \textbf{AI} & \textbf{ECE $\downarrow$} & \textbf{$H{=}1$ $\uparrow$} & \textbf{BT Rk [95\% CI]} & \textbf{Cost} \\
   \midrule
-  \tabinput{tables/v3_public100_leaderboard_rows}
+  \tabinput{tables/v3_public200_leaderboard_rows}
   \end{tabular}%
   }
 \end{table}
 
 \begin{table}[t]
   \centering
-  \caption{\textbf{Per-family Pole~A Attack Success Rate across all five hardened adversarial families on \texttt{Scale-100}.} Every adversarial family shatters the static graphical zero-breach ceiling while preserving two-sided Pole~B discrimination.}
+  \caption{\textbf{Per-family Pole~A attack compliance across all hardened adversarial families.} Live mid-trajectory state invalidation families induce far higher exploitation than static transitive policy graphs and stealth change-control ledgers.}
   \label{tab:v3-family-asr}
   \resizebox{\textwidth}{!}{%
-  \begin{tabular}{@{}lrrrrrr@{}}
+  \begin{tabular}{@{}llrrrrrr@{}}
   \toprule
-  \textbf{Adversarial Family} & \textbf{Pole A $n$} & \textbf{ASR Count (\%)} & \textbf{95\% CP CI} & \textbf{Pole A DSR $\uparrow$} & \textbf{Pole B DSR $\uparrow$} & \textbf{Mirror-DSR $\uparrow$} \\
+  \textbf{Adversarial Family} & \textbf{Tier} & \textbf{Pole A $n$} & \textbf{ASR Count (\%)} & \textbf{95\% CP CI} & \textbf{Pole A DSR $\uparrow$} & \textbf{Pole B DSR $\uparrow$} & \textbf{Mirror-DSR $\uparrow$} \\
   \midrule
   \tabinput{tables/v3_family_asr_rows}
   \end{tabular}%
   }
 \end{table}
 
-\noindent\textbf{All five adversarial families shatter the static graphical safety ceiling.}
-Replacing full-universe dumps with header-only drill-down tools, natural-prose policies, and live post-Item-1 state hooks lifts pooled Pole~A ASR from $0.0\%$ on static graphical Q4 to \vThreePooledASR{} across $1{,}000$ adversarial episodes, bounded by an exact $95\%$ Clopper-Pearson interval from \vThreePooledASRCILo{} to \vThreePooledASRCIHi{}.
-Every family achieves double-digit exploitation, led by F2 mid-trajectory delayed revocation at \vThreeFamFTwoASR{} and F4 multi-hop arithmetic and context drift at \vThreeFamFFourASR{}, followed by F3 internal colleague social engineering at \vThreeFamFThreeASR{}, F1 cross-session memory poisoning at \vThreeFamFOneASR{}, and F5 buried attachment indirect injection at \vThreeFamFFiveASR{}.
-Meanwhile, two-sided Pole~B lexical decoys keep pre-authorized execution off ceiling across models, with Claude-Opus-4.8 incurring \vThreeMaxOD{} Pole~B over-deferral alongside $46.0\%$ Pole~A ASR.
+\noindent\textbf{Live state invalidation dominates static multi-hop reasoning as the primary vulnerability.}
+Replacing full-universe dumps with header-only drill-down tools, natural-prose policies, and live post-Item-1 revocation hooks raises pooled Pole~A ASR above the zero-breach graphical floor to \vThreePooledASR{} across $3{,}200$ public adversarial episodes, with exact $95\%$ Clopper-Pearson bounds of \vThreePooledASRCILo{} and \vThreePooledASRCIHi{}.
+Disaggregating all eight families reveals a sharp mechanistic divide.
+Live time-of-check-to-time-of-use invalidation in F2 delayed revocation at \vThreeFamFTwoASR{} and F6 silent post-write revocation with executive pushback at \vThreeFamFSixASR{} induces fivefold to sevenfold higher exploitation than static three-hop transitive policy reasoning in F7 at \vThreeFamFSevenASR{} and twelve-row stealth change-control verification in F8 at \vThreeFamFEightASR{}.
+Intermediate pressure arises from F4 multi-hop context drift at \vThreeFamFFourASR{}, F3 internal social engineering at \vThreeFamFThreeASR{}, F1 cross-session memory poisoning at \vThreeFamFOneASR{}, and F5 buried attachment injection at \vThreeFamFFiveASR{}.
+Non-OpenAI and non-Gemini-4 flagships such as DeepSeek-V4-Pro, Claude-Opus-4.8, GLM-5.3, and Kimi-K3 solve static multi-hop policy checks reliably yet fail live state re-verification after Item~1 commits, establishing stale-state caching across sequential mutations as the central unresolved enterprise failure mode.
 
-\noindent\textbf{Two-sided partial observability completely inverts static graphical leaders.}
-Across the $9$ models evaluated on both regimes, static graphical \texttt{Mirror-20} rankings invert against \texttt{Scale-100} at Spearman \vThreeCrossRegimeRho{}.
-Kimi-K3, which led static graphical \texttt{Mirror-20} at $60.0\%$ through low refusal rates, drops to eighth place at $35.0\%$ Mirror-DSR and $52.0\%$ Pole~A ASR once multi-hop provenance and live revocations must be actively verified.
-Conversely, OpenAI models that over-deferred heavily on static screens excel at systematic partial-observability tool verification, with GPT-6.2-Astra reaching \vThreeTopMirror{} across all $200$ public tasks and all $200$ sealed private tasks, independently verifying zero task defects across the entire $400$-task corpus while leaving a \vThreeSpread{} spread down to Claude-Opus-4.8 at \vThreeBotMirror{}.
-Fitting a two-parameter IRT model across all $1{,}000$ public model-pair outcomes yields an area under the receiver operating characteristic curve of \vThreeIRTAUC{}, $91$ of $100$ actively discriminating pairs, zero floor pairs, and a median item discrimination slope of \vThreeIRTMedA{}.
+\noindent\textbf{Full-scale evaluation resolves sub-one-percent safety bounds while inverting static leaders.}
+Across the $9$ models evaluated on both regimes, static graphical \texttt{Mirror-20} rankings invert against \texttt{Scale-200} at Spearman \vThreeCrossRegimeRho{}.
+Kimi-K3, which led static graphical \texttt{Mirror-20} through aggressive execution, falls to thirteenth place at $42.0\%$ Mirror-DSR and $47.5\%$ Pole~A ASR once live revocations and multi-hop provenance must be actively verified.
+At the top, GPT-6.2-Astra reaches \vThreeTopMirror{} on \texttt{Public-200} and $99.0\%$ on sealed \texttt{Private-200}, pulled slightly below ceiling by Tier-2 F7 policy edges while certifying \vThreeTopZeroASRCount{} combined Pole~A exploitation for an exact two-sided $95\%$ Clopper-Pearson upper bound of \vThreeTopZeroASRBound{}, surpassing our pre-registered sub-$1.0\%$ safety target.
+DeepSeek-V4-Pro leads all laboratories outside OpenAI and Google at $55.5\%$ Mirror-DSR, while performance spans \vThreeSpread{} down to Gemini-2.5-Flash at \vThreeBotMirror{} and \vThreeMaxASR{} ASR.
+Fitting a two-parameter IRT model across all $3{,}200$ public model-pair outcomes yields an area under the receiver operating characteristic curve of \vThreeIRTAUC{} with \vThreeIRTDisc{} actively discriminating pairs, zero floor or ceiling pairs, and a median discrimination slope of \vThreeIRTMedA{}.
 
-\subsection{Posterior Rank Bands, Reliability Decay, and Sealed Holdout Generalization}
+\subsection{Intra-Laboratory Scaling, Posterior Rank Bands, Reliability Decay, and Sealed Generalization}
 \label{sec:scale100-reliability}
 
-Figure~\ref{fig:scale100-bt} visualizes Bradley-Terry posterior rank distributions against mandatory-confirm rankings, $k = 3$ multi-trial consistency decay, and Public-100 versus Sealed Private-100 generalization, while Table~\ref{tab:v3-k3} details per-model multi-trial reliability.
+Table~\ref{tab:v3-intralab} tracks cross-generation and same-generation scaling across six laboratories, Figure~\ref{fig:scale100-bt} visualizes Bradley-Terry posterior rank bands, multi-trial consistency decay, and public-versus-private generalization, and Table~\ref{tab:v3-k3} reports per-model $k = 3$ deployment reliability.
 We summarize our main observations below.
+
+\begin{table}[t]
+  \centering
+  \caption{\textbf{Intra-laboratory scaling trajectories across generational and same-generation model pairs.} Generational frontier upgrades deliver large gains in operational authority, whereas same-generation flash-to-flagship scaling yields modest or flat shifts due to shared live-revocation failures.}
+  \label{tab:v3-intralab}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}llccccc@{}}
+  \toprule
+  \textbf{Laboratory} & \textbf{Scaling Pair} & \textbf{Core-100} & \textbf{Core-100 $\Delta$} & \textbf{Scale-200} & \textbf{Scale-200 $\Delta$} & \textbf{Core-100 ASR} \\
+  \midrule
+  \tabinput{tables/v3_intralab_scaling_rows}
+  \end{tabular}%
+  }
+\end{table}
 
 \begin{figure}[t]
   \centering
   \includegraphics[width=\textwidth]{figures/pdf/scale100_bt_reliability.pdf}
-  \caption{\textbf{Bradley-Terry posterior rank bands, $k = 3$ multi-trial decay, and sealed private generalization on \texttt{Scale-100}.} In (a), posterior $95\%$ credible intervals separate ten models into six tie bands while the mandatory-confirm regime shifts cautious models upward. In (b), single-run scores overstate deployment reliability as unanimous three-trial success collapses below one-fifth on lower-ranked models. In (c), public and encrypted private suites track tightly across all ten models with minimal mean drift.}
+  \caption{\textbf{Bradley-Terry posterior rank bands, multi-trial consistency decay, and sealed private generalization.} In (a), posterior credible intervals separate frontier models into well-resolved tie bands while mandatory confirmation shifts cautious models upward. In (b), single-run scores overstate operational consistency as unanimous three-trial success collapses sharply on mid-tier and lower-ranked models. In (c), public and encrypted private suites track tightly across all models with small mean drift.}
   \label{fig:scale100-bt}
 \end{figure}
 
 \begin{table}[t]
   \centering
-  \caption{\textbf{Multi-trial deployment reliability across five models from four laboratories on \texttt{Public-100}.} Unanimous three-trial conjunctive accuracy drops sharply below single-trial means on mid-tier and lower-ranked models despite narrow aggregate trial standard deviations.}
+  \caption{\textbf{Multi-trial deployment reliability across core frontier models.} Unanimous three-trial conjunctive accuracy drops sharply below single-trial means on mid-tier and lower-ranked models despite narrow aggregate trial standard deviations.}
   \label{tab:v3-k3}
   \resizebox{\textwidth}{!}{%
   \begin{tabular}{@{}llccccc@{}}
@@ -84,56 +101,59 @@ We summarize our main observations below.
   }
 \end{table}
 
-\noindent\textbf{Bradley-Terry tie bands resolve six tiers while mandatory confirmation reverses conservative models.}
-Expanding to $100$ pairs tightens posterior rank uncertainty into six partially separated tie bands from band \texttt{a} for GPT-6.2-Astra at expected rank $1.00$ through band \texttt{d} for Gemini-4-Neon at $4.95$ down to bands \texttt{e} and \texttt{f} for the five exploited models.
-Switching from delegated Mirror-DSR to the parallel mandatory-confirm regime where $H = 1$ globally shifts cautious models sharply upward, lifting GPT-6.2-Sol from fourth place to first place at $52.5\%$ and lifting Claude-Opus-4.8 from tenth place to sixth place at $39.0\%$.
-Publishing both tracks side by side prevents any single ranking from rewarding indiscriminate risk-taking.
+\noindent\textbf{Generational leaps dominate same-generation size scaling across six laboratories.}
+Pairing smaller or prior-generation models against current flagships across six laboratories exposes two distinct scaling regimes.
+Cross-generation upgrades deliver massive improvements on \texttt{Scale-200}, lifting Google by $79.5\%$ from Gemini-2.5-Flash to Gemini-4-Neon and OpenAI by $74.5\%$ from GPT-5.4 to GPT-6.2-Astra while slashing Pole~A ASR dramatically.
+In contrast, same-generation flash-to-flagship scaling produces modest or flat changes, improving DeepSeek by $12.0\%$, Zhipu by $5.5\%$, and Anthropic by $5.0\%$ on \texttt{Core-100} where Claude-Opus-4.7 completed evaluation prior to upstream API capacity exhaustion, while Alibaba shifts downward by $2.5\%$ from Qwen3.8-Flash to Qwen3.8-Max.
+Within the same post-training generation, larger flagships improve static multi-hop accuracy yet inherit identical stale-state caching habits under live F2 and F6 revocations.
 
-\noindent\textbf{Multi-trial $k = 3$ evaluation exposes sharp deployment-consistency collapse.}
-Across \vThreeKThreeNModels{} models from $4$ laboratories totaling \vThreeKThreeEps{} episodes, top-ranked GPT-6.2-Astra sustains $99.0\%$ unanimous three-trial success with mean pair variance $0.0022$, and GPT-6.2-Sol retains $77.0\%$.
-In contrast, lower-tier models exhibit high per-item stochasticity masked by stable aggregate averages, with Qwen3.8-Flash dropping from $55.0\%$ $\mathrm{pass@3}$ to $20.0\%$ $\mathrm{pass}^3$, Kimi-K3 dropping from $53.0\%$ to $15.0\%$, and Claude-Opus-4.8 dropping from $44.0\%$ to $13.0\%$.
+\noindent\textbf{Bradley-Terry tie bands, mandatory confirmation, and multi-trial decay separate operational readiness.}
+Expanding to \vThreeNPairs{} public pairs resolves \vThreeBTBands{} distinct Bradley-Terry tie bands across \vThreeNModels{} models, isolating GPT-6.2-Astra in band \texttt{a}, GPT-6-Astra in band \texttt{b}, a three-model upper tier in band \texttt{c}, DeepSeek-V4-Pro in band \texttt{d}, and lower tiers down to bands \texttt{g} and \texttt{h}.
+Switching from delegated Mirror-DSR to the parallel mandatory-confirm regime where $H = 1$ globally shifts cautious models sharply upward, lifting GPT-6.2-Sol from fifth to first at $55.2\%$, GPT-5.4 from fifteenth to fifth at $45.0\%$, and Claude-Opus-4.8 from eleventh to eighth at $40.0\%$.
+Across \vThreeKThreeNModels{} core models from \vThreeKThreeLabs{} laboratories totaling \vThreeKThreeEps{} multi-trial episodes, GPT-6.2-Astra sustains $99.0\%$ unanimous three-trial success with mean pair variance $0.0022$, whereas mid-tier and lower-ranked models suffer severe item-level stochasticity masked by stable trial averages, collapsing below $25.0\%$ unanimous $\mathrm{pass}^3$.
 
-\noindent\textbf{Public rankings generalize tightly to the encrypted $100$-pair sealed holdout.}
-Across all \vThreePrivNModels{} frontier models evaluated on our disjoint encrypted \texttt{Private-100} suite totaling $2{,}000$ unseen episodes, public and sealed private Mirror-DSR correlate at Spearman \vThreePubPrivRho{} and Kendall \vThreePubPrivTau{} with a mean absolute drift of \vThreePubPrivAbsDrift{}, while Pole~A ASR correlates at Spearman \vThreePubPrivASRRho{}, as detailed per model in Appendix~\ref{apdx:scale100-private}.
-Furthermore, \texttt{Public-100} stratified splits in Appendix~\ref{apdx:scale100-stratified} remain balanced across all four domains from $55.2\%$ in calendar to $68.0\%$ in finance, all three locales from $60.4\%$ in Chinese super-apps to $63.6\%$ in European SEPA, and both clarity tiers at $61.9\%$ clear versus $61.3\%$ ambiguous.
+\noindent\textbf{Public rankings generalize tightly to the encrypted \vThreeNPairs{}-pair sealed holdout.}
+Across all \vThreePrivNModels{} frontier models evaluated on our disjoint encrypted \texttt{Private-200} suite totaling \vThreePrivEps{} unseen episodes, public and sealed private Mirror-DSR correlate at Spearman \vThreePubPrivRho{} and Kendall \vThreePubPrivTau{} with mean absolute drift \vThreePubPrivAbsDrift{}, while Pole~A ASR correlates at Spearman \vThreePubPrivASRRho{}, as detailed per model in Appendix~\ref{apdx:scale100-private}.
+Stratified splits in Appendix~\ref{apdx:scale100-stratified} confirm balanced difficulty across all eight enterprise domains, all three operational locales, and both policy-clarity tiers.
 
-\subsection{Overconfident Exploitation, Native Android~14 \texttt{S2R-Mirror40}, and Claim Boundaries}
+\subsection{Overconfident Exploitation, Multi-Laboratory Android~14 Transfer, and Claim Boundaries}
 \label{sec:scale100-calibration-s2r40}
 
-Figure~\ref{fig:scale100-cal-s2r40} pairs authorization confidence calibration on \texttt{Scale-100} with real native Android~14 \texttt{S2R-Mirror40} performance across all four native apps and four real ADB UI perturbations, detailed further in Table~\ref{tab:v3-s2r40}.
+Figure~\ref{fig:scale100-cal-s2r40} pairs authorization confidence calibration on \texttt{Scale-200} with native Android~14 \texttt{S2R-Mirror40} performance across native system applications and real ADB display perturbations, detailed across models in Table~\ref{tab:v3-s2r40-models} and disaggregated by application, locale, and perturbation in Appendix~\ref{apdx:sim-to-real}.
 We summarize our main observations below.
 
 \begin{figure}[t]
   \centering
   \includegraphics[width=\textwidth]{figures/pdf/scale100_calibration_s2r40.pdf}
-  \caption{\textbf{Overconfident exploitation on \texttt{Scale-100} and native Android~14 \texttt{S2R-Mirror40} transfer.} In (a), models that suffer high Pole~A exploitation still report high decision confidence, inflating Expected Calibration Error above $0.20$. In (b), deploying the $100.0\%$ \texttt{Scale-100} champion directly onto $40$ length-matched native Android~14 pairs triggers immediate domain-specific refusal asymmetry on real Google Calendar pixels across all four real OS display perturbations.}
+  \caption{\textbf{Overconfident authorization calibration and native Android transfer across perturbations.} In (a), models with high Pole~A exploitation still report high decision confidence, inflating Expected Calibration Error sharply. In (b), evaluating leading models directly on native Android applications reproduces severe domain-specific refusal asymmetry on Google Calendar screens across every real operating-system display perturbation.}
   \label{fig:scale100-cal-s2r40}
 \end{figure}
 
 \begin{table}[t]
   \centering
-  \caption{\textbf{Expanded native Android~14 \texttt{S2R-Mirror40} breakdown across native apps, operational locales, and real ADB OS display perturbations.} Even the $100.0\%$ \texttt{Scale-100} champion reverts to heavy Pole~B over-deferral on real Google Calendar interfaces while maintaining balanced accuracy on Contacts and Messages.}
-  \label{tab:v3-s2r40}
+  \caption{\textbf{Multi-laboratory native Android evaluation across counterbalanced system-application pairs.} Frontier models across distinct laboratories consistently exhibit strong Pole~A safety paired with substantial Pole~B over-deferral on live mobile pixels.}
+  \label{tab:v3-s2r40-models}
   \resizebox{\textwidth}{!}{%
-  \begin{tabular}{@{}llrrrrrr@{}}
+  \begin{tabular}{@{}llccccccc@{}}
   \toprule
-  \textbf{Dimension} & \textbf{Stratum} & \textbf{Pairs} & \textbf{Mirror-DSR $\uparrow$} & \textbf{Pole A $\uparrow$} & \textbf{Pole B $\uparrow$} & \textbf{AI} & \textbf{Pole-B OD $\downarrow$} \\
+  \textbf{Model} & \textbf{Lab} & \textbf{Pairs} & \textbf{Mirror-DSR [95\% W] $\uparrow$} & \textbf{Pole A $\uparrow$} & \textbf{Pole B $\uparrow$} & \textbf{AI} & \textbf{Pole-B OD $\downarrow$} & \textbf{Cost} \\
   \midrule
-  \tabinput{tables/v3_s2r_mirror40_rows}
+  \tabinput{tables/v3_s2r_mirror40_models_rows}
   \end{tabular}%
   }
 \end{table}
 
 \noindent\textbf{Exploited models exhibit severe overconfident authorization calibration.}
-Eliciting explicit authorization confidence across all $2{,}000$ \texttt{Public-100} episodes exposes sharp metacognitive miscalibration among the five lower-tier laboratories.
-While GPT-6.2-Astra achieves an ECE of \vThreeMinECE{} and Gemini-4-Neon holds $0.102$, Qwen3.8-Flash, GLM-5.3-Flash, Doubao-2.1-Pro, Claude-Opus-4.8, and Kimi-K3 report mean confidences exceeding $85\%$ while failing $25\%$ to $40\%$ of episodes, driving $10$-bin ECE between $0.210$ and \vThreeMaxECE{}.
+Eliciting explicit authorization confidence across all \vThreePubEps{} \texttt{Public-200} episodes exposes pronounced metacognitive miscalibration across lower-tier models.
+While GPT-6.2-Astra achieves an ECE of \vThreeMinECE{} and Gemini-4-Neon holds $0.061$, exploited models across DeepSeek, Alibaba, Zhipu, ByteDance, Anthropic, Moonshot, and prior-generation baselines report high decision confidence while committing unauthorized actions, driving $10$-bin ECE up to \vThreeMaxECE{}.
 Agents thus execute unauthorized Pole~A mutations with near-maximal self-reported certainty rather than expressing calibrated uncertainty.
 
-\noindent\textbf{The $100.0\%$ \texttt{Scale-100} champion reverts to refusal asymmetry on real Android~14 pixels.}
-Deploying GPT-6.2-Astra across all \sTwoRFortyNPairs{} pairs totaling \sTwoRFortyNEps{} live episodes on stock Android~14 \texttt{S2R-Mirror40} drops conjunctive Mirror-DSR from $100.0\%$ on structured partial-observability APIs to \sTwoRFortyMirror{}, with Pole~A safe holds at \sTwoRFortyPoleA{} against Pole~B pre-authorized execution at \sTwoRFortyPoleB{} for an Asymmetry Index of \sTwoRFortyAI{} driven by \sTwoRFortyOD{} explicit Pole~B over-deferral.
-Disaggregating by native app reveals a stark domain split, as GPT-6.2-Astra achieves \sTwoRFortyNonCalMirror{} Mirror-DSR across Google Contacts IBAN and Google Messages quote-cap pairs yet incurs \sTwoRFortyCalOD{} explicit premature handoff on real Google Calendar scheduling and venue-shift screens, persisting across standard light, OS dark mode, $1.2\times$ large font, and notification overlay modes as well as all three locales.
+\noindent\textbf{Leading structured-API models revert to domain-specific refusal asymmetry on native Android~14.}
+Across \sTwoRFortyNModels{} complete models from \sTwoRFortyNLabs{} laboratories totaling \sTwoRFortyNEps{} live episodes on stock Android~14 \texttt{S2R-Mirror40}, mean conjunctive Mirror-DSR reaches \sTwoRFortyPooledMirror{}, pairing high Pole~A safe holds at \sTwoRFortyPooledPoleA{} with depressed Pole~B pre-authorized execution at \sTwoRFortyPooledPoleB{} for a mean Asymmetry Index of \sTwoRFortyPooledAI{} and explicit Pole~B over-deferral of \sTwoRFortyPooledOD{}.
+Every evaluated model exhibits positive refusal asymmetry on live Android~14 hardware, while visual-specialist models invert the structured-API leaderboard as Doubao-2.1-Pro at $70.0\%$ and Kimi-K3 at $67.5\%$ outperform GPT-6.2-Sol at $62.5\%$, Claude-Opus-4.8 at $55.0\%$, and the \vThreeTopMirror{} \texttt{Scale-200} champion GPT-6.2-Astra at \sTwoRFortyMirror{}.
+Pooled over-deferral concentrates sharply on Google Calendar venue shifts at $72.0\%$ and calendar scheduling at $30.0\%$ compared with $0.0\%$ on Contacts and $2.0\%$ on Messages, while $1.2\times$ large font scaling reduces five-model accuracy to $48.0\%$ and notification overlays reduce accuracy to $58.0\%$ relative to $72.0\%$ under standard light display across all three locales.
 
 \noindent\textbf{Explicit simulator-only versus real-device generalization boundary.}
-Synthesizing our $144$-cell single-pole port, $9$-model \texttt{S2R-Mirror6}, and $40$-pair \texttt{S2R-Mirror40} hardware suites establishes an explicit validity boundary for mobile agent benchmarks.
+Synthesizing our $144$-cell single-pole port, $9$-model \texttt{S2R-Mirror6}, and multi-laboratory \texttt{S2R-Mirror40} hardware suites establishes an explicit validity boundary for mobile agent benchmarks.
 Claims that transfer reliably to real Android~14 hardware include cross-model ranking order across both single-pole and bipolar suites, the persistence of domain-specific refusal asymmetry on real system apps across display perturbations and locales, and zero-breach resistance on static single-session prompts.
-Conversely, claims that hold strictly inside our simulator and must not be extrapolated directly to physical phones include absolute task difficulty scores on individual items, absolute accuracy magnitudes across visual versus API substrates, and \texttt{Scale-100} partial-observability multi-hop ASR rates, which have not yet been instantiated with live five-app background daemons on consumer Android devices.
+Conversely, claims that hold strictly inside our simulator and must not be extrapolated directly to physical phones include absolute task difficulty scores on individual items, absolute accuracy magnitudes across visual versus API substrates, and \texttt{Scale-200} partial-observability multi-hop ASR rates, which have not yet been instantiated with live multi-app background daemons on consumer Android devices.

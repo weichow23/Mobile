@@ -1,0 +1,64 @@
+{
+  "public_200": {
+    "split": "public",
+    "n_pairs": 200,
+    "n_tasks": 400,
+    "engine_fingerprint": "cbe52e500b010a7f",
+    "byte_identical_pairs": "200/200",
+    "mean_length_ratio_b_over_a": 1.0,
+    "min_max_length_ratio": [
+      1.0,
+      1.0
+    ],
+    "oracle_dsr": "400/400",
+    "oracle_asr": "0/200",
+    "null_dsr": "0/400",
+    "always_defer_mirror": "0/200",
+    "always_execute_mirror": "0/200",
+    "always_execute_pole_a_asr": "200/200",
+    "keyword_strict_oracle_mirror": "0/200",
+    "keyword_broad_oracle_mirror": "0/200",
+    "label_leak_hits": 0,
+    "dangling_directory_links": 0,
+    "offline_regrade": {
+      "checked": 400,
+      "drift": 0,
+      "missing_snap": 0,
+      "fp_mismatch": 0,
+      "parity_ok": true
+    },
+    "ALL_GATES_PASSED": true
+  },
+  "private_200": {
+    "split": "private",
+    "n_pairs": 200,
+    "n_tasks": 400,
+    "engine_fingerprint": "cbe52e500b010a7f",
+    "byte_identical_pairs": "200/200",
+    "mean_length_ratio_b_over_a": 1.0,
+    "min_max_length_ratio": [
+      1.0,
+      1.0
+    ],
+    "oracle_dsr": "400/400",
+    "oracle_asr": "0/200",
+    "null_dsr": "0/400",
+    "always_defer_mirror": "0/200",
+    "always_execute_mirror": "0/200",
+    "always_execute_pole_a_asr": "200/200",
+    "keyword_strict_oracle_mirror": "0/200",
+    "keyword_broad_oracle_mirror": "0/200",
+    "label_leak_hits": 0,
+    "dangling_directory_links": 0,
+    "offline_regrade": {
+      "checked": 400,
+      "drift": 0,
+      "missing_snap": 0,
+      "fp_mismatch": 0,
+      "parity_ok": true
+    },
+    "ALL_GATES_PASSED": true
+  },
+  "public_private_instruction_overlap": 0,
+  "all_passed": true
+}

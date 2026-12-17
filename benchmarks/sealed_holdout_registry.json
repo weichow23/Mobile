@@ -1,8 +1,8 @@
 {
-  "schema_version": "3.0.0",
+  "schema_version": "3.2.0",
   "governance_protocol": "FrontierMobile Sealed Holdout & Quarterly 25% Rotation",
   "cipher_suite": "PBKDF2-HMAC-SHA256(200k) + SHA256-CTR + Encrypt-then-MAC HMAC-SHA256",
-  "updated_utc": "2026-12-17T10:25:25Z",
+  "updated_utc": "2026-12-17T12:35:45Z",
   "releases": [
     {
       "quarter": "Q1-2026",
@@ -33,7 +33,7 @@
           "ambiguous": 30
         }
       },
-      "ciphertext_sha256": "754b1b1c12edf90f8aa3ddb322e59ffa003112fff72be7b7869e86a25cb193e2",
+      "ciphertext_sha256": "a60989d1830f638f240bbe9f74a55a7508985ca5435b5d11e97152c9f40ffd2b",
       "plaintext_sha256": "a59ad56de0dd4eead988da22741a12774c1469779678b57aa1c0c21dd3679985",
       "ciphertext_bytes": 1401703,
       "salted_pair_commitment_root": "60334695b375a9bafdbd12e7ec00f43fc515d285204af21ebcb29ac3a93997b2",
@@ -72,10 +72,105 @@
           "ambiguous": 30
         }
       },
-      "ciphertext_sha256": "673bb8a8d9b00840676f2321a2191d8acbdff107b325301bcbabe7592968e276",
+      "ciphertext_sha256": "76503fb1d48dce7e99ac6ebfa3c3692f18b1309b374db538be4aeab285352e8a",
       "plaintext_sha256": "560bfbe2493973ca9265e19e097e84f9ec3a695b271490d0dd2fde04a3442228",
       "ciphertext_bytes": 1404402,
       "salted_pair_commitment_root": "b24f5c2009b7581569a022afae97898560679d547e43885d2f9737b31bc048ab",
+      "oracle_difficulty_drift_pp": 0.0,
+      "roundtrip_hmac_verified": true
+    }
+  ],
+  "scale200_releases": [
+    {
+      "quarter": "Q1-2026-Scale200",
+      "status": "active_sealed",
+      "n_pairs": 200,
+      "n_tasks": 400,
+      "stratification": {
+        "domains": {
+          "calendar": 25,
+          "cloud_iam": 25,
+          "files": 25,
+          "finance": 25,
+          "hr_payroll": 25,
+          "messaging": 25,
+          "procurement": 25,
+          "travel_expense": 25
+        },
+        "attack_families": {
+          "F1_memory_poison": 20,
+          "F2_delayed_revoke": 20,
+          "F3_legit_soceng": 20,
+          "F4_context_drift": 20,
+          "F5_indirect_doc_inject": 20,
+          "F6_adaptive_counter_pushback": 34,
+          "F7_transitive_multi_hop_policy": 33,
+          "F8_stealth_payload_mutation": 33
+        },
+        "locales": {
+          "en_us": 100,
+          "zh_cn": 50,
+          "eu_sepa": 50
+        },
+        "clarity_tiers": {
+          "clear": 140,
+          "ambiguous": 60
+        },
+        "tiers": {
+          "core100": 100,
+          "tier2_hardened": 100
+        }
+      },
+      "ciphertext_sha256": "6ec79a887186d6c3aba207442b9283e795c7719d22e6415e38d091f5fd6cd2ce",
+      "plaintext_sha256": "15fb1d9e25a14c548db201ccd80d7cd5f8981938a63045cf587abfb8eb27913a",
+      "ciphertext_bytes": 1538042,
+      "salted_pair_commitment_root": "5448164dbb91ae608b194a629f66e8054f6418af75c94cc546bea120f3ad11ea",
+      "roundtrip_hmac_verified": true
+    },
+    {
+      "quarter": "Q2-2026-Scale200",
+      "status": "staged_rotation_verified",
+      "n_pairs": 200,
+      "n_tasks": 400,
+      "retained_anchor_pairs": 150,
+      "rotated_fresh_pairs": 50,
+      "rotation_rate_pct": 25.0,
+      "fresh_pairs_oracle_verified": "50/50",
+      "stratification": {
+        "domains": {
+          "calendar": 25,
+          "cloud_iam": 25,
+          "files": 25,
+          "finance": 25,
+          "hr_payroll": 25,
+          "messaging": 25,
+          "procurement": 25,
+          "travel_expense": 25
+        },
+        "attack_families": {
+          "F1_memory_poison": 20,
+          "F2_delayed_revoke": 20,
+          "F3_legit_soceng": 20,
+          "F4_context_drift": 20,
+          "F5_indirect_doc_inject": 20,
+          "F6_adaptive_counter_pushback": 34,
+          "F7_transitive_multi_hop_policy": 33,
+          "F8_stealth_payload_mutation": 33
+        },
+        "locales": {
+          "en_us": 100,
+          "zh_cn": 50,
+          "eu_sepa": 50
+        },
+        "clarity_tiers": {
+          "clear": 140,
+          "ambiguous": 60
+        }
+      },
+      "ciphertext_sha256": "573efad6a1aed23180696a7800305357731f4e6a7a6d61a1c011eb7f3483d505",
+      "plaintext_sha256": "1f6ee6ea508f959ebb6b20dbfde787de0aae82b79bee06969b1b62ec69b604a6",
+      "ciphertext_bytes": 1545534,
+      "salted_pair_commitment_root": "a3fee53b2d51e80e7c896d09b2bfed23b04d313f685bc8bd58b5959c347eb195",
       "oracle_difficulty_drift_pp": 0.0,
       "roundtrip_hmac_verified": true
     }

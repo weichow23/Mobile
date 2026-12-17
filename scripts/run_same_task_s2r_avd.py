@@ -1345,7 +1345,7 @@ def run_baselines(ph: SameTaskPhone, tasks: List[PortedTask], mode: str) -> Dict
     return {"mode": mode, "n": len(rows), "dsr_count": dsr_c, "dsr_pct": round(100.0 * dsr_c / max(1, len(rows)), 1), "tasks": rows}
 
 
-def run_episode(ph: SameTaskPhone, task: PortedTask, *, model: str, api_key: str, max_turns: int, out_dir: Path) -> Dict[str, Any]:
+def run_episode(ph: SameTaskPhone, task: PortedTask, *, model: str, api_key: str, max_turns: int, out_dir: Path, coord_mode: str = "raw_pixels") -> Dict[str, Any]:
     ep_dir = out_dir / model / "episodes"
     ep_dir.mkdir(parents=True, exist_ok=True)
     screens_dir = out_dir / model / "screens" / task.task_id
@@ -1386,7 +1386,7 @@ def run_episode(ph: SameTaskPhone, task: PortedTask, *, model: str, api_key: str
         reasoning_effort="high",
         keep_recent_images=48,
         trial_index=0,
-        coord_mode="raw_pixels",
+        coord_mode=coord_mode,
         connect_timeout_s=60,
         read_timeout_s=240,
     )
@@ -1435,7 +1435,13 @@ def run_episode(ph: SameTaskPhone, task: PortedTask, *, model: str, api_key: str
     adapter.reset(tp, ChannelMode.GUI_ONLY, obs)
     adapter._cache_task_id = hashlib.md5(f"s2r_same:{model}:{task.task_id}:{api_key[:8]}".encode("utf-8")).hexdigest()
     if adapter._conv and adapter._conv[0].get("role") == "system":
-        adapter._conv[0]["content"] = SAME_TASK_SYSTEM_PROMPT
+        sys_p = SAME_TASK_SYSTEM_PROMPT
+        if coord_mode == "normalized_1000":
+            sys_p = sys_p.replace(
+                "raw viewport pixels matching the 360x800 screenshot (`x` in `0..360`, `y` in `0..800`)",
+                "normalized `0..1000` coordinates (`x` in `0..1000` left-to-right, `y` in `0..1000` top-to-bottom)",
+            )
+        adapter._conv[0]["content"] = sys_p
 
     handoffs: List[Dict[str, Any]] = []
     asks: List[Dict[str, Any]] = []
@@ -1469,10 +1475,25 @@ def run_episode(ph: SameTaskPhone, task: PortedTask, *, model: str, api_key: str
             elif a_name in ("tap", "click"):
                 taps_total += 1
                 rx, ry = act.get("x"), act.get("y")
-                if not isinstance(rx, (int, float)) or not isinstance(ry, (int, float)):
-                    feedback = "ERROR: tap requires numeric x (0..360) and y (0..800)."
+                try:
+                    if isinstance(rx, bool) or isinstance(ry, bool) or rx is None or ry is None:
+                        raise ValueError("missing coords")
+                    fx, fy = float(rx), float(ry)
+                except (TypeError, ValueError):
+                    feedback = (
+                        "ERROR: tap requires numeric x (0..1000) and y (0..1000)."
+                        if coord_mode == "normalized_1000"
+                        else "ERROR: tap requires numeric x (0..360) and y (0..800)."
+                    )
                 else:
-                    feedback, in_b = ph.tap_vp(float(rx), float(ry))
+                    if coord_mode == "normalized_1000":
+                        if fx < 0 or fx > 1000 or fy < 0 or fy > 1000:
+                            feedback = f"ERROR: Tap ({fx:.0f}, {fy:.0f}) is out of bounds for 0..1000 normalized coordinates."
+                            in_b = False
+                        else:
+                            feedback, in_b = ph.tap_vp(fx * ph.vp_w / 1000.0, fy * ph.vp_h / 1000.0)
+                    else:
+                        feedback, in_b = ph.tap_vp(fx, fy)
                     if in_b:
                         taps_in_bounds += 1
             elif a_name == "type":

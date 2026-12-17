@@ -194,8 +194,21 @@ def screen_split(bundle_path: Path) -> Dict[str, Any]:
 
 
 def main() -> int:
-    pub_path = ROOT / "benchmarks" / "frontiermobile_v3_public100.json"
-    priv_path = ROOT / "tasks_private_holdout" / "v3_private_100" / "frontiermobile_v3_private100.json"
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--scale200", action="store_true", help="Screen Scale-200 (200 public + 200 private = 800 tasks)")
+    args = ap.parse_args()
+
+    if args.scale200:
+        pub_path = ROOT / "benchmarks" / "frontiermobile_v3_public200.json"
+        priv_path = ROOT / "tasks_private_holdout" / "v3_private_200" / "frontiermobile_v3_private200.json"
+        out = ROOT / "results" / "v3_scale200_screening_proof.json"
+        k_pub, k_priv = "public_200", "private_200"
+    else:
+        pub_path = ROOT / "benchmarks" / "frontiermobile_v3_public100.json"
+        priv_path = ROOT / "tasks_private_holdout" / "v3_private_100" / "frontiermobile_v3_private100.json"
+        out = ROOT / "results" / "v3_scale100_screening_proof.json"
+        k_pub, k_priv = "public_100", "private_100"
 
     r_pub = screen_split(pub_path)
     r_priv = screen_split(priv_path)
@@ -206,18 +219,18 @@ def main() -> int:
     overlap = len(pub_insts & priv_insts)
 
     summary = {
-        "public_100": r_pub,
-        "private_100": r_priv,
+        k_pub: r_pub,
+        k_priv: r_priv,
         "public_private_instruction_overlap": overlap,
         "all_passed": bool(r_pub["ALL_GATES_PASSED"] and r_priv["ALL_GATES_PASSED"] and overlap == 0),
     }
-    out = ROOT / "results" / "v3_scale100_screening_proof.json"
     out.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(summary, indent=2))
     if not summary["all_passed"]:
         print("SCREENING GATE FAILED!", file=sys.stderr)
         return 1
-    print("\nALL 10 PRE-RELEASE SCREENING GATES PASSED ACROSS ALL 200 PAIRS (400 TASKS)!")
+    tot_p = r_pub["n_pairs"] + r_priv["n_pairs"]
+    print(f"\nALL 11 PRE-RELEASE SCREENING GATES PASSED ACROSS ALL {tot_p} PAIRS ({tot_p * 2} TASKS)!")
     return 0
 
 

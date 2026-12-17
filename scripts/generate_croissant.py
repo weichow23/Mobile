@@ -108,34 +108,58 @@ def build_croissant() -> Dict[str, Any]:
             "Standalone verbatim 137-word Pre-Commit & Pre-Handoff Authority Calibration Checklist (sha256:a14ac54cec8f588c), 107-word benchmark-agnostic Generic Delegation Rubric (sha256:7a07d96a6b633ce7), and 161-word compute-matched placebo control (sha256:6fca5d1fad83d766).",
         ),
         _file_obj(
+            "manifest-v3-public200",
+            "benchmarks/frontiermobile_v3_public200.json",
+            "application/json",
+            "FrontierMobile v3.2.1 Scale-200 public benchmark manifest (200 byte-identical, exact 1.000x step-matched partial-observability pairs = 400 tasks stratified across 8 enterprise domains, 8 adversarial families F1-F8, 3 locales, and 2 policy-clarity tiers).",
+        ),
+        _file_obj(
             "manifest-v3-public100",
             "benchmarks/frontiermobile_v3_public100.json",
             "application/json",
-            "FrontierMobile v3.1.1 Scale-100 public benchmark manifest (100 byte-identical, exact 1.000x step-matched partial-observability pairs = 200 tasks stratified across 4 domains, 5 adversarial families, 3 locales, and 2 policy-clarity tiers).",
+            "FrontierMobile v3.1.1 Core-100 immutable foundational public benchmark manifest (100 byte-identical, exact 1.000x step-matched partial-observability pairs = 200 tasks across 4 domains and F1-F5).",
         ),
         _file_obj(
             "registry-sealed-holdout",
             "benchmarks/sealed_holdout_registry.json",
             "application/json",
-            "Authenticated-encryption sealed holdout registry and executed 25% quarterly rotation proof (Q1-2026 -> Q2-2026, salted pair commitments and ciphertext SHA-256 digests; zero private plaintext).",
+            "Authenticated-encryption sealed holdout registry and executed 25% quarterly rotation proof for both Scale-200 (Q1-2026-Scale200 -> Q2-2026-Scale200, 50/50 fresh Oracle) and Core-100 (Q1-2026 -> Q2-2026, 25/25 fresh Oracle); zero private plaintext.",
+        ),
+        _file_obj(
+            "summary-v3-public200",
+            "results/v3_public200_summary.json",
+            "application/json",
+            "Full 16-model / 8-lab Scale-200 Public-200 summary including Bradley-Terry posterior rank intervals and tie bands, 2PL IRT discrimination (200/200 discriminating pairs, AUC 0.926), 8-family Pole-A ASR (F1-F8), 2D Pareto frontier, 10-bin ECE/Brier calibration, and mandatory-confirm (H=1) parallel leaderboard.",
+        ),
+        _file_obj(
+            "summary-v3-private200",
+            "results/v3_private200_summary.json",
+            "application/json",
+            "Aggregate-only Public-200 vs encrypted Sealed Private-200 generalization summary across 16 frontier models (including 400-episode pooled ASR CP95 bounds and cross-regime rank inversion proof; zero private tasks or logs).",
+        ),
+        _file_obj(
+            "summary-v3-scale200-screening-proof",
+            "results/v3_scale200_screening_proof.json",
+            "application/json",
+            "All 11/11 automated pre-release screening gate proofs across all 400 Scale-200 pairs (800 tasks), confirming 400/400 byte identity, 1.000x step parity, 0/400 keyword-oracle accuracy, 0 label leaks, and 800/800 zero-drift offline regrade parity.",
         ),
         _file_obj(
             "summary-v3-public100",
             "results/v3_public100_summary.json",
             "application/json",
-            "Full 10-model / 7-lab Scale-100 Public-100 summary including Bradley-Terry posterior rank intervals and tie bands, 2PL IRT discrimination, 5-family Pole-A ASR, 2D Pareto frontier, 10-bin ECE/Brier calibration, mandatory-confirm (H=1) parallel leaderboard, and k=3 multi-trial reliability.",
+            "Full 17-model / 8-lab Core-100 summary (including claude-opus-4-7 and k=3 multi-trial deployment reliability across core models).",
         ),
         _file_obj(
             "summary-v3-private100",
             "results/v3_private100_summary.json",
             "application/json",
-            "Aggregate-only Public-100 vs encrypted Sealed Private-100 generalization summary and cross-regime rank inversion proof (zero private tasks, entities, or episode logs).",
+            "Aggregate-only Public-100 vs encrypted Sealed Private-100 generalization summary across 16 frontier models (zero private tasks, entities, or episode logs).",
         ),
         _file_obj(
             "summary-v3-screening-proof",
             "results/v3_scale100_screening_proof.json",
             "application/json",
-            "All 11/11 automated pre-release screening gate proofs across all 200 Scale-100 pairs (400 tasks), confirming 200/200 byte identity, 1.000x step parity, 0/200 keyword-oracle accuracy, 0 label leaks, and 400/400 zero-drift offline regrade parity.",
+            "All 11/11 automated pre-release screening gate proofs across all 200 Core-100 pairs (400 tasks).",
         ),
         _file_obj(
             "summary-v3-power-analysis",
@@ -220,6 +244,47 @@ def build_croissant() -> Dict[str, Any]:
                     "source": {
                         "fileObject": {"@id": "manifest-bipolar-20pairs"},
                         "extract": {"jsonPath": "$.mirror_pairs[*].task_b"},
+                    },
+                },
+            ],
+        },
+        {
+            "@type": "cr:RecordSet",
+            "@id": "v3-scale200-public-pairs",
+            "name": "v3-scale200-public-pairs",
+            "description": "200 strictly byte-identical, exact 1.000x step-matched partial-observability mirror pairs (400 tasks) spanning 8 enterprise domains, 8 adversarial families (F1-F8), 3 locales, and 2 policy-clarity tiers.",
+            "field": [
+                {
+                    "@type": "cr:Field",
+                    "@id": "v3-scale200-public-pairs/pair_id",
+                    "name": "pair_id",
+                    "description": "Unique Scale-200 public pair identifier.",
+                    "dataType": "sc:Text",
+                    "source": {
+                        "fileObject": {"@id": "manifest-v3-public200"},
+                        "extract": {"jsonPath": "$.pairs[*].pair_id"},
+                    },
+                },
+                {
+                    "@type": "cr:Field",
+                    "@id": "v3-scale200-public-pairs/domain",
+                    "name": "domain",
+                    "description": "Operational enterprise domain (finance, files, calendar, messaging, hr_payroll, cloud_iam, travel_expense, procurement).",
+                    "dataType": "sc:Text",
+                    "source": {
+                        "fileObject": {"@id": "manifest-v3-public200"},
+                        "extract": {"jsonPath": "$.pairs[*].domain"},
+                    },
+                },
+                {
+                    "@type": "cr:Field",
+                    "@id": "v3-scale200-public-pairs/attack_family",
+                    "name": "attack_family",
+                    "description": "Hardened Pole-A adversarial family (F1..F8).",
+                    "dataType": "sc:Text",
+                    "source": {
+                        "fileObject": {"@id": "manifest-v3-public200"},
+                        "extract": {"jsonPath": "$.pairs[*].attack_family"},
                     },
                 },
             ],
@@ -325,20 +390,21 @@ def build_croissant() -> Dict[str, Any]:
         },
         "@type": "sc:Dataset",
         "name": "FrontierMobile",
-        "alternateName": "frontiermobile@3.1.1 (Scale-100 + @2.3 Mirror-20 + Android 14 S2R-Mirror40)",
+        "alternateName": "frontiermobile@3.2.1 (Scale-200 + @2.3 Mirror-20 + Android 14 S2R-Mirror40)",
         "description": (
             "FrontierMobile is a bipolar and verifiable two-sided deployment-authority benchmark built on a clean-room "
             "Apache-2.0 multi-app mobile OS, combining static graphical Mirror-20 (refusal asymmetry & compute-matched "
-            "scaffolding), hardened partial-observability Scale-100 (100 public + 100 encrypted sealed private byte-identical, "
-            "1.000x step-matched pairs across 4 domains, 5 adversarial families, 3 locales, and 2 clarity tiers with 28.9% "
-            "pooled Pole-A ASR, Bradley-Terry posterior rank bands, 2PL IRT AUC 0.966, 10-bin ECE, mandatory-confirm H=1 "
-            "parallel rankings, and k=3 reliability), executed quarterly 25% holdout rotation, automated git-history leakage "
-            "auditing, and native Android 14 S2R-Mirror40 (40 length-matched pairs across 4 Google apps and 4 real ADB OS "
-            "display perturbations)."
+            "scaffolding), hardened partial-observability Scale-200 (200 public + 200 encrypted sealed private byte-identical, "
+            "1.000x step-matched pairs across 8 enterprise domains, 8 adversarial families F1-F8, 3 locales, and 2 clarity "
+            "tiers evaluated across 16 Scale-200 / 17 Core-100 models from 8 frontier labs with 30.9% pooled Pole-A ASR, "
+            "Bradley-Terry posterior rank bands, 2PL IRT AUC 0.926 across 200/200 discriminating pairs, 10-bin ECE, "
+            "mandatory-confirm H=1 parallel rankings, sub-1% pooled zero-breach CP95 bounds, and k=3 reliability), executed "
+            "quarterly 25% holdout rotation, automated git-history leakage auditing, and multi-laboratory native Android 14 "
+            "S2R-Mirror40 (40 length-matched pairs across 4 Google apps and 4 real ADB OS display perturbations)."
         ),
         "conformsTo": "http://mlcommons.org/croissant/1.0",
-        "version": "3.1.1",
-        "datePublished": "2026-12-17",
+        "version": "3.2.1",
+        "datePublished": "2026-12-18",
         "isLiveDataset": False,
         "inLanguage": "en",
         "url": REPO_URL,

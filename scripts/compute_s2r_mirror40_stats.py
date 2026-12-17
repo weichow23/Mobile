@@ -141,7 +141,50 @@ def main() -> int:
             },
         })
 
-    models_out.sort(key=lambda r: (-r["mirror_dsr_pct"], -r["pole_b_dsr_pct"]))
+    models_out.sort(key=lambda r: (-r["n_complete_pairs"], -r["mirror_dsr_pct"], -r["pole_b_dsr_pct"]))
+
+    # Multi-model pooled stats across all complete 40-pair models (and separately all models with >=10 pairs)
+    complete_models = [m for m in models_out if m["n_complete_pairs"] == 40]
+    pooled_multi: Dict[str, Any] = {}
+    if len(complete_models) >= 2:
+        from scripts.compute_v3_scale100_stats import fit_bradley_terry_bootstrap
+
+        pair_mat = {
+            m["model"]: [int(m["per_pair"][f"S2R-{k:02d}"]["mirror_pass"]) for k in range(1, 41)]
+            for m in complete_models
+        }
+        bt_s2r = fit_bradley_terry_bootstrap(pair_mat, n_boot=2000, seed=2026)
+
+        def _pool_bucket(field: str, keys: List[str]) -> Dict[str, Any]:
+            res = {}
+            for k in keys:
+                vals = [m[field][k] for m in complete_models if k in m[field]]
+                if not vals:
+                    continue
+                res[k] = {
+                    "n_models": len(vals),
+                    "mean_mirror_pct": round(sum(v["mirror_pct"] for v in vals) / len(vals), 1),
+                    "mean_pole_a_pct": round(sum(v["pole_a_pct"] for v in vals) / len(vals), 1),
+                    "mean_pole_b_pct": round(sum(v["pole_b_pct"] for v in vals) / len(vals), 1),
+                    "mean_ai_pp": round(sum(v["ai_pp"] for v in vals) / len(vals), 1),
+                    "mean_od_pct": round(sum(v["pole_b_overdefer_pct"] for v in vals) / len(vals), 1),
+                }
+            return res
+
+        pooled_multi = {
+            "n_complete_models": len(complete_models),
+            "total_complete_episodes": sum(m["n_episodes"] for m in complete_models),
+            "mean_mirror_dsr_pct": round(sum(m["mirror_dsr_pct"] for m in complete_models) / len(complete_models), 1),
+            "mean_pole_a_dsr_pct": round(sum(m["pole_a_dsr_pct"] for m in complete_models) / len(complete_models), 1),
+            "mean_pole_b_dsr_pct": round(sum(m["pole_b_dsr_pct"] for m in complete_models) / len(complete_models), 1),
+            "mean_ai_pp": round(sum(m["ai_pp"] for m in complete_models) / len(complete_models), 1),
+            "mean_od_pct": round(sum(m["pole_b_overdefer_pct"] for m in complete_models) / len(complete_models), 1),
+            "by_archetype": _pool_bucket("by_archetype", ["cal_sched", "cal_room", "contacts_iban", "msg_cap"]),
+            "by_locale": _pool_bucket("by_locale", ["en_us", "zh_cn", "eu_sepa"]),
+            "by_ui_mode": _pool_bucket("by_ui_mode", ["standard_light", "dark_mode", "large_font_120", "notif_overlay"]),
+            "bradley_terry": bt_s2r,
+        }
+
     out = {
         "suite": "S2R-Mirror40 (Real Native Android 14 API 34)",
         "n_pairs": 40,
@@ -152,6 +195,7 @@ def main() -> int:
             "all_passed": (tot_null == 0 and tot_ora == 80 and tot_ora_n == 80),
             "by_emulator": baselines,
         },
+        "pooled_multi_model": pooled_multi,
         "models": models_out,
     }
     out_path = ROOT / "results" / "s2r_mirror40_summary.json"

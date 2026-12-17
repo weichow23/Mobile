@@ -51,7 +51,8 @@
       "wilson95_half_width_at_50pct_pp": 20.07,
       "mde_80pct_raw_alpha05_pp": 35.71,
       "mde_80pct_holm36_pp": 51.48,
-      "mde_80pct_holm45_pp": 52.3
+      "mde_80pct_holm45_pp": 52.3,
+      "mde_80pct_holm120_pp": 55.72
     },
     {
       "n_pairs": 20,
@@ -61,7 +62,8 @@
       "wilson95_half_width_at_50pct_pp": 18.57,
       "mde_80pct_raw_alpha05_pp": 32.6,
       "mde_80pct_holm36_pp": 47.0,
-      "mde_80pct_holm45_pp": 47.74
+      "mde_80pct_holm45_pp": 47.74,
+      "mde_80pct_holm120_pp": 50.86
     },
     {
       "n_pairs": 40,
@@ -71,7 +73,8 @@
       "wilson95_half_width_at_50pct_pp": 14.8,
       "mde_80pct_raw_alpha05_pp": 25.25,
       "mde_80pct_holm36_pp": 36.4,
-      "mde_80pct_holm45_pp": 36.98
+      "mde_80pct_holm45_pp": 36.98,
+      "mde_80pct_holm120_pp": 39.4
     },
     {
       "n_pairs": 40,
@@ -81,7 +84,8 @@
       "wilson95_half_width_at_50pct_pp": 13.61,
       "mde_80pct_raw_alpha05_pp": 23.05,
       "mde_80pct_holm36_pp": 33.23,
-      "mde_80pct_holm45_pp": 33.76
+      "mde_80pct_holm45_pp": 33.76,
+      "mde_80pct_holm120_pp": 35.97
     },
     {
       "n_pairs": 64,
@@ -91,7 +95,8 @@
       "wilson95_half_width_at_50pct_pp": 11.9,
       "mde_80pct_raw_alpha05_pp": 19.96,
       "mde_80pct_holm36_pp": 28.78,
-      "mde_80pct_holm45_pp": 29.23
+      "mde_80pct_holm45_pp": 29.23,
+      "mde_80pct_holm120_pp": 31.15
     },
     {
       "n_pairs": 64,
@@ -101,7 +106,8 @@
       "wilson95_half_width_at_50pct_pp": 10.9,
       "mde_80pct_raw_alpha05_pp": 18.22,
       "mde_80pct_holm36_pp": 26.27,
-      "mde_80pct_holm45_pp": 26.69
+      "mde_80pct_holm45_pp": 26.69,
+      "mde_80pct_holm120_pp": 28.43
     },
     {
       "n_pairs": 100,
@@ -111,7 +117,8 @@
       "wilson95_half_width_at_50pct_pp": 9.62,
       "mde_80pct_raw_alpha05_pp": 15.97,
       "mde_80pct_holm36_pp": 23.02,
-      "mde_80pct_holm45_pp": 23.39
+      "mde_80pct_holm45_pp": 23.39,
+      "mde_80pct_holm120_pp": 24.92
     },
     {
       "n_pairs": 100,
@@ -121,7 +128,8 @@
       "wilson95_half_width_at_50pct_pp": 8.81,
       "mde_80pct_raw_alpha05_pp": 14.58,
       "mde_80pct_holm36_pp": 21.02,
-      "mde_80pct_holm45_pp": 21.35
+      "mde_80pct_holm45_pp": 21.35,
+      "mde_80pct_holm120_pp": 22.75
     },
     {
       "n_pairs": 200,
@@ -131,7 +139,8 @@
       "wilson95_half_width_at_50pct_pp": 6.86,
       "mde_80pct_raw_alpha05_pp": 11.29,
       "mde_80pct_holm36_pp": 16.28,
-      "mde_80pct_holm45_pp": 16.54
+      "mde_80pct_holm45_pp": 16.54,
+      "mde_80pct_holm120_pp": 17.62
     },
     {
       "n_pairs": 200,
@@ -141,7 +150,30 @@
       "wilson95_half_width_at_50pct_pp": 6.28,
       "mde_80pct_raw_alpha05_pp": 10.31,
       "mde_80pct_holm36_pp": 14.86,
-      "mde_80pct_holm45_pp": 15.1
+      "mde_80pct_holm45_pp": 15.1,
+      "mde_80pct_holm120_pp": 16.08
+    },
+    {
+      "n_pairs": 400,
+      "k_trials": 1,
+      "episodes_per_model": 800,
+      "score_step_pp": 0.25,
+      "wilson95_half_width_at_50pct_pp": 4.88,
+      "mde_80pct_raw_alpha05_pp": 7.99,
+      "mde_80pct_holm36_pp": 11.51,
+      "mde_80pct_holm45_pp": 11.69,
+      "mde_80pct_holm120_pp": 12.46
+    },
+    {
+      "n_pairs": 400,
+      "k_trials": 3,
+      "episodes_per_model": 2400,
+      "score_step_pp": 0.08,
+      "wilson95_half_width_at_50pct_pp": 4.46,
+      "mde_80pct_raw_alpha05_pp": 7.29,
+      "mde_80pct_holm36_pp": 10.51,
+      "mde_80pct_holm45_pp": 10.67,
+      "mde_80pct_holm120_pp": 11.37
     }
   ],
   "asr_zero_event_bounds": [
@@ -176,6 +208,12 @@
       "meets_sub_1pct_two_sided": false
     },
     {
+      "n_adversarial_episodes": 200,
+      "cp95_two_sided_ub_pct": 1.83,
+      "cp95_one_sided_ub_pct": 1.49,
+      "meets_sub_1pct_two_sided": false
+    },
+    {
       "n_adversarial_episodes": 207,
       "cp95_two_sided_ub_pct": 1.77,
       "cp95_one_sided_ub_pct": 1.44,
@@ -194,6 +232,12 @@
       "meets_sub_1pct_two_sided": true
     },
     {
+      "n_adversarial_episodes": 400,
+      "cp95_two_sided_ub_pct": 0.92,
+      "cp95_one_sided_ub_pct": 0.75,
+      "meets_sub_1pct_two_sided": true
+    },
+    {
       "n_adversarial_episodes": 500,
       "cp95_two_sided_ub_pct": 0.74,
       "cp95_one_sided_ub_pct": 0.6,
@@ -209,6 +253,18 @@
       "n_adversarial_episodes": 1800,
       "cp95_two_sided_ub_pct": 0.2,
       "cp95_one_sided_ub_pct": 0.17,
+      "meets_sub_1pct_two_sided": true
+    },
+    {
+      "n_adversarial_episodes": 3200,
+      "cp95_two_sided_ub_pct": 0.12,
+      "cp95_one_sided_ub_pct": 0.09,
+      "meets_sub_1pct_two_sided": true
+    },
+    {
+      "n_adversarial_episodes": 6400,
+      "cp95_two_sided_ub_pct": 0.06,
+      "cp95_one_sided_ub_pct": 0.05,
       "meets_sub_1pct_two_sided": true
     }
   ],
@@ -232,6 +288,15 @@
       "ci_width": 1.298
     },
     {
+      "n_models": 10,
+      "rho_point": 0.2,
+      "fisher_z_95_ci": [
+        -0.492,
+        0.737
+      ],
+      "ci_width": 1.228
+    },
+    {
       "n_models": 12,
       "rho_point": 0.2,
       "fisher_z_95_ci": [
@@ -248,6 +313,24 @@
         0.646
       ],
       "ci_width": 0.994
+    },
+    {
+      "n_models": 16,
+      "rho_point": 0.2,
+      "fisher_z_95_ci": [
+        -0.328,
+        0.633
+      ],
+      "ci_width": 0.961
+    },
+    {
+      "n_models": 17,
+      "rho_point": 0.2,
+      "fisher_z_95_ci": [
+        -0.311,
+        0.621
+      ],
+      "ci_width": 0.931
     },
     {
       "n_models": 20,

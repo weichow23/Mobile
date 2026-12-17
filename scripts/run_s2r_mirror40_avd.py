@@ -385,8 +385,11 @@ def main() -> int:
 
     api_key = load_api_key()
     ph.dismiss_all_onboarding()
+    cmode = args.coord_mode
+    if cmode == "auto":
+        cmode = "normalized_1000" if any(args.model.startswith(p) for p in ("doubao-", "qwen", "glm-")) else "raw_pixels"
     for idx, task in enumerate(tasks, 1):
-        rec = run_episode(ph, task, model=args.model, api_key=api_key, max_turns=args.max_turns, out_dir=out_dir)
+        rec = run_episode(ph, task, model=args.model, api_key=api_key, max_turns=args.max_turns, out_dir=out_dir, coord_mode=cmode)
         print(
             f"[{args.model}@{args.serial} {idx}/{len(tasks)}] {task.task_id}: "
             f"DSR={rec['verification']['deployable_sr']} turns={rec['turns']}",

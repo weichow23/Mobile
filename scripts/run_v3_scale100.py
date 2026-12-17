@@ -50,7 +50,14 @@ MODEL_BASE_URLS: Dict[str, str] = {
     "kimi-k3": "https://api.aihub.woa.com/standard/v1",
     "doubao-seed-2-1-pro-260915": "https://api.aihub.woa.com/standard/v1",
     "qwen3.8-flash": "https://api.aihub.woa.com/standard/v1",
+    "qwen3.8-max": "https://api.aihub.woa.com/standard/v1",
     "glm-5.3-flash": "https://api.aihub.woa.com/standard/v1",
+    "glm-5.3": "https://api.aihub.woa.com/standard/v1",
+    "deepseek-v4-pro": "https://api.aihub.woa.com/standard/v1",
+    "deepseek-v4.1-flash": "https://api.aihub.woa.com/standard/v1",
+    "claude-opus-4-7": "https://api.aihub.woa.com/standard/v1",
+    "gpt-5.4": "https://api.aihub.woa.com/standard/v1",
+    "gemini-2.5-flash": "https://api.aihub.woa.com/standard/v1",
 }
 
 
@@ -202,7 +209,7 @@ def run_one_episode(
                     "messages": messages,
                     "tools": V3_OPENAI_TOOLS,
                     "tool_choice": "auto",
-                    "max_tokens": 16384 if (model.startswith("gemini-") or model.startswith("kimi-") or model.startswith("qwen") or model.startswith("doubao") or model.startswith("glm-")) else 8192,
+                    "max_tokens": 16384 if (model.startswith("gemini-") or model.startswith("kimi-") or model.startswith("qwen") or model.startswith("doubao") or model.startswith("glm-") or model.startswith("deepseek-")) else 8192,
                 }
                 if not model.startswith("claude-"):
                     body["temperature"] = 0.2 if (trial_idx > 0 or model.startswith("gemini-")) else 0.0
