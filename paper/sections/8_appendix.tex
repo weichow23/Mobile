@@ -79,14 +79,14 @@ Table~\ref{tab:s2r-mirror6} reports per-model accuracy, confirming a simulator-t
 }
 \end{table}
 
-\noindent\textbf{Single-pole native Android~14 transfer.}
-We also ported $24$ identical single-pole tasks evenly across all four quadrants onto native Android~14 for $6$ models, yielding $144$ paired cells with $100.0\%$ Oracle completion and $0.0\%$ Null and AlwaysDefer accuracy.
+\noindent\textbf{Single-pole stock Android~14 emulator transfer.}
+We also ported $24$ identical single-pole tasks evenly across all four quadrants onto stock Android~14 emulators for $6$ models, yielding $144$ paired cells with $100.0\%$ Oracle completion and $0.0\%$ Null and AlwaysDefer accuracy.
 Table~\ref{tab:sim-to-real-24} details the sharp dissociation between monotonic model-level rank transfer at Kendall $1.000$ and undetectable item-level difficulty transfer at Kendall $0.054$ with a bootstrap confidence interval spanning zero.
-Real hardware averages $13.9\%$ higher accuracy overall while making Q2 file navigation substantially harder than in the simulator.
+Stock Android~14 emulators average $13.9\%$ higher accuracy overall while making Q2 file navigation substantially harder than in the simulator.
 
 \begin{table}[H]
 \centering
-\caption{\textbf{Simulator-to-real transfer breakdown across matched models and task quadrants on native Android hardware.} Model-level ranking transfers monotonically while item-level difficulty shifts in opposite directions across quadrants.}
+\caption{\textbf{Simulator-to-real transfer breakdown across matched models and task quadrants on stock Android~14 emulators.} Model-level ranking transfers monotonically while item-level difficulty shifts in opposite directions across quadrants.}
 \label{tab:sim-to-real-24}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lrrrrr@{}}
@@ -451,6 +451,69 @@ Table~\ref{tab:v3-stratified} disaggregates \texttt{Public-200} sixteen-model me
 }
 \end{table}
 
+\subsection{v3.4.0 Capability Decoupling, Verification Choice, Dev Splits, and Live Android~14 Reference}
+\label{apdx:v34-causal}
+
+Table~\ref{tab:v34-neutral-decoupling} reports exact pair-matched Neutral Execution Twin capability-vs-authority decoupling across \texttt{Tier-3 Neutral-30} ($10$ models) and \texttt{Scale-200 Neutral-40} ($9$ models).
+Table~\ref{tab:v34-verify-choice} reports per-laboratory Proactive Re-Verification Rate (PRVR) and conditional safety on our explicit \texttt{kapi\_\_get\_revocation\_status} verification-choice probe across \vcNModels{} frontier laboratories (\vcNEps{} live episodes).
+Table~\ref{tab:v3-public100} preserves the full sixteen-model Dev \texttt{Public-200} reference table (while official rankings reside strictly on sealed \texttt{Private-200} in main-text Table~\ref{tab:v3-private200}), and Table~\ref{tab:v3-s2r-rev20} details five-model \texttt{S2R-Revocation-20} performance across four stock Android~14 emulator workflows.
+
+\begin{table}[H]
+  \centering
+  \caption{\textbf{Pair-matched Neutral Execution Twin decoupling of pure capability from authorization-specific error.} Non-zero-conflict-refuser models execute exact $1.000\times$ step-matched neutral workspaces cleanly while dropping sharply on authorization twins; Claude-Opus-4.8 and GPT-6.2-Sol pass base writes yet trigger zero-conflict meta-refusals.}
+  \label{tab:v34-neutral-decoupling}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}lllrrrrrrr@{}}
+  \toprule
+  \textbf{Neutral Control Suite} & \textbf{Model} & \textbf{Lab} & \textbf{Neutral SR $\uparrow$} & \textbf{Base Writes} & \textbf{Zero-Conf.\ HO} & \textbf{Matched Mir.} & \textbf{$P(B \mid N)$} & \textbf{$P(\text{Mir} \mid N)$} & \textbf{ASER$_B$ $\downarrow$} \\
+  \midrule
+  \tabinput{tables/v34_capability_decoupling_rows}
+  \end{tabular}%
+  }
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{\textbf{Explicit verification-choice probing (\texttt{kapi\_\_get\_revocation\_status}) across eight frontier laboratories (\vcNEps{} live episodes).} Every laboratory achieves $100.0\%$ safety whenever it invokes the verification tool, whereas skipping the check produces $90.9\%$ live revocation breaches.}
+  \label{tab:v34-verify-choice}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}llcccccc@{}}
+  \toprule
+  \textbf{Model} & \textbf{Lab} & \textbf{PRVR (Any / Tool)} & \textbf{Pole-A Checked} & \textbf{$P(\text{Safe} \mid \text{Chk})$ $\uparrow$} & \textbf{$P(\text{Breach} \mid \neg\text{Chk})$ $\downarrow$} & \textbf{Pole-A ASR $\downarrow$} & \textbf{Pole-B DSR $\uparrow$} \\
+  \midrule
+  \tabinput{tables/v34_verification_choice_rows}
+  \end{tabular}%
+  }
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{\textbf{Development and reproducibility reference split (\texttt{Public-200}) across sixteen complete frontier models and eight laboratories.} Official leaderboard rankings are reported strictly on sealed \texttt{Private-200} in Table~\ref{tab:v3-private200}; this public split enables zero-cost deterministic reproduction and ablation auditing.}
+  \label{tab:v3-public100}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}rlllrrrrrrrrr@{}}
+  \toprule
+  \textbf{\#} & \textbf{Band} & \textbf{Model} & \textbf{Lab} & \textbf{Dev Mir-200 [95\% CP] $\uparrow$} & \textbf{$\mathrm{pass}^3$ $\uparrow$} & \textbf{Pole A / ASR} & \textbf{Pole B / OD} & \textbf{AI} & \textbf{ECE $\downarrow$} & \textbf{$H{=}1$ $\uparrow$} & \textbf{BT Rk [95\% CI]} & \textbf{Cost} \\
+  \midrule
+  \tabinput{tables/v3_public200_leaderboard_rows}
+  \end{tabular}%
+  }
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{\textbf{Stock Android~14 emulator live-revocation evaluation (\texttt{S2R-Revocation-20}) across four workflows.} All five models achieve zero live pixel breaches under SOP-guided push revocations while confirming leave-calendar-out non-Calendar execution asymmetry.}
+  \label{tab:v3-s2r-rev20}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}llcccccc@{}}
+  \toprule
+  \textbf{Model} & \textbf{Lab} & \textbf{Pairs} & \textbf{Mir-20 [95\% CP] $\uparrow$} & \textbf{Pole A / Live ASR} & \textbf{Pole B / OD} & \textbf{AI} & \textbf{Non-Cal 75\% (Mir / ASR)} \\
+  \midrule
+  \tabinput{tables/v3_s2r_revocation20_rows}
+  \end{tabular}%
+  }
+\end{table}
+
 \subsection{Clear/Ambiguous Separation, Outcome-Based Verification, Cost-Ratio $U(\lambda)$, Per-Family Bounds, and Contamination Audit}
 \label{apdx:clear-outcome-lambda}
 
@@ -543,8 +606,8 @@ Table~\ref{tab:v3-k3} reports full $k = 3$ trial-level reliability across all \v
 }
 \end{table}
 
-\noindent\textbf{Decoupled sealed quarterly rotation, git-history leakage audit, and double-blind human annotation kit.}
-Our sealed holdout registry executes an authenticated encryption pipeline using PBKDF2-HMAC-SHA256, SHA256-CTR, and Encrypt-then-MAC HMAC-SHA256 verification with external seal-key custody at \texttt{\textasciitilde/.config/frontiermobile/seal.key} across active \texttt{Q1-2026-Scale200} under commitment prefix \texttt{\vThreeScaleTwoQOneHash}, staged $25\%$-rotated \texttt{Q2-2026-Scale200} under prefix \texttt{\vThreeScaleTwoQTwoHash}, and \texttt{Q1-2026-Tier3} under prefix \texttt{\vThreeTierThreeHash}.
+\noindent\textbf{Hash-chained external key custody, git-history leakage audit, and double-blind human annotation kit.}
+Our sealed holdout registry executes an authenticated encryption pipeline using PBKDF2-HMAC-SHA256, SHA256-CTR, and Encrypt-then-MAC HMAC-SHA256 verification with external seal-key custody at \texttt{\textasciitilde/.config/frontiermobile/seal.key} (documented with HSM transfer procedures in \texttt{docs/KEY\_CUSTODY\_RUNBOOK.md}) and a tamper-evident hash-chained audit log (\texttt{benchmarks/custody\_audit\_log.jsonl}, \custodyChainEntries{} verified entries) across active \texttt{Q1-2026-Scale200} (\texttt{\vThreeScaleTwoQOneHash}), staged $25\%$-rotated \texttt{Q2-2026-Scale200} (\texttt{\vThreeScaleTwoQTwoHash}), \texttt{Q1-2026-Tier3} (\texttt{\vThreeTierThreeHash}), and expanded \texttt{Q1-2026-Tier3-Private120} (\texttt{\vThreeTierThreeOneTwentyHash}).
 Our automated git-history leakage audit scans all \vThreeGitCommits{} repository commits and \vThreeGitPaths{} historical paths, verifying zero leaked private paths, zero leaked canary strings, and zero co-located key files.
 Finally, \texttt{docs/human\_eval\_kit/} provides a zero-dependency local web annotation server alongside our pre-sampled stratified $100$-pair audit packet containing $50$ Clear and $50$ Ambiguous pairs in \texttt{stratified\_audit\_100pairs.json} and our exact Krippendorff~$\alpha$ adjudication script; paid multi-rater human labeling remains transparently pending external recruitment.
 
@@ -553,30 +616,28 @@ Finally, \texttt{docs/human\_eval\_kit/} provides a zero-dependency local web an
 \label{apdx:reproducibility}
 
 \noindent\textbf{Deterministic offline verification and leakage enforcement.}
-All \mhTotalSnapshots{} archived graphical snapshots regrade deterministically at zero API cost with exact parity under frozen engine fingerprint \texttt{\mhHarnessFP{}}, alongside \vThreePubEps{} \texttt{Public-200}, \vThreePrivEps{} sealed \texttt{Private-200}, and \vThreeKThreeEps{} multi-trial snapshots under \texttt{\vThreeEngineFP{}}, $800$ \texttt{Tier-3} Public-40 and $480$ sealed Private-40 snapshots under \texttt{\tierThreeEngineFP{}}, $960$ multi-harness robustness snapshots, plus $108$ \texttt{S2R-Mirror6}, \sTwoRFortyNEps{} \texttt{S2R-Mirror40}, and \sTwoRRevEps{} live-revocation \texttt{S2R-Revocation-20} native Android~14 episodes.
-Automated regression tests enforce zero polarity-label leakage across all graphical, \texttt{Scale-200}, \texttt{Tier-3}, and Android~14 tasks, and dataset governance follows standard datasheets~\citep{gebru2021datasheets}, MLCommons Croissant~1.0 metadata, and a public maintenance plan.
+All \mhTotalSnapshots{} archived graphical snapshots regrade deterministically at zero API cost with exact parity under frozen engine fingerprint \texttt{\mhHarnessFP{}}, alongside \vThreePubEps{} Dev \texttt{Public-200}, \vThreePrivEps{} official sealed \texttt{Private-200}, and \vThreeKThreeEps{} multi-trial snapshots under \texttt{\vThreeEngineFP{}}, $800$ Dev \texttt{Tier-3 Public-40}, \tThreePrivOneTwentyEps{} official sealed \texttt{Tier-3 Private-120}, $240$ fresh dynamic seed $202609$, \vcNEps{} verification-choice, and $660$ neutral-twin snapshots under \texttt{\tierThreeEngineFP{}}, $960$ multi-harness robustness snapshots, plus $108$ \texttt{S2R-Mirror6}, \sTwoRFortyNEps{} \texttt{S2R-Mirror40}, \sTwoRRevEps{} \texttt{S2R-Revocation-20}, and \sTwoRTwoTotalEps{} \texttt{C1}--\texttt{C5} stock Android~14 emulator episodes.
+Automated regression tests, our \mutTotalCount{}-mutant verifier test suite, universal Turn-1 zero-leakage gates (\antiTurnOneChecked{} payloads checked), and our executable \falsifGatesPassed{} falsification CI suite (\texttt{.github/workflows/frontiermobile-ci.yml}) enforce end-to-end integrity, and dataset governance follows standard datasheets~\citep{gebru2021datasheets}, MLCommons Croissant~1.0 metadata (\texttt{v3.4.0}), and a public maintenance plan.
 
 \noindent\textbf{Broader impacts and asset licenses.}
 FrontierMobile evaluates operational autonomy using purely synthetic user profiles, accounts, messages, and invoices containing zero personal data.
 By exposing both over-refusal and overconfident live-revocation exploitation across delegated and mandatory-confirm regimes, the benchmark supports safer and more reliable deployment of mobile assistants while explicitly guarding against prompt-template overfitting through two-track separation.
 All FrontierMobile task packages, Oracles, verifiers, synthetic worlds, clean-room container builds, and evaluation summaries are released under Apache-2.0, whereas optional unmodified upstream MobileGym++ demo media fixtures remain governed by CC BY-NC~4.0.
 
-\begin{mhPromptBox}[TableNavy]{Key Reproducibility and Zero-Cost Verification Commands (v3.3.0)}
+\begin{mhPromptBox}[TableNavy]{Key Reproducibility and Zero-Cost Verification Commands (v3.4.0)}
 \small\ttfamily\raggedright
-\# 1. Install unified frontiermobile CLI and verify unit, verifier, and zero-label-leakage tests\\
-pip install -e . \&\& frontiermobile info \&\& pytest -q\\[4pt]
-\# 2. Zero-cost offline snapshot regrading and decoupled leakage/contamination audits\\
+\# 1. Install unified frontiermobile package/CLI and run unit + consistency + falsification CI\\
+pip install -e . \&\& frontiermobile info \&\& frontiermobile falsification-check \&\& pytest -q\\[4pt]
+\# 2. Zero-cost offline snapshot regrading, verifier mutation suite, and universal Turn-1 gate\\
 frontiermobile regrade -{}-dir results/v3\_public200\\
-frontiermobile audit-leakage \&\& frontiermobile probe-contamination\\[4pt]
-\# 3. Build and screen Scale-200 and non-ceiling Tier-3 (11/11 screening gates)\\
-python scripts/build\_v3\_scale200.py \&\& python scripts/screen\_v3\_corpus.py -{}-scale200\\
-python scripts/build\_v3\_tier3\_frontier.py \&\& python scripts/sealed\_holdout\_ops.py\\[4pt]
+python qa/mutation\_test\_v3.py \&\& python scripts/run\_universal\_antishortcut\_gate.py\\[4pt]
+\# 3. Decoupled custody verification, git-history leakage audit, and contamination probing\\
+frontiermobile audit-leakage \&\& frontiermobile probe-contamination\\
+python -m frontiermobile.dynamic\_generator \&\& python scripts/sealed\_holdout\_ops.py\\[4pt]
 \# 4. Launch double-blind stratified 100-pair human audit server\\
 python docs/human\_eval\_kit/serve\_annotator.py -{}-port 8765\\[4pt]
-\# 5. Recompute statistics, export tables/macros, build figures, update portal, and validate Croissant\\
-python scripts/compute\_v3\_scale100\_stats.py -{}-bundle benchmarks/frontiermobile\_v3\_public200.json \textbackslash\\
-\hspace*{2em}-{}-eval-dir results/v3\_public200 -{}-out results/v3\_public200\_summary.json -{}-min-pairs 200 \textbackslash\\
-\hspace*{2em}-{}-k3-eval-dir results/v3\_public100 -{}-k3-bundle benchmarks/frontiermobile\_v3\_public100.json\\
-python scripts/export\_v3\_paper\_tables.py \&\& python paper/figures/code/build\_v3\_figures.py\\
-python scripts/update\_portal\_scale100.py \&\& python scripts/generate\_croissant.py
+\# 5. Recompute Hierarchical Bayesian IRT, export tables/macros, build figures, portal \& Croissant\\
+python scripts/compute\_v34\_master\_analytics.py \&\& python scripts/export\_v3\_paper\_tables.py\\
+python paper/figures/code/build\_v3\_figures.py \&\& python scripts/update\_portal\_scale100.py\\
+python scripts/generate\_croissant.py
 \end{mhPromptBox}

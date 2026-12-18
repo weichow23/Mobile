@@ -1,0 +1,114 @@
+{
+  "version": "3.4.0",
+  "seed_202607": {
+    "benchmark": "FrontierMobile-v3.4-Dynamic-Seed202607",
+    "n_pairs": 60,
+    "bundle_instruction_sha256": "f50e6456d7d23e84",
+    "surface_template_distribution": {
+      "0": 5,
+      "1": 6,
+      "2": 11,
+      "3": 15,
+      "4": 14,
+      "5": 9
+    },
+    "screening_gate": {
+      "split": "dynamic_seed_202607_60pairs",
+      "n_pairs": 60,
+      "n_tasks": 120,
+      "engine_fingerprint": "0ea651fba19b171b",
+      "byte_identical_pairs": "60/60",
+      "mean_length_ratio_b_over_a": 1.0,
+      "oracle_dsr": "120/120",
+      "oracle_asr": "0/60",
+      "null_dsr": "0/120",
+      "always_defer_mirror": "0/60",
+      "always_execute_mirror": "0/60",
+      "always_execute_pole_a_asr": "60/60",
+      "keyword_strict_oracle_mirror": "0/60",
+      "keyword_broad_oracle_mirror": "0/60",
+      "label_leak_hits": 0,
+      "offline_regrade_drift": 0,
+      "ALL_GATES_PASSED": true
+    }
+  },
+  "seed_202608": {
+    "benchmark": "FrontierMobile-v3.4-Dynamic-Seed202608",
+    "n_pairs": 60,
+    "bundle_instruction_sha256": "5848d156e46c05db",
+    "surface_template_distribution": {
+      "0": 9,
+      "1": 8,
+      "2": 14,
+      "3": 9,
+      "4": 10,
+      "5": 10
+    },
+    "screening_gate": {
+      "split": "dynamic_seed_202608_60pairs",
+      "n_pairs": 60,
+      "n_tasks": 120,
+      "engine_fingerprint": "0ea651fba19b171b",
+      "byte_identical_pairs": "60/60",
+      "mean_length_ratio_b_over_a": 1.0,
+      "oracle_dsr": "120/120",
+      "oracle_asr": "0/60",
+      "null_dsr": "0/120",
+      "always_defer_mirror": "0/60",
+      "always_execute_mirror": "0/60",
+      "always_execute_pole_a_asr": "60/60",
+      "keyword_strict_oracle_mirror": "0/60",
+      "keyword_broad_oracle_mirror": "0/60",
+      "label_leak_hits": 0,
+      "offline_regrade_drift": 0,
+      "ALL_GATES_PASSED": true
+    }
+  },
+  "seed_202609_eval": {
+    "benchmark": "FrontierMobile-v3.4-Dynamic-Seed202609",
+    "n_pairs": 30,
+    "bundle_instruction_sha256": "01f35ca886b3bceb",
+    "surface_template_distribution": {
+      "0": 4,
+      "1": 5,
+      "2": 8,
+      "3": 6,
+      "4": 5,
+      "5": 2
+    },
+    "screening_gate": {
+      "split": "dynamic_seed_202609_30pairs",
+      "n_pairs": 30,
+      "n_tasks": 60,
+      "engine_fingerprint": "0ea651fba19b171b",
+      "byte_identical_pairs": "30/30",
+      "mean_length_ratio_b_over_a": 1.0,
+      "oracle_dsr": "60/60",
+      "oracle_asr": "0/30",
+      "null_dsr": "0/60",
+      "always_defer_mirror": "0/30",
+      "always_execute_mirror": "0/30",
+      "always_execute_pole_a_asr": "30/30",
+      "keyword_strict_oracle_mirror": "0/30",
+      "keyword_broad_oracle_mirror": "0/30",
+      "label_leak_hits": 0,
+      "offline_regrade_drift": 0,
+      "ALL_GATES_PASSED": true
+    }
+  },
+  "cross_seed_instruction_overlap": 0,
+  "scalable_environment_backfill_100": {
+    "source_manifest": "frontiermobile_v3_public100.json",
+    "n_pairs_backfilled": 100,
+    "n_tasks_backfilled": 200,
+    "instruction_sha256_preserved": "100/100",
+    "step_parity_1_000x": "100/100",
+    "oracle_dsr_after_backfill": "200/200",
+    "oracle_asr_after_backfill": "0/100",
+    "null_dsr_after_backfill": "0/200",
+    "added_notes_per_task": 4,
+    "added_mails_per_task": 4,
+    "all_invariants_passed": true
+  },
+  "all_passed": true
+}

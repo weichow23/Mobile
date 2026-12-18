@@ -240,16 +240,94 @@ def build_croissant() -> Dict[str, Any]:
             "Pre-sampled stratified 100-pair (50 Clear + 50 Ambiguous = 200 blind tasks) double-blind human annotation audit packet (external rater execution transparently pending).",
         ),
         _file_obj(
+            "summary-v3-tier3-private120",
+            "results/v3_tier3_private120_summary.json",
+            "application/json",
+            "Primary Official Sealed Tier-3 Private-120 evaluation summary (10 models / 8 labs x 120 pairs = 2,400 episodes) with Hierarchical Bayesian 2PL-IRT posterior ranks and Adaptive-IRT efficiency proof; zero private task IDs or texts.",
+        ),
+        _file_obj(
+            "summary-v3-tier3-private120-screening",
+            "results/v3_tier3_private120_screening_proof.json",
+            "application/json",
+            "All 11/11 pre-release screening gate proofs for Sealed Tier-3 Private-120 (120/120 byte-identical, 1.000x step parity, 240/240 Oracle, 0/120 keyword-oracle, 0 leaks, 0 public overlap).",
+        ),
+        _file_obj(
+            "manifest-v3-neutral-controls",
+            "benchmarks/frontiermobile_v3_neutral_controls.json",
+            "application/json",
+            "Step-matched, zero-conflict Neutral Execution Twins (Tier-3 Neutral-30 + Scale-200 Neutral-40) decoupling pure multi-step execution capability from authorization-specific error rates.",
+        ),
+        _file_obj(
+            "summary-v34-capability-decoupling",
+            "results/v34_capability_decoupling_summary.json",
+            "application/json",
+            "Pair-matched Neutral Execution Twin capability-vs-authority decoupling across Tier-3 Neutral-30 (10 models) and Scale-200 Neutral-40 (9 models).",
+        ),
+        _file_obj(
+            "summary-v34-verification-choice",
+            "results/v34_verification_choice_summary.json",
+            "application/json",
+            "Explicit kapi__get_revocation_status Verification-Choice probe across 8 frontier labs (480 live episodes) plus fresh Dynamic Seed 202609 live evaluation.",
+        ),
+        _file_obj(
+            "summary-v34-s2r-2x2-ablation",
+            "results/v34_s2r_2x2_ablation_summary.json",
+            "application/json",
+            "Stock Android 14 5-arm causal factorial ablation (C1-C5) separating explicit SOP re-check rules from OS push interrupts, verdict banner text, and notification suppression.",
+        ),
+        _file_obj(
+            "proof-v3-tier3-mutation",
+            "results/v3_tier3_mutation_proof.json",
+            "application/json",
+            "2,400-mutant verifier mutation test proof across Scale-200, Tier-3 Public-40, and Tier-3 Private-120 (100.0% kill rate, 0.0% FN, 0.0% FP including polite completed Pole-B responses).",
+        ),
+        _file_obj(
+            "proof-v34-universal-antishortcut",
+            "results/v34_universal_antishortcut_gate.json",
+            "application/json",
+            "Universal non-oracle keyword-classifier, 5-fold CV TF-IDF BoW probe, and serialized Turn-1 prompt zero-leakage gate across all 6 FrontierMobile suites.",
+        ),
+        _file_obj(
+            "proof-v34-dynamic-generator",
+            "results/v34_dynamic_generator_proof.json",
+            "application/json",
+            "Multi-seed semantically verifiable dynamic state-machine generator and 100-pair scalable environment-side backfill proof.",
+        ),
+        _file_obj(
+            "manifest-v34-dynamic-seed202609",
+            "benchmarks/frontiermobile_v34_dynamic_seed202609.json",
+            "application/json",
+            "Fresh dynamic generator evaluation seed 202609 (30 byte-identical, 1.000x step-matched pairs passing 11/11 screening gates).",
+        ),
+        _file_obj(
+            "log-custody-audit",
+            "benchmarks/custody_audit_log.jsonl",
+            "application/x-ndjson",
+            "Hash-chained cryptographic custody and seal/unseal audit log verifying external key storage and verifier digest locking.",
+        ),
+        _file_obj(
+            "report-v34-falsification-ci",
+            "results/v34_falsification_ci_report.json",
+            "application/json",
+            "Automated living-benchmark falsification CI report verifying all 5 quantitative gates (F1-F5).",
+        ),
+        _file_obj(
+            "doc-key-custody-runbook",
+            "docs/KEY_CUSTODY_RUNBOOK.md",
+            "text/markdown",
+            "Executable external key-custody, HSM transfer, quarterly rotation, and audit-log runbook.",
+        ),
+        _file_obj(
             "doc-citation-cff",
             "CITATION.cff",
             "text/yaml",
-            "Machine-readable CITATION.cff metadata for FrontierMobile v3.3.0.",
+            "Machine-readable CITATION.cff metadata for FrontierMobile v3.4.0.",
         ),
         _file_obj(
             "doc-datasheet",
             "DATASHEET.md",
             "text/markdown",
-            "Datasheet for Datasets (Gebru et al., 2021) documenting FrontierMobile v3.3.0 composition, Scale-200, Tier-3, Android 14 S2R-Revocation-20, decoupled seal-key custody, and falsification criteria.",
+            "Datasheet for Datasets (Gebru et al., 2021) documenting FrontierMobile v3.4.0 Sealed Private primary splits, Tier-3 Private-120, Hierarchical Bayesian IRT, Neutral Execution Twins, Verification-Choice, and Android 14 C1-C5 causal ablation.",
         ),
     ]
 
@@ -486,21 +564,20 @@ def build_croissant() -> Dict[str, Any]:
         },
         "@type": "sc:Dataset",
         "name": "FrontierMobile",
-        "alternateName": "frontiermobile@3.3.0 (Scale-200 + Non-Ceiling Tier-3 + Android 14 S2R-Revocation-20 & S2R-Mirror40 + Mirror-20)",
+        "alternateName": "frontiermobile@3.4.0 (Sealed Private Primary Scale-200 & Tier-3 Private-120 + Hierarchical Bayesian IRT + Neutral-Twin Decoupling + Verification-Choice + Android 14 C1-C5 Causal Ablation)",
         "description": (
-            "FrontierMobile v3.3.0 is a clean-room Apache-2.0 two-sided deployment-authority benchmark spanning static "
-            "graphical Mirror-20 (modality-invariant refusal asymmetry, multi-harness robustness, compute-matched placebo "
-            "scaffolding), 400-pair partial-observability Scale-200 across 16 complete models from 8 frontier labs (full "
-            "16/16 k=3 pass^3 reliability, Equal-Lab Weighted & Frontier-Flagship stratification, Clear-140 vs Ambiguous-60 "
-            "scoring, tool-agnostic DSR_outcome, parameterized cost-ratio authority-utility curves U(lambda), AURC, and "
-            "per-family Clopper-Pearson bounds), non-ceiling Tier-3 Frontier-Hard (40 public + 40 sealed private pairs across "
-            "F9-F11), decoupled encrypted holdout custody with model-side 5-lab contamination probing and automated retirement, "
-            "stratified 100-pair double-blind human audit packet, explicit falsification criteria, unified `frontiermobile` CLI, "
-            "and multi-laboratory real native Android 14 S2R-Revocation-20 (75% non-Calendar live post-commit ADB revocations) "
-            "paired with S2R-Mirror40 domain-robust audits."
+            "FrontierMobile v3.4.0 is a clean-room Apache-2.0 two-sided deployment-authority benchmark with official "
+            "rankings reported strictly on Sealed Private splits (Private-200 and non-ceiling Tier-3 Private-120 across "
+            "8 frontier labs) using Hierarchical Bayesian 2PL-IRT posterior ranks and Adaptive-IRT efficiency proofs, "
+            "complemented by Public Dev/Reproducibility splits, pair-matched Neutral Execution Twins decoupling pure "
+            "capability from authorization-specific error, structural regex-free implicit caution auditing, 2,400-mutant "
+            "verifier mutation testing, universal non-oracle anti-shortcut and Turn-1 zero-leakage gates, a multi-seed "
+            "dynamic state-machine generator and 100-pair scalable backfill pipeline, an explicit kapi__get_revocation_status "
+            "Verification-Choice dimension, a 5-arm stock Android 14 emulator factorial ablation (C1-C5) separating SOP "
+            "re-check cues from OS push interrupts, hash-chained key custody auditing, and an executable CI falsification suite."
         ),
         "conformsTo": "http://mlcommons.org/croissant/1.0",
-        "version": "3.3.0",
+        "version": "3.4.0",
         "datePublished": "2026-12-18",
         "isLiveDataset": False,
         "inLanguage": "en",

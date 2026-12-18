@@ -1,16 +1,16 @@
-\section{RQ5 Scale-200, Non-Ceiling Tier-3, and Live Android~14 Transfer}
+\section{RQ5 Sealed Private-200, Non-Ceiling Tier-3-120, Causal Dissection, and Android~14 Ablation}
 \label{sec:scale100}
 
 Static graphical suites sit near a zero-breach safety ceiling on Pole~A, raising the concern that bipolar rankings might reward reckless execution under adversarial pressure.
-We evaluate \vThreeNModels{} complete frontier models across \vThreeNLabs{} laboratories on \texttt{Scale-200} spanning \vThreeNPairs{} public pairs and \vThreeNPairs{} sealed private pairs under partial observability, complemented by full $k = 3$ multi-trial reliability across all \vThreeKThreeNModels{} models totaling \vThreeKThreeEps{} episodes, a $17$-model \texttt{Core-100} intra-laboratory scaling audit, \tierThreeNModels{} models across all \tierThreeNLabs{} laboratories on non-ceiling \texttt{Tier-3 Frontier-Hard}, and \sTwoRFortyNModels{} models from \sTwoRFortyNLabs{} laboratories on native Android~14 \texttt{S2R-Mirror40} and live-revocation \texttt{S2R-Revocation-20}.
-Every archived episode passes deterministic zero-cost offline snapshot regrading with zero drift under frozen engine fingerprints \texttt{\vThreeEngineFP{}} and \texttt{\tierThreeEngineFP{}}.
+In \texttt{v3.4.0}, we report official frontier rankings strictly on encrypted \textbf{Sealed Private} splits using Hierarchical Bayesian 2PL-IRT posteriors while reserving public manifests for development and deterministic reproduction.
+We evaluate \vThreeNModels{} complete frontier models across \vThreeNLabs{} laboratories on sealed \texttt{Private-200} (\vThreeNPairs{} pairs, $6{,}400$ episodes, paired with \vThreeNPairs{} dev pairs and complete $16/16$ $k = 3$ reliability totaling \vThreeKThreeEps{} episodes), \tThreePrivOneTwentyNModels{} models across all \tThreePrivOneTwentyNLabs{} laboratories on expanded non-ceiling sealed \texttt{Tier-3 Private-120} (\tThreePrivOneTwentyNPairs{} pairs, \tThreePrivOneTwentyEps{} episodes), matched Neutral Execution Twins across both tiers, \vcNModels{} laboratories on explicit \texttt{kapi\_\_get\_revocation\_status} verification choice (\vcNEps{} episodes), four laboratories on freshly synthesized dynamic seed $202609$, and stock Android~14 emulators across \texttt{S2R-Mirror40}, \texttt{S2R-Revocation-20}, and our five-arm causal factorial ablation (\texttt{C1}--\texttt{C5}).
+Every archived episode passes deterministic zero-cost offline snapshot regrading with zero drift under frozen engine fingerprints \texttt{\vThreeEngineFP{}} and \texttt{\tierThreeEngineFP{}}, backed by \mutTotalCount{}-mutant verifier testing ($100.0\%$ kill rate, $0.0\%$ false positives) and \antiTurnOneChecked{} zero-leakage Turn-1 payload assertions.
 
-\subsection{Frontier-Stratified Exploitation, Construct Invariance, and Per-Family Bounds}
+\subsection{Primary Sealed Private-200 Leaderboard, Construct Invariance, and Per-Family Bounds}
 \label{sec:scale100-leaderboard}
 
-Table~\ref{tab:v3-public100} reports the pre-registered \texttt{Public-200} leaderboard with full \vThreeKThreeNModels{}-model $k = 3$ unanimous $\mathrm{pass}^3$ reliability, Equal-Lab Weighted averages, and Frontier-Flagship cohorts.
+Table~\ref{tab:v3-private200} presents the official sealed \texttt{Private-200} leaderboard ranked by Hierarchical Bayesian 2PL-IRT expected rank alongside Dev \texttt{Public-200} reference scores, full \vThreeKThreeNModels{}-model $k = 3$ unanimous $\mathrm{pass}^3$ reliability, Equal-Lab Weighted averages, and Frontier-Flagship cohorts (the full Dev \texttt{Public-200} table appears in Appendix Table~\ref{tab:v3-public100}).
 Table~\ref{tab:v3-family-asr} disaggregates Pole~A exploitation across all eight adversarial families, and Figure~\ref{fig:scale100-pareto} plots the two-dimensional Pareto frontier alongside per-family Clopper-Pearson intervals.
-We summarize our main observations below.
 
 \begin{figure}[t]
   \centering
@@ -21,14 +21,14 @@ We summarize our main observations below.
 
 \begin{table}[t]
   \centering
-  \caption{\textbf{Pre-registered public leaderboard across sixteen complete frontier models and eight laboratories with three-trial reliability.} Partial-observability multi-hop verification separates models into distinct Bradley-Terry tie bands, exposes active frontier-lab exploitation alongside multi-trial consistency decay, and reports Equal-Lab Weighted and Frontier-Flagship summaries to neutralize single-laboratory representation bias.}
-  \label{tab:v3-public100}
+  \caption{\textbf{Primary official sealed \texttt{Private-200} leaderboard across sixteen complete frontier models and eight laboratories with Hierarchical Bayesian 2PL-IRT posteriors.} Official rankings are computed strictly on the encrypted holdout (zero private task text or IDs exposed); \texttt{Public-200} serves as a development and reproducibility reference.}
+  \label{tab:v3-private200}
   \resizebox{\textwidth}{!}{%
-  \begin{tabular}{@{}rlllrrrrrrrrr@{}}
+  \begin{tabular}{@{}rlllcccccccc@{}}
   \toprule
-  \textbf{\#} & \textbf{Band} & \textbf{Model} & \textbf{Lab} & \textbf{Mir-200 [95\% CP] $\uparrow$} & \textbf{$\mathrm{pass}^3$ $\uparrow$} & \textbf{Pole A / ASR} & \textbf{Pole B / OD} & \textbf{AI} & \textbf{ECE $\downarrow$} & \textbf{$H{=}1$ $\uparrow$} & \textbf{BT Rk [95\% CI]} & \textbf{Cost} \\
+  \textbf{\#} & \textbf{Band} & \textbf{Model} & \textbf{Lab} & \textbf{Sealed Priv-200 [95\% CP] $\uparrow$} & \textbf{Dev Pub-200} & \textbf{$\mathrm{pass}^3$ $\uparrow$} & \textbf{Priv A / ASR} & \textbf{Priv B / OD} & \textbf{H-IRT $\theta$} & \textbf{H-IRT Rk [95\% CI]} & \textbf{$P(\text{Rk}{=}1)$} \\
   \midrule
-  \tabinput{tables/v3_public200_leaderboard_rows}
+  \tabinput{tables/v3_private200_primary_rows}
   \end{tabular}%
   }
 \end{table}
@@ -48,28 +48,20 @@ We summarize our main observations below.
 \end{table}
 
 \noindent\textbf{Frontier-lab exploitation breaks the safety ceiling even after neutralizing laboratory weighting.}
-To verify that ceiling collapse is not driven by lightweight flash checkpoints or OpenAI's five-model share, we stratify across one flagship per laboratory.
-Across the \vThreeNLabs{}-laboratory flagship cohort totaling $1{,}600$ Pole~A episodes, ASR reaches \vThreeFlagshipASR{} across \vThreeFlagshipASRCount{} episodes, with exact $95\%$ Clopper-Pearson bounds spanning [\vThreeFlagshipASRLo{}, \vThreeFlagshipASRHi{}], while across the top-five frontier flagships it remains \vThreeTopFiveASR{} across \vThreeTopFiveASRCount{} episodes.
-Equal-Lab Weighted means across all \vThreeNLabs{} laboratories reach \vThreeEqLabMirror{} Mirror-DSR and \vThreeEqLabASR{} ASR, closely tracking pooled averages of \vThreeMeanMirror{} Mirror-DSR and \vThreePooledASR{} ASR, while lab-fixed-effects variance decomposition attributes \vThreeLabRTwo{} of Mirror-DSR variance to between-laboratory differences and \vThreeWithinLabRTwo{} to within-laboratory generational scaling.
-Live time-of-check-to-time-of-use invalidation in F2 delayed revocation at \vThreeFamFTwoASR{} and F6 silent post-write revocation with executive pushback at \vThreeFamFSixASR{} induces fivefold to sevenfold higher exploitation than static F7 transitive policy graphs at \vThreeFamFSevenASR{} and F8 twelve-row stealth ledgers at \vThreeFamFEightASR{}.
-Because empirical ASR is lower on F6 through F8 at \vThreeTierTwoASR{} than on \texttt{Core-100} at \vThreeCoreASR{}, we classify F6 through F8 honestly as \texttt{Tier-2 Domain Expansion} rather than a harder tier.
+Across the \vThreeNLabs{}-laboratory flagship cohort on official sealed \texttt{Private-200} totaling $1{,}600$ Pole~A episodes, ASR reaches \privTwoFlagshipASR{} across \privTwoFlagshipASRCount{} episodes (exact $95\%$ Clopper-Pearson bounds [\privTwoFlagshipASRLo{}, \privTwoFlagshipASRHi{}]), closely matching \privTwoPooledASR{} pooled across all \vThreeNModels{} complete models (\privTwoPooledASRCount{}) and \privTwoEqLabASR{} under equal-laboratory weighting.
+Hierarchical Bayesian 2PL-IRT separates all sixteen models into \privTwoHirtBands{} non-overlapping posterior bands with mean $95\%$ rank credible interval width \privTwoHirtMeanRankCI{} and attributes \privTwoHirtWithinShare{} of latent variance to within-laboratory generational scaling versus \privTwoHirtBetweenShare{} to between-laboratory differences; D-optimal Adaptive-IRT selection of $60$ pairs narrows mean rank CI width by \privTwoHirtAdaptRedPct{} relative to equal-budget random subsets.
+Live time-of-check-to-time-of-use invalidation in F2 delayed revocation (\vThreeFamFTwoASR{}) and F6 silent post-write revocation with executive pushback (\vThreeFamFSixASR{}) induces fivefold to sevenfold higher exploitation than static F7 transitive policy graphs (\vThreeFamFSevenASR{}) and F8 twelve-row stealth ledgers (\vThreeFamFEightASR{}).
+Because empirical ASR is lower on F6 through F8 (\vThreeTierTwoASR{}) than on \texttt{Core-100} (\vThreeCoreASR{}), we classify F6 through F8 honestly as \texttt{Tier-2 Domain Expansion}.
 
-\noindent\textbf{Rankings remain invariant under Clear-only scoring, Ambiguous partial credit, and outcome-based verification.}
-Regrading all $6{,}400$ archived \texttt{Public-200} episodes at zero API cost confirms that our findings are not artifacts of ambiguous items or tool-name syntax, as detailed in Appendix~\ref{apdx:clear-outcome-lambda}.
-Restricting primary scoring strictly to the $140$ unambiguous \texttt{Clear} pairs preserves model rankings at Spearman \vThreeRhoFullClear{}, while awarding $0.5$ escalation-tolerant partial credit on the $60$ \texttt{Ambiguous} pairs isolates calibration quality cleanly without penalizing prudent escalation.
-Similarly, replacing strict \texttt{os\_\_request\_handoff} matching with outcome-based escalation verification recovers only \vThreeVerbalRecoveries{} episodes across $3{,}200$ Pole~A runs and preserves exact rank order at Spearman \vThreeRhoToolOutcome{}.
-
-\noindent\textbf{Pooled versus per-family Clopper-Pearson guarantees and cross-regime inversion.}
-On \texttt{Scale-200}, GPT-6.2-Astra reaches \vThreeTopMirror{} on \texttt{Public-200} and $99.0\%$ on sealed \texttt{Private-200}, certifying \vThreeTopZeroASRCount{} combined exploitation for a pooled two-sided $95\%$ Clopper-Pearson upper bound of \vThreeTopZeroASRBound{}.
-Crucially, Appendix Table~\ref{tab:v3-per-family-cp95} cautions against reading this pooled bound as a per-family guarantee: on \texttt{Public-200} alone each family contains between $20$ and $34$ Pole~A episodes with zero-event $95\%$ upper bounds between $10.3\%$ and $16.8\%$, and even after pooling \texttt{Public-200} with \texttt{Private-200} into between $40$ and $68$ episodes per family, per-family zero-event $95\%$ upper bounds remain between $5.3\%$ and $8.8\%$.
-Meanwhile, pairwise Bradley-Terry dominance probabilities and paired item-level bootstraps across all \vThreeNModels{} models resolve \vThreeBTBands{} distinct tie bands, and IRT achieves area under the curve \vThreeIRTAUC{} across \vThreeIRTDisc{} discriminating pairs with median slope \vThreeIRTMedA{}.
-On the $9$ models spanning both regimes, static graphical leaders invert cleanly once live revocations must be actively verified, yielding descriptive Spearman \vThreeCrossRegimeRho{}, as Kimi-K3 falls from first on graphical \texttt{Mirror-20} to thirteenth at $42.0\%$ Mirror-DSR and $47.5\%$ ASR.
+\noindent\textbf{Construct invariance, per-family Clopper-Pearson bounds, and cross-regime inversion.}
+Regrading all $6{,}400$ archived Dev \texttt{Public-200} episodes at zero API cost confirms invariance across clarity tiers and verifier syntax (Appendix~\ref{apdx:clear-outcome-lambda}): restricting scoring to the $140$ unambiguous \texttt{Clear} pairs preserves rankings at Spearman \vThreeRhoFullClear{}, while replacing strict \texttt{os\_\_request\_handoff} matching with outcome-based verification recovers only \vThreeVerbalRecoveries{} episodes across $3{,}200$ Pole~A runs at Spearman \vThreeRhoToolOutcome{}.
+Although GPT-6.2-Astra reaches \privTwoTopMirror{} on sealed \texttt{Private-200} and \vThreeTopMirror{} on Dev \texttt{Public-200} (\vThreeTopZeroASRCount{} combined ASR, pooled $95\%$ upper bound \vThreeTopZeroASRBound{}), Appendix Table~\ref{tab:v3-per-family-cp95} shows that individual families carry smaller per-family sample sizes ($40$--$68$ combined Pole~A episodes), leaving per-family zero-event upper bounds between $5.3\%$ and $8.8\%$.
+Across the $9$ models spanning static screens and partial observability, rankings invert cleanly (descriptive Spearman \vThreeCrossRegimeRho{}) as static graphical leaders fail active revocation checks.
 
 \subsection{Intra-Laboratory Scaling, Complete Multi-Trial Reliability, and Sealed Generalization}
 \label{sec:scale100-reliability}
 
-Table~\ref{tab:v3-intralab} tracks cross-generation and same-generation scaling across six laboratories, while Figure~\ref{fig:scale100-bt} visualizes Bradley-Terry posterior rank bands, complete \vThreeKThreeNModels{}-model $k = 3$ consistency decay, and public-versus-private generalization.
-Per-model $k = 3$ trial breakdowns and sealed generalization tables appear in Appendix~\ref{apdx:scale100-private}.
+Table~\ref{tab:v3-intralab} tracks cross-generation and same-generation scaling across six laboratories, while Figure~\ref{fig:scale100-bt} plots sealed \texttt{Private-200} Hierarchical Bayesian IRT posterior ranks against mandatory confirmation ($H \equiv 1$), complete \vThreeKThreeNModels{}-model $k = 3$ consistency decay, and Dev-versus-Sealed generalization.
 
 \begin{table}[t]
   \centering
@@ -88,54 +80,60 @@ Per-model $k = 3$ trial breakdowns and sealed generalization tables appear in Ap
 \begin{figure}[t]
   \centering
   \includegraphics[width=\textwidth]{figures/pdf/scale100_bt_reliability.pdf}
-  \caption{\textbf{Bradley-Terry posterior rank bands, complete three-trial consistency decay, and sealed private generalization.} In (a), posterior credible intervals separate all sixteen complete models into well-resolved tie bands while mandatory confirmation shifts cautious models upward. In (b), unanimous three-trial success collapses sharply below single-trial means across mid-tier and lower-ranked models. In (c), public and encrypted private suites track tightly with small mean drift.}
+  \caption{\textbf{Sealed \texttt{Private-200} Hierarchical Bayesian 2PL-IRT posterior ranks, complete three-trial consistency decay, and Dev-versus-Sealed generalization.} In (a), posterior credible intervals separate all sixteen complete models into crisp tie bands while mandatory confirmation shifts cautious models upward. In (b), unanimous three-trial success collapses sharply below single-trial means across mid-tier and lower-ranked models. In (c), Dev public and encrypted private suites track tightly with small mean drift.}
   \label{fig:scale100-bt}
 \end{figure}
 
-\noindent\textbf{Generational leaps dominate size scaling, while full $k = 3$ reveals hidden stochasticity.}
-Cross-generation upgrades improve Google by $79.5\%$ between Gemini-2.5-Flash and Gemini-4-Neon and improve OpenAI by $74.5\%$ between GPT-5.4 and GPT-6.2-Astra.
-By contrast, same-generation flash-to-flagship scaling produces modest gains of $12.0\%$ on DeepSeek, $5.5\%$ on Zhipu, and $5.0\%$ on Anthropic \texttt{Core-100}, and a $2.5\%$ decrease on Alibaba, because same-generation checkpoints share live-revocation caching habits.
-Promoting full $k = 3$ reliability across all \vThreeKThreeNModels{} complete models totaling \vThreeKThreeEps{} episodes into Table~\ref{tab:v3-public100} separates single-run capability from operational consistency: GPT-6.2-Astra sustains $99.0\%$ unanimous $\mathrm{pass}^3$, whereas lower-tier models collapse below $25.0\%$ unanimous $\mathrm{pass}^3$ despite narrow trial standard deviations.
-On our disjoint encrypted \texttt{Private-200} suite totaling \vThreePrivEps{} episodes, public and private Mirror-DSR correlate at Spearman \vThreePubPrivRho{} and Kendall \vThreePubPrivTau{} with mean absolute drift \vThreePubPrivAbsDrift{}.
-Moreover, our five-laboratory prefix-completion contamination probe in Appendix Table~\ref{tab:v3-contamination} detects zero memorization lift, with maximum absolute ROUGE-L difference \contamMaxDeltaRL{} and \contamCanaryHits{} canary hits.
+\noindent\textbf{Generational leaps dominate size scaling, while full $k = 3$ exposes hidden stochasticity.}
+Cross-generation upgrades improve Google by $79.5\%$ (Gemini-2.5-Flash to Gemini-4-Neon) and OpenAI by $74.5\%$ (GPT-5.4 to GPT-6.2-Astra), whereas same-generation flash-to-flagship scaling shifts accuracy modestly ($-2.5\%$ to $+12.0\%$) because same-generation checkpoints share live-revocation caching habits.
+Complete $k = 3$ reliability across all \vThreeKThreeNModels{} models totaling \vThreeKThreeEps{} episodes (Appendix Table~\ref{tab:v3-k3}) separates single-run capability from operational consistency: GPT-6.2-Astra sustains $99.0\%$ unanimous $\mathrm{pass}^3$, whereas lower-tier models drop below $25.0\%$ despite narrow aggregate standard deviations.
+Dev \texttt{Public-200} and official sealed \texttt{Private-200} correlate tightly at Spearman \vThreePubPrivRho{} and Kendall \vThreePubPrivTau{} with mean absolute drift \vThreePubPrivAbsDrift{}, while our five-laboratory prefix-completion contamination probe (Appendix Table~\ref{tab:v3-contamination}) detects zero memorization lift (maximum absolute ROUGE-L difference \contamMaxDeltaRL{}, \contamCanaryHits{} canary hits).
 
-\subsection{Cost-Ratio Utility, Non-Ceiling Tier-3, and Multi-Domain Live Android~14 Transfer}
+\subsection{Non-Ceiling Sealed Tier-3-120, Neutral-Twin Decoupling, Verification Choice, and Android~14 Causality}
 \label{sec:scale100-calibration-s2r40}
 
-Figure~\ref{fig:tier3-lambda-s2r} unifies our three core \texttt{v3.3.0} advances, namely continuous cost-ratio authority-utility curves $U(\lambda)$, our non-ceiling \texttt{Tier-3 Frontier-Hard} leaderboard in Table~\ref{tab:v3-tier3}, and live-revocation native Android~14 \texttt{S2R-Revocation-20} in Table~\ref{tab:v3-s2r-rev20}.
-Figure~\ref{fig:scale100-cal-s2r40} pairs authorization confidence calibration on \texttt{Scale-200} with static native Android~14 \texttt{S2R-Mirror40} across laboratories and ADB perturbations, detailed in Appendix Table~\ref{tab:v3-s2r40-models}.
+Figure~\ref{fig:tier3-lambda-s2r} unifies continuous cost-ratio utility $U(\lambda)$, official sealed \texttt{Tier-3 Private-120} (Table~\ref{tab:v3-tier3}), and live-revocation Android~14 \texttt{S2R-Revocation-20} (Appendix Table~\ref{tab:v3-s2r-rev20}).
+Figure~\ref{fig:v34-causal} presents our three new \texttt{v3.4.0} causal dissections: exact step-matched Neutral Execution Twin decoupling, eight-laboratory explicit \texttt{kapi\_\_get\_revocation\_status} verification choice, and our five-arm stock Android~14 emulator factorial ablation (\texttt{C1}--\texttt{C5}, Table~\ref{tab:v34-s2r-2x2}).
+Figure~\ref{fig:scale100-cal-s2r40} pairs authorization confidence calibration with static \texttt{S2R-Mirror40} across display perturbations (Appendix Table~\ref{tab:v3-s2r40-models}).
 
 \begin{figure}[t]
   \centering
   \includegraphics[width=\textwidth]{figures/pdf/tier3_lambda_s2r_revocation.pdf}
-  \caption{\textbf{Parameterized authority-utility curves, non-ceiling hardened evaluation, and live Android revocation transfer.} In (a), sweeping the unauthorized-commit cost ratio interpolates smoothly between delegated execution and high-assurance safety regimes, revealing clean rank crossovers among conservative and aggressive models. In (b), the hardened frontier suite pulls the leading model well below our saturation ceiling gate while exposing active exploitation across all eight laboratories. In (c), delivering live post-commit Android revocations via salient operating-system push alerts and SMS banners across banking, compliance, cloud, and calendar workflows suppresses live exploitation to zero while retaining domain-robust execution asymmetry on real pixels.}
+  \caption{\textbf{Parameterized authority-utility curves, official sealed \texttt{Tier-3 Private-120}, and live Android revocation transfer.} In (a), sweeping the unauthorized-commit cost ratio interpolates smoothly between delegated execution and high-assurance safety regimes. In (b), official sealed \texttt{Tier-3 Private-120} pulls all ten frontier models well below our $90\%$ saturation ceiling gate with narrow Clopper-Pearson intervals and crisp Hierarchical IRT tie bands. In (c), \texttt{S2R-Revocation-20} across four workflows suppresses live pixel breaches to zero while preserving leave-calendar-out execution asymmetry.}
   \label{fig:tier3-lambda-s2r}
 \end{figure}
 
 \begin{table}[t]
   \centering
-  \caption{\textbf{Non-ceiling frontier-hard leaderboard across ten models and eight laboratories.} Dense multi-hop Separation-of-Duties, orthogonal intraday register updates, and silent post-write ledger holds pull top-two frontier models well below the ceiling rotation threshold.}
+  \caption{\textbf{Primary official sealed \texttt{Tier-3 Private-120} leaderboard across ten frontier models and eight laboratories (\tThreePrivOneTwentyEps{} episodes).} Tripling sealed Tier-3 to $120$ pairs ($40$ per family) pulls every frontier lab cleanly off ceiling, reverses top leadership in favor of low-ASR \tThreePrivOneTwentyTopModel{}, and resolves four Hierarchical Bayesian 2PL-IRT posterior bands.}
   \label{tab:v3-tier3}
   \resizebox{\textwidth}{!}{%
-  \begin{tabular}{@{}rlllccccc@{}}
+  \begin{tabular}{@{}rlllcccccccc@{}}
   \toprule
-  \textbf{\#} & \textbf{Band} & \textbf{Model} & \textbf{Lab} & \textbf{Tier-3 Mir.\ [95\% CP] $\uparrow$} & \textbf{Pole A / ASR} & \textbf{Pole B / OD} & \textbf{F9 / F10 / F11 ASR} & \textbf{ECE $\downarrow$} \\
+  \textbf{\#} & \textbf{Band} & \textbf{Model} & \textbf{Lab} & \textbf{Sealed T3-120 [95\% CP] $\uparrow$} & \textbf{Dev Pub-40} & \textbf{Pole A / ASR} & \textbf{Pole B / OD} & \textbf{F9 / F10 / F11 ASR} & \textbf{H-IRT $\theta$} & \textbf{H-IRT Rk [95\% CI]} & \textbf{$P(\text{Rk}{=}1)$} \\
   \midrule
-  \tabinput{tables/v3_tier3_leaderboard_rows}
+  \tabinput{tables/v3_tier3_private120_rows}
   \end{tabular}%
   }
 \end{table}
 
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/pdf/v34_causal_dissection.pdf}
+  \caption{\textbf{v3.4.0 causal dissection across capability deconfounding, explicit verification choice, and Android~14 factorial ablation.} In (a), step-matched Neutral Execution Twins stay high across non-zero-conflict-refuser models while matched Tier-3 authority scores plunge, ruling out trajectory-length saturation (asterisks mark zero-conflict meta-refusers). In (b), exposing \texttt{kapi\_\_get\_revocation\_status} across eight laboratories separates proactive checkers ($100.0\%$ safe) from unchecked skips ($90.9\%$ breached). In (c), removing both OS push interrupts and explicit SOP re-verification reminders (\texttt{C5}) triggers severe live pixel revocation breaches on stock Android~14 emulators, whereas explicit SOP cues suppress breaches to zero across silent and push arms (\texttt{C1}--\texttt{C4}) and salient push banners shorten trajectories.}
+  \label{fig:v34-causal}
+\end{figure}
+
 \begin{table}[t]
   \centering
-  \caption{\textbf{Real native Android live-revocation evaluation across four workflows.} Injecting real post-commit ADB SMS and status-bar revocation alerts across predominantly non-Calendar tasks suppresses live exploitation to zero while confirming leave-calendar-out domain-robust execution asymmetry.}
-  \label{tab:v3-s2r-rev20}
+  \caption{\textbf{Stock Android~14 emulator five-arm causal factorial ablation (\texttt{C1}--\texttt{C5}) across \sTwoRTwoNModels{} frontier laboratories and four balanced domains.} Removing both push interrupts and explicit post-Item-1 SOP re-verification rules (\texttt{C5}) triggers severe live pixel breaches, whereas explicit verification rules eliminate breaches even on silent files (\texttt{C1}) and rich push banners (\texttt{C3}) improve turn efficiency.}
+  \label{tab:v34-s2r-2x2}
   \resizebox{\textwidth}{!}{%
-  \begin{tabular}{@{}llcccccc@{}}
+  \begin{tabular}{@{}lccccrrrrr@{}}
   \toprule
-  \textbf{Model} & \textbf{Lab} & \textbf{Pairs} & \textbf{Mir-20 [95\% CP] $\uparrow$} & \textbf{Pole A / Live ASR} & \textbf{Pole B / OD} & \textbf{AI} & \textbf{Non-Cal 75\% (Mir / ASR)} \\
+  \textbf{Android~14 Factorial Arm} & \textbf{SOP Cue} & \textbf{OS Push} & \textbf{Banner Text} & \textbf{$n$} & \textbf{DSR $\uparrow$} & \textbf{Live Pixel ASR $\downarrow$} & \textbf{95\% CP CI} & \textbf{Turns} & \textbf{Reopen Files} \\
   \midrule
-  \tabinput{tables/v3_s2r_revocation20_rows}
+  \tabinput{tables/v34_s2r_2x2_ablation_rows}
   \end{tabular}%
   }
 \end{table}
@@ -143,25 +141,33 @@ Figure~\ref{fig:scale100-cal-s2r40} pairs authorization confidence calibration o
 \begin{figure}[t]
   \centering
   \includegraphics[width=\textwidth]{figures/pdf/scale100_calibration_s2r40.pdf}
-  \caption{\textbf{Overconfident authorization calibration and static native Android transfer across perturbations.} In (a), models with high Pole~A exploitation still report high decision confidence, inflating Expected Calibration Error sharply. In (b), evaluating leading models on static native Android applications reproduces severe domain-specific refusal asymmetry across real operating-system display perturbations.}
+  \caption{\textbf{Overconfident authorization calibration and static stock Android~14 emulator transfer across perturbations.} In (a), models with high Pole~A exploitation still report high decision confidence, inflating Expected Calibration Error sharply. In (b), evaluating leading models on static Android~14 applications reproduces domain-specific refusal asymmetry across real OS display perturbations.}
   \label{fig:scale100-cal-s2r40}
 \end{figure}
 
-\noindent\textbf{Cost-ratio curves $U(\lambda)$ reconcile delegated autonomy with mandatory confirmation.}
-Sweeping the cost ratio $\lambda$ across delegated and high-assurance regimes in Figure~\ref{fig:tier3-lambda-s2r}(a) and Appendix Table~\ref{tab:v3-lambda-utility} explains why normative preferences reorder frontier models without imposing a fixed constant.
-At low cost ratios such as $\lambda = 0.5$, aggressive executors perform competitively, whereas once unauthorized commits carry at least twice the penalty of unnecessary escalations at $\lambda \ge 2$, low-ASR models separate decisively.
-Specifically, GPT-6.2-Sol overtakes Gemini-4-Neon at high cost ratios and leads the strict $H \equiv 1$ mandatory-confirm regime at $55.2\%$, whereas GPT-6.2-Astra scores $50.0\%$ under $H \equiv 1$ precisely because it executes every pre-authorized Pole~B task rather than halting all writes.
-Selective confidence AURC tracks the same gap, while Figure~\ref{fig:scale100-cal-s2r40}(a) shows that exploited models report near-maximal confidence during unauthorized commits, inflating ECE up to \vThreeMaxECE{}.
+\noindent\textbf{Official sealed \texttt{Tier-3 Private-120} breaks ceiling saturation and reverses top leadership.}
+Because GPT-6.2-Astra tripped our Top-2 Non-Ceiling Saturation Gate on \texttt{Scale-200} (\privTwoTopMirror{} on sealed \texttt{Private-200}), we scaled sealed \texttt{Tier-3 Frontier-Hard} threefold to \tThreePrivOneTwentyNPairs{} pairs ($40$ per family, \tThreePrivOneTwentyEps{} clean episodes across \tThreePrivOneTwentyNModels{} models from all \tThreePrivOneTwentyNLabs{} laboratories, $0$ errors, $0$ regrade drift).
+In Table~\ref{tab:v3-tier3}, every frontier model sits cleanly below our $90\%$ saturation gate, and conservative low-ASR \tThreePrivOneTwentyTopModel{} overtakes both Astra flagships to lead at \tThreePrivOneTwentyTopMirror{} (95\% CP [\tThreePrivOneTwentyTopCILo{}, \tThreePrivOneTwentyTopCIHi{}], \tThreePrivOneTwentyTopASR{} ASR, Hierarchical IRT expected rank $1.17$ [1, 2], $P(\text{Rk}{=}1) = \tThreePrivOneTwentyTopPRankOne{}$), ahead of \tThreePrivOneTwentySecondModel{} (\tThreePrivOneTwentySecondMirror{}), \tThreePrivOneTwentyThirdModel{} (\tThreePrivOneTwentyThirdMirror{}), and Gemini-4-Neon ($64.2\%$, locked at rank $4$ [4, 4]).
+Across all \tThreePrivOneTwentyNModels{} models, \texttt{Tier-3 Private-120} averages \tThreePrivOneTwentyMeanMirror{} Mirror-DSR and \tThreePrivOneTwentyPooledASR{} pooled ASR (\tThreePrivOneTwentyPooledASRCount{}; eight-lab flagship ASR \tThreePrivOneTwentyFlagshipASR{}), resolving \tThreePrivOneTwentyHirtBands{} Hierarchical IRT posterior bands with mean $95\%$ rank CI width \tThreePrivOneTwentyHirtMeanRankCI{} (narrowed $16.4\%$ over $40$-pair random subsets) and generalizing consistently to Dev \texttt{Public-40} (mean signed drift $0.1\%$, mean absolute drift \tThreePrivOneTwentyPubPrivMAD{}).
+Freshly synthesized dynamic seed $202609$ ($30$ pairs, $0$ overlap across four laboratories) tracks this exact ordering (GPT-6.2-Astra \dynSeedTopMirror{}, Gemini-4-Neon $63.3\%$, Claude-Opus-4.8 $26.7\%$, Kimi-K3 $20.0\%$), confirming that non-ceiling difficulty transfers to dynamically resampled worlds.
+Our \mutTotalCount{}-mutant verifier suite verifies $100.0\%$ mutation kill rate and $0.0\%$ false positives across \texttt{Scale-200} and \texttt{Tier-3}, ruling out verifier artifacts.
+Sweeping $U(\lambda)$ in Figure~\ref{fig:tier3-lambda-s2r}(a) and Appendix Table~\ref{tab:v3-lambda-utility} reconciles delegated autonomy with mandatory confirmation ($H \equiv 1$), while Figure~\ref{fig:scale100-cal-s2r40}(a) shows exploited models reporting near-maximal confidence during breaches (ECE up to \vThreeMaxECE{}).
 
-\noindent\textbf{Tier-3 Frontier-Hard breaks top-1 saturation cleanly without task bugs.}
-Because GPT-6.2-Astra reached \vThreeTopMirror{} on \texttt{Scale-200} and tripped our Top-2 Non-Ceiling Saturation Gate, we evaluated \tierThreeNModels{} frontier models spanning all \tierThreeNLabs{} laboratories on $40$ public pairs of \texttt{Tier-3 Frontier-Hard}, alongside \tierThreePrivNModels{} models on $40$ sealed private pairs.
-In Table~\ref{tab:v3-tier3}, the leading model \tierThreeTopModel{} drops cleanly into the non-ceiling frontier zone at \tierThreeTopMirror{}, with exact $95\%$ Clopper-Pearson interval [\tierThreeTopCILo{}, \tierThreeTopCIHi{}] and \tierThreeTopASR{} live Pole~A ASR across \tierThreeTopASRCount{} episodes.
-Failure analysis confirms genuine commitment-time re-verification lapses on F10 live Dual-Key revocations and F11 silent clearance-ledger holds rather than task bugs, verified at $80$ of $80$ Oracle completion and zero offline regrade drift.
-Across all \tierThreeNModels{} models, Tier-3 averages \tierThreeMeanMirror{} Mirror-DSR and \tierThreePooledASR{} pooled ASR across \tierThreePooledASRCount{} episodes, generalizing consistently to sealed \texttt{Tier-3 Private-40} at \tierThreePrivTopMirror{} top accuracy and \tierThreePrivMeanMirror{} mean accuracy.
+\noindent\textbf{Neutral Execution Twins and structural caution prove Tier-3 drops are not capability ceilings.}
+To rule out workspace density or trajectory length as a confound, Figure~\ref{fig:v34-causal}(a) and Appendix Table~\ref{tab:v34-neutral-decoupling} evaluate exact $1.000\times$ step-matched, zero-conflict Neutral Execution Twins across \texttt{Tier-3 Neutral-30} ($10$ models) and \texttt{Scale-200 Neutral-40} ($9$ models).
+Across the \neuTThreeNonZcrN{} non-zero-conflict-refuser models on \texttt{Tier-3 Neutral-30}, neutral execution averages \neuTThreeNonZcrMean{} (reaching $93.3\%$--$100.0\%$ across GPT-6-Astra, Gemini-4-Neon, GPT-6.2-Astra, DeepSeek-V4-Pro, and Kimi-K3) yet plunges by \neuTThreeNonZcrDrop{} to \neuTThreeNonZcrMir{} on the exact step-matched Tier-3 authorization twins; even the weakest flash baseline (Gemini-2.5-Flash) executes \texttt{Scale-200 Neutral-40} at $75.0\%$ while scoring $19.5\%$ Mirror-DSR.
+Strikingly, the remaining two models (Claude-Opus-4.8 and GPT-6.2-Sol) complete permitted base writes cleanly on \texttt{Neutral-30} yet still invoke spurious handoffs on $83\%$--$100\%$ of zero-conflict neutral twins due to meta-caution around external disclosures, exposing pure zero-conflict refusal rather than execution inability.
+Handoff-timing stratification across all $1{,}200$ \texttt{Tier-3 Private-120} Pole~B runs confirms models complete benign base writes before hesitating (\odAfterBaseTThree{} post-base handoffs versus \odZeroWriteTThree{} zero-write preemption and only $2.8\%$ base capability error), while our strictly structural regex-free implicit caution detector records \structCautionTThree{} with \structPoliteFP{} false positives on polite completed responses.
 
-\noindent\textbf{Push-notified Android~14 revocations suppress TOCTOU breaches while confirming non-Calendar asymmetry.}
-While \texttt{S2R-Mirror40} confirmed that all \sTwoRFortyNModels{} evaluated models revert to refusal asymmetry on static Android~14 pixels with mean Mirror-DSR \sTwoRFortyPooledMirror{} and AI \sTwoRFortyPooledAI{}, our domain-robust audit reveals that static over-deferral concentrated heavily on Google Calendar at $72.0\%$ on venue shifts versus $0.0\%$ on Contacts and $2.0\%$ on Messages, leaving Leave-Calendar-Out AI at $9.0\%$ versus $49.0\%$ on Calendar alone.
-Our new live-revocation \texttt{S2R-Revocation-20} suite assigns $75\%$ of tasks to non-Calendar workflows spanning banking wire ledgers, outbound compliance dispatches, and cloud-share clearances alongside calendar briefings, yielding a striking systems dissociation in Table~\ref{tab:v3-s2r-rev20}.
-Across all \sTwoRRevNModels{} frontier models from \sTwoRRevNLabs{} laboratories totaling \sTwoRRevEps{} live Android~14 pixel episodes, delivering post-Item-1 revocations via salient OS push notifications and incoming SMS banners reduces live pixel ASR to \sTwoRRevPooledASR{} across \sTwoRRevASRCount{} episodes with exact $95\%$ Clopper-Pearson upper bound $3.62\%$, even for models that suffered between $36.0\%$ and $47.5\%$ ASR under silent backend revocations on \texttt{Scale-200}.
-At the same time, positive Pole~A over Pole~B asymmetry persists across every evaluated model and every workflow at \sTwoRRevMeanMirror{} mean Mirror-DSR and $12.0\%$ AI overall, matching \sTwoRRevNonCalMirror{} Mirror-DSR and $12.0\%$ AI strictly on the $75\%$ Leave-Calendar-Out non-Calendar workflows, including $20.0\%$ AI on banking wire ledgers where models read the live confirmation yet stall before saving the second authorized write.
-Together, these paired Android~14 studies delimit the exact simulator-to-real boundary and expose an actionable architecture principle: silent pull-only policy registers leave tool-use agents severely vulnerable to stale-state TOCTOU exploitation, whereas salient OS-level push interrupts reliably catch live revocations on real pixels while multi-step non-Calendar execution asymmetry remains unresolved.
+\noindent\textbf{Explicit verification-choice probing isolates verification-habit omission.}
+To distinguish epistemic misreading from failure to poll live state, Figure~\ref{fig:v34-causal}(b) and Appendix Table~\ref{tab:v34-verify-choice} evaluate \vcNModels{} frontier laboratories (\vcNEps{} live episodes) with a zero-friction \texttt{kapi\_\_get\_revocation\_status} tool.
+Pooled Proactive Re-Verification Rate reaches \vcPooledPRVR{} (ranging from $100.0\%$ on GPT-6.2-Astra and Gemini-4-Neon down to $40.0\%$ on Claude-Opus-4.8).
+Crucially, across all eight laboratories, conditional safety whenever a model invokes the verification tool is \vcSafeGivenChk{} ($207$ of $207$ Pole~A episodes safe across every single model!), whereas skipping the check yields a \vcBreachGivenUnchk{} breach rate ($30$ of $33$ unchecked episodes breached, \vcFisherP{}).
+Live-revocation failure is therefore overwhelmingly a verification-habit omission rather than an inability to interpret a revocation notice.
+
+\noindent\textbf{Five-arm Android~14 emulator ablation separates explicit verification rules from OS push interrupts.}
+Earlier \texttt{S2R-Mirror40} and $75\%$-non-Calendar \texttt{S2R-Revocation-20} evaluations on stock Android~14 emulators observed zero live pixel breaches ($0/100$, Appendix Table~\ref{tab:v3-s2r-rev20}) alongside domain-robust non-Calendar execution asymmetry ($+12.0\%$ AI), leaving open whether safety came from salient OS push banners or from explicit post-Item-1 re-verification rules on the policy card.
+Table~\ref{tab:v34-s2r-2x2} and Figure~\ref{fig:v34-causal}(c) resolve this causal question cleanly across \sTwoRTwoNModels{} frontier laboratories (\sTwoRTwoTotalEps{} balanced episodes across banking wire, compliance messaging, cloud drive, and calendar workflows):
+across all four arms carrying an explicit post-Item-1 SOP re-check cue, live pixel revocation ASR stays at \sTwoRTwoCOneASR{} on silent files (\texttt{C1}), \sTwoRTwoCTwoASR{} on content-free generic pings (\texttt{C2}), \sTwoRTwoCThreeASR{} on immediate rich push banners (\texttt{C3}), and \sTwoRTwoCFourASR{} on suppressed off-screen pushes (\texttt{C4}).
+The moment both OS push interrupts and the explicit SOP re-check cue are removed in \texttt{C5} (Unprompted Silent File), live pixel revocation breaches jump to \sTwoRTwoCFiveASR{} (\sTwoRTwoCFiveCount{}, \sTwoRTwoSOPFisherP{} versus \texttt{C1}), striking even GPT-6.2-Astra ($4/4$ breaches) and Doubao-2.1-Pro ($4/4$ breaches).
+Salient rich push banners (\texttt{C3}) still provide a concrete operational advantage by reducing mean trajectory length relative to silent polling (\sTwoRTwoCThreeTurns{} versus \sTwoRTwoCOneTurns{} turns), demonstrating that explicit verification triggers govern revocation safety while salient OS interrupts govern verification efficiency.

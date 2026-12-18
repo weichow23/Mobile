@@ -1,0 +1,60 @@
+name: FrontierMobile Living-Benchmark & Falsification CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  living-benchmark-falsification-and-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt fastapi uvicorn pytest
+      - name: Run deterministic verifier mutation tests (Scale-200 & Tier-3)
+        run: PYTHONPATH=. python3 qa/mutation_test_v3.py
+      - name: Run universal anti-shortcut & Turn-1 serialized payload zero-leakage gate
+        run: PYTHONPATH=. python3 scripts/run_universal_antishortcut_gate.py
+      - name: Verify hash-chained custody audit log & zero repository leakage
+        run: |
+          PYTHONPATH=. python3 scripts/sealed_holdout_ops.py verify-custody-chain
+          PYTHONPATH=. python3 scripts/audit_git_leakage.py
+      - name: Run executable Living-Benchmark Falsification CI Gates (F1–F5)
+        run: PYTHONPATH=. python3 scripts/check_falsification_gates.py
+      - name: Run full pytest verification suite
+        run: PYTHONPATH=. pytest -q
+      - name: Upload Falsification CI Report artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontiermobile-falsification-ci-report
+          path: results/v34_falsification_ci_report.json
+
+  dual-container-isolation-lite16:
+    runs-on: ubuntu-latest
+    needs: living-benchmark-falsification-and-tests
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build dual-container sidecar and agent images
+        run: |
+          docker build -f Dockerfile.agent -t mobileharbor/agent:2.0 .
+          docker build -f Dockerfile.sidecar -t mobileharbor/sidecar:2.0 .
+      - name: Verify dual-container isolation & oracle parity
+        run: |
+          PYTHONPATH=. python3 scripts/verify_harbor_docker_real.py \
+            --dataset mobileharbor-frontier-lite@2.3 \
+            --out-json results/harbor_docker_real_lite16_proof.json
+      - name: Upload dual-container proof artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontiermobile-dual-container-proof
+          path: results/harbor_docker_real_lite16_proof.json

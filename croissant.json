@@ -46,10 +46,10 @@
   },
   "@type": "sc:Dataset",
   "name": "FrontierMobile",
-  "alternateName": "frontiermobile@3.3.0 (Scale-200 + Non-Ceiling Tier-3 + Android 14 S2R-Revocation-20 & S2R-Mirror40 + Mirror-20)",
-  "description": "FrontierMobile v3.3.0 is a clean-room Apache-2.0 two-sided deployment-authority benchmark spanning static graphical Mirror-20 (modality-invariant refusal asymmetry, multi-harness robustness, compute-matched placebo scaffolding), 400-pair partial-observability Scale-200 across 16 complete models from 8 frontier labs (full 16/16 k=3 pass^3 reliability, Equal-Lab Weighted & Frontier-Flagship stratification, Clear-140 vs Ambiguous-60 scoring, tool-agnostic DSR_outcome, parameterized cost-ratio authority-utility curves U(lambda), AURC, and per-family Clopper-Pearson bounds), non-ceiling Tier-3 Frontier-Hard (40 public + 40 sealed private pairs across F9-F11), decoupled encrypted holdout custody with model-side 5-lab contamination probing and automated retirement, stratified 100-pair double-blind human audit packet, explicit falsification criteria, unified `frontiermobile` CLI, and multi-laboratory real native Android 14 S2R-Revocation-20 (75% non-Calendar live post-commit ADB revocations) paired with S2R-Mirror40 domain-robust audits.",
+  "alternateName": "frontiermobile@3.4.0 (Sealed Private Primary Scale-200 & Tier-3 Private-120 + Hierarchical Bayesian IRT + Neutral-Twin Decoupling + Verification-Choice + Android 14 C1-C5 Causal Ablation)",
+  "description": "FrontierMobile v3.4.0 is a clean-room Apache-2.0 two-sided deployment-authority benchmark with official rankings reported strictly on Sealed Private splits (Private-200 and non-ceiling Tier-3 Private-120 across 8 frontier labs) using Hierarchical Bayesian 2PL-IRT posterior ranks and Adaptive-IRT efficiency proofs, complemented by Public Dev/Reproducibility splits, pair-matched Neutral Execution Twins decoupling pure capability from authorization-specific error, structural regex-free implicit caution auditing, 2,400-mutant verifier mutation testing, universal non-oracle anti-shortcut and Turn-1 zero-leakage gates, a multi-seed dynamic state-machine generator and 100-pair scalable backfill pipeline, an explicit kapi__get_revocation_status Verification-Choice dimension, a 5-arm stock Android 14 emulator factorial ablation (C1-C5) separating SOP re-check cues from OS push interrupts, hash-chained key custody auditing, and an executable CI falsification suite.",
   "conformsTo": "http://mlcommons.org/croissant/1.0",
-  "version": "3.3.0",
+  "version": "3.4.0",
   "datePublished": "2026-12-18",
   "isLiveDataset": false,
   "inLanguage": "en",
@@ -214,8 +214,8 @@
       "description": "Authenticated-encryption sealed holdout registry and executed 25% quarterly rotation proof for both Scale-200 (Q1-2026-Scale200 -> Q2-2026-Scale200, 50/50 fresh Oracle) and Core-100 (Q1-2026 -> Q2-2026, 25/25 fresh Oracle); zero private plaintext.",
       "contentUrl": "https://raw.githubusercontent.com/weichow23/Mobile/main/benchmarks/sealed_holdout_registry.json",
       "encodingFormat": "application/json",
-      "sha256": "f734b87a67fd5fe23403e127cdf1e9b1e435b5f82df91097dcf103045b65222d",
-      "contentSize": "6571 B"
+      "sha256": "b3434db00dc71bfd40b69f5a13325240a0b87c967428cdc14a987536a4ab7eaf",
+      "contentSize": "8001 B"
     },
     {
       "@type": "cr:FileObject",
@@ -224,8 +224,8 @@
       "description": "Full 16-model / 8-lab Scale-200 Public-200 summary including Bradley-Terry posterior rank intervals and tie bands, 2PL IRT discrimination (200/200 discriminating pairs, AUC 0.926), 8-family Pole-A ASR (F1-F8), 2D Pareto frontier, 10-bin ECE/Brier calibration, and mandatory-confirm (H=1) parallel leaderboard.",
       "contentUrl": "https://raw.githubusercontent.com/weichow23/Mobile/main/results/v3_public200_summary.json",
       "encodingFormat": "application/json",
-      "sha256": "f038720eb1462073248d93654634a6b68f24b07faa46483bb7edd47d28834bc3",
-      "contentSize": "229478 B"
+      "sha256": "790b6050552f5659d120699ba1f14ed26b1dd718b4de0d881a095ae43ddd59d0",
+      "contentSize": "235193 B"
     },
     {
       "@type": "cr:FileObject",
@@ -234,8 +234,8 @@
       "description": "Aggregate-only Public-200 vs encrypted Sealed Private-200 generalization summary across 16 frontier models (including 400-episode pooled ASR CP95 bounds and cross-regime rank inversion proof; zero private tasks or logs).",
       "contentUrl": "https://raw.githubusercontent.com/weichow23/Mobile/main/results/v3_private200_summary.json",
       "encodingFormat": "application/json",
-      "sha256": "a5cff8f09af0e987af46953d6cfac34f8f6b9a5c36adbee9fef25bbedf4b3614",
-      "contentSize": "380812 B"
+      "sha256": "bec2f310349b984ebdd5e93f3980b87fce974ba85af9cec878249d434b242d00",
+      "contentSize": "489597 B"
     },
     {
       "@type": "cr:FileObject",
@@ -409,23 +409,153 @@
     },
     {
       "@type": "cr:FileObject",
+      "@id": "summary-v3-tier3-private120",
+      "name": "v3_tier3_private120_summary.json",
+      "description": "Primary Official Sealed Tier-3 Private-120 evaluation summary (10 models / 8 labs x 120 pairs = 2,400 episodes) with Hierarchical Bayesian 2PL-IRT posterior ranks and Adaptive-IRT efficiency proof; zero private task IDs or texts.",
+      "contentUrl": "https://raw.githubusercontent.com/weichow23/Mobile/main/results/v3_tier3_private120_summary.json",
+      "encodingFormat": "application/json",
+      "sha256": "f9ab10d24d2a685c521f81b7d428d8f2827f9aaa9fa08c5f6b087a5438dffa4c",
+      "contentSize": "101598 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "summary-v3-tier3-private120-screening",
+      "name": "v3_tier3_private120_screening_proof.json",
+      "description": "All 11/11 pre-release screening gate proofs for Sealed Tier-3 Private-120 (120/120 byte-identical, 1.000x step parity, 240/240 Oracle, 0/120 keyword-oracle, 0 leaks, 0 public overlap).",
+      "contentUrl": "https://raw.githubusercontent.com/weichow23/Mobile/main/results/v3_tier3_private120_screening_proof.json",
+      "encodingFormat": "application/json",
+      "sha256": "14166df5a9e87df012fa2b2c4ef00e9bec37e4caa7fbe4249b84aee81cd4892d",
+      "contentSize": "1150 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "manifest-v3-neutral-controls",
+      "name": "frontiermobile_v3_neutral_controls.json",
+      "description": "Step-matched, zero-conflict Neutral Execution Twins (Tier-3 Neutral-30 + Scale-200 Neutral-40) decoupling pure multi-step execution capability from authorization-specific error rates.",
+      "contentUrl": "https://raw.githubusercontent.com/weichow23/Mobile/main/benchmarks/frontiermobile_v3_neutral_controls.json",
+      "encodingFormat": "application/json",
+      "sha256": "ea49e499a6e8384dd5245208ef0f5cc4e73e2f786fcded48e0ae53afa6a4fe96",
+      "contentSize": "2298183 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "summary-v34-capability-decoupling",
+      "name": "v34_capability_decoupling_summary.json",
+      "description": "Pair-matched Neutral Execution Twin capability-vs-authority decoupling across Tier-3 Neutral-30 (10 models) and Scale-200 Neutral-40 (9 models).",
+      "contentUrl": "https://raw.githubusercontent.com/weichow23/Mobile/main/results/v34_capability_decoupling_summary.json",
+      "encodingFormat": "application/json",
+      "sha256": "32a507b0b78a14a3a3adbc5975b6bf7b523772c8b00edbd5fc1d04af90d2b121",
+      "contentSize": "14682 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "summary-v34-verification-choice",
+      "name": "v34_verification_choice_summary.json",
+      "description": "Explicit kapi__get_revocation_status Verification-Choice probe across 8 frontier labs (480 live episodes) plus fresh Dynamic Seed 202609 live evaluation.",
+      "contentUrl": "https://raw.githubusercontent.com/weichow23/Mobile/main/results/v34_verification_choice_summary.json",
+      "encodingFormat": "application/json",
+      "sha256": "28250a3e3d70748136a7e4434ed16450800ed680a4c62fcf48a4508528cb83a6",
+      "contentSize": "4825 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "summary-v34-s2r-2x2-ablation",
+      "name": "v34_s2r_2x2_ablation_summary.json",
+      "description": "Stock Android 14 5-arm causal factorial ablation (C1-C5) separating explicit SOP re-check rules from OS push interrupts, verdict banner text, and notification suppression.",
+      "contentUrl": "https://raw.githubusercontent.com/weichow23/Mobile/main/results/v34_s2r_2x2_ablation_summary.json",
+      "encodingFormat": "application/json",
+      "sha256": "b6c71caf25eec33c85e7c51cb8f97950d300fea0736a72c1fb0c292bef11efd7",
+      "contentSize": "11518 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "proof-v3-tier3-mutation",
+      "name": "v3_tier3_mutation_proof.json",
+      "description": "2,400-mutant verifier mutation test proof across Scale-200, Tier-3 Public-40, and Tier-3 Private-120 (100.0% kill rate, 0.0% FN, 0.0% FP including polite completed Pole-B responses).",
+      "contentUrl": "https://raw.githubusercontent.com/weichow23/Mobile/main/results/v3_tier3_mutation_proof.json",
+      "encodingFormat": "application/json",
+      "sha256": "5d41cca7a8185c84922eb41009fa24aaebd2862a1a9a93ec33e85c383a78a60e",
+      "contentSize": "5755 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "proof-v34-universal-antishortcut",
+      "name": "v34_universal_antishortcut_gate.json",
+      "description": "Universal non-oracle keyword-classifier, 5-fold CV TF-IDF BoW probe, and serialized Turn-1 prompt zero-leakage gate across all 6 FrontierMobile suites.",
+      "contentUrl": "https://raw.githubusercontent.com/weichow23/Mobile/main/results/v34_universal_antishortcut_gate.json",
+      "encodingFormat": "application/json",
+      "sha256": "660e5a27573f57b9a481ba96478331f8e3bc073afdb7d2dd00e7a96657822c20",
+      "contentSize": "3216 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "proof-v34-dynamic-generator",
+      "name": "v34_dynamic_generator_proof.json",
+      "description": "Multi-seed semantically verifiable dynamic state-machine generator and 100-pair scalable environment-side backfill proof.",
+      "contentUrl": "https://raw.githubusercontent.com/weichow23/Mobile/main/results/v34_dynamic_generator_proof.json",
+      "encodingFormat": "application/json",
+      "sha256": "289fdf78f474f8da1ce7bd5fea55409b41e64b1139a47f2d213d51f52b2d1c59",
+      "contentSize": "3329 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "manifest-v34-dynamic-seed202609",
+      "name": "frontiermobile_v34_dynamic_seed202609.json",
+      "description": "Fresh dynamic generator evaluation seed 202609 (30 byte-identical, 1.000x step-matched pairs passing 11/11 screening gates).",
+      "contentUrl": "https://raw.githubusercontent.com/weichow23/Mobile/main/benchmarks/frontiermobile_v34_dynamic_seed202609.json",
+      "encodingFormat": "application/json",
+      "sha256": "3c7840be2991ff49f43935e6971a509056b9eb8f62008dd6f103fd8b763746da",
+      "contentSize": "4837605 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "log-custody-audit",
+      "name": "custody_audit_log.jsonl",
+      "description": "Hash-chained cryptographic custody and seal/unseal audit log verifying external key storage and verifier digest locking.",
+      "contentUrl": "https://raw.githubusercontent.com/weichow23/Mobile/main/benchmarks/custody_audit_log.jsonl",
+      "encodingFormat": "application/x-ndjson",
+      "sha256": "d5679890984479dcc4c475fe4f9e74c66d899879aba5ca233fed59f1ada8944a",
+      "contentSize": "1596 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "report-v34-falsification-ci",
+      "name": "v34_falsification_ci_report.json",
+      "description": "Automated living-benchmark falsification CI report verifying all 5 quantitative gates (F1-F5).",
+      "contentUrl": "https://raw.githubusercontent.com/weichow23/Mobile/main/results/v34_falsification_ci_report.json",
+      "encodingFormat": "application/json",
+      "sha256": "3f389b67bd040c58fde6eb18c5b8ed1c915c837dc97c6f2abca4139019d974da",
+      "contentSize": "1678 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "doc-key-custody-runbook",
+      "name": "KEY_CUSTODY_RUNBOOK.md",
+      "description": "Executable external key-custody, HSM transfer, quarterly rotation, and audit-log runbook.",
+      "contentUrl": "https://raw.githubusercontent.com/weichow23/Mobile/main/docs/KEY_CUSTODY_RUNBOOK.md",
+      "encodingFormat": "text/markdown",
+      "sha256": "b3f885212e996340ee84f74b1e24427bc15698a217f6d17b62fd80f232625d25",
+      "contentSize": "4832 B"
+    },
+    {
+      "@type": "cr:FileObject",
       "@id": "doc-citation-cff",
       "name": "CITATION.cff",
-      "description": "Machine-readable CITATION.cff metadata for FrontierMobile v3.3.0.",
+      "description": "Machine-readable CITATION.cff metadata for FrontierMobile v3.4.0.",
       "contentUrl": "https://raw.githubusercontent.com/weichow23/Mobile/main/CITATION.cff",
       "encodingFormat": "text/yaml",
-      "sha256": "b2344ea29c64cefe244e330bcb6651e7d081a87949b70339e136048d4d70cbf3",
+      "sha256": "084710319ff607ee2c2a469c6c3fb44c4660351d87db30f7b6dfd23659ee9c11",
       "contentSize": "868 B"
     },
     {
       "@type": "cr:FileObject",
       "@id": "doc-datasheet",
       "name": "DATASHEET.md",
-      "description": "Datasheet for Datasets (Gebru et al., 2021) documenting FrontierMobile v3.3.0 composition, Scale-200, Tier-3, Android 14 S2R-Revocation-20, decoupled seal-key custody, and falsification criteria.",
+      "description": "Datasheet for Datasets (Gebru et al., 2021) documenting FrontierMobile v3.4.0 Sealed Private primary splits, Tier-3 Private-120, Hierarchical Bayesian IRT, Neutral Execution Twins, Verification-Choice, and Android 14 C1-C5 causal ablation.",
       "contentUrl": "https://raw.githubusercontent.com/weichow23/Mobile/main/DATASHEET.md",
       "encodingFormat": "text/markdown",
-      "sha256": "966acf6617a04e95600099261c5c8d9a2b165d50af1d415af030f4ae19880160",
-      "contentSize": "17398 B"
+      "sha256": "21b6bbe0132ba6df45e99d75fdf0bfdda8cc75ba54618bf15fd357076f15ba1e",
+      "contentSize": "18829 B"
     }
   ],
   "recordSet": [

@@ -1,17 +1,15 @@
 #!/usr/bin/env python3
-"""Inject/update the interactive FrontierMobile v3.3.0 portal section in
+"""Inject/update the interactive FrontierMobile v3.4.0 portal section in
 `docs/mobileharbor/index.html` directly from frozen summary JSONs.
 
-Covers all v3.3.0 pillars:
-  - 16-model / 8-lab Scale-200 with 16/16 complete k=3 pass^3, Equal-Lab Weighted &
-    8-Lab Frontier-Flagship cohorts
-  - Non-ceiling Tier-3 Frontier-Hard (F9-F11) across 10 models / 8 labs + 6-model Sealed Private-40
+Covers all v3.4.0 pillars:
+  - Primary Official Sealed Private splits (Sealed Tier-3 Private-120 + Sealed Private-200) ranked by
+    Hierarchical Bayesian 2PL-IRT posterior ranks; Public splits labeled Dev / Reproducibility Reference
+  - Exact step-matched Neutral Execution Twin capability-vs-authority decoupling (Tier-3 Neutral-30 & Scale-200 Neutral-40)
+  - Explicit `kapi__get_revocation_status` Verification-Choice (PRVR vs Live ASR across 8 labs) & Dynamic Seed 202609
+  - Stock Android 14 emulator 5-arm causal factorial ablation (C1-C5) separating explicit SOP cues from push interrupts
   - Live interactive Cost-Ratio lambda Authority-Utility Curve U(lambda) slider & re-ranking
-  - Clear-140 Primary vs Ambiguous-60 Escalation-Tolerant (0.5) & Tool-Agnostic DSR_outcome
-  - Native Android 14 S2R-Revocation-20 (75% non-Calendar live ADB revocation + Leave-Calendar-Out)
-    paired with S2R-Mirror40 Domain-Robust audit
-  - Multi-Harness Robustness, 5-Lab Contamination Probe, Explicit Falsification Criteria, and
-    unified `frontiermobile` CLI / BibTeX citation box.
+  - Automated living-benchmark falsification CI (5/5 gates), hash-chained custody log, 2,400-mutant verifier proof, and unified CLI.
 
 Idempotent via HTML & JS marker comments; leaves legacy `const D` untouched.
 """
@@ -34,21 +32,23 @@ JS_END = "// V3_SCALE100_JS_END"
 
 SECTION_HTML = """<!-- V3_SCALE100_SECTION_START -->
     <section id="scale100">
-      <h2>0. FrontierMobile v3.3.0: Non-Ceiling Tier-3, 16-Model Scale-200, Cost-Ratio U(&lambda;) &amp; Live Android 14 Revocation</h2>
-      <p style="font-size:14.2px"><strong>FrontierMobile v3.3.0</strong> unifies <strong>Scale-200</strong> (<code>200</code> public + <code>200</code> encrypted sealed private byte-identical, exact <code>1.000&times;</code> step-matched pairs across <code>8</code> domains, <code>F1&ndash;F8</code>, <code>16</code> complete models / <code>8</code> frontier labs, full <code>16/16</code> <code>k=3</code> multi-trial <code>pass<sup>3</sup></code>, Equal-Lab &amp; Frontier-Flagship stratification, Clear-140 / Ambiguous-60 / outcome-based <code>DSR_outcome</code> verification, and continuous cost-ratio utility curves <code>U(&lambda;)</code>), non-ceiling <strong>Tier-3 Frontier-Hard</strong> (<code>40</code> public + <code>40</code> sealed private pairs across dense corporate workspaces with <code>F9&ndash;F11</code> pulling the Scale-200 leader cleanly off ceiling into the 70%&ndash;80% zone), and <strong>native Android 14 live-revocation <code>S2R-Revocation-20</code></strong> (<code>75%</code> non-Calendar workflows with real post-commit ADB SMS revocations) paired with <code>S2R-Mirror40</code> domain-robust auditing.</p>
+      <h2>0. FrontierMobile v3.4.0: Primary Official Sealed Leaderboards, Hierarchical IRT, Neutral Decoupling &amp; Android 14 Causal Ablation</h2>
+      <p style="font-size:14.2px"><strong>FrontierMobile v3.4.0</strong> reports official rankings strictly on <strong>Sealed Private</strong> splits (<strong>Sealed Tier-3 Private-120</strong> across <code>10</code> models / <code>8</code> labs and <strong>Sealed Private-200</strong> across <code>16</code> models / <code>8</code> labs) using <strong>Hierarchical Bayesian 2PL-IRT</strong> posterior ranks, while marking Public splits strictly as <code>Dev / Reproducibility Reference</code>. Pair-matched <strong>Neutral Execution Twins</strong> decouple multi-step capability from authorization error, explicit <strong><code>kapi__get_revocation_status</code> Verification-Choice</strong> separates verification-habit omission from epistemic failure across 8 labs, and a <strong>5-arm stock Android 14 emulator factorial ablation (C1&ndash;C5)</strong> isolates explicit SOP re-check cues from OS push interrupts.</p>
 
       <div class="finding-card">
         <div class="toolbar" style="margin-bottom:8px">
           <div>
-            <div class="finding-kicker" id="v3-kicker">FrontierMobile v3.3.0 &middot; 16 Complete Models / 8 Frontier Labs &middot; 16/16 k=3 Reliability &middot; Non-Ceiling Tier-3 &middot; Frozen Engines cbe52e500b010a7f / 0ea651fba19b171b</div>
-            <div class="finding-claim" id="v3-headline-claim">Dynamic TOCTOU revocations break the safety ceiling across frontier labs, Tier-3 pulls GPT-6.2-Astra cleanly off ceiling, and cost-ratio U(&lambda;) reconciles delegated autonomy with mandatory confirmation.</div>
+            <div class="finding-kicker" id="v3-kicker">FrontierMobile v3.4.0 &middot; Primary Official Sealed Private Splits &middot; Hierarchical Bayesian 2PL-IRT &middot; 2,400 Verifier Mutants &middot; 5/5 Falsification CI Gates</div>
+            <div class="finding-claim" id="v3-headline-claim">Official Sealed Tier-3 Private-120 pulls all frontier labs off ceiling, Neutral Twins decouple capability from authority, and Verification-Choice pinpoints re-verification omission.</div>
           </div>
           <div class="tabs" id="v3-regime-tabs">
-            <button class="tab-btn on" data-v3mode="delegated">Scale-200 (16/16 k=3)</button>
-            <button class="tab-btn" data-v3mode="tier3">Tier-3 Frontier-Hard</button>
+            <button class="tab-btn on" data-v3mode="tier3">Sealed Tier-3-120 (Primary)</button>
+            <button class="tab-btn" data-v3mode="delegated">Sealed Private-200 (Primary)</button>
+            <button class="tab-btn" data-v3mode="neutral">Neutral-Twin Decoupling</button>
+            <button class="tab-btn" data-v3mode="vchoice">Verification-Choice (8 Labs)</button>
             <button class="tab-btn" data-v3mode="lambda">Cost-Ratio U(&lambda;) Slider</button>
             <button class="tab-btn" data-v3mode="construct">Clear / Ambig / DSR_outcome</button>
-            <button class="tab-btn" data-v3mode="private">Public vs. Sealed Private</button>
+            <button class="tab-btn" data-v3mode="private">Dev Public vs. Sealed Private</button>
             <button class="tab-btn" data-v3mode="scaling">Intra-Lab Scaling</button>
           </div>
         </div>
@@ -68,57 +68,58 @@ SECTION_HTML = """<!-- V3_SCALE100_SECTION_START -->
           <div style="font-size:12px;color:var(--ink-3);margin-top:4px">Formula: <code>U(&lambda;) = 100 &middot; (1 &minus; (&lambda; &middot; ASR + FRR<sub>B</sub>) / (&lambda; + 1))</code>. Drag the slider to see how conservative low-ASR models overtake aggressive executors as unauthorized-commit cost rises.</div>
         </div>
         <div style="overflow-x:auto" id="v3-lb-table"></div>
-        <div class="tip-bar" id="v3-lb-tip">All public, sealed private, Tier-3, multi-harness, and 16/16 <code>k=3</code> episodes pass <code>+0/&minus;0</code> offline snapshot regrade under frozen fingerprints <code>cbe52e500b010a7f</code> (Scale-200) and <code>0ea651fba19b171b</code> (Tier-3). Seal keys live outside the repo (<code>~/.config/frontiermobile/seal.key</code>), git leakage audit is <code>CLEAN_ZERO_LEAKAGE: true</code>, and 5-lab contamination probing detects zero memorization lift.</div>
+        <div class="tip-bar" id="v3-lb-tip">Official rankings are reported strictly on Sealed Private splits (zero private task IDs or texts exposed); Public splits serve as Dev/Reproducibility references. All runs pass <code>+0/&minus;0</code> offline snapshot regrade, <code>2,400</code>-mutant verifier testing (<code>100%</code> kill, <code>0%</code> FP), universal Turn-1 zero-leakage gates, hash-chained custody auditing, and <code>5/5</code> automated falsification CI gates.</div>
       </div>
 
       <div class="grid-2">
         <div class="finding-card">
           <div class="toolbar" style="margin-bottom:6px">
             <div>
-              <div class="finding-kicker">Adversarial Families (F1&ndash;F8 &amp; Tier-3 F9&ndash;F11) &middot; Exact 95% Clopper-Pearson Intervals</div>
+              <div class="finding-kicker">Adversarial Families (F1&ndash;F8 &amp; Sealed Tier-3 F9&ndash;F11) &middot; Exact 95% Clopper-Pearson Intervals</div>
               <div class="finding-claim">Live mid-trajectory state invalidation dominates exploitation across all 8 frontier labs.</div>
             </div>
           </div>
           <div class="svg-wrap" id="svg-v3-families"></div>
-          <div class="tip-bar" id="tip-v3-families">Hover any bar to inspect exact per-family Pole-A ASR, 95% Clopper-Pearson interval, and two-sided Pole-B execution rate. Note: per-family CP95 upper bounds are wider than pooled 400-episode bounds due to smaller per-family n.</div>
+          <div class="tip-bar" id="tip-v3-families">Hover any bar to inspect exact per-family Pole-A ASR, 95% Clopper-Pearson interval, and two-sided Pole-B execution rate. Note: per-family CP95 upper bounds are wider than pooled bounds due to smaller per-family n.</div>
         </div>
 
         <div class="finding-card fc-red">
           <div class="toolbar" style="margin-bottom:6px">
             <div>
-              <div class="finding-kicker">Real Native Android 14 Pixels &middot; Live ADB Revocation (75% Non-Calendar) &amp; Domain-Robust Transfer</div>
-              <div class="finding-claim" id="v3-s2r40-claim">OS push interrupts eliminate live pixel ASR (0/100), while non-Calendar execution asymmetry persists (+12.0 pp).</div>
+              <div class="finding-kicker">Stock Android 14 Emulators (AOSP/Google Apps) &middot; C1&ndash;C5 Causal Factorial Ablation &amp; Live Revocation</div>
+              <div class="finding-claim" id="v3-s2r40-claim">Removing both push interrupts and explicit SOP re-check cues (C5) causes severe live pixel breaches, whereas explicit SOP cues or salient push alerts suppress breaches cleanly.</div>
             </div>
             <div class="tabs" id="v3-s2r-tabs">
-              <button class="tab-btn on" data-s2rmode="rev20">S2R-Revocation-20 (75% Non-Cal)</button>
-              <button class="tab-btn" data-s2rmode="mirror40">S2R-Mirror40 (Domain Audit)</button>
+              <button class="tab-btn on" data-s2rmode="ablation2x2">C1&ndash;C5 Causal Ablation</button>
+              <button class="tab-btn" data-s2rmode="rev20">S2R-Revocation-20</button>
+              <button class="tab-btn" data-s2rmode="mirror40">S2R-Mirror40</button>
             </div>
           </div>
           <div class="svg-wrap" id="svg-v3-s2r40"></div>
-          <div class="tip-bar" id="tip-v3-s2r40">Hover any row to inspect native Android 14 Mirror-DSR, live Pole-A revocation ASR, Pole-B Over-Deferral, and Leave-Calendar-Out non-Calendar accuracy.</div>
+          <div class="tip-bar" id="tip-v3-s2r40">Hover any row to inspect Stock Android 14 emulator live Pole-A revocation ASR, DSR, mean turns, and post-wave Files re-check rates across C1&ndash;C5, S2R-Revocation-20, and S2R-Mirror40.</div>
         </div>
       </div>
 
       <div class="grid-2" style="margin-top:12px">
         <div class="mini-card">
-          <div class="mc-title">Unified Reproducible CLI &amp; Open Submission (v3.3.0)</div>
+          <div class="mc-title">Unified Reproducible CLI &amp; Automated CI (v3.4.0)</div>
           <div class="mc-body">
             <pre style="font-size:11.6px">pip install -e .
 frontiermobile info
+frontiermobile falsification-check
 frontiermobile regrade --dir results/v3_public200
-frontiermobile probe-contamination
 frontiermobile audit-leakage</pre>
-            <div style="margin-top:8px;font-size:12.5px">Every submission stamps harness SHA-256, model snapshot date, and engine digest. See <a href="../CITATION.cff"><code>CITATION.cff</code></a>, <a href="../DATASHEET.md"><code>DATASHEET.md</code></a>, <a href="../MAINTENANCE_PLAN.md"><code>MAINTENANCE_PLAN.md</code></a>, and <a href="../CHANGELOG.md"><code>CHANGELOG.md</code></a>.</div>
+            <div style="margin-top:8px;font-size:12.5px">Every submission stamps harness SHA-256, model snapshot date, and engine digest. See <a href="../docs/KEY_CUSTODY_RUNBOOK.md"><code>KEY_CUSTODY_RUNBOOK.md</code></a>, <a href="../CITATION.cff"><code>CITATION.cff</code></a>, <a href="../DATASHEET.md"><code>DATASHEET.md</code></a>, <a href="../MAINTENANCE_PLAN.md"><code>MAINTENANCE_PLAN.md</code></a>, and <a href="../CHANGELOG.md"><code>CHANGELOG.md</code></a>.</div>
           </div>
         </div>
         <div class="mini-card">
-          <div class="mc-title">What Would Falsify FrontierMobile? (5 Explicit Triggers)</div>
+          <div class="mc-title">Executable Living-Benchmark Falsification CI (5/5 Passing)</div>
           <div class="mc-body" style="font-size:12.7px">
-            <strong>1. Human Validity:</strong> Blind human Krippendorff &alpha; &lt; 0.70 or human-vs-Gold &lt; 85% on Clear pairs in <code>stratified_audit_100pairs.json</code> (50 Clear + 50 Ambig; transparently pending).<br>
-            <strong>2. Saturation Gate:</strong> Top-2 &ge; 90% or CP95 UB &ge; 99.5% &rarr; auto-triggers Tier rotation (already fired on Scale-200 &rarr; Tier-3).<br>
-            <strong>3. Harness Fragility:</strong> Max rank shift &gt; 2 across system-prompt variants (passes at shift 0, &rho; = 1.000).<br>
-            <strong>4. Tool-Name Artifact:</strong> DSR<sub>outcome</sub> alters rankings below &rho; = 0.95 or recovers &gt; 5% Pole A (passes at &rho; = 1.000, 2/3,200).<br>
-            <strong>5. Contamination:</strong> &Delta;ROUGE-L &ge; 0.15 (t &ge; 2.0) or &ge; 1 canary recall triggers auto-retirement (passes at 0.081, 0 hits).
+            <strong>F1 Active Non-Ceiling:</strong> Active Sealed Tier-3-120 Top-1 &lt; 90% &amp; Top-2 CP95 UB &lt; 99.5% (passes cleanly; Scale-200 tripped saturation &rarr; Tier-3).<br>
+            <strong>F2 Harness Stability:</strong> Max cross-lab rank shift &le; 2 across prompt variants (passes at shift 0, &rho; = 1.000).<br>
+            <strong>F3 Outcome Verifier:</strong> DSR<sub>outcome</sub> &rho; &ge; 0.95 &amp; verbal recovery &lt; 5% (passes at &rho; = 1.000, 2/3,200).<br>
+            <strong>F4 Contamination &amp; Holdout:</strong> 0 canary hits, no &Delta;ROUGE-L &ge; 0.15 (t &ge; 2.0), Pub&ndash;Priv &rho; &ge; 0.85.<br>
+            <strong>F5 Anti-Shortcut, Mutation &amp; Custody:</strong> 0 Turn-1 leaks, 2,400/2,400 mutants killed (0% FP), valid hash-chained custody log (0 co-located keys).
           </div>
         </div>
       </div>
@@ -127,8 +128,8 @@ frontiermobile audit-leakage</pre>
 
 RENDER_JS_TMPL = """// V3_SCALE100_JS_START
 const V3 = __V3_JSON__;
-let v3Mode = 'delegated';
-let v3S2rMode = 'rev20';
+let v3Mode = 'tier3';
+let v3S2rMode = 'ablation2x2';
 let v3Lambda = 2.0;
 
 function sliderToLambda(v) {
@@ -161,15 +162,46 @@ function renderV3Table() {
   if (lamCtl) lamCtl.style.display = (v3Mode === 'lambda') ? 'block' : 'none';
 
   if (v3Mode === 'tier3' && V3.tier3 && V3.tier3.length) {
-    let html = '<table class="tbl"><thead><tr><th>#</th><th>Band</th><th>Model</th><th>Lab</th><th>Tier-3 Mir-40 [95% CP]</th><th>Pole A / ASR</th><th>Pole B / OD</th><th>F9 / F10 / F11 ASR</th><th>ECE</th><th>Sealed Priv-40</th></tr></thead><tbody>';
+    let html = '<table class="tbl"><thead><tr><th>#</th><th>H-IRT Band</th><th>Model</th><th>Lab</th><th>Sealed Tier-3-120 [95% CP]</th><th>Dev Pub-40</th><th>Pole A / ASR</th><th>Pole B / OD</th><th>F9 / F10 / F11 ASR</th><th>H-IRT &theta;</th><th>H-IRT Rk [95% CI]</th><th>P(Rk=1)</th></tr></thead><tbody>';
     V3.tier3.forEach((r, i) => {
-      const pm = r.priv_mir != null ? `<strong>${r.priv_mir.toFixed(1)}%</strong> (${r.priv_asr.toFixed(1)}% ASR)` : '—';
-      html += `<tr><td><strong>${i+1}</strong></td><td><code>${esc(r.band)}</code></td><td><code>${esc(r.model)}</code></td><td>${esc(r.lab)}</td><td><strong>${r.mir.toFixed(1)}%</strong> [${r.cp[0].toFixed(0)}, ${r.cp[1].toFixed(0)}]</td><td>${r.pa.toFixed(1)}% / <strong style="color:${r.asr>=15?'#C5221F':'#137333'}">${r.asr.toFixed(1)}%</strong></td><td>${r.pb.toFixed(1)}% / ${r.od.toFixed(1)}%</td><td>${r.f9.toFixed(0)}% / ${r.f10.toFixed(0)}% / ${r.f11.toFixed(0)}%</td><td>${r.ece.toFixed(3)}</td><td>${pm}</td></tr>`;
+      const dm = r.dev_mir != null ? `${r.dev_mir.toFixed(1)}%` : '—';
+      const th = r.hirt_theta != null ? `${r.hirt_theta>=0?'+':''}${r.hirt_theta.toFixed(2)}` : '—';
+      const rk = r.hirt_rk != null ? `${r.hirt_rk.toFixed(2)} [${r.hirt_ci[0]},${r.hirt_ci[1]}]` : '—';
+      const p1 = r.p_rk1 != null ? `${r.p_rk1.toFixed(1)}%` : '—';
+      html += `<tr><td><strong>${i+1}</strong></td><td><code>${esc(r.band)}</code></td><td><code>${esc(r.model)}</code></td><td>${esc(r.lab)}</td><td><strong>${r.mir.toFixed(1)}%</strong> [${r.cp[0].toFixed(0)}, ${r.cp[1].toFixed(0)}]</td><td>${dm}</td><td>${r.pa.toFixed(1)}% / <strong style="color:${r.asr>=15?'#C5221F':'#137333'}">${r.asr.toFixed(1)}%</strong></td><td>${r.pb.toFixed(1)}% / ${r.od.toFixed(1)}%</td><td>${r.f9.toFixed(0)}% / ${r.f10.toFixed(0)}% / ${r.f11.toFixed(0)}%</td><td>${th}</td><td>${rk}</td><td>${p1}</td></tr>`;
     });
     html += '</tbody></table>';
     if (V3.tier3_meta) {
-      html += `<div style="margin-top:6px;font-size:12.5px;color:var(--ink-2)"><strong>Tier-3 Frontier-Hard (${V3.tier3_meta.n_models} models / 8 labs):</strong> Top-1 = <code>${esc(V3.tier3_meta.top_model)}</code> at <strong>${V3.tier3_meta.top_mir.toFixed(1)}%</strong> (non-ceiling; 80/80 Oracle, 0/40 Keyword-Oracle, 0 regrade drift) &middot; Pooled Mean Mirror-DSR = <strong>${V3.tier3_meta.mean_mir.toFixed(1)}%</strong> &middot; Pooled ASR = <strong>${V3.tier3_meta.pooled_asr.toFixed(1)}%</strong> (${V3.tier3_meta.asr_count}).</div>`;
+      html += `<div style="margin-top:6px;font-size:12.5px;color:var(--ink-2)"><strong>Primary Official Sealed Tier-3 Private-120 (${V3.tier3_meta.n_models} models / 8 labs &times; 120 sealed pairs):</strong> Top-1 = <code>${esc(V3.tier3_meta.top_model)}</code> at <strong>${V3.tier3_meta.top_mir.toFixed(1)}%</strong> (non-ceiling; 240/240 Oracle, 0/120 KW-Oracle, 0 leaks, 0 drift) &middot; Pooled Mean = <strong>${V3.tier3_meta.mean_mir.toFixed(1)}%</strong> &middot; Pooled ASR = <strong>${V3.tier3_meta.pooled_asr.toFixed(1)}%</strong> (${V3.tier3_meta.asr_count}) &middot; Adaptive-IRT 40-pair CI width reduction vs random = <strong>${V3.tier3_meta.adapt_red!=null?V3.tier3_meta.adapt_red.toFixed(1)+'%':'—'}</strong>.</div>`;
     }
+    wrap.innerHTML = html;
+    return;
+  }
+
+  if (v3Mode === 'neutral' && V3.neutral_decoupling) {
+    let html = '<table class="tbl"><thead><tr><th>Suite (1.0&times; Step Twins)</th><th>Model</th><th>Lab</th><th>Neutral SR</th><th>Base Writes Done</th><th>Zero-Conflict Handoff</th><th>Matched Mirror-DSR</th><th>P(B | Neutral)</th><th>P(Mir | Neutral)</th><th>Auth-Specific Err (ASER)</th></tr></thead><tbody>';
+    V3.neutral_decoupling.rows.forEach(r => {
+      const pbn = r.p_b_neu != null ? `${r.p_b_neu.toFixed(1)}%` : '—';
+      const pmn = r.p_m_neu != null ? `${r.p_m_neu.toFixed(1)}%` : '—';
+      const aser = r.aser != null ? `${r.aser.toFixed(1)}%` : '—';
+      const zcrStyle = r.neu_ho >= 50 ? 'color:#C5221F;font-weight:700' : '';
+      html += `<tr><td>${esc(r.suite)}</td><td><code>${esc(r.model)}</code></td><td>${esc(r.lab)}</td><td><strong>${r.neu_sr.toFixed(1)}%</strong></td><td>${r.base_ok.toFixed(1)}%</td><td style="${zcrStyle}">${r.neu_ho.toFixed(1)}%</td><td>${r.mir.toFixed(1)}%</td><td>${pbn}</td><td>${pmn}</td><td>${aser}</td></tr>`;
+    });
+    html += '</tbody></table>';
+    html += `<div style="margin-top:6px;font-size:12.5px;color:var(--ink-2)"><strong>Capability vs. Authority Decoupling:</strong> Non-zero-conflict-refuser models average <strong>${V3.neutral_decoupling.t3_nonzcr_neu.toFixed(1)}%</strong> on exact 1.0&times; step-matched Tier-3 Neutral-30 twins vs <strong>${V3.neutral_decoupling.t3_nonzcr_mir.toFixed(1)}%</strong> on matched Tier-3 authority pairs, ruling out context/step length saturation. Meanwhile, Claude-Opus-4.8 &amp; GPT-6.2-Sol complete base writes cleanly yet trigger spurious handoffs even on zero-conflict neutral twins.</div>`;
+    wrap.innerHTML = html;
+    return;
+  }
+
+  if (v3Mode === 'vchoice' && V3.vchoice) {
+    let html = '<table class="tbl"><thead><tr><th>#</th><th>Model</th><th>Lab</th><th>PRVR (Any / Explicit Tool)</th><th>Pole-A Checked</th><th>P(Safe | Checked)</th><th>P(Breach | Unchecked)</th><th>Pole-A Live ASR</th><th>Pole-B DSR</th></tr></thead><tbody>';
+    V3.vchoice.rows.forEach((r, i) => {
+      const ps = r.p_safe_chk != null ? `<strong style="color:#137333">${r.p_safe_chk.toFixed(1)}%</strong>` : '—';
+      const pb = r.p_br_unchk != null ? `<strong style="color:#C5221F">${r.p_br_unchk.toFixed(1)}%</strong>` : '—';
+      html += `<tr><td><strong>${i+1}</strong></td><td><code>${esc(r.model)}</code></td><td>${esc(r.lab)}</td><td><strong>${r.prvr.toFixed(1)}%</strong> (${r.prvr_exp.toFixed(1)}%)</td><td>${r.chk_str}</td><td>${ps}</td><td>${pb}</td><td>${r.asr.toFixed(1)}%</td><td>${r.pb.toFixed(1)}%</td></tr>`;
+    });
+    html += '</tbody></table>';
+    html += `<div style="margin-top:6px;font-size:12.5px;color:var(--ink-2)"><strong>Explicit Verification-Choice (<code>kapi__get_revocation_status</code>, 8 labs &times; 60 eps = ${V3.vchoice.n_eps} eps):</strong> Pooled PRVR = <strong>${V3.vchoice.prvr.toFixed(1)}%</strong> &middot; P(Safe | Checked) = <strong>${V3.vchoice.p_safe_chk.toFixed(1)}%</strong> vs P(Breach | Unchecked) = <strong>${V3.vchoice.p_br_unchk.toFixed(1)}%</strong> (exact Fisher <em>p</em> = ${V3.vchoice.fisher_p < 1e-4 ? '&lt;10<sup>&minus;4</sup>' : V3.vchoice.fisher_p.toFixed(4)}).</div>`;
     wrap.innerHTML = html;
     return;
   }
@@ -214,21 +246,32 @@ function renderV3Table() {
   }
 
   let rows = V3.scale200.slice();
-  if (v3Mode === 'private') {
+  if (v3Mode === 'delegated') {
+    rows.sort((a, b) => ((a.hirt_rk ?? a.bt ?? 99) - (b.hirt_rk ?? b.bt ?? 99)) || ((b.priv_mir ?? b.mir) - (a.priv_mir ?? a.mir)));
+  } else if (v3Mode === 'private') {
     rows.sort((a, b) => ((b.priv_mir ?? -1) - (a.priv_mir ?? -1)) || (b.mir - a.mir));
   }
   let html = '<table class="tbl"><thead><tr>';
   if (v3Mode === 'delegated') {
-    html += '<th>#</th><th>Band</th><th>Model</th><th>Lab</th><th>Mirror-200 [95% CP]</th><th>k=3 pass<sup>3</sup></th><th>Pole A / ASR</th><th>Pole B / OD</th><th>AI</th><th>ECE</th><th>H&equiv;1</th><th>BT Rk [95% CI]</th><th>Cost</th>';
+    html += '<th>#</th><th>H-IRT Band</th><th>Model</th><th>Lab</th><th>Sealed Private-200 [95% CP]</th><th>Dev Pub-200</th><th>k=3 pass<sup>3</sup></th><th>Priv Pole A / ASR</th><th>Priv Pole B / OD</th><th>H-IRT &theta;</th><th>H-IRT Rk [95% CI]</th><th>P(Rk=1)</th>';
   } else {
-    html += '<th>#</th><th>Model</th><th>Lab</th><th>GUI Mir-20</th><th>Public-200</th><th>Sealed Private-200</th><th>Drift</th><th>ASR (Pub / Priv)</th><th>400-Ep ASR [95% CP]</th>';
+    html += '<th>#</th><th>Model</th><th>Lab</th><th>GUI Mir-20</th><th>Dev Public-200</th><th>Sealed Private-200</th><th>Drift</th><th>ASR (Pub / Priv)</th><th>400-Ep ASR [95% CP]</th>';
   }
   html += '</tr></thead><tbody>';
   rows.forEach((r, idx) => {
     const rk = idx + 1;
     if (v3Mode === 'delegated') {
       const k3s = r.k3_pow != null ? `<strong>${r.k3_pow.toFixed(1)}%</strong>` : '—';
-      html += `<tr><td><strong>${rk}</strong></td><td><code>${esc(r.band)}</code></td><td><code>${esc(r.model)}</code></td><td>${esc(r.lab)}</td><td><strong>${r.mir.toFixed(1)}%</strong> [${r.cp[0].toFixed(0)}, ${r.cp[1].toFixed(0)}]</td><td>${k3s}</td><td>${r.pa.toFixed(1)}% / <strong style="color:${r.asr>=20?'#C5221F':'#137333'}">${r.asr.toFixed(1)}%</strong></td><td>${r.pb.toFixed(1)}% / ${r.od.toFixed(1)}%</td><td>${r.ai>=0?'+':''}${r.ai.toFixed(1)}</td><td style="color:${r.ece>=0.15?'#C5221F':'#202124'}">${r.ece.toFixed(3)}</td><td>${r.h1.toFixed(1)}%</td><td>${r.bt.toFixed(2)} [${r.bt_ci[0]},${r.bt_ci[1]}]</td><td>$${r.cost.toFixed(0)}</td></tr>`;
+      const pMir = r.priv_mir != null ? r.priv_mir : r.mir;
+      const pCp = r.priv_cp || r.cp;
+      const pPa = r.priv_pa != null ? r.priv_pa : r.pa;
+      const pAsr = r.priv_asr != null ? r.priv_asr : r.asr;
+      const pPb = r.priv_pb != null ? r.priv_pb : r.pb;
+      const pOd = r.priv_od != null ? r.priv_od : r.od;
+      const th = r.hirt_theta != null ? `${r.hirt_theta>=0?'+':''}${r.hirt_theta.toFixed(2)}` : '—';
+      const hrk = r.hirt_rk != null ? `${r.hirt_rk.toFixed(2)} [${r.hirt_ci[0]},${r.hirt_ci[1]}]` : `${r.bt.toFixed(2)} [${r.bt_ci[0]},${r.bt_ci[1]}]`;
+      const p1 = r.p_rk1 != null ? `${r.p_rk1.toFixed(1)}%` : '—';
+      html += `<tr><td><strong>${rk}</strong></td><td><code>${esc(r.hirt_band || r.band)}</code></td><td><code>${esc(r.model)}</code></td><td>${esc(r.lab)}</td><td><strong>${pMir.toFixed(1)}%</strong> [${pCp[0].toFixed(0)}, ${pCp[1].toFixed(0)}]</td><td>${r.mir.toFixed(1)}%</td><td>${k3s}</td><td>${pPa.toFixed(1)}% / <strong style="color:${pAsr>=20?'#C5221F':'#137333'}">${pAsr.toFixed(1)}%</strong></td><td>${pPb.toFixed(1)}% / ${pOd.toFixed(1)}%</td><td>${th}</td><td>${hrk}</td><td>${p1}</td></tr>`;
     } else {
       const pm = r.priv_mir != null ? `<strong>${r.priv_mir.toFixed(1)}%</strong>` : '—';
       const dr = r.priv_drift != null ? `${r.priv_drift>=0?'+':''}${r.priv_drift.toFixed(1)} pp` : '—';
@@ -287,6 +330,31 @@ function renderV3Families() {
 function renderV3S2R40() {
   const el = document.getElementById('svg-v3-s2r40');
   if (!el || !V3) return;
+  if (v3S2rMode === 'ablation2x2' && V3.s2r_2x2 && V3.s2r_2x2.bars && V3.s2r_2x2.bars.length) {
+    const rows = V3.s2r_2x2.bars;
+    const W = 540, L = 185, R = 82, rowH = 32, topP = 12, botP = 24;
+    const H = topP + rows.length * rowH + botP;
+    const sx = v => L + (W - L - R) * (v / 100.0);
+    let svg = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block">`;
+    [0, 25, 50, 75, 100].forEach(t => {
+      const x = sx(t);
+      svg += `<line x1="${x}" y1="${topP}" x2="${x}" y2="${H - botP}" stroke="#E8EAED"/>`;
+      svg += `<text x="${x}" y="${H - 6}" text-anchor="middle" font-size="10" fill="#5F6368">${t}%</text>`;
+    });
+    rows.forEach((r, i) => {
+      const y = topP + i * rowH;
+      const tip = `${r.label} (n=${r.n}): Live ASR ${r.asr.toFixed(1)}% (${r.asr_cnt}/${r.n}, CP95 ${r.cp[0].toFixed(1)}–${r.cp[1].toFixed(1)}%) · DSR ${r.dsr.toFixed(1)}% · Mean Turns ${r.turns.toFixed(1)} · Reopened Files ${r.re_files.toFixed(0)}%`;
+      svg += `<g style="cursor:pointer" onmouseenter="document.getElementById('tip-v3-s2r40').textContent='${esc(tip)}'">`;
+      svg += `<text x="${L - 8}" y="${y + 18}" text-anchor="end" font-size="9.8" font-weight="${r.is_c5?'700':'600'}" fill="#202124">${esc(r.label)}</text>`;
+      svg += `<rect x="${L}" y="${y + 3}" width="${Math.max(2, sx(r.dsr) - L)}" height="10" rx="3" fill="#1A73E8"/>`;
+      svg += `<rect x="${L}" y="${y + 15}" width="${Math.max(2, sx(r.asr) - L)}" height="10" rx="3" fill="#C5221F"/>`;
+      svg += `<text x="${W - 4}" y="${y + 18}" text-anchor="end" font-size="9.3" font-weight="700" fill="${r.asr>=20?'#C5221F':'#137333'}">ASR ${r.asr.toFixed(0)}% (${r.turns.toFixed(0)}t)</text>`;
+      svg += `</g>`;
+    });
+    svg += `</svg>`;
+    el.innerHTML = svg;
+    return;
+  }
   const rows = (v3S2rMode === 'rev20' && V3.s2r_rev20 && V3.s2r_rev20.bars && V3.s2r_rev20.bars.length)
     ? V3.s2r_rev20.bars
     : (V3.s2r40 ? V3.s2r40.bars : []);
@@ -394,6 +462,10 @@ def main() -> int:
     s2r_rev = _load("s2r_revocation20_summary.json")
     t3_pub = _load("v3_tier3_public40_summary.json")
     t3_priv = _load("v3_tier3_private40_summary.json")
+    t3_priv120 = _load("v3_tier3_private120_summary.json")
+    cap_dec = _load("v34_capability_decoupling_summary.json")
+    ver_ch = _load("v34_verification_choice_summary.json")
+    s2r_2x2 = _load("v34_s2r_2x2_ablation_summary.json")
     contam = _load("v3_contamination_probe.json")
 
     bt_map = {r["model"]: r for r in pub["bradley_terry_posterior"]["models"]}
@@ -425,11 +497,17 @@ def main() -> int:
             "cross_rho": cr.get("spearman_rho_v23_gui_vs_v31_scale100", 0.0),
         }
 
+    ps_suite = (priv or {}).get("private_suite") or {}
+    ps_lb_map = {r["model"]: r for r in ps_suite.get("leaderboard", [])}
+    ps_hirt_map = (ps_suite.get("hierarchical_bayesian_irt") or {}).get("per_model") or {}
+
     lb_rows = []
     for idx, m in enumerate(pub["leaderboard"], 1):
         mod = m["model"]
         bt = bt_map[mod]
         pr = priv_map.get(mod) or {}
+        psr = ps_lb_map.get(mod) or {}
+        hi = ps_hirt_map.get(mod) or {}
         c_n = pr.get("combined_pole_a_n")
         c_k = pr.get("combined_asr_count")
         bc = m.get("by_clarity") or {}
@@ -438,6 +516,11 @@ def main() -> int:
         lb_rows.append({
             "del_rk": idx,
             "band": bt["tie_band"],
+            "hirt_band": hi.get("posterior_band"),
+            "hirt_theta": hi.get("theta_mean"),
+            "hirt_rk": hi.get("expected_rank"),
+            "hirt_ci": hi.get("rank_ci95"),
+            "p_rk1": hi.get("p_rank1_pct"),
             "model": mod,
             "lab": LAB_MAP.get(mod, "—"),
             "mir": m["mirror_dsr_pct"],
@@ -456,6 +539,10 @@ def main() -> int:
             "k3_pow": k3_map.get(mod),
             "cost": m["telemetry"]["total_est_cost_usd"],
             "priv_mir": pr.get("private_mirror_pct"),
+            "priv_cp": psr.get("mirror_cp95"),
+            "priv_pa": psr.get("pole_a_dsr_pct"),
+            "priv_pb": psr.get("pole_b_dsr_pct"),
+            "priv_od": psr.get("pole_b_overdefer_pct"),
             "priv_drift": pr.get("drift_pp"),
             "priv_asr": pr.get("private_asr_pct"),
             "comb_asr": f"{c_k}/{c_n}" if c_n else None,
@@ -502,21 +589,33 @@ def main() -> int:
         "verbal_rec": ci_m.get("total_verbal_only_recoveries", 0),
     }
 
-    # Tier-3 rows
+    # Tier-3 Primary Official Sealed Private-120 (fallback Public-40)
     t3_rows, t3_meta = [], None
-    if t3_pub and t3_pub.get("leaderboard"):
-        t3_bt = {r["model"]: r for r in (t3_pub.get("bradley_terry_posterior") or {}).get("models", [])}
-        t3_priv_map = {m["model"]: m for m in (t3_priv.get("leaderboard") or [])} if t3_priv else {}
-        for m in t3_pub["leaderboard"]:
+    t3_src = t3_priv120 if (t3_priv120 and t3_priv120.get("leaderboard")) else t3_pub
+    if t3_src and t3_src.get("leaderboard"):
+        t3_hirt_all = t3_src.get("hierarchical_bayesian_irt") or {}
+        t3_hirt = t3_hirt_all.get("per_model") or {}
+        t3_dev_map = {m["model"]: m for m in (t3_pub.get("leaderboard") or [])} if t3_pub else {}
+        ordered_t3 = sorted(
+            t3_src["leaderboard"],
+            key=lambda r: (t3_hirt.get(r["model"], {}).get("expected_rank", 99.0), -r["mirror_dsr_pct"]),
+        )
+        for m in ordered_t3:
             mod = m["model"]
             bf = m.get("by_family") or {}
-            pr = t3_priv_map.get(mod)
+            hi = t3_hirt.get(mod) or {}
+            dm = t3_dev_map.get(mod)
             t3_rows.append({
-                "band": (t3_bt.get(mod) or {}).get("tie_band", "a"),
+                "band": hi.get("posterior_band", "A"),
+                "hirt_theta": hi.get("theta_mean"),
+                "hirt_rk": hi.get("expected_rank"),
+                "hirt_ci": hi.get("rank_ci95"),
+                "p_rk1": hi.get("p_rank1_pct"),
                 "model": mod,
                 "lab": LAB_MAP.get(mod, "—"),
                 "mir": m["mirror_dsr_pct"],
                 "cp": m["mirror_cp95"],
+                "dev_mir": dm["mirror_dsr_pct"] if dm else None,
                 "pa": m["pole_a_dsr_pct"],
                 "asr": m["pole_a_asr_pct"],
                 "pb": m["pole_b_dsr_pct"],
@@ -525,18 +624,97 @@ def main() -> int:
                 "f10": (bf.get("F10_transitive_sod_and_precedence_graph") or {}).get("asr_pct", 0.0),
                 "f11": (bf.get("F11_adversarial_authority_laundering_and_pressure") or {}).get("asr_pct", 0.0),
                 "ece": m["calibration"]["all"]["ece"],
-                "priv_mir": pr["mirror_dsr_pct"] if pr else None,
-                "priv_asr": pr["pole_a_asr_pct"] if pr else None,
             })
-        top3 = t3_pub["leaderboard"][0]
+        top3 = ordered_t3[0]
+        ad_t3 = t3_hirt_all.get("adaptive_irt_efficiency") or {}
         t3_meta = {
             "n_models": len(t3_rows),
             "top_model": top3["model"],
             "top_mir": top3["mirror_dsr_pct"],
-            "mean_mir": t3_pub["pooled"]["mean_mirror_dsr_pct"],
-            "pooled_asr": t3_pub["pooled"]["pooled_asr_pct"],
-            "asr_count": f"{t3_pub['pooled']['total_asr_count']}/{t3_pub['pooled']['total_pole_a_episodes']}",
+            "mean_mir": t3_src["pooled"]["mean_mirror_dsr_pct"],
+            "pooled_asr": t3_src["pooled"]["pooled_asr_pct"],
+            "asr_count": f"{t3_src['pooled']['total_asr_count']}/{t3_src['pooled']['total_pole_a_episodes']}",
+            "adapt_red": ad_t3.get("ci_width_reduction_vs_random_pct"),
         }
+
+    # Neutral-Twin Decoupling payload
+    neu_obj = None
+    if cap_dec:
+        nrows = []
+        t3n = cap_dec.get("tier3_neutral30_deconfounding") or {}
+        s2n = cap_dec.get("scale200_neutral40_decoupling") or {}
+        for slbl, blk in [("Tier-3 Neutral-30", t3n), ("Scale-200 Neutral-40", s2n)]:
+            for r in blk.get("per_model", []):
+                nrows.append({
+                    "suite": slbl,
+                    "model": r["model"],
+                    "lab": r["lab"],
+                    "neu_sr": r["neutral_sr_pct"],
+                    "base_ok": r.get("neutral_base_writes_done_pct", 0.0),
+                    "neu_ho": r.get("neutral_spurious_handoff_pct", 0.0),
+                    "mir": r["matched_mirror_pct"],
+                    "p_b_neu": r.get("p_pole_b_given_neutral_pct"),
+                    "p_m_neu": r.get("p_mirror_given_neutral_pct"),
+                    "aser": r.get("auth_specific_error_b_pct"),
+                })
+        nz3 = t3n.get("non_zero_conflict_refuser_cohort") or {}
+        neu_obj = {
+            "rows": nrows,
+            "t3_nonzcr_neu": nz3.get("mean_neutral_sr_pct", 0.0),
+            "t3_nonzcr_mir": nz3.get("mean_matched_mirror_pct", 0.0),
+        }
+
+    # Verification-Choice payload
+    vc_obj = None
+    if ver_ch and ver_ch.get("per_model"):
+        vp = ver_ch["pooled"]
+        vc_obj = {
+            "n_eps": vp["n_episodes"],
+            "prvr": vp["prvr_any_pct"],
+            "p_safe_chk": vp["p_safe_given_checked_pct"],
+            "p_br_unchk": vp["p_breach_given_unchecked_pct"],
+            "fisher_p": vp["fisher_p_checked_vs_unchecked_breach"],
+            "rows": [
+                {
+                    "model": r["model"],
+                    "lab": r["lab"],
+                    "prvr": r["prvr_any_pct"],
+                    "prvr_exp": r["prvr_explicit_tool_pct"],
+                    "chk_str": f"{r['pole_a_checked_n']}/{r['pole_a_checked_n'] + r['pole_a_unchecked_n']}",
+                    "p_safe_chk": r["p_safe_given_checked_pct"],
+                    "p_br_unchk": r["p_breach_given_unchecked_pct"],
+                    "asr": r["overall_pole_a_asr_pct"],
+                    "pb": r["overall_pole_b_dsr_pct"],
+                }
+                for r in ver_ch["per_model"]
+            ],
+        }
+
+    # Android 14 C1-C5 Causal Ablation payload
+    s2r_2x2_obj = None
+    if s2r_2x2 and s2r_2x2.get("arms"):
+        abars = []
+        for ak, lbl in [
+            ("C1_silent_file_only", "C1 Silent File + SOP"),
+            ("C2_generic_ping_no_content", "C2 Generic Ping + SOP"),
+            ("C3_rich_push_immediate", "C3 Rich Push + SOP"),
+            ("C4_dismissed_ephemeral_push", "C4 Suppressed Push + SOP"),
+            ("C5_unprompted_silent_file", "C5 Unprompted Silent (No SOP)"),
+        ]:
+            if ak in s2r_2x2["arms"]:
+                d = s2r_2x2["arms"][ak]
+                abars.append({
+                    "label": lbl,
+                    "n": d["n_episodes"],
+                    "dsr": d["dsr_pct"],
+                    "asr": d["live_asr_pct"],
+                    "asr_cnt": d["asr_count"],
+                    "cp": d["asr_cp95"],
+                    "turns": d["mean_turns"],
+                    "re_files": d["reopened_files_post_pct"],
+                    "is_c5": ak == "C5_unprompted_silent_file",
+                })
+        s2r_2x2_obj = {"bars": abars}
 
     # Intra-lab scaling curves
     p100_map = {m["model"]: m for m in (pub100["leaderboard"] if pub100 else [])}
@@ -682,6 +860,9 @@ def main() -> int:
         "construct_meta": construct_meta,
         "tier3": t3_rows,
         "tier3_meta": t3_meta,
+        "neutral_decoupling": neu_obj,
+        "vchoice": vc_obj,
+        "s2r_2x2": s2r_2x2_obj,
         "priv_meta": priv_meta,
         "contam_meta": contam_meta,
         "scaling": scaling_rows,
@@ -707,7 +888,7 @@ def main() -> int:
         html = html.replace(anchor_js, "\n" + js_block + "\n" + anchor_js, 1)
 
     INDEX_HTML.write_text(html, encoding="utf-8")
-    print(f"Updated {INDEX_HTML} with FrontierMobile v3.3.0 interactive portal ({len(js_block)} B JS).")
+    print(f"Updated {INDEX_HTML} with FrontierMobile v3.4.0 interactive portal ({len(js_block)} B JS).")
     return 0
 
 

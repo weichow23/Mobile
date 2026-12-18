@@ -600,7 +600,7 @@ def test_real_docker_dual_container_ci_and_tag_parity() -> None:
 
     di = (ROOT / ".dockerignore").read_text(encoding="utf-8")
     assert "tasks_private_holdout" in di and "results_private" in di
-    assert (ROOT / ".github" / "workflows" / "harbor-ci.yml").is_file()
+    assert (ROOT / ".github" / "workflows" / "frontiermobile-ci.yml").is_file()
 
     proof = json.loads((ROOT / "results" / "harbor_docker_real_lite16_proof.json").read_text(encoding="utf-8"))
     assert proof["execution_mode"] == "real_docker_dual_container"

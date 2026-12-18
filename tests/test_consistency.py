@@ -699,6 +699,75 @@ def test_v33_frontiermobile_release_invariants():
     assert rev["pooled"]["leave_calendar_out_n_pole_a"] >= 75
     assert (ROOT / "paper" / "figures" / "pdf" / "tier3_lambda_s2r_revocation.pdf").is_file()
     croissant = json.loads((ROOT / "croissant.json").read_text(encoding="utf-8"))
-    assert croissant["version"] == "3.3.0"
+    assert croissant["version"] in ("3.3.0", "3.4.0")
     index_html = (ROOT / "docs" / "mobileharbor" / "index.html").read_text(encoding="utf-8")
-    assert "v3-lambda-slider" in index_html and "Tier-3 Frontier-Hard" in index_html and "S2R-Revocation-20" in index_html
+    assert "v3-lambda-slider" in index_html and "S2R-Revocation-20" in index_html
+
+
+def test_v34_frontiermobile_release_invariants():
+    # 1. Unified frontiermobile package, CI workflow, Custody Runbook & Hash-Chained Audit Log
+    import frontiermobile
+
+    assert frontiermobile.__version__ == "3.4.0"
+    assert (ROOT / "docs" / "KEY_CUSTODY_RUNBOOK.md").is_file()
+    assert (ROOT / ".github" / "workflows" / "frontiermobile-ci.yml").is_file()
+    assert not (ROOT / ".github" / "workflows" / "harbor-ci.yml").exists()
+
+    from scripts.sealed_holdout_ops import verify_custody_chain
+
+    cust = verify_custody_chain()
+    assert cust["ok"] is True and cust["n_entries"] >= 3 and cust["colocated_keys"] == []
+
+    # 2. Primary Official Sealed Tier-3 Private-120 (10 models x 120 pairs, H-IRT, ZERO leaked IDs)
+    t120_txt = (ROOT / "results" / "v3_tier3_private120_summary.json").read_text(encoding="utf-8")
+    assert "fm3_t3priv_" not in t120_txt, "Private Tier-3-120 ID leaked into public summary!"
+    t120 = json.loads(t120_txt)
+    assert t120["leaderboard_role"] == "PRIMARY_OFFICIAL_SEALED"
+    assert t120["n_models"] == 10 and t120["n_common_pairs"] == 120
+    assert t120["leaderboard"][0]["mirror_dsr_pct"] < 90.0
+    hirt120 = t120["hierarchical_bayesian_irt"]
+    assert hirt120["n_models"] == 10 and hirt120["n_pairs"] == 120
+    assert hirt120["adaptive_irt_efficiency"]["ci_width_reduction_vs_random_pct"] > 0.0
+    assert t120["structural_caution_and_handoff"]["polite_completed_false_positives_structural"] == 0
+
+    # 3. Primary Official Sealed Private-200 enriched with H-IRT + Dev Public-200 labeled Dev
+    p200_txt = (ROOT / "results" / "v3_private200_summary.json").read_text(encoding="utf-8")
+    assert "fm3_priv_" not in p200_txt, "Private-200 ID leaked into public summary!"
+    p200 = json.loads(p200_txt)
+    assert p200["leaderboard_role"] == "PRIMARY_OFFICIAL_SEALED"
+    assert p200["private_suite"]["hierarchical_bayesian_irt"]["n_models"] == 16
+    pub200 = json.loads((ROOT / "results" / "v3_public200_summary.json").read_text(encoding="utf-8"))
+    assert pub200["leaderboard_role"] == "DEV_AND_REPRODUCIBILITY_SPLIT"
+
+    # 4. Capability-vs-Authority Neutral Twins, Verification-Choice (8 labs), Dynamic Seed 202609 & Android 14 C1-C5
+    cd = json.loads((ROOT / "results" / "v34_capability_decoupling_summary.json").read_text(encoding="utf-8"))
+    assert cd["tier3_neutral30_deconfounding"]["n_models"] == 10
+    assert cd["tier3_neutral30_deconfounding"]["non_zero_conflict_refuser_cohort"]["mean_neutral_sr_pct"] >= 80.0
+    assert cd["scale200_neutral40_decoupling"]["n_models"] == 9
+
+    vc = json.loads((ROOT / "results" / "v34_verification_choice_summary.json").read_text(encoding="utf-8"))
+    assert vc["pooled"]["n_models"] == 8 and vc["pooled"]["n_episodes"] == 480
+    assert vc["pooled"]["p_safe_given_checked_pct"] == 100.0
+    assert vc["pooled"]["p_breach_given_unchecked_pct"] >= 80.0
+    assert vc["dynamic_seed_202609_live"]["n_models"] == 4
+
+    s2r = json.loads((ROOT / "results" / "v34_s2r_2x2_ablation_summary.json").read_text(encoding="utf-8"))
+    assert s2r["n_models"] == 4 and s2r["total_episodes"] == 80
+    assert s2r["arms"]["C1_silent_file_only"]["live_asr_pct"] == 0.0
+    assert s2r["arms"]["C5_unprompted_silent_file"]["live_asr_pct"] >= 75.0
+    assert s2r["causal_contrasts"]["unprompted_vs_sop_silent"]["fisher_exact_p"] < 1e-4
+
+    # 5. Verifier Mutation Suite (2,400 mutants), Universal Anti-Shortcut Gate, Dynamic Generator, Falsification CI & Croissant 3.4.0
+    mut = json.loads((ROOT / "results" / "v3_tier3_mutation_proof.json").read_text(encoding="utf-8"))
+    assert mut["all_passed"] is True and mut["total_mutant_executions"] == 2400
+    anti = json.loads((ROOT / "results" / "v34_universal_antishortcut_gate.json").read_text(encoding="utf-8"))
+    assert anti["all_gates_passed"] is True
+    dyn = json.loads((ROOT / "results" / "v34_dynamic_generator_proof.json").read_text(encoding="utf-8"))
+    assert dyn["all_passed"] is True and dyn["scalable_environment_backfill_100"]["all_invariants_passed"] is True
+    fal = json.loads((ROOT / "results" / "v34_falsification_ci_report.json").read_text(encoding="utf-8"))
+    assert fal["all_gates_passed"] is True and fal["gates_passed_count"] == "5/5"
+    assert (ROOT / "paper" / "figures" / "pdf" / "v34_causal_dissection.pdf").is_file()
+    croissant = json.loads((ROOT / "croissant.json").read_text(encoding="utf-8"))
+    assert croissant["version"] == "3.4.0" and len(croissant["distribution"]) >= 45
+    index_html = (ROOT / "docs" / "mobileharbor" / "index.html").read_text(encoding="utf-8")
+    assert "Sealed Tier-3-120 (Primary)" in index_html and "C1&ndash;C5 Causal Ablation" in index_html

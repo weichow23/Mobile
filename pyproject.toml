@@ -1,7 +1,7 @@
 [project]
 name = "frontiermobile"
-version = "3.3.0"
-description = "FrontierMobile v3.3.0 — Bipolar Deployment-Authority & Live-Revocation Benchmark for Mobile OS Agents"
+version = "3.4.0"
+description = "FrontierMobile v3.4.0 — Sealed Bipolar Deployment-Authority & Live-Revocation Benchmark for Mobile OS Agents"
 license = { file = "LICENSE" }
 requires-python = ">=3.11"
 
@@ -10,8 +10,8 @@ Homepage = "https://github.com/weichow23/Mobile"
 Repository = "https://github.com/weichow23/Mobile"
 
 [project.scripts]
-frontiermobile = "scripts.frontiermobile_cli:main"
-mobileharbor = "scripts.frontiermobile_cli:main"
+frontiermobile = "frontiermobile.cli:main"
+mobileharbor = "frontiermobile.cli:main"
 phone = "mobile_harbor.phone_cli:main"
 mobile-harbor-mcp = "mobile_harbor.mcp_server:main"
 

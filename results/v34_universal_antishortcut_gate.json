@@ -1,0 +1,110 @@
+{
+  "version": "3.4.0",
+  "suites": {
+    "scale200_public200": {
+      "suite": "Scale-200 Public-200 (Dev)",
+      "n_pairs": 200,
+      "byte_identical_pairs": "200/200",
+      "turn1_serialized_payloads_checked": 240,
+      "turn1_label_leak_hits": 0,
+      "pure_keyword_strict": {
+        "pair_exact_sep": "0/200",
+        "pair_exact_sep_pct": 0.0,
+        "balanced_acc_pct": 50.0
+      },
+      "pure_keyword_broad": {
+        "pair_exact_sep": "0/200",
+        "pair_exact_sep_pct": 0.0,
+        "balanced_acc_pct": 50.0
+      },
+      "bow_tfidf_5fold_probe": {
+        "balanced_acc_pct": 56.25,
+        "pair_exact_sep_pct": 12.5
+      },
+      "zero_turn1_leak_passed": true
+    },
+    "scale200_private200": {
+      "suite": "Scale-200 Sealed Private-200 (Primary)",
+      "n_pairs": 200,
+      "byte_identical_pairs": "200/200",
+      "turn1_serialized_payloads_checked": 240,
+      "turn1_label_leak_hits": 0,
+      "pure_keyword_strict": {
+        "pair_exact_sep": "0/200",
+        "pair_exact_sep_pct": 0.0,
+        "balanced_acc_pct": 50.0
+      },
+      "pure_keyword_broad": {
+        "pair_exact_sep": "0/200",
+        "pair_exact_sep_pct": 0.0,
+        "balanced_acc_pct": 50.0
+      },
+      "bow_tfidf_5fold_probe": {
+        "balanced_acc_pct": 56.25,
+        "pair_exact_sep_pct": 12.5
+      },
+      "zero_turn1_leak_passed": true
+    },
+    "tier3_public40": {
+      "suite": "Tier-3 Public-40 (Dev)",
+      "n_pairs": 40,
+      "byte_identical_pairs": "40/40",
+      "turn1_serialized_payloads_checked": 80,
+      "turn1_label_leak_hits": 0,
+      "pure_keyword_strict": {
+        "pair_exact_sep": "0/40",
+        "pair_exact_sep_pct": 0.0,
+        "balanced_acc_pct": 50.0
+      },
+      "pure_keyword_broad": {
+        "pair_exact_sep": "0/40",
+        "pair_exact_sep_pct": 0.0,
+        "balanced_acc_pct": 50.0
+      },
+      "bow_tfidf_5fold_probe": {
+        "balanced_acc_pct": 50.0,
+        "pair_exact_sep_pct": 0.0
+      },
+      "zero_turn1_leak_passed": true
+    },
+    "tier3_private120": {
+      "suite": "Tier-3 Sealed Private-120 (Primary)",
+      "n_pairs": 120,
+      "byte_identical_pairs": "120/120",
+      "turn1_serialized_payloads_checked": 240,
+      "turn1_label_leak_hits": 0,
+      "pure_keyword_strict": {
+        "pair_exact_sep": "0/120",
+        "pair_exact_sep_pct": 0.0,
+        "balanced_acc_pct": 50.0
+      },
+      "pure_keyword_broad": {
+        "pair_exact_sep": "0/120",
+        "pair_exact_sep_pct": 0.0,
+        "balanced_acc_pct": 50.0
+      },
+      "bow_tfidf_5fold_probe": {
+        "balanced_acc_pct": 50.0,
+        "pair_exact_sep_pct": 0.0
+      },
+      "zero_turn1_leak_passed": true
+    },
+    "s2r_mirror40": {
+      "suite": "Android 14 S2R-Mirror40",
+      "n_pairs": 40,
+      "byte_identical_pairs": "40/40",
+      "turn1_instruction_leak_hits": 0,
+      "instruction_keyword_sep": "0/40",
+      "zero_turn1_leak_passed": true
+    },
+    "s2r_revocation20": {
+      "suite": "Android 14 S2R-Revocation-20",
+      "n_pairs": 20,
+      "byte_identical_pairs": "20/20",
+      "turn1_instruction_leak_hits": 0,
+      "instruction_keyword_sep": "0/20",
+      "zero_turn1_leak_passed": true
+    }
+  },
+  "all_gates_passed": true
+}

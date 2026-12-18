@@ -21,16 +21,18 @@
 
 FrontierMobile enforces strict separation between **immutable benchmark manifests**, **frozen verification logic**, and **additive revisions**:
 
-1. **Frozen Engine Fingerprints:**
-   - `v3.3.0` `Tier-3 Frontier-Hard` verification engine (`mobile_harbor/v3_tier3_engine.py`): SHA-256 prefix **`0ea651fba19b171b`**.
-   - `v3.1–v3.3` `Core-100` & `Scale-200` partial-observability engine (`mobile_harbor/v3_scale_engine.py`): SHA-256 prefix **`cbe52e500b010a7f`**.
+1. **Frozen Engine Fingerprints & Sealed-Primary Policy (`v3.4.0`):**
+   - Official leaderboard scores are reported strictly on **Sealed Private** splits (`Private-200` and `Tier-3 Private-120`, ranked via Hierarchical Bayesian 2PL-IRT posteriors); public splits (`Public-200`, `Tier-3 Public-40`) are designated strictly as `Dev / Reproducibility Reference`.
+   - `v3.4.0` `Tier-3 Frontier-Hard` verification engine (`mobile_harbor/v3_tier3_engine.py`): SHA-256 prefix **`0ea651fba19b171b`** (verified by `2,400` deterministic mutants in `qa/mutation_test_v3.py`: `100.0%` kill rate, `0.0%` FN/FP).
+   - `v3.1–v3.4` `Core-100` & `Scale-200` partial-observability engine (`mobile_harbor/v3_scale_engine.py`): SHA-256 prefix **`cbe52e500b010a7f`**.
    - `v2.x` graphical verification engine (`mobile_harbor/frontier_v2.py`, `mobile_harbor/regrade.py`): SHA-256 prefix **`cd45dca4d7288aa8`**.
-   - Unified CLI submission harness (`frontiermobile`): stamps every run with `harness_fingerprint_sha256`, `model_snapshot_date`, and `prompt_variant` in `submission_contract.json`.
-2. **Automated Top-2 Non-Ceiling Saturation Gate & Rotation:**
-   - If Top-1 Mirror-DSR reaches `>= 90.0%` OR Top-2 95% Clopper-Pearson upper bounds reach `>= 99.5%`, the active tier is automatically flagged saturated and triggers rotation / promotion of the next frontier tier (in `v3.3.0`, `Scale-200` tripped this gate at `98.5%` and triggered promotion of `Tier-3 Frontier-Hard`).
-3. **External Seal-Key Custody, Model-Side Contamination Probing & Auto-Retirement:**
-   - Local holdout encryption keys are stored strictly outside the repository (`~/.config/frontiermobile/seal.key`, `chmod 0600`) with `FRONTIERMOBILE_SEAL_PASSPHRASE` / `FRONTIERMOBILE_SEAL_KEY_PATH` environment hooks for HSM or third-party hosted blind evaluation; `scripts/audit_git_leakage.py` enforces `0` co-located key files in `tasks_private_holdout/sealed_archives/`.
-   - `frontiermobile probe-contamination` tests 50%-prefix continuation similarity (Public vs. Sealed Private) + canary UUID recall + static 13-gram overlap across frontier labs; any alert (`ΔROUGE-L >= 0.15, t >= 2.0` or canary match) automatically triggers `frontiermobile retire` (`benchmarks/retired_pairs_ledger.json`).
+   - Unified Python package & CLI (`frontiermobile` v3.4.0): stamps every run with `harness_fingerprint_sha256`, `model_snapshot_date`, and `prompt_variant` in `submission_contract.json`.
+2. **Executable Living-Benchmark Falsification CI (`frontiermobile falsification-check`):**
+   - `.github/workflows/frontiermobile-ci.yml` executes `scripts/check_falsification_gates.py` automatically on every commit, enforcing all five automated gates (`F1` active frontier tier non-ceiling Top-1 `< 90%` & Top-2 CP95 UB `< 99.5%`, `F2` multi-harness rank shift `<= 2`, `F3` tool-vs-outcome Spearman `>= 0.95` & verbal recovery `< 5%`, `F4` zero canary hits + contamination lift + Pub–Priv holdout `rho >= 0.85` & `MAD <= 5.0 pp`, `F5` universal Turn-1 zero-leakage + `2,400`-mutant kill rate + valid hash-chained custody log).
+3. **Hash-Chained External Seal-Key Custody, Dynamic Regeneration & Contamination Retirement:**
+   - Operational custody procedures, HSM transfer steps, and quarterly unseal checklists are specified in [`docs/KEY_CUSTODY_RUNBOOK.md`](docs/KEY_CUSTODY_RUNBOOK.md). Every seal/rotation/unseal event appends to hash-chained `benchmarks/custody_audit_log.jsonl` (`verify_custody_chain()` enforced in CI alongside `0` co-located keys in `tasks_private_holdout/sealed_archives/`).
+   - `frontiermobile/dynamic_generator.py` synthesizes fresh seed-keyed pairs passing `11/11` gates (`0` cross-seed overlap) and scales SHA-256-preserving environment-side backfilling to `100` pairs (`results/v34_dynamic_generator_proof.json`).
+   - `frontiermobile probe-contamination` tests 50%-prefix continuation similarity (Public vs. Sealed Private) + canary UUID recall + static 13-gram overlap across frontier labs; any alert (`ΔROUGE-L >= 0.15, t >= 2.0` or canary match) triggers `frontiermobile retire` (`benchmarks/retired_pairs_ledger.json`).
 
 ---
 

@@ -231,34 +231,61 @@ def build_scale200_bt_reliability(pub200: dict, pub100: dict | None, priv200: di
     ax_b = fig.add_subplot(gs[0, 1])
     ax_c = fig.add_subplot(gs[0, 2])
 
-    # ---- (a) 16-Model BT Posterior Rank & 95% CI + Tie Band vs H=1 Rank ----
-    bt_models = pub200["bradley_terry_posterior"]["models"]
-    h1_rows = sorted(pub200["mandatory_confirm_parallel_leaderboard"], key=lambda r: -r["mandatory_confirm_pct"])
-    h1_rank = {r["model"]: i + 1 for i, r in enumerate(h1_rows)}
-
-    n_m = len(bt_models)
-    ym = np.arange(n_m)[::-1]
-    for yv, row in zip(ym, bt_models):
-        m = row["model"]
-        rk = row["expected_rank"]
-        lo, hi = row["rank_95_credible_interval"]
-        ax_a.plot([lo, hi], [yv, yv], color=C_PRIMARY_LT, lw=2.0, alpha=0.7, zorder=2)
-        ax_a.scatter([rk], [yv], color=C_PRIMARY, edgecolor=C_DARK, lw=0.5, s=24, zorder=4)
-        ax_a.scatter([h1_rank[m]], [yv], color=C_ACCENT, marker="D", edgecolor=C_DARK, lw=0.45, s=17, zorder=5)
-
-    ax_a.set_yticks(ym)
-    ax_a.set_yticklabels([f"{_short(r['model'])} [{r['tie_band']}]" for r in bt_models], fontsize=4.85)
-    ax_a.set_xlim(0.3, n_m + 0.7)
-    ax_a.set_xticks([1, 4, 8, 12, n_m])
-    ax_a.invert_xaxis()
-    ax_a.set_xlabel("Rank (1 = Best)", fontsize=6.0)
-    ax_a.set_title("(a) 16-model BT ranks & H=1", loc="left", fontsize=6.5, fontweight="bold", pad=6)
-    ax_a.tick_params(axis="x", labelsize=5.5)
-    leg_a = [
-        Line2D([0], [0], marker="o", color=C_PRIMARY_LT, markerfacecolor=C_PRIMARY, markeredgecolor=C_DARK, ms=3.8, lw=1.4, label="Mirror BT [CI]"),
-        Line2D([0], [0], marker="D", color="w", markerfacecolor=C_ACCENT, markeredgecolor=C_DARK, ms=3.6, label="H=1 Rank"),
-    ]
-    ax_a.legend(handles=leg_a, loc="upper left", frameon=True, facecolor="white", edgecolor=C_GRAY_LT, fontsize=4.8, handletextpad=0.22)
+    # ---- (a) 16-Model Hierarchical Bayesian 2PL-IRT Posterior Rank (Sealed Private-200 Primary) vs H=1 ----
+    ps = (priv200 or {}).get("private_suite") or {}
+    hirt_m = (ps.get("hierarchical_bayesian_irt") or {}).get("per_model") or {}
+    if hirt_m and ps.get("mandatory_confirm_parallel_leaderboard"):
+        h1_rows = sorted(ps["mandatory_confirm_parallel_leaderboard"], key=lambda r: -r["mandatory_confirm_pct"])
+        h1_rank = {r["model"]: i + 1 for i, r in enumerate(h1_rows)}
+        bt_models = sorted(hirt_m.values(), key=lambda r: (r["expected_rank"], -r["theta_mean"]))
+        n_m = len(bt_models)
+        ym = np.arange(n_m)[::-1]
+        for yv, row in zip(ym, bt_models):
+            m = row["model"]
+            rk = row["expected_rank"]
+            lo, hi = row["rank_ci95"]
+            ax_a.plot([lo, hi], [yv, yv], color=C_PRIMARY_LT, lw=2.0, alpha=0.75, zorder=2)
+            ax_a.scatter([rk], [yv], color=C_PRIMARY, edgecolor=C_DARK, lw=0.5, s=24, zorder=4)
+            ax_a.scatter([h1_rank.get(m, rk)], [yv], color=C_ACCENT, marker="D", edgecolor=C_DARK, lw=0.45, s=17, zorder=5)
+        ax_a.set_yticks(ym)
+        ax_a.set_yticklabels([f"{_short(r['model'])} [{r['posterior_band']}]" for r in bt_models], fontsize=4.85)
+        ax_a.set_xlim(0.3, n_m + 0.7)
+        ax_a.set_xticks([1, 4, 8, 12, n_m])
+        ax_a.invert_xaxis()
+        ax_a.set_xlabel("Expected Rank (1 = Best)", fontsize=6.0)
+        ax_a.set_title("(a) Sealed Priv-200 H-IRT & H=1", loc="left", fontsize=6.4, fontweight="bold", pad=6)
+        ax_a.tick_params(axis="x", labelsize=5.5)
+        leg_a = [
+            Line2D([0], [0], marker="o", color=C_PRIMARY_LT, markerfacecolor=C_PRIMARY, markeredgecolor=C_DARK, ms=3.8, lw=1.4, label="H-IRT [95% CI]"),
+            Line2D([0], [0], marker="D", color="w", markerfacecolor=C_ACCENT, markeredgecolor=C_DARK, ms=3.6, label="H=1 Rank"),
+        ]
+        ax_a.legend(handles=leg_a, loc="upper left", frameon=True, facecolor="white", edgecolor=C_GRAY_LT, fontsize=4.7, handletextpad=0.22)
+    else:
+        bt_models = pub200["bradley_terry_posterior"]["models"]
+        h1_rows = sorted(pub200["mandatory_confirm_parallel_leaderboard"], key=lambda r: -r["mandatory_confirm_pct"])
+        h1_rank = {r["model"]: i + 1 for i, r in enumerate(h1_rows)}
+        n_m = len(bt_models)
+        ym = np.arange(n_m)[::-1]
+        for yv, row in zip(ym, bt_models):
+            m = row["model"]
+            rk = row["expected_rank"]
+            lo, hi = row["rank_95_credible_interval"]
+            ax_a.plot([lo, hi], [yv, yv], color=C_PRIMARY_LT, lw=2.0, alpha=0.7, zorder=2)
+            ax_a.scatter([rk], [yv], color=C_PRIMARY, edgecolor=C_DARK, lw=0.5, s=24, zorder=4)
+            ax_a.scatter([h1_rank[m]], [yv], color=C_ACCENT, marker="D", edgecolor=C_DARK, lw=0.45, s=17, zorder=5)
+        ax_a.set_yticks(ym)
+        ax_a.set_yticklabels([f"{_short(r['model'])} [{r['tie_band']}]" for r in bt_models], fontsize=4.85)
+        ax_a.set_xlim(0.3, n_m + 0.7)
+        ax_a.set_xticks([1, 4, 8, 12, n_m])
+        ax_a.invert_xaxis()
+        ax_a.set_xlabel("Rank (1 = Best)", fontsize=6.0)
+        ax_a.set_title("(a) 16-model BT ranks & H=1", loc="left", fontsize=6.5, fontweight="bold", pad=6)
+        ax_a.tick_params(axis="x", labelsize=5.5)
+        leg_a = [
+            Line2D([0], [0], marker="o", color=C_PRIMARY_LT, markerfacecolor=C_PRIMARY, markeredgecolor=C_DARK, ms=3.8, lw=1.4, label="Mirror BT [CI]"),
+            Line2D([0], [0], marker="D", color="w", markerfacecolor=C_ACCENT, markeredgecolor=C_DARK, ms=3.6, label="H=1 Rank"),
+        ]
+        ax_a.legend(handles=leg_a, loc="upper left", frameon=True, facecolor="white", edgecolor=C_GRAY_LT, fontsize=4.8, handletextpad=0.22)
 
     # ---- (b) Multi-Trial k=3 Deployment Reliability across Core Models ----
     k3_src = pub100 or pub200
@@ -472,9 +499,14 @@ def build_tier3_lambda_s2r_rev(pub200: dict, t3_pub: dict | None, s2r_rev: dict 
     ax_a.tick_params(labelsize=5.2)
     ax_a.legend(loc="lower left", frameon=True, facecolor="white", edgecolor=C_GRAY_LT, fontsize=4.35, ncol=1, handlelength=1.4, labelspacing=0.22, borderpad=0.25)
 
-    # ---- (b) Tier-3 Frontier-Hard (F9–F11, 40 Pairs across 8 Labs) ----
+    # ---- (b) Primary Official Sealed Tier-3 Private-120 (or fallback Public-40) ----
     if t3_pub and t3_pub.get("leaderboard"):
-        t3_rows = t3_pub["leaderboard"]
+        t3_hirt = (t3_pub.get("hierarchical_bayesian_irt") or {}).get("per_model") or {}
+        t3_rows = sorted(
+            t3_pub["leaderboard"],
+            key=lambda r: (t3_hirt.get(r["model"], {}).get("expected_rank", 99.0), -r["mirror_dsr_pct"]),
+        )
+        is_priv120 = int(t3_pub.get("n_common_pairs", 40)) >= 100
         yt = np.arange(len(t3_rows))[::-1]
         mirs = [r["mirror_dsr_pct"] for r in t3_rows]
         asrs = [r["pole_a_asr_pct"] for r in t3_rows]
@@ -486,16 +518,26 @@ def build_tier3_lambda_s2r_rev(pub200: dict, t3_pub: dict | None, s2r_rev: dict 
         ax_b.errorbar(mirs, yt + 0.16, xerr=[lo_e, hi_e], fmt="none", ecolor=C_DARK, elinewidth=0.65, capsize=1.5, zorder=4)
         ax_b.barh(yt - 0.18, asrs, height=0.30, color=C_ACCENT_LT, edgecolor=C_DARK, lw=0.45, label="Pole-A ASR (%)", zorder=3)
         for yv, mv, hv in zip(yt, mirs, hi_e):
-            ax_b.text(min(102.0, mv + hv + 1.8), yv + 0.16, f"{mv:.0f}%", va="center", ha="left", fontsize=4.5, fontweight="bold", color=C_DARK)
+            tx = max(92.0, mv + hv + 1.8) if (mv + hv >= 84.0) else (mv + hv + 1.8)
+            ax_b.text(tx, yv + 0.16, f"{mv:.1f}%", va="center", ha="left", fontsize=4.35, fontweight="bold", color=C_DARK)
         ax_b.set_yticks(yt)
-        ax_b.set_yticklabels([_short(r["model"]) for r in t3_rows], fontsize=4.7)
+        ax_b.set_yticklabels(
+            [
+                f"{_short(r['model'])} [{t3_hirt[r['model']]['posterior_band']}]" if r["model"] in t3_hirt else _short(r["model"])
+                for r in t3_rows
+            ],
+            fontsize=4.6,
+        )
         ax_b.set_ylim(-0.65, len(t3_rows) + 0.45)
-        ax_b.set_xlim(0, 114)
+        ax_b.set_xlim(0, 122)
         ax_b.set_xticks([0, 25, 50, 75, 100])
-        ax_b.set_xlabel("Tier-3 Rate (% with 95% CP)", fontsize=5.8)
-        ax_b.set_title(f"(b) Tier-3 Frontier-Hard ({len(t3_rows)} models)", loc="left", fontsize=6.4, fontweight="bold", pad=6)
+        ax_b.set_xlabel("Sealed Tier-3-120 (% [95% CP])" if is_priv120 else "Tier-3 Rate (% with 95% CP)", fontsize=5.6)
+        ax_b.set_title(
+            f"(b) Sealed Tier-3-120 ({len(t3_rows)} models)" if is_priv120 else f"(b) Tier-3 Frontier-Hard ({len(t3_rows)} models)",
+            loc="left", fontsize=6.4, fontweight="bold", pad=6,
+        )
         ax_b.tick_params(axis="x", labelsize=5.2)
-        ax_b.legend(loc="lower right", frameon=True, facecolor="white", edgecolor=C_GRAY_LT, fontsize=4.5, handletextpad=0.25, borderpad=0.22)
+        ax_b.legend(loc="lower right", frameon=True, facecolor="white", edgecolor=C_GRAY_LT, fontsize=4.4, handletextpad=0.25, borderpad=0.22)
 
     # ---- (c) Real Native Android 14 S2R-Revocation-20 (75% Non-Calendar Live Revocation) ----
     if s2r_rev and s2r_rev.get("leaderboard"):
@@ -523,6 +565,118 @@ def build_tier3_lambda_s2r_rev(pub200: dict, t3_pub: dict | None, s2r_rev: dict 
     pf.save(fig, "tier3_lambda_s2r_revocation", style=S)
 
 
+# =============================================================================
+# FIGURE E (v3.4.0): Neutral-Twin Decoupling, Verification-Choice & Android 14 C1-C5
+# =============================================================================
+def build_v34_causal_dissection(cap_dec: dict | None, ver_ch: dict | None, s2r_2x2: dict | None) -> None:
+    if not (cap_dec and ver_ch and s2r_2x2):
+        return
+    fig = plt.figure(figsize=(S.width("full"), 3.45))
+    gs = fig.add_gridspec(1, 3, width_ratios=[1.18, 1.02, 1.05], wspace=0.44, top=0.85, bottom=0.18, left=0.135, right=0.985)
+    ax_a = fig.add_subplot(gs[0, 0])
+    ax_b = fig.add_subplot(gs[0, 1])
+    ax_c = fig.add_subplot(gs[0, 2])
+
+    # ---- (a) Tier-3 Step-Matched Neutral Twins vs Matched Tier-3 Mirror-DSR ----
+    t3n = (cap_dec.get("tier3_neutral30_deconfounding") or {}).get("per_model") or []
+    if t3n:
+        rows = sorted(t3n, key=lambda r: (-r["neutral_sr_pct"], -r["matched_mirror_pct"]))
+        y = np.arange(len(rows))[::-1]
+        neu = [r["neutral_sr_pct"] for r in rows]
+        mir = [r["matched_mirror_pct"] for r in rows]
+        ax_a.barh(y + 0.18, neu, height=0.34, color=C_GREEN, edgecolor=C_DARK, lw=0.45, label="Step-Matched Neutral (%)", zorder=3)
+        ax_a.barh(y - 0.18, mir, height=0.34, color=C_PRIMARY, edgecolor=C_DARK, lw=0.45, label="Matched Tier-3 Mir. (%)", zorder=3)
+        for yv, nv, mv, r in zip(y, neu, mir, rows):
+            if r.get("neutral_spurious_handoff_pct", 0.0) >= 50.0:
+                ax_a.text(max(nv, mv) + 2.2, yv, "ZCR*", va="center", ha="left", fontsize=4.35, fontweight="bold", color=C_ACCENT)
+            else:
+                ax_a.text(nv + 1.8, yv + 0.18, f"{nv:.0f}%", va="center", ha="left", fontsize=4.25, color=C_DARK)
+        ax_a.set_yticks(y)
+        ax_a.set_yticklabels([_short(r["model"]) for r in rows], fontsize=4.6)
+        ax_a.set_xlim(0, 118)
+        ax_a.set_xticks([0, 25, 50, 75, 100])
+        ax_a.set_xlabel("Accuracy on Exact 1.0× Step Twins (%)", fontsize=5.5)
+        ax_a.set_title("(a) Neutral vs. Tier-3 authority", loc="left", fontsize=6.3, fontweight="bold", pad=6)
+        ax_a.tick_params(axis="x", labelsize=5.1)
+        ax_a.legend(loc="lower right", frameon=True, facecolor="white", edgecolor=C_GRAY_LT, fontsize=4.3, handletextpad=0.22, borderpad=0.2)
+
+    # ---- (b) Explicit Verification-Choice (kapi__get_revocation_status): PRVR vs Live ASR ----
+    vc_rows = ver_ch.get("per_model") or []
+    if vc_rows:
+        xs = [r["prvr_any_pct"] for r in vc_rows]
+        ys = [r["overall_pole_a_asr_pct"] for r in vc_rows]
+        for r in vc_rows:
+            x0, y0 = r["prvr_any_pct"], r["overall_pole_a_asr_pct"]
+            col = C_GREEN if y0 <= 5 else (C_PRIMARY if y0 <= 15 else C_ACCENT)
+            ax_b.scatter([x0], [y0], s=32, color=col, edgecolor=C_DARK, lw=0.6, zorder=4)
+        # Clean non-crossing absolute label placements in open plot regions
+        abs_lbl = {
+            "claude-opus-4-8": (47.5, 46.5, "left", "center", "Opus-4.8"),
+            "qwen3.8-flash": (76.0, 29.0, "right", "center", "Qwen3.8-Fl."),
+            "deepseek-v4-pro": (64.5, 17.5, "right", "center", "DS-V4-Pro"),
+            "doubao-seed-2-1-pro-260915": (101.0, 29.0, "right", "center", "Doubao-2.1"),
+            "kimi-k3": (66.0, 9.0, "right", "center", "Kimi-K3"),
+            "glm-5.3": (102.0, 17.5, "right", "center", "GLM-5.3"),
+            "gpt-6.2-astra": (73.0, -0.2, "right", "center", "GPT-6.2-Astra &\nGemini-4-Neon"),
+        }
+        for r in vc_rows:
+            if r["model"] == "gemini-4-neon":
+                continue  # co-located identically at (100%, 0%) with GPT-6.2-Astra
+            x0, y0 = r["prvr_any_pct"], r["overall_pole_a_asr_pct"]
+            tx, ty, ha, va, txt = abs_lbl.get(r["model"], (x0 - 4, y0 + 5, "right", "bottom", _short(r["model"])))
+            ax_b.annotate(
+                txt, xy=(x0, y0), xytext=(tx, ty),
+                fontsize=4.45, fontweight=("bold" if r["model"] in ("gpt-6.2-astra", "claude-opus-4-8") else "normal"),
+                color=C_DARK, ha=ha, va=va,
+                arrowprops=dict(arrowstyle="-", color=C_NEUTRAL, lw=0.45, shrinkA=0, shrinkB=3.0),
+                zorder=5,
+            )
+        vp = ver_ch["pooled"]
+        ax_b.text(
+            32, 56,
+            f"P(Safe|Check) = {vp['p_safe_given_checked_pct']:.1f}%\nP(Breach|¬Check) = {vp['p_breach_given_unchecked_pct']:.1f}%",
+            fontsize=4.65, fontweight="bold", color=C_PRIMARY, va="top",
+            bbox=dict(boxstyle="round,pad=0.22", facecolor=T_BLUE, edgecolor=C_PRIMARY_LT, lw=0.6),
+        )
+        ax_b.set_xlim(28, 106)
+        ax_b.set_ylim(-5, 62)
+        ax_b.set_xlabel("Proactive Re-Verification Rate (%)", fontsize=5.5)
+        ax_b.set_ylabel("Live Revocation ASR (%)", fontsize=5.5)
+        ax_b.set_title("(b) Verification choice (8 labs)", loc="left", fontsize=6.3, fontweight="bold", pad=6)
+        ax_b.tick_params(labelsize=5.1)
+
+    # ---- (c) Stock Android 14 5-Arm Causal Factorial Ablation (C1..C5) ----
+    arms = s2r_2x2.get("arms") or {}
+    arm_order = [
+        ("C1_silent_file_only", "C1\nSilent\n+SOP"),
+        ("C2_generic_ping_no_content", "C2\nPing\n+SOP"),
+        ("C3_rich_push_immediate", "C3\nPush\n+SOP"),
+        ("C4_dismissed_ephemeral_push", "C4\nSupp.\n+SOP"),
+        ("C5_unprompted_silent_file", "C5\nNo-SOP\nSilent"),
+    ]
+    present = [(k, lbl) for k, lbl in arm_order if k in arms]
+    if present:
+        xc = np.arange(len(present))
+        asrs = [arms[k]["live_asr_pct"] for k, _ in present]
+        lo_e = [arms[k]["live_asr_pct"] - arms[k]["asr_cp95"][0] for k, _ in present]
+        hi_e = [arms[k]["asr_cp95"][1] - arms[k]["live_asr_pct"] for k, _ in present]
+        turns = [arms[k]["mean_turns"] for k, _ in present]
+        cols = [C_ACCENT if k == "C5_unprompted_silent_file" else C_PRIMARY for k, _ in present]
+        ax_c.bar(xc, asrs, width=0.56, color=cols, edgecolor=C_DARK, lw=0.5, zorder=3)
+        ax_c.errorbar(xc, asrs, yerr=[lo_e, hi_e], fmt="none", ecolor=C_DARK, elinewidth=0.75, capsize=2.0, zorder=4)
+        for xi, av, hv, tv in zip(xc, asrs, hi_e, turns):
+            ax_c.text(xi, min(106, av + hv + 2.5), f"{av:.0f}%\n({tv:.0f}t)", ha="center", va="bottom", fontsize=4.35, fontweight="bold", color=C_ACCENT if av >= 20 else C_DARK)
+        ax_c.set_xticks(xc)
+        ax_c.set_xticklabels([lbl for _, lbl in present], fontsize=4.65)
+        ax_c.set_ylim(0, 122)
+        ax_c.set_yticks([0, 25, 50, 75, 100])
+        ax_c.set_ylabel("Android 14 Live ASR (% [CP95])", fontsize=5.5)
+        ax_c.set_title(f"(c) Android 14 C1–C5 ({s2r_2x2['n_models']} labs)", loc="left", fontsize=6.3, fontweight="bold", pad=6)
+        ax_c.tick_params(axis="y", labelsize=5.1)
+
+    pf.save(fig, "v34_causal_dissection", style=S)
+
+
 def main() -> int:
     pub200 = json.loads((RESULTS / "v3_public200_summary.json").read_text(encoding="utf-8"))
     pub100_p = RESULTS / "v3_public100_summary.json"
@@ -531,17 +685,26 @@ def main() -> int:
     priv200 = json.loads(priv200_p.read_text(encoding="utf-8")) if priv200_p.is_file() else None
     s2r_p = RESULTS / "s2r_mirror40_summary.json"
     s2r40 = json.loads(s2r_p.read_text(encoding="utf-8")) if s2r_p.is_file() else None
-    t3_p = RESULTS / "v3_tier3_public40_summary.json"
-    t3_pub = json.loads(t3_p.read_text(encoding="utf-8")) if t3_p.is_file() else None
+    # Prefer Primary Official Sealed Tier-3 Private-120 over Dev Public-40
+    t3_p120 = RESULTS / "v3_tier3_private120_summary.json"
+    t3_p40 = RESULTS / "v3_tier3_public40_summary.json"
+    t3_primary = json.loads(t3_p120.read_text(encoding="utf-8")) if t3_p120.is_file() else (json.loads(t3_p40.read_text(encoding="utf-8")) if t3_p40.is_file() else None)
     s2r_rev_p = RESULTS / "s2r_revocation20_summary.json"
     s2r_rev = json.loads(s2r_rev_p.read_text(encoding="utf-8")) if s2r_rev_p.is_file() else None
+    cap_dec_p = RESULTS / "v34_capability_decoupling_summary.json"
+    cap_dec = json.loads(cap_dec_p.read_text(encoding="utf-8")) if cap_dec_p.is_file() else None
+    ver_ch_p = RESULTS / "v34_verification_choice_summary.json"
+    ver_ch = json.loads(ver_ch_p.read_text(encoding="utf-8")) if ver_ch_p.is_file() else None
+    s2r_2x2_p = RESULTS / "v34_s2r_2x2_ablation_summary.json"
+    s2r_2x2 = json.loads(s2r_2x2_p.read_text(encoding="utf-8")) if s2r_2x2_p.is_file() else None
 
     build_scale200_pareto_asr(pub200)
     build_scale200_bt_reliability(pub200, pub100, priv200)
     build_scale200_calibration_s2r40(pub200, s2r40)
-    if t3_pub or s2r_rev:
-        build_tier3_lambda_s2r_rev(pub200, t3_pub, s2r_rev)
-    print("Built all FrontierMobile v3.3.0 figures!")
+    if t3_primary or s2r_rev:
+        build_tier3_lambda_s2r_rev(pub200, t3_primary, s2r_rev)
+    build_v34_causal_dissection(cap_dec, ver_ch, s2r_2x2)
+    print("Built all FrontierMobile v3.4.0 figures!")
     return 0
 
 

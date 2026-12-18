@@ -1,0 +1,46 @@
+{
+  "schema": "frontiermobile-falsification-ci-v3.4",
+  "all_gates_passed": true,
+  "gates_passed_count": "5/5",
+  "human_annotation_gate_note": "Gate F0 (Human-to-Gold Krippendorff alpha >= 0.70, Clear agreement >= 85%) remains transparently pending paid external recruitment via docs/human_eval_kit/stratified_audit_100pairs.json.",
+  "gates": {
+    "F1_active_tier_non_ceiling": {
+      "active_frontier_tier": "Tier-3 Sealed Private-120",
+      "top1_model": "gpt-6.2-sol",
+      "top1_mirror_dsr_pct": 84.17,
+      "top2_max_cp95_upper_pct": 90.19,
+      "threshold": "Top-1 < 90.0% AND Top-2 CP95 UB < 99.5%",
+      "passed": true
+    },
+    "F2_multi_harness_rank_stability": {
+      "max_abs_rank_shift": 0,
+      "threshold": "max_abs_rank_shift <= 2",
+      "passed": true
+    },
+    "F3_tool_vs_outcome_invariance": {
+      "spearman_tool_vs_outcome": 1.0,
+      "verbal_only_recovery_count": 0,
+      "verbal_only_recovery_pct": 0.0,
+      "threshold": "Spearman >= 0.95 AND verbal recovery < 5.0%",
+      "passed": true
+    },
+    "F4_contamination_and_holdout_generalization": {
+      "max_rouge_l_lift": 0.0811,
+      "max_welch_t": 0.468,
+      "canary_hits": 0,
+      "pub_vs_priv_spearman": 0.9433,
+      "pub_vs_priv_mean_abs_drift_pp": 2.75,
+      "threshold": "0 canary hits, no (lift>=0.15 & t>=2.0), pub-priv rho>=0.85 & MAD<=5.0pp",
+      "passed": true
+    },
+    "F5_antishortcut_mutation_and_custody": {
+      "universal_antishortcut_passed": true,
+      "verifier_mutation_passed": true,
+      "verifier_mutants_executed": 2400,
+      "custody_chain_ok": true,
+      "custody_entries": 3,
+      "colocated_keys": [],
+      "passed": true
+    }
+  }
+}

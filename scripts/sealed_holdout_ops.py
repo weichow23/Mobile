@@ -250,14 +250,17 @@ def execute_sealed_rotation_demo(passphrase: str) -> Dict[str, Any]:
         ]
 
     registry = {
-        "schema_version": "3.3.0",
-        "governance_protocol": "FrontierMobile Sealed Holdout & Quarterly 25% Rotation",
+        "schema_version": "3.4.0",
+        "governance_protocol": "FrontierMobile Sealed Holdout, Tamper-Evident Custody Chain & Quarterly 25% Rotation",
+        "primary_leaderboard_policy": "Official rankings are computed strictly on sealed private splits (Private-200 & Tier-3 Private-120); public splits are dev/reproducibility references only.",
         "cipher_suite": "PBKDF2-HMAC-SHA256(200k) + SHA256-CTR + Encrypt-then-MAC HMAC-SHA256",
         "custody_model": {
             "key_decoupled_from_ciphertext_dir": True,
             "external_key_env_hooks": ["FRONTIERMOBILE_SEAL_PASSPHRASE", "FRONTIERMOBILE_SEAL_KEY_PATH"],
             "default_local_key_store": "~/.config/frontiermobile/seal.key (chmod 0600, outside repo)",
-            "threat_model_scope": "Local archive encryption + key separation prevents accidental repository leaks; hosted third-party/HSM custody is required for public blind leaderboard operation.",
+            "runbook_path": "docs/KEY_CUSTODY_RUNBOOK.md",
+            "audit_log_path": "benchmarks/custody_audit_log.jsonl",
+            "threat_model_scope": "Local archive encryption + external key separation + hash-chained custody log prevents accidental repository leaks; hosted third-party/HSM custody is required for public blind leaderboard operation.",
         },
         "updated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "releases": [
@@ -297,38 +300,128 @@ def execute_sealed_rotation_demo(passphrase: str) -> Dict[str, Any]:
         ],
         "scale200_releases": s200_entry or [],
     }
-    # Also seal Tier-3 Private-40 if present
-    t3_priv_p = ROOT / "tasks_private_holdout" / "v3_tier3_private40" / "frontiermobile_v3_tier3_private40.json"
-    if t3_priv_p.is_file():
-        t3_b = t3_priv_p.read_bytes()
-        t3_doc = json.loads(t3_b.decode("utf-8"))
-        t3_ct = encrypt_bundle(t3_b, passphrase)
-        (SEALED_DIR / "private_tier3_40_Q1_2026.fm3seal").write_bytes(t3_ct)
-        assert decrypt_bundle(t3_ct, passphrase) == t3_b
-        salt_t3 = hashlib.sha256(b"fm3-tier3-q1-salt-2026").hexdigest()[:16]
-        registry["tier3_releases"] = [
-            {
-                "quarter": "Q1-2026-Tier3",
-                "status": "active_sealed",
+    # Also seal Tier-3 Private-40 & Primary Tier-3 Private-120 if present
+    tier3_rels: List[Dict[str, Any]] = []
+    for label, rel_p, arc_name, salt_seed, status_tag in (
+        (
+            "Q1-2026-Tier3-40",
+            ROOT / "tasks_private_holdout" / "v3_tier3_private40" / "frontiermobile_v3_tier3_private40.json",
+            "private_tier3_40_Q1_2026.fm3seal",
+            b"fm3-tier3-q1-salt-2026",
+            "archived_subset_of_120",
+        ),
+        (
+            "Q1-2026-Tier3-120",
+            ROOT / "tasks_private_holdout" / "v3_tier3_private120" / "frontiermobile_v3_tier3_private120.json",
+            "tier3_private120_Q1_2026.fm3seal",
+            b"fm3-tier3-120-q1-salt-2026",
+            "active_primary_sealed",
+        ),
+    ):
+        if rel_p.is_file():
+            t3_b = rel_p.read_bytes()
+            t3_doc = json.loads(t3_b.decode("utf-8"))
+            t3_ct = encrypt_bundle(t3_b, passphrase)
+            (SEALED_DIR / arc_name).write_bytes(t3_ct)
+            assert decrypt_bundle(t3_ct, passphrase) == t3_b
+            salt_t3 = hashlib.sha256(salt_seed).hexdigest()[:16]
+            tier3_rels.append({
+                "quarter": label,
+                "status": status_tag,
                 "committed_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                 "n_pairs": len(t3_doc["pairs"]),
                 "n_tasks": 2 * len(t3_doc["pairs"]),
+                "families": t3_doc.get("families", {}),
+                "engine_fingerprint": t3_doc.get("engine_fingerprint", ""),
                 "ciphertext_sha256": hashlib.sha256(t3_ct).hexdigest(),
                 "plaintext_sha256": hashlib.sha256(t3_b).hexdigest(),
                 "ciphertext_bytes": len(t3_ct),
-                "salted_pair_commitment_root": hashlib.sha256("".join(_pair_commitments(t3_doc["pairs"], salt_t3)).encode()).hexdigest(),
+                "salted_pair_commitment_root": hashlib.sha256(
+                    "".join(_pair_commitments(t3_doc["pairs"], salt_t3)).encode()
+                ).hexdigest(),
                 "roundtrip_hmac_verified": True,
-            }
-        ]
+            })
+    registry["tier3_releases"] = tier3_rels
     REGISTRY_PATH.write_text(json.dumps(registry, indent=2) + "\n", encoding="utf-8")
     return registry
 
 
-def main() -> int:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--action", choices=["seal-and-rotate"], default="seal-and-rotate")
-    args = ap.parse_args()
-    # Item #14: Strictly decouple seal key from ciphertext directory (never store .key alongside .fm3seal!)
+CUSTODY_LOG_PATH = ROOT / "benchmarks" / "custody_audit_log.jsonl"
+
+
+def append_custody_event(
+    *,
+    action: str,
+    operator: str,
+    reason: str,
+    archive_name: str,
+    archive_sha256: str,
+    verifier_digest: str,
+) -> Dict[str, Any]:
+    """Append a tamper-evident hash-chained custody event to `benchmarks/custody_audit_log.jsonl`."""
+    prev_hash = "0" * 64
+    seq = 1
+    if CUSTODY_LOG_PATH.is_file():
+        lines = [ln.strip() for ln in CUSTODY_LOG_PATH.read_text(encoding="utf-8").splitlines() if ln.strip()]
+        if lines:
+            last = json.loads(lines[-1])
+            prev_hash = str(last["entry_sha256"])
+            seq = int(last["seq"]) + 1
+    payload = {
+        "seq": seq,
+        "utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "action": action,
+        "operator": operator,
+        "reason": reason,
+        "archive_name": archive_name,
+        "archive_sha256": archive_sha256,
+        "verifier_digest": verifier_digest,
+        "prev_entry_sha256": prev_hash,
+    }
+    canonical = json.dumps(payload, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    payload["entry_sha256"] = hashlib.sha256(canonical).hexdigest()
+    with CUSTODY_LOG_PATH.open("a", encoding="utf-8") as fh:
+        fh.write(json.dumps(payload, sort_keys=True) + "\n")
+    return payload
+
+
+def verify_custody_chain() -> Dict[str, Any]:
+    """Verify hash-chain continuity of `benchmarks/custody_audit_log.jsonl` + zero co-located key files."""
+    colocated_keys = [
+        str(p.relative_to(ROOT))
+        for p in SEALED_DIR.glob("*")
+        if p.name.endswith(".key") or "seal.key" in p.name or "secret" in p.name.lower()
+    ] if SEALED_DIR.is_dir() else []
+
+    if not CUSTODY_LOG_PATH.is_file():
+        return {"ok": False, "error": "custody_audit_log.jsonl missing", "colocated_keys": colocated_keys}
+
+    lines = [ln.strip() for ln in CUSTODY_LOG_PATH.read_text(encoding="utf-8").splitlines() if ln.strip()]
+    prev_hash = "0" * 64
+    broken = []
+    for idx, ln in enumerate(lines, 1):
+        rec = json.loads(ln)
+        if rec.get("seq") != idx or rec.get("prev_entry_sha256") != prev_hash:
+            broken.append(idx)
+        saved_h = rec.pop("entry_sha256", "")
+        expected_h = hashlib.sha256(
+            json.dumps(rec, sort_keys=True, separators=(",", ":")).encode("utf-8")
+        ).hexdigest()
+        if saved_h != expected_h:
+            broken.append(idx)
+        prev_hash = saved_h
+
+    return {
+        "ok": (len(lines) > 0 and len(broken) == 0 and len(colocated_keys) == 0),
+        "n_entries": len(lines),
+        "broken_entries": sorted(set(broken)),
+        "head_sha256": prev_hash,
+        "colocated_keys": colocated_keys,
+        "runbook_present": (ROOT / "docs" / "KEY_CUSTODY_RUNBOOK.md").is_file(),
+    }
+
+
+def _load_passphrase() -> str:
     SEALED_DIR.mkdir(parents=True, exist_ok=True)
     legacy_key = SEALED_DIR / ".local_seal.key"
     default_ext_key = Path.home() / ".config" / "frontiermobile" / "seal.key"
@@ -339,7 +432,6 @@ def main() -> int:
     elif key_path.is_file():
         passphrase = key_path.read_text(encoding="utf-8").strip()
     elif legacy_key.is_file():
-        # Migrate legacy co-located key safely outside the repo & delete old copy
         passphrase = legacy_key.read_text(encoding="utf-8").strip()
         key_path.write_text(passphrase + "\n", encoding="utf-8")
         os.chmod(key_path, 0o600)
@@ -349,10 +441,71 @@ def main() -> int:
         os.chmod(key_path, 0o600)
     if legacy_key.exists():
         legacy_key.unlink()
+    return passphrase
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("subcmd", nargs="?", default="seal-and-rotate", choices=["seal-and-rotate", "unseal-audit", "verify-custody-chain"])
+    ap.add_argument("--action", default="", help="Legacy alias for subcmd")
+    ap.add_argument("--archive", default="")
+    ap.add_argument("--operator", default="maintainer@frontiermobile")
+    ap.add_argument("--reason", default="Scheduled release seal & rotation verification")
+    args = ap.parse_args()
+    cmd = args.action or args.subcmd
+
+    if cmd == "verify-custody-chain":
+        rep = verify_custody_chain()
+        print(json.dumps(rep, indent=2))
+        return 0 if rep["ok"] else 1
+
+    passphrase = _load_passphrase()
+    from mobile_harbor.v3_scale_engine import V3_ENGINE_FINGERPRINT
+    from mobile_harbor.v3_tier3_engine import V3_TIER3_ENGINE_FINGERPRINT
+
+    if cmd == "unseal-audit":
+        arc = Path(args.archive)
+        if not arc.is_file():
+            raise SystemExit(f"Archive not found: {arc}")
+        raw_ct = arc.read_bytes()
+        pt = decrypt_bundle(raw_ct, passphrase)
+        doc = json.loads(pt.decode("utf-8"))
+        vdig = doc.get("engine_fingerprint") or V3_TIER3_ENGINE_FINGERPRINT
+        ev = append_custody_event(
+            action="AUDITED_UNSEAL",
+            operator=args.operator,
+            reason=args.reason,
+            archive_name=arc.name,
+            archive_sha256=hashlib.sha256(raw_ct).hexdigest(),
+            verifier_digest=vdig,
+        )
+        print(json.dumps({"hmac_verified": True, "n_pairs": len(doc.get("pairs") or []), "custody_event": ev}, indent=2))
+        return 0
 
     reg = execute_sealed_rotation_demo(passphrase)
+    # Append genesis/seal custody events for primary sealed artifacts
+    for rel in reg.get("scale200_releases") or []:
+        if rel["quarter"] == "Q1-2026-Scale200":
+            append_custody_event(
+                action="SEAL_PRIMARY_RELEASE",
+                operator=args.operator,
+                reason="Seal primary Scale-200 Private-200 leaderboard split (v3.4.0)",
+                archive_name="private200_Q1_2026.fm3seal",
+                archive_sha256=rel["ciphertext_sha256"],
+                verifier_digest=V3_ENGINE_FINGERPRINT,
+            )
+    for rel in reg.get("tier3_releases") or []:
+        if rel["quarter"] == "Q1-2026-Tier3-120":
+            append_custody_event(
+                action="SEAL_PRIMARY_RELEASE",
+                operator=args.operator,
+                reason="Seal primary Tier-3 Private-120 leaderboard split (v3.4.0)",
+                archive_name="tier3_private120_Q1_2026.fm3seal",
+                archive_sha256=rel["ciphertext_sha256"],
+                verifier_digest=V3_TIER3_ENGINE_FINGERPRINT,
+            )
     print(f"Wrote public signed registry -> {REGISTRY_PATH}")
-    print(json.dumps(reg, indent=2))
+    print(json.dumps({"custody_chain": verify_custody_chain(), "tier3_releases": reg.get("tier3_releases")}, indent=2))
     return 0
 
 

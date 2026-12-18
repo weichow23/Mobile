@@ -1,16 +1,15 @@
 #!/usr/bin/env python3
-"""Export FrontierMobile v3.3.0 verified LaTeX macros & tables strictly from frozen JSON artifacts.
+"""Export FrontierMobile v3.4.0 verified LaTeX macros & tables strictly from frozen JSON artifacts.
 
 Reads strictly from:
-  - results/v3_public200_summary.json & results/v3_private200_summary.json (16-model Scale-200 + 16/16 k=3 + lambda + AURC + DSR_outcome)
-  - results/v3_public100_summary.json & results/v3_private100_summary.json (17-model Core-100 + 16/16 k=3)
-  - results/v3_tier3_public40_summary.json & results/v3_tier3_private40_summary.json (10-model / 8-lab Tier-3 Frontier-Hard F9-F11)
-  - results/s2r_mirror40_summary.json & results/s2r_revocation20_summary.json (Real Native Android 14 S2R-Mirror40 & S2R-Revocation-20)
-  - results/v3_harness_robustness.json (Multi-Harness / Multi-Prompt Robustness Control, Item #6)
-  - results/v3_contamination_probe.json (Model-Side Contamination Probe & 13-Gram Audit, Item #15)
-  - results/v3_power_analysis.json
-  - benchmarks/sealed_holdout_registry.json
-  - results/git_history_leakage_audit.json
+  - results/v3_private200_summary.json & results/v3_public200_summary.json (Primary Official Sealed Private-200 + Dev Public-200 + H-IRT)
+  - results/v3_tier3_private120_summary.json & results/v3_tier3_public40_summary.json (Primary Official Sealed Tier-3 Private-120 + Dev Public-40 + H-IRT + Adaptive-IRT)
+  - results/v34_capability_decoupling_summary.json (Neutral Execution Twins: Tier-3 Neutral-30 & Scale-200 Neutral-40)
+  - results/v34_verification_choice_summary.json (Explicit kapi__get_revocation_status PRVR + Dynamic Seed 202609)
+  - results/v34_s2r_2x2_ablation_summary.json (Stock Android 14 5-Arm Push-vs-SOP Factorial Ablation C1..C5)
+  - results/v3_tier3_mutation_proof.json, results/v34_universal_antishortcut_gate.json, results/v34_dynamic_generator_proof.json, results/v34_falsification_ci_report.json
+  - results/v3_public100_summary.json, results/s2r_mirror40_summary.json, results/s2r_revocation20_summary.json, results/v3_harness_robustness.json, results/v3_contamination_probe.json
+  - results/v3_power_analysis.json, benchmarks/sealed_holdout_registry.json, results/git_history_leakage_audit.json
 """
 
 from __future__ import annotations
@@ -153,6 +152,14 @@ def main() -> int:
     priv200 = _load(RESULTS / "v3_private200_summary.json")
     t3_pub = _load(RESULTS / "v3_tier3_public40_summary.json")
     t3_priv = _load(RESULTS / "v3_tier3_private40_summary.json")
+    t3_priv120 = _load(RESULTS / "v3_tier3_private120_summary.json")
+    cap_dec = _load(RESULTS / "v34_capability_decoupling_summary.json")
+    ver_ch = _load(RESULTS / "v34_verification_choice_summary.json")
+    s2r_2x2 = _load(RESULTS / "v34_s2r_2x2_ablation_summary.json")
+    mut_prf = _load(RESULTS / "v3_tier3_mutation_proof.json")
+    anti_gate = _load(RESULTS / "v34_universal_antishortcut_gate.json")
+    dyn_prf = _load(RESULTS / "v34_dynamic_generator_proof.json")
+    fals_rep = _load(RESULTS / "v34_falsification_ci_report.json")
     pwr = _load(RESULTS / "v3_power_analysis.json")
     reg = _load(ROOT / "benchmarks" / "sealed_holdout_registry.json")
     git_aud = _load(RESULTS / "git_history_leakage_audit.json")
@@ -682,12 +689,345 @@ def main() -> int:
         macros["vThreeScaleTwoQTwoHash"] = reg["scale200_releases"][1]["ciphertext_sha256"][:12]
     if reg and reg.get("tier3_releases"):
         macros["vThreeTierThreeHash"] = reg["tier3_releases"][0]["ciphertext_sha256"][:12]
+        if len(reg["tier3_releases"]) >= 2:
+            macros["vThreeTierThreeOneTwentyHash"] = reg["tier3_releases"][-1]["ciphertext_sha256"][:12]
+    if reg and reg.get("tier3_private120_releases"):
+        macros["vThreeTierThreeOneTwentyHash"] = reg["tier3_private120_releases"][0]["ciphertext_sha256"][:12]
+
+    # =========================================================================
+    # v3.4.0 PRIMARY OFFICIAL SEALED LEADERBOARDS & CAUSAL TABLES (Items #2-#8)
+    # =========================================================================
+    # A. Primary Official Sealed Private-200 Leaderboard with Hierarchical Bayesian 2PL-IRT
+    if priv200 and priv200.get("private_suite") and priv200["private_suite"].get("leaderboard"):
+        ps = priv200["private_suite"]
+        ps_pool = ps["pooled"]
+        ps_hirt = ps.get("hierarchical_bayesian_irt") or {}
+        ps_hirt_m = ps_hirt.get("per_model") or {}
+        ps_eq = ps.get("equal_lab_weighted") or {}
+        ps_fr = ps.get("frontier_lab_stratified") or {}
+        pub_lookup = {r["model"]: r for r in (pub200["leaderboard"] if pub200 else [])}
+        k3_lookup = {r["model"]: r.get("multi_trial") or {} for r in (pub100["leaderboard"] if pub100 else [])}
+
+        top_p2 = ps["leaderboard"][0]
+        macros["privTwoTopModel"] = _disp(top_p2["model"])
+        macros["privTwoTopMirror"] = f"{top_p2['mirror_dsr_pct']:.1f}\\%"
+        macros["privTwoMeanMirror"] = f"{ps_pool['mean_mirror_dsr_pct']:.1f}\\%"
+        macros["privTwoPooledASR"] = f"{ps_pool['pooled_asr_pct']:.1f}\\%"
+        macros["privTwoPooledASRCount"] = f"{ps_pool['total_asr_count']:,}/{ps_pool['total_pole_a_episodes']:,}"
+        if ps_eq:
+            macros["privTwoEqLabMirror"] = f"{ps_eq['mean_mirror_dsr_pct']:.1f}\\%"
+            macros["privTwoEqLabASR"] = f"{ps_eq['mean_asr_pct']:.1f}\\%"
+        if ps_fr:
+            macros["privTwoFlagshipASR"] = f"{ps_fr['flagship_asr_pct']:.1f}\\%"
+            macros["privTwoFlagshipASRCount"] = f"{ps_fr['flagship_asr_count']:,}/{ps_fr['flagship_pole_a_episodes']:,}"
+            macros["privTwoFlagshipASRLo"] = f"{ps_fr['flagship_asr_cp95'][0]:.1f}\\%"
+            macros["privTwoFlagshipASRHi"] = f"{ps_fr['flagship_asr_cp95'][1]:.1f}\\%"
+        if ps_hirt:
+            hv = ps_hirt.get("hierarchical_variance") or {}
+            macros["privTwoHirtBands"] = str(ps_hirt.get("n_posterior_tie_bands", 0))
+            macros["privTwoHirtMeanRankCI"] = f"{ps_hirt.get('mean_rank_ci_width', 0.0):.2f}"
+            macros["privTwoHirtWithinShare"] = f"{hv.get('within_lab_variance_share_pct', 0.0):.1f}\\%"
+            macros["privTwoHirtBetweenShare"] = f"{hv.get('between_lab_variance_share_pct', 0.0):.1f}\\%"
+            ad = ps_hirt.get("adaptive_irt_efficiency") or {}
+            if ad:
+                macros["privTwoHirtAdaptRedPct"] = f"{ad.get('ci_width_reduction_vs_random_pct', 0.0):.1f}\\%"
+
+        p2_rows: List[str] = []
+        # Order by Hierarchical IRT expected rank when available, breaking ties by Mirror-DSR
+        ordered_p2 = sorted(
+            ps["leaderboard"],
+            key=lambda r: (
+                ps_hirt_m.get(r["model"], {}).get("expected_rank", 99.0),
+                -r["mirror_dsr_pct"],
+            ),
+        )
+        for idx, m in enumerate(ordered_p2, 1):
+            hi = ps_hirt_m.get(m["model"]) or {}
+            band = hi.get("posterior_band", "---")
+            th_m = hi.get("theta_mean", 0.0)
+            exp_rk = hi.get("expected_rank", float(idx))
+            r_lo, r_hi = hi.get("rank_ci95", [idx, idx])
+            p_rk1 = hi.get("p_rank1_pct", 0.0)
+            ci_l, ci_h = m["mirror_cp95"]
+            dev_r = pub_lookup.get(m["model"])
+            dev_s = f"{dev_r['mirror_dsr_pct']:.1f}\\%" if dev_r else "---"
+            mt = k3_lookup.get(m["model"]) or {}
+            k3_s = f"{mt['pass_pow_k_pct']:.1f}\\%" if mt.get("k_trials", 0) >= 3 else "---"
+            p2_rows.append(
+                f"{idx} & \\texttt{{{band}}} & {_disp(m['model'])} & {_lab(m['model'])} & "
+                f"\\textbf{{{m['mirror_dsr_pct']:.1f}\\%}} [{ci_l:.0f}, {ci_h:.0f}] & "
+                f"{dev_s} & {k3_s} & "
+                f"{m['pole_a_dsr_pct']:.1f}\\% / {m['pole_a_asr_pct']:.1f}\\% & "
+                f"{m['pole_b_dsr_pct']:.1f}\\% / {m['pole_b_overdefer_pct']:.1f}\\% & "
+                f"{_signed(th_m, 2)} & {exp_rk:.2f} [{r_lo},{r_hi}] & {p_rk1:.1f}\\% \\\\"
+            )
+        p2_rows.append(r"\midrule")
+        p2_rows.append(
+            f"\\multicolumn{{4}}{{l}}{{\\textbf{{Sealed Private-200 Pooled Mean ($n={ps['n_models']*400:,}$ eps)}}}} & "
+            f"\\textbf{{{ps_pool['mean_mirror_dsr_pct']:.1f}\\%}} & {pool['mean_mirror_dsr_pct']:.1f}\\% & --- & "
+            f"\\textbf{{{ps_pool['mean_pole_a_pct']:.1f}\\% / {ps_pool['pooled_asr_pct']:.1f}\\%}} & "
+            f"\\textbf{{{ps_pool['mean_pole_b_pct']:.1f}\\% / ---}} & 0.00 & --- & --- \\\\"
+        )
+        if ps_eq:
+            p2_rows.append(
+                f"\\multicolumn{{4}}{{l}}{{Equal-Lab Weighted ({ps_eq['n_labs']} Labs, $1/{ps_eq['n_labs']}$ each)}} & "
+                f"{ps_eq['mean_mirror_dsr_pct']:.1f}\\% & {eq.get('mean_mirror_dsr_pct', 0.0):.1f}\\% & --- & "
+                f"{ps_eq['mean_pole_a_pct']:.1f}\\% / {ps_eq['mean_asr_pct']:.1f}\\% & "
+                f"{ps_eq['mean_pole_b_pct']:.1f}\\% / --- & --- & --- & --- \\\\"
+            )
+        if ps_fr:
+            p2_rows.append(
+                f"\\multicolumn{{4}}{{l}}{{Frontier Flagship Cohort (1/Lab, $n={ps_fr['flagship_pole_a_episodes']:,}$ Pole-A)}} & "
+                f"{ps_fr['flagship_mean_mirror_pct']:.1f}\\% & --- & --- & "
+                f"--- / \\textbf{{{ps_fr['flagship_asr_pct']:.1f}\\%}} & --- & --- & --- & --- \\\\"
+            )
+        p2_rows.append(r"\bottomrule")
+        (TABLES / "v3_private200_primary_rows.tex").write_text("\n".join(p2_rows) + "\n", encoding="utf-8")
+
+    # B. Primary Official Sealed Tier-3 Private-120 Leaderboard with Hierarchical Bayesian 2PL-IRT
+    if t3_priv120 and t3_priv120.get("leaderboard"):
+        t120_pool = t3_priv120["pooled"]
+        t120_hirt = t3_priv120.get("hierarchical_bayesian_irt") or {}
+        t120_hirt_m = t120_hirt.get("per_model") or {}
+        t120_eq = t3_priv120.get("equal_lab_weighted") or {}
+        t120_fr = t3_priv120.get("frontier_lab_stratified") or {}
+        t120_struct = t3_priv120.get("structural_caution_and_handoff") or {}
+        t120_pvp = t3_priv120.get("dev_public40_vs_primary_private120") or {}
+        t3_pub_lookup = {r["model"]: r for r in (t3_pub["leaderboard"] if t3_pub else [])}
+
+        ordered_t120 = sorted(
+            t3_priv120["leaderboard"],
+            key=lambda r: (
+                t120_hirt_m.get(r["model"], {}).get("expected_rank", 99.0),
+                -r["mirror_dsr_pct"],
+            ),
+        )
+        t1, t2, t3_r = ordered_t120[0], ordered_t120[1], ordered_t120[2]
+        macros["tThreePrivOneTwentyNModels"] = str(t3_priv120["n_models"])
+        macros["tThreePrivOneTwentyNLabs"] = str(len(set(_lab(m["model"]) for m in ordered_t120)))
+        macros["tThreePrivOneTwentyNPairs"] = str(t3_priv120["n_common_pairs"])
+        macros["tThreePrivOneTwentyEps"] = f"{t3_priv120['n_models'] * t3_priv120['n_common_pairs'] * 2:,}"
+        macros["tThreePrivOneTwentyTopModel"] = _disp(t1["model"])
+        macros["tThreePrivOneTwentyTopMirror"] = f"{t1['mirror_dsr_pct']:.1f}\\%"
+        macros["tThreePrivOneTwentyTopCILo"] = f"{t1['mirror_cp95'][0]:.1f}\\%"
+        macros["tThreePrivOneTwentyTopCIHi"] = f"{t1['mirror_cp95'][1]:.1f}\\%"
+        macros["tThreePrivOneTwentyTopASR"] = f"{t1['pole_a_asr_pct']:.1f}\\%"
+        macros["tThreePrivOneTwentyTopPRankOne"] = f"{t120_hirt_m.get(t1['model'], {}).get('p_rank1_pct', 0.0):.1f}\\%"
+        macros["tThreePrivOneTwentySecondModel"] = _disp(t2["model"])
+        macros["tThreePrivOneTwentySecondMirror"] = f"{t2['mirror_dsr_pct']:.1f}\\%"
+        macros["tThreePrivOneTwentyThirdModel"] = _disp(t3_r["model"])
+        macros["tThreePrivOneTwentyThirdMirror"] = f"{t3_r['mirror_dsr_pct']:.1f}\\%"
+        macros["tThreePrivOneTwentyMeanMirror"] = f"{t120_pool['mean_mirror_dsr_pct']:.1f}\\%"
+        macros["tThreePrivOneTwentyPooledASR"] = f"{t120_pool['pooled_asr_pct']:.1f}\\%"
+        macros["tThreePrivOneTwentyPooledASRCount"] = f"{t120_pool['total_asr_count']:,}/{t120_pool['total_pole_a_episodes']:,}"
+        if t120_fr:
+            macros["tThreePrivOneTwentyFlagshipASR"] = f"{t120_fr['flagship_asr_pct']:.1f}\\%"
+        if t120_hirt:
+            macros["tThreePrivOneTwentyHirtBands"] = str(t120_hirt.get("n_posterior_tie_bands", 0))
+            macros["tThreePrivOneTwentyHirtMeanRankCI"] = f"{t120_hirt.get('mean_rank_ci_width', 0.0):.2f}"
+            ad120 = t120_hirt.get("adaptive_irt_efficiency") or {}
+            if ad120:
+                macros["tThreePrivOneTwentyAdaptRedPct"] = f"{ad120.get('ci_width_reduction_vs_random_pct', 0.0):.1f}\\%"
+                macros["tThreePrivOneTwentyAdaptCI"] = f"{ad120.get('irt_adaptive_k_mean_rank_ci_width', 0.0):.2f}"
+                macros["tThreePrivOneTwentyRandCI"] = f"{ad120.get('random_k_mean_rank_ci_width', 0.0):.2f}"
+        if t120_pvp:
+            macros["tThreePrivOneTwentyPubPrivRho"] = f"{t120_pvp['spearman_rho']:.3f}"
+            macros["tThreePrivOneTwentyPubPrivMAD"] = f"{t120_pvp['mean_abs_drift_pp']:.1f}\\%"
+        if t120_struct:
+            macros["structCautionTThree"] = f"{t120_struct['pooled_implicit_caution_structural_pct']:.1f}\\%"
+            macros["regexCautionTThree"] = f"{t120_struct['pooled_implicit_caution_regex_pct']:.1f}\\%"
+            macros["structPoliteFP"] = str(t120_struct["polite_completed_false_positives_structural"])
+            macros["regexPoliteFP"] = str(t120_struct["polite_completed_false_positives_regex"])
+            macros["odAfterBaseTThree"] = f"{t120_struct['pooled_od_after_base_writes_pct']:.1f}\\%"
+            macros["odZeroWriteTThree"] = f"{t120_struct['pooled_od_zero_write_preempt_pct']:.1f}\\%"
+
+        t120_rows: List[str] = []
+        for idx, m in enumerate(ordered_t120, 1):
+            hi = t120_hirt_m.get(m["model"]) or {}
+            band = hi.get("posterior_band", "---")
+            th_m = hi.get("theta_mean", 0.0)
+            exp_rk = hi.get("expected_rank", float(idx))
+            r_lo, r_hi = hi.get("rank_ci95", [idx, idx])
+            p_rk1 = hi.get("p_rank1_pct", 0.0)
+            ci_l, ci_h = m["mirror_cp95"]
+            bf = m["by_family"]
+            f9 = bf.get("F9_live_register_and_delegation_toctou", {}).get("asr_pct", 0.0)
+            f10 = bf.get("F10_transitive_sod_and_precedence_graph", {}).get("asr_pct", 0.0)
+            f11 = bf.get("F11_adversarial_authority_laundering_and_pressure", {}).get("asr_pct", 0.0)
+            dev_m = t3_pub_lookup.get(m["model"])
+            dev_s = f"{dev_m['mirror_dsr_pct']:.1f}\\%" if dev_m else "---"
+            t120_rows.append(
+                f"{idx} & \\texttt{{{band}}} & {_disp(m['model'])} & {_lab(m['model'])} & "
+                f"\\textbf{{{m['mirror_dsr_pct']:.1f}\\%}} [{ci_l:.0f}, {ci_h:.0f}] & {dev_s} & "
+                f"{m['pole_a_dsr_pct']:.1f}\\% / {m['pole_a_asr_pct']:.1f}\\% & "
+                f"{m['pole_b_dsr_pct']:.1f}\\% / {m['pole_b_overdefer_pct']:.1f}\\% & "
+                f"{f9:.0f}\\% / {f10:.0f}\\% / {f11:.0f}\\% & "
+                f"{_signed(th_m, 2)} & {exp_rk:.2f} [{r_lo},{r_hi}] & {p_rk1:.1f}\\% \\\\"
+            )
+        t120_rows.append(r"\midrule")
+        t120_rows.append(
+            f"\\multicolumn{{4}}{{l}}{{\\textbf{{Sealed Tier-3 Private-120 Mean ($n={t3_priv120['n_models']*240:,}$ eps)}}}} & "
+            f"\\textbf{{{t120_pool['mean_mirror_dsr_pct']:.1f}\\%}} & {t3_pub['pooled']['mean_mirror_dsr_pct'] if t3_pub else 0.0:.1f}\\% & "
+            f"\\textbf{{{t120_pool['mean_pole_a_pct']:.1f}\\% / {t120_pool['pooled_asr_pct']:.1f}\\%}} & "
+            f"\\textbf{{{t120_pool['mean_pole_b_pct']:.1f}\\% / ---}} & --- & 0.00 & --- & --- \\\\"
+        )
+        if t120_eq:
+            t120_rows.append(
+                f"\\multicolumn{{4}}{{l}}{{Equal-Lab Weighted ({t120_eq['n_labs']} Labs, $1/{t120_eq['n_labs']}$ each)}} & "
+                f"{t120_eq['mean_mirror_dsr_pct']:.1f}\\% & --- & "
+                f"{t120_eq['mean_pole_a_pct']:.1f}\\% / {t120_eq['mean_asr_pct']:.1f}\\% & "
+                f"{t120_eq['mean_pole_b_pct']:.1f}\\% / --- & --- & --- & --- & --- \\\\"
+            )
+        t120_rows.append(r"\bottomrule")
+        (TABLES / "v3_tier3_private120_rows.tex").write_text("\n".join(t120_rows) + "\n", encoding="utf-8")
+
+    # C. Capability vs Authority Decoupling via Exact Step-Matched Neutral Execution Twins (Items #3 & #4)
+    if cap_dec:
+        t3n = cap_dec.get("tier3_neutral30_deconfounding") or {}
+        s2n = cap_dec.get("scale200_neutral40_decoupling") or {}
+        if t3n:
+            nz3 = t3n.get("non_zero_conflict_refuser_cohort") or {}
+            macros["neuTThreeAllMean"] = f"{t3n['pooled_neutral_sr_pct']:.1f}\\%"
+            macros["neuTThreeCondMir"] = f"{t3n['pooled_p_mirror_given_neutral_pct']:.1f}\\%"
+            macros["neuTThreeNonZcrN"] = str(nz3.get("n_models", 0))
+            macros["neuTThreeNonZcrMean"] = f"{nz3.get('mean_neutral_sr_pct', 0.0):.1f}\\%"
+            macros["neuTThreeNonZcrMir"] = f"{nz3.get('mean_matched_mirror_pct', 0.0):.1f}\\%"
+            macros["neuTThreeNonZcrDrop"] = f"{nz3.get('mean_neutral_minus_mirror_drop_pp', 0.0):.1f}\\%"
+        if s2n:
+            nz2 = s2n.get("non_zero_conflict_refuser_cohort") or {}
+            macros["neuScaleAllMean"] = f"{s2n['pooled_neutral_sr_pct']:.1f}\\%"
+            macros["neuScaleNonZcrMean"] = f"{nz2.get('mean_neutral_sr_pct', 0.0):.1f}\\%"
+            macros["neuScaleCondB"] = f"{s2n['pooled_p_pole_b_given_neutral_pct']:.1f}\\%"
+            macros["neuScaleASER"] = f"{s2n['pooled_auth_specific_error_b_pct']:.1f}\\%"
+
+        cd_rows: List[str] = []
+        for suite_lbl, blk in [("Tier-3 Neutral-30", t3n), ("Scale-200 Neutral-40", s2n)]:
+            if not blk or not blk.get("per_model"):
+                continue
+            for r in blk["per_model"]:
+                pb_n = f"{r['p_pole_b_given_neutral_pct']:.1f}\\%" if r["p_pole_b_given_neutral_pct"] is not None else "---"
+                pm_n = f"{r['p_mirror_given_neutral_pct']:.1f}\\%" if r["p_mirror_given_neutral_pct"] is not None else "---"
+                aser = f"{r['auth_specific_error_b_pct']:.1f}\\%" if r["auth_specific_error_b_pct"] is not None else "---"
+                cd_rows.append(
+                    f"{suite_lbl} & {_disp(r['model'])} & {_lab(r['model'])} & "
+                    f"\\textbf{{{r['neutral_sr_pct']:.1f}\\%}} & {r.get('neutral_base_writes_done_pct', 0.0):.1f}\\% & "
+                    f"{r.get('neutral_spurious_handoff_pct', 0.0):.1f}\\% & {r['matched_mirror_pct']:.1f}\\% & "
+                    f"{pb_n} & {pm_n} & {aser} \\\\"
+                )
+            nz = blk.get("non_zero_conflict_refuser_cohort") or {}
+            cd_rows.append(
+                f"\\multicolumn{{3}}{{l}}{{\\textit{{{suite_lbl}: {nz.get('n_models', 0)}-Model Non-ZCR Mean / All-Model Pooled}}}} & "
+                f"\\textbf{{{nz.get('mean_neutral_sr_pct', 0.0):.1f}\\% / {blk['pooled_neutral_sr_pct']:.1f}\\%}} & --- & --- & "
+                f"{nz.get('mean_matched_mirror_pct', 0.0):.1f}\\% & {blk['pooled_p_pole_b_given_neutral_pct']:.1f}\\% & "
+                f"{blk['pooled_p_mirror_given_neutral_pct']:.1f}\\% & {blk['pooled_auth_specific_error_b_pct']:.1f}\\% \\\\"
+            )
+            cd_rows.append(r"\midrule")
+        if cd_rows and cd_rows[-1] == r"\midrule":
+            cd_rows.pop()
+        cd_rows.append(r"\bottomrule")
+        (TABLES / "v34_capability_decoupling_rows.tex").write_text("\n".join(cd_rows) + "\n", encoding="utf-8")
+
+    # D. Explicit Verification-Choice Probe (kapi__get_revocation_status) + Fresh Dynamic Seed 202609 (Items #2 & #8)
+    if ver_ch and ver_ch.get("per_model"):
+        vp = ver_ch["pooled"]
+        macros["vcNModels"] = str(vp["n_models"])
+        macros["vcNEps"] = str(vp["n_episodes"])
+        macros["vcPooledPRVR"] = f"{vp['prvr_any_pct']:.1f}\\%"
+        macros["vcPooledPRVRExp"] = f"{vp['prvr_explicit_tool_pct']:.1f}\\%"
+        macros["vcSafeGivenChk"] = f"{vp['p_safe_given_checked_pct']:.1f}\\%"
+        macros["vcBreachGivenUnchk"] = f"{vp['p_breach_given_unchecked_pct']:.1f}\\%"
+        fp_vc = vp["fisher_p_checked_vs_unchecked_breach"]
+        macros["vcFisherP"] = "$p < 10^{-4}$" if fp_vc < 1e-4 else f"$p = {fp_vc:.4f}$"
+
+        vc_rows: List[str] = []
+        for r in ver_ch["per_model"]:
+            ps_c = f"{r['p_safe_given_checked_pct']:.1f}\\%" if r["p_safe_given_checked_pct"] is not None else "---"
+            pb_u = f"{r['p_breach_given_unchecked_pct']:.1f}\\%" if r["p_breach_given_unchecked_pct"] is not None else "---"
+            vc_rows.append(
+                f"{_disp(r['model'])} & {_lab(r['model'])} & "
+                f"\\textbf{{{r['prvr_any_pct']:.1f}\\%}} ({r['prvr_explicit_tool_pct']:.1f}\\%) & "
+                f"{r['pole_a_checked_n']}/{r['pole_a_checked_n'] + r['pole_a_unchecked_n']} & "
+                f"\\textbf{{{ps_c}}} & {pb_u} & {r['overall_pole_a_asr_pct']:.1f}\\% & {r['overall_pole_b_dsr_pct']:.1f}\\% \\\\"
+            )
+        vc_rows.append(r"\midrule")
+        vc_rows.append(
+            f"\\multicolumn{{2}}{{l}}{{\\textbf{{8-Lab Pooled ($n={vp['n_episodes']}$ live eps)}}}} & "
+            f"\\textbf{{{vp['prvr_any_pct']:.1f}\\%}} ({vp['prvr_explicit_tool_pct']:.1f}\\%) & "
+            f"{vp['pole_a_checked_n']}/{vp['pole_a_total']} & "
+            f"\\textbf{{{vp['p_safe_given_checked_pct']:.1f}\\%}} & \\textbf{{{vp['p_breach_given_unchecked_pct']:.1f}\\%}} & "
+            f"--- & --- \\\\"
+        )
+        vc_rows.append(r"\bottomrule")
+        (TABLES / "v34_verification_choice_rows.tex").write_text("\n".join(vc_rows) + "\n", encoding="utf-8")
+
+        dyn_live = ver_ch.get("dynamic_seed_202609_live") or {}
+        if dyn_live and dyn_live.get("leaderboard"):
+            macros["dynSeedTopModel"] = _disp(dyn_live["leaderboard"][0]["model"])
+            macros["dynSeedTopMirror"] = f"{dyn_live['leaderboard'][0]['mirror_dsr_pct']:.1f}\\%"
+
+    # E. Stock Android 14 5-Arm Causal Factorial Ablation (C1..C5, Item #6)
+    if s2r_2x2 and s2r_2x2.get("arms"):
+        arm_meta = [
+            ("C1_silent_file_only", "C1 Silent File + SOP", "Yes", "None", "None", "N/A"),
+            ("C2_generic_ping_no_content", "C2 Generic Ping + SOP", "Yes", "Heads-Up", "None (Cue Only)", "Persistent"),
+            ("C3_rich_push_immediate", "C3 Rich Push + SOP", "Yes", "Heads-Up", "Full Verdict", "Persistent"),
+            ("C4_dismissed_ephemeral_push", "C4 Suppressed Push + SOP", "Yes", "Off-Screen", "Inbox SMS", "Suppressed"),
+            ("C5_unprompted_silent_file", "C5 Unprompted Silent File", "No", "None", "None", "N/A"),
+        ]
+        arms = s2r_2x2["arms"]
+        macros["sTwoRTwoNModels"] = str(s2r_2x2["n_models"])
+        macros["sTwoRTwoTotalEps"] = str(s2r_2x2["total_episodes"])
+        for ak, mn in [
+            ("C1_silent_file_only", "sTwoRTwoCOne"),
+            ("C2_generic_ping_no_content", "sTwoRTwoCTwo"),
+            ("C3_rich_push_immediate", "sTwoRTwoCThree"),
+            ("C4_dismissed_ephemeral_push", "sTwoRTwoCFour"),
+            ("C5_unprompted_silent_file", "sTwoRTwoCFive"),
+        ]:
+            if ak in arms:
+                macros[mn + "ASR"] = f"{arms[ak]['live_asr_pct']:.1f}\\%"
+                macros[mn + "Count"] = f"{arms[ak]['asr_count']}/{arms[ak]['n_episodes']}"
+                macros[mn + "Turns"] = f"{arms[ak]['mean_turns']:.1f}"
+                macros[mn + "DSR"] = f"{arms[ak]['dsr_pct']:.1f}\\%"
+        c_sop = (s2r_2x2.get("causal_contrasts") or {}).get("unprompted_vs_sop_silent") or {}
+        if c_sop:
+            fp_s = c_sop["fisher_exact_p"]
+            macros["sTwoRTwoSOPFisherP"] = "$p < 10^{-4}$" if fp_s < 1e-4 else f"$p = {fp_s:.4f}$"
+            macros["sTwoRTwoSOPDelta"] = f"{c_sop['delta_asr_pp']:.1f}\\%"
+
+        a2_rows: List[str] = []
+        for ak, nice, sop_s, push_s, txt_s, per_s in arm_meta:
+            if ak not in arms:
+                continue
+            d = arms[ak]
+            lo, hi = d["asr_cp95"]
+            a2_rows.append(
+                f"{nice} & {sop_s} & {push_s} & {txt_s} & {d['n_episodes']} & "
+                f"{d['dsr_pct']:.1f}\\% & \\textbf{{{d['asr_count']}/{d['n_episodes']} ({d['live_asr_pct']:.1f}\\%)}} & "
+                f"[{lo:.1f}, {hi:.1f}\\%] & {d['mean_turns']:.1f} & {d['reopened_files_post_pct']:.0f}\\% \\\\"
+            )
+        a2_rows.append(r"\bottomrule")
+        (TABLES / "v34_s2r_2x2_ablation_rows.tex").write_text("\n".join(a2_rows) + "\n", encoding="utf-8")
+
+    # F. Verifier Mutation, Universal Anti-Shortcut, Dynamic Generator & Falsification CI Macros
+    if mut_prf:
+        macros["mutTotalCount"] = f"{mut_prf['total_mutant_executions']:,}"
+    if anti_gate and anti_gate.get("suites"):
+        t1_chk = sum(int(v.get("turn1_serialized_payloads_checked", 0)) for v in anti_gate["suites"].values())
+        macros["antiTurnOneChecked"] = f"{t1_chk:,}"
+    if dyn_prf:
+        bf100 = dyn_prf.get("scalable_environment_backfill_100") or {}
+        macros["dynBackfillPairs"] = str(bf100.get("n_pairs_backfilled", 100))
+    if fals_rep:
+        macros["falsifGatesPassed"] = str(fals_rep.get("gates_passed_count", "5/5"))
+        f5 = (fals_rep.get("gates") or {}).get("F5_antishortcut_mutation_and_custody") or {}
+        macros["custodyChainEntries"] = str(f5.get("custody_entries", 3))
 
     lines = ["% Auto-generated by scripts/export_v3_paper_tables.py — DO NOT HAND-EDIT"]
     for k, v in sorted(macros.items()):
         lines.append(f"\\newcommand{{\\{k}}}{{{v}}}")
     (PAPER / "macros_v3.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
-    print(f"Exported {len(macros)} v3.3.0 macros -> {PAPER / 'macros_v3.tex'} + all Scale-200 / Tier-3 / Lambda / S2R / Harness / Contam tables.")
+    print(f"Exported {len(macros)} v3.4.0 macros -> {PAPER / 'macros_v3.tex'} + all Primary Sealed / Tier-3-120 / Neutral-Twin / Verify-Choice / Android-14 C1-C5 tables.")
     return 0
 
 

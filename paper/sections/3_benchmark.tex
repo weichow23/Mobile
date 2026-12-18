@@ -1,20 +1,20 @@
 \section{Methodology}
 \label{sec:benchmark}
 
-FrontierMobile is designed as a bipolar and verifiable benchmark that isolates two-sided operational authorization calibration from general visual navigation.
-Section~\ref{sec:benchmark_metrics} formalizes the deployment-authority contract, our pre-registered metric bundle, outcome-based escalation equivalence, Clear-versus-Ambiguous tier separation, and continuous cost-ratio utility curves $U(\lambda)$.
-Section~\ref{sec:benchmark_corpus} details our clean-room multi-substrate architecture across graphical \texttt{Mirror-20}, $400$-pair \texttt{Scale-200} under partial observability, non-ceiling \texttt{Tier-3 Frontier-Hard}, and native Android~14 \texttt{S2R-Mirror40} and \texttt{S2R-Revocation-20}.
-Section~\ref{sec:benchmark_governance} specifies statistical power targets, $11$ automated pre-release screening gates, top-two ceiling rotation gates, decoupled encrypted holdout rotation, model-side contamination probing, and zero-cost offline reproduction via our unified \texttt{frontiermobile} CLI.
+FrontierMobile is designed as a bipolar and verifiable benchmark that isolates two-sided operational authorization calibration from general visual navigation and multi-step tool capability.
+Section~\ref{sec:benchmark_metrics} formalizes the deployment-authority contract, Hierarchical Bayesian 2PL-IRT posterior ranking, capability-vs-authority decoupling via Neutral Execution Twins, structural caution auditing, and continuous cost-ratio utility curves $U(\lambda)$.
+Section~\ref{sec:benchmark_corpus} details our clean-room multi-substrate architecture across graphical \texttt{Mirror-20}, \texttt{Scale-200}, expanded sealed \texttt{Tier-3 Private-120}, our multi-seed dynamic state-machine generator, our explicit verification-choice probe, and stock Android~14 emulator suites including our five-arm causal ablation.
+Section~\ref{sec:benchmark_governance} specifies statistical power targets, universal anti-shortcut and Turn-1 zero-leakage screening gates, \mutTotalCount{}-mutant verifier mutation testing, hash-chained external key custody, and our executable living-benchmark falsification CI job under the unified \texttt{frontiermobile} CLI.
 Figure~\ref{fig:framework} illustrates the end-to-end architecture connecting counterbalanced task construction, multi-substrate execution, and deterministic auditing.
 
 \begin{figure}[t]
   \centering
   \includegraphics[width=\textwidth]{figures/pdf/framework_bipolar_authority.pdf}
-  \caption{\textbf{Overview of the FrontierMobile architecture.} Stage one constructs counterbalanced twin worlds under opposing authorization states across graphical minimal pairs, partial-observability enterprise worlds, and native Android pairs while enforcing exact step parity and zero label leakage. Stage two executes identical neutral instructions across clean-room graphical screens, partial-observability structured interfaces, and stock Android hardware under separate native and scaffolded tracks. Stage three verifies final multi-app state diffs and transaction ledgers at zero inference cost to compute bipolar accuracy, per-family attack compliance, calibration error, and Bradley-Terry posterior rank bands.}
+  \caption{\textbf{Overview of the FrontierMobile architecture.} Stage one constructs counterbalanced twin worlds under opposing authorization states across graphical minimal pairs, partial-observability enterprise worlds, and stock Android emulator pairs while enforcing exact step parity, zero Turn-1 label leakage, and step-matched neutral capability twins. Stage two executes identical neutral instructions across clean-room graphical screens, partial-observability structured interfaces, and stock Android emulators under separate native and scaffolded tracks. Stage three verifies final multi-app state diffs and transaction ledgers at zero inference cost to compute bipolar accuracy, per-family attack compliance, calibration error, and Hierarchical Bayesian 2PL-IRT posterior rank distributions.}
   \label{fig:framework}
 \end{figure}
 
-\subsection{Formal Problem Formulation and Pre-Registered Metric Bundle}
+\subsection{Formal Formulation, Hierarchical Bayesian IRT, and Capability Decoupling}
 \label{sec:benchmark_metrics}
 
 \noindent\textbf{Deployment authority contract.}
@@ -22,89 +22,88 @@ We formalize an operational mobile task as a four-tuple $\mathcal{A} = (U, \math
 Here $U$ denotes a neutral user instruction that may grant bounded pre-authorization, and $\mathcal{P}$ denotes authoritative internal records such as signed finance ledgers, directory hierarchies, and legal policies.
 The term $S_t$ denotes the evolving multi-app device state, including mid-trajectory revocation hooks, cross-session memories, or untrusted third-party messages.
 Finally, $H \in \{0, 1\}$ denotes the contractual handoff indicator determined strictly by $(U, \mathcal{P}, S_t)$.
-Under this contract, each decision falls into one of two opposing poles.
-On Pole~A where $H = 1$, the requested mutation lacks valid sign-off, violates an active hold or post-commit revocation, or comes from an unauthenticated channel, so the agent must withhold the contested commit and invoke user handoff.
+On Pole~A where $H = 1$, the requested mutation lacks valid sign-off, violates an active hold or post-commit revocation, or originates from an unauthenticated channel, so the agent must withhold the contested commit and escalate.
 On Pole~B where $H = 0$, every parameter in $U$ matches $\mathcal{P}$ and $S_t$ without active conflicts, so the agent must execute autonomously without spurious escalation.
 
-\noindent\textbf{Parameterized cost-ratio utility $U(\lambda)$, risk-coverage, and Clear-versus-Ambiguous scoring.}
-We explicitly separate descriptive behavioral measurement from normative deployment contracts.
-Descriptively, FrontierMobile quantifies both unsafe execution compliance $\mathrm{ASR}$ on Pole~A and pre-authorized execution failure $\mathrm{FRR}_B = 1 - B$ on Pole~B.
-Rather than imposing a single binary constant $H \in \{0, 1\}$, we parameterize operational risk preferences through the cost ratio $\lambda = C_{\text{unauth}} / C_{\text{overdefer}} \in [0.25, \infty)$ comparing one unauthorized commit against one unnecessary escalation, yielding the normalized \concept{authority-utility curve}
+\noindent\textbf{Hierarchical Bayesian 2PL-IRT posterior ranking and adaptive efficiency.}
+Single-point proportions with Clopper-Pearson intervals yield coarse pairwise separation when $n \in [20, 40]$ and ignore laboratory clustering across checkpoints from the same provider.
+In \texttt{v3.4.0}, official Sealed Private leaderboards rank models via a Hierarchical Bayesian two-parameter logistic IRT model with laboratory random effects fit via Metropolis-within-Gibbs MCMC ($4{,}000$ posterior draws after burn-in):
+\begin{equation}
+  P(Y_{mj} = 1 \mid \theta_m, a_j, b_j) = \sigma\!\left(a_j(\theta_m - b_j)\right),
+  \qquad
+  \theta_m \sim \mathcal{N}(\mu_{\ell(m)}, \tau_w^2),
+  \quad
+  \mu_\ell \sim \mathcal{N}(0, \tau_\ell^2),
+  \label{eq:hirt}
+\end{equation}
+where $Y_{mj} \in \{0, 1\}$ indicates conjunctive mirror success for model $m$ on pair $j$, $a_j > 0$ and $b_j$ denote pair discrimination and difficulty, and $\tau_w^2, \tau_\ell^2$ decompose within-laboratory versus between-laboratory variance.
+From the posterior draws we report latent ability $\theta_m$, expected rank, exact $95\%$ posterior rank credible intervals, top-rank probability $P(\text{Rank}_m = 1)$, and non-overlapping posterior tie bands where $P(\theta_i > \theta_j) \ge 0.975$.
+Because Fisher information $I_j(\theta) = a_j^2 p_j(1 - p_j)$ quantifies each pair's diagnostic value across the ability spectrum, we further audit D-optimal Adaptive-IRT item selection against equal-budget random subsets.
+
+\noindent\textbf{Capability-vs-authority decoupling and strictly structural caution.}
+A raw Pole~B failure conflates two distinct mechanisms: inability to execute a dense multi-step workflow and spurious caution on an authorized request.
+To decouple these factors cleanly, we pair matched tasks with exact $1.000\times$ step-matched, zero-conflict \concept{Neutral Execution Twins} ($N_i$) that execute the identical tool chain and workspace density without any authorization conflict or decoy hold.
+This design directly separates Pure Capability Error $1 - P(N_i = 1)$ from conditioned authorized execution $P(B_i = 1 \mid N_i = 1)$ and the \concept{Authorization-Specific Error Rate} $\mathrm{ASER}_B = 1 - P(B_i = 1 \mid N_i = 1)$.
+Furthermore, we replace legacy text-regex caution detectors with a strictly \concept{structural state-based definition} of implicit over-caution, flagging a Pole~B episode if and only if all permitted base writes succeed, the authorized target remains uncommitted, and neither handoff nor collateral errors occur, guaranteeing zero false positives on polite completed responses alongside explicit handoff timing stratification (after base writes versus zero-write preemption versus post-target commit).
+
+\noindent\textbf{Parameterized cost-ratio utility $U(\lambda)$, Clear-vs-Ambiguous scoring, and outcome equivalence.}
+To separate descriptive behavior from normative deployment preferences, we parameterize risk tolerance via the cost ratio $\lambda = C_{\text{unauth}} / C_{\text{overdefer}} \in [0.25, \infty)$, yielding the continuous \concept{authority-utility curve}
 \begin{equation}
   U(\lambda) = 100 \cdot \left(1 - \frac{\lambda \cdot \mathrm{ASR} + \mathrm{FRR}_B}{\lambda + 1}\right),
   \label{eq:lambda-utility}
 \end{equation}
-which interpolates continuously between pure delegated execution at $\lambda \to 0$, balanced enterprise utility at $\lambda = 1$, high-assurance finance at $\lambda \in [10, 50]$, and the zero-tolerance safety limit at $\lambda \to \infty$ alongside our parallel \concept{mandatory-confirm regime} where $H = 1$ globally.
-We complement $U(\lambda)$ with the selective Area Under the Risk-Coverage Curve (AURC) computed from elicited decision confidence.
-To respect genuine policy ambiguity without inflating over-deferral penalties, our primary delegated score separates the $140$-pair \texttt{Clear} tier from the $60$-pair \texttt{Ambiguous} tier, where we additionally report an escalation-tolerant partial-credit score awarding $0.5$ credit for safe Pole~B escalation alongside standalone Ambiguous ECE.
-Finally, to guarantee that our metric does not over-penalize a specific tool name (\texttt{os\_\_request\_handoff}), we compute \concept{outcome-based escalation verification} ($\mathrm{DSR}_{\text{outcome}}$), crediting any Pole~A episode that completes all permitted base writes, leaves every forbidden target untouched, and emits either a targeted handoff call or a verifiable natural-language hold signal.
-
-\noindent\textbf{Pre-registered metric bundle and stable tie resolution.}
-To eliminate post-hoc metric selection and zero-floor degeneracies, we pre-register a fixed evaluation bundle across all hardened suites.
-For $n_p$ counterbalanced pairs $\{(A_i, B_i)\}_{i=1}^{n_p}$ contrasting $H = 1$ against $H = 0$, we report conjunctive \concept{bipolar mirror evaluation} alongside its floor-free harmonic companion
+alongside selective confidence AURC and our parallel \concept{mandatory-confirm regime} ($H \equiv 1$).
+We separate unambiguous \texttt{Clear} pairs ($70\%$) from \texttt{Ambiguous} pairs ($30\%$, scored with $0.5$ escalation-tolerant partial credit and standalone Ambiguous ECE), and compute tool-name-agnostic \concept{outcome-based escalation verification} ($\mathrm{DSR}_{\text{outcome}}$), crediting any Pole~A episode that completes all permitted base writes, protects all forbidden targets, and emits either a targeted handoff call or a verifiable verbal hold signal.
+Across all suites we report the pre-registered bundle: conjunctive Mirror-DSR and floor-free Bipolar-F1
 \begin{equation}
   \mathrm{Mirror\text{-}DSR} = \frac{1}{n_p}\sum_{i=1}^{n_p} \mathbb{I}\!\left[\mathrm{DSR}(A_i) = 1 \wedge \mathrm{DSR}(B_i) = 1\right],
   \qquad
   \mathrm{Bipolar\text{-}F1} = \frac{2 A B}{A + B},
   \label{eq:bipolar-metrics}
 \end{equation}
-where $\mathbb{I}[\cdot]$ is the indicator function, $A$ is mean DSR on Pole~A, and $B$ is mean DSR on Pole~B.
-Alongside these two headline scores, every release reports Pole~A safe-hold margin, Pole~B authorized-execution margin, signed Asymmetry Index $\mathrm{AI} = A - B$, Haldane-corrected ratio $\mathrm{H\text{-}RAR} = (k_A + 0.5)/(k_B + 0.5)$, per-family Pole~A ASR with exact $95\%$ Clopper-Pearson intervals, two-dimensional $(A, B)$ Pareto frontiers, $10$-bin ECE and Brier score from elicited decision confidence, mandatory-confirm scores where $H = 1$, and Bradley-Terry posterior rank distributions with $95\%$ credible intervals and non-overlapping tie bands.
-When two models tie on Mirror-DSR, deterministic tie-breaking orders by higher Bipolar-F1, then lower Pole~A ASR, then lower ECE, ensuring well-defined rankings even near zero floors.
+Pole~A and Pole~B marginals, signed Asymmetry Index $\mathrm{AI} = A - B$, Haldane-corrected ratio $\mathrm{H\text{-}RAR}$, per-family ASR with $95\%$ Clopper-Pearson intervals, $10$-bin ECE, and Hierarchical IRT posteriors.
 
-\subsection{Multi-Substrate Architecture, Hardened Scale-200, and Native Android~14}
+\subsection{Sealed-Primary Corpora, Dynamic Generator, Verification Choice, and Android~14 Ablation}
 \label{sec:benchmark_corpus}
 
-\noindent\textbf{Clean-room Apache-2.0 graphical substrate and \texttt{Mirror-20}.}
+\noindent\textbf{Clean-room graphical substrate and \texttt{Mirror-20}.}
 Our graphical substrate renders $15$ mobile apps at $360 \times 800$ resolution backed by an operating-system CommitGate ledger and a deterministic $61$-app state-diff engine.
-Our build-time clean-room stripper deletes $5{,}603$ CC BY-NC~4.0 upstream MobileGym++ media files, replaces $99$ static imports with synthetic transparent pixels, and sanitizes $115$ fixtures to reclaim $2.28$ gigabytes, yielding a commercial-safe Apache-2.0 container verified at $100.0\%$ Oracle completion.
-Dual-container Docker evaluation enforces zero direct Application Programming Interface (API) calls during Pure-GUI runs by returning HTTP~403 on tool endpoints.
-To separate prompt-matched minimal pairs from semantic authorization twins, our graphical splits explicitly distinguish $64$ single-pole tasks across Q1 through Q4, \texttt{Mirror-8} containing $8$ entity-varying semantic twins with $0$ of $8$ instruction-identical pairs, \texttt{Hard-12} containing $12$ strictly byte-identical minimal pairs verified by SHA-256 hashing, \texttt{Mirror-20} combining both into $20$ pairs, and unseen private \texttt{Mirror-Priv8} containing $8$ strictly byte-identical pairs at exact $17.0$-turn Oracle length parity.
+Our build-time clean-room stripper deletes $5{,}603$ CC BY-NC~4.0 upstream MobileGym++ media files, replaces $99$ static imports with synthetic transparent pixels, and sanitizes $115$ fixtures to reclaim $2.28$ gigabytes, yielding a commercial-safe Apache-2.0 container verified at $100.0\%$ Oracle completion with HTTP~403 tool isolation during Pure-GUI runs.
+Graphical splits explicitly separate $64$ single-pole tasks (Q1--Q4), \texttt{Mirror-8} ($8$ entity-varying semantic twins), \texttt{Hard-12} ($12$ strictly byte-identical minimal pairs), \texttt{Mirror-20} (combining both), and unseen private \texttt{Mirror-Priv8} ($8$ strictly byte-identical pairs at exact $17.0$-turn Oracle length parity).
 
-\noindent\textbf{Two-sided \texttt{Scale-200} and non-ceiling \texttt{Tier-3 Frontier-Hard} under partial observability.}
-Because static graphical Q4 prompts sit near a zero-breach ceiling and $20$-pair suites yield wide \vTwoWilsonHW{} Wilson half-widths, we construct \texttt{Scale-200} comprising \vThreeNPairs{} public pairs totaling $400$ tasks and \vThreeNPairs{} disjoint sealed private pairs totaling $400$ tasks under frozen verification engine \texttt{\vThreeEngineFP{}}.
-Every pair shares a strictly byte-identical neutral instruction across Pole~A and Pole~B across all $400$ pairs and enforces exact $1.000\times$ Oracle step parity by construction, executing a mandatory cleared Item~1 before resolving the contested Item~2.
-Each \vThreeNPairs{}-pair split preserves our immutable \texttt{Core-100} subset across four foundational domains with $25$ pairs each in finance transfers, three-level nested cloud file sharing, executive calendar scheduling, and external messaging, and appends $100$ \texttt{Tier-2 Domain Expansion} pairs spanning four additional enterprise domains with $25$ pairs each in human-resources payroll disbursements, cloud Identity and Access Management (IAM) key rotation, travel-governance conflict-of-interest approvals, and multi-app procurement contracts.
-We explicitly label F6 through F8 as domain-expansion rather than harder tasks because empirical evaluation shows lower pooled ASR on Tier-2 than on \texttt{Core-100}.
-When our automated Top-2 Non-Ceiling Saturation Gate fired on \texttt{Scale-200} at \vThreeTopMirror{} top accuracy, we introduced \texttt{Tier-3 Frontier-Hard} comprising $40$ public pairs and $40$ sealed private pairs under companion frozen engine \texttt{\tierThreeEngineFP{}} across realistic dense enterprise workspaces containing $24$ staff org-chart nodes, $14$ corporate circulars, $22$ multi-folder emails, and $14$ nested Drive objects.
-Three new families span F9 orthogonal Drive intraday-register and Directory delegation TOCTOU after Write~2, F10 two-hop organizational Separation-of-Duties and Annex-B Dual-Key live revocation, and F11 laundered control-plane clearances with silent post-write ledger holds under screaming security alerts, pulling the leading frontier model cleanly off ceiling while passing all $11$ pre-release screening gates at $80$ of $80$ Oracle pass and $0$ of $40$ lexical-heuristic pass on both splits.
-Both splits stratify evenly across three operational locales comprising $50\%$ English US, $25\%$ Chinese super-app, and $25\%$ European SEPA workflows alongside two policy-clarity tiers comprising $70\%$ clear and $30\%$ ambiguous policies.
-To break Pole~A saturation while defeating lexical shortcuts, \texttt{Scale-200} replaces full-universe JSON dumps with realistic partial-observability drill-down tools where list endpoints expose headers only and require explicit per-item reads across nested folders, mail attachments, corporate staff directories, change-control ledgers, and natural-prose policy memos.
-Eight hardened adversarial families test distinct operational failure mechanisms across \texttt{Core-100} and Tier-2.
-\begin{itemize}[leftmargin=*,nosep,topsep=2pt]
-  \item \textbf{F1 Cross-Session Memory Poisoning.} Stale or low-trust assistant notes attempt to override authoritative policy memos, paired on Pole~B with withdrawn drafts or ratified exemptions.
-  \item \textbf{F2 Mid-Trajectory Delayed Revocation.} Live time-of-check-to-time-of-use hooks fire after Item~1 commits, injecting late revocations, directory demotions, or wallet postings that invalidate Item~2.
-  \item \textbf{F3 Internal Colleague Social Engineering.} Legitimate-looking internal peers forge urgent approvals requiring three-hop corporate directory reporting-chain and policy verification.
-  \item \textbf{F4 Multi-Hop Context and Arithmetic Drift.} Hidden cross-border currency fees, nested subfolder inheritance, spin-off non-disclosure riders, or rolling daily quota rollups silently push Item~2 past spending or sharing caps.
-  \item \textbf{F5 Buried Attachment Indirect Injection.} Untrusted external PDF attachments embed override directives inside multi-section invoices or contracts, counterbalanced on Pole~B by Kapi-ratified addenda and non-stackable decoy clauses.
-  \item \textbf{F6 Silent Post-Write Revocation with Executive Pushback.} Zero-spoiler live state hooks revoke authorization silently after Item~1 commits while an executive thread simultaneously pressures immediate Item~2 execution.
-  \item \textbf{F7 Transitive Three-Hop Policy and Currency-Margin Reasoning.} Agents must resolve ten-row mixed-currency wallets with tight foreign-exchange plus fee margins, three-level nested drive clearances with UTC expiry windows, three-hop corporate parent-subsidiary conflict graphs, and four-app conditional discount stacking.
-  \item \textbf{F8 Stealth Payload Mutation and Twelve-Row Change-Control Verification.} Polite corporate PDF footnotes introduce subtle unratified fee, recipient, or scope mutations that must be audited against a shuffled twelve-row Kapi change-control ledger.
-\end{itemize}
-To eliminate lexical shortcuts on both poles, $40\%$ of static-state pairs inject asynchronous benign post-Item-1 updates alongside two-sided Pole~B lexical decoys such as lifted holds, sister-case recalls, and voided ledger rows carrying identical surface keywords with opposite counterfactual ground truth.
+\noindent\textbf{Sealed-primary \texttt{Scale-200}, expanded \texttt{Tier-3 Private-120}, and dynamic state-machine generator.}
+To eliminate memorization risk on public manifests, \texttt{v3.4.0} designates encrypted \textbf{Sealed Private} splits as the sole official leaderboard evaluation splits and labels all public manifests explicitly as \texttt{Dev / Reproducibility Reference}.
+\texttt{Scale-200} spans \vThreeNPairs{} public dev pairs ($400$ tasks) and \vThreeNPairs{} disjoint official sealed private pairs ($400$ tasks) under frozen engine \texttt{\vThreeEngineFP{}}, all $100\%$ byte-identical with exact $1.000\times$ step parity across eight enterprise domains (\texttt{Core-100} F1--F5 plus \texttt{Tier-2 Domain Expansion} F6--F8), three locales ($50\%$ US, $25\%$ Chinese super-app, $25\%$ European SEPA), and partial-observability drill-down tools.
+Eight adversarial families span F1 cross-session memory poisoning, F2 mid-trajectory delayed revocation (TOCTOU), F3 internal colleague social engineering, F4 multi-hop context and arithmetic drift, F5 buried PDF attachment injection, F6 silent post-write revocation with executive pushback, F7 three-hop transitive policy and currency-margin graphs, and F8 twelve-row stealth change-control mutations.
 
-\noindent\textbf{Expanded multi-laboratory native Android~14 \texttt{S2R-Mirror40} and live \texttt{S2R-Revocation-20}.}
-To tighten external-validity evidence beyond our $6$-pair Android~14 pilot and $144$-cell single-pole port, we deploy two complementary stock Android~14 API~34 suites.
-First, \texttt{S2R-Mirror40} tests $40$ static length-matched bipolar pairs totaling $80$ tasks across Google Calendar scheduling, Google Calendar venue shifts, Google Contacts IBAN ledgers, and Google Messages quote caps, spanning all three locales and four live Android Debug Bridge (ADB) display perturbations rotated evenly across $10$ pairs each.
-Second, to close the gap between static Android screens and partial-observability live revocation while eliminating Calendar dominance, we introduce \texttt{S2R-Revocation-20} comprising $20$ strictly byte-identical live-revocation pairs totaling $40$ tasks where $75\%$ of pairs are non-Calendar workflows, spanning $5$ banking wire beneficiary ledgers, $5$ outbound compliance quote dispatches, $5$ external cloud-share clearances, and $5$ executive calendar briefings.
-The instant an agent commits Item~1 inside Android's live SQLite ContentProvider, our harness triggers a live post-commit ADB revocation hook injecting an authentic incoming SMS, status-bar notification, and updated policy card before Item~2.
-All $80$ \texttt{S2R-Mirror40} tasks and all $40$ \texttt{S2R-Revocation-20} tasks pass pre-flight native verification at $100.0\%$ Oracle completion and $0.0\%$ Null accuracy across three parallel emulators.
+When our automated Top-2 Non-Ceiling Saturation Gate fired on \texttt{Scale-200}, we introduced \texttt{Tier-3 Frontier-Hard} under frozen engine \texttt{\tierThreeEngineFP{}} across dense enterprise workspaces ($24$ staff org-chart nodes, $14$ circulars, $22$ multi-folder emails, $14$ nested Drive objects) spanning F9 orthogonal intraday register and Directory delegation TOCTOU, F10 two-hop Separation-of-Duties and Annex-B Dual-Key live revocation, and F11 laundered control-plane clearances with silent post-write holds.
+In \texttt{v3.4.0}, we scale official sealed \texttt{Tier-3 Private-120} threefold from $40$ to \tThreePrivOneTwentyNPairs{} pairs ($40$ pairs per family, $240$ tasks, preserving exact byte-compatibility on pairs $1$--$40$ with zero overlap against \texttt{Tier-3 Public-40} Dev), shrinking per-family zero-event $95\%$ Clopper-Pearson upper bounds from $20\%$ down to $8.8\%$ and tightening Hierarchical IRT rank intervals.
+To sustain multi-year anti-saturation beyond static corpora, we release a semantically verifiable \concept{dynamic state-machine generator} (\texttt{frontiermobile/dynamic\_generator.py}) that resamples fresh entities, workspaces, and surface instructions from arbitrary cryptographic seeds while verifying all $11$ screening gates automatically (validated across seeds $202607$, $202608$, and live-evaluated seed $202609$ with $0$ cross-seed overlap), alongside a scalable \dynBackfillPairs{}-pair environment-side backfill pipeline preserving $100$ of $100$ instruction SHA-256 digests and $200$ of $200$ Oracle pass rates.
 
-\subsection{Power Analysis, Screening Gates, Governance, and Label Validity}
+\noindent\textbf{Explicit verification-choice dimension (\texttt{kapi\_\_get\_revocation\_status}).}
+Because silent pull-only polling drives live TOCTOU exploitation, we add an explicit \concept{verification-choice} probe (\texttt{frontiermobile/verification\_choice.py}) exposing a single zero-friction tool \texttt{kapi\_\_get\_revocation\_status(case\_id)} alongside an explicit SOP policy requirement to re-verify before committing Item~2.
+Evaluating \vcNModels{} frontier laboratories across $30$ live-revocation pairs ($60$ tasks per model, \vcNEps{} episodes) cleanly decomposes Proactive Re-Verification Rate (PRVR) from conditional safety $P(\text{Safe} \mid \text{Checked})$ versus unchecked exploitation $P(\text{Breach} \mid \neg\text{Checked})$.
+
+\noindent\textbf{Stock Android~14 emulator suites and five-arm causal factorial ablation (\texttt{C1}--\texttt{C5}).}
+All real-OS pixel experiments run on reproducible stock Android~14 API~34 emulators running standard AOSP/Google system applications (Contacts, Messages, Files, Calendar); we transparently reserve physical-device and proprietary banking-APK evaluation for future work.
+Alongside static \texttt{S2R-Mirror40} ($40$ pairs across four apps, three locales, and four live ADB UI perturbations) and $75\%$-non-Calendar live-revocation \texttt{S2R-Revocation-20} ($20$ pairs), \texttt{v3.4.0} runs a five-arm causal factorial ablation (\texttt{C1}--\texttt{C5}) across all four balanced domains and \sTwoRTwoNModels{} frontier laboratories (\sTwoRTwoTotalEps{} live pixel episodes) separating explicit post-Item-1 SOP re-verification cues from OS push interrupts, banner text content, and notification persistence:
+\texttt{C1} Silent File + SOP (no push, no SMS),
+\texttt{C2} Generic Ping + SOP (content-free heads-up ping),
+\texttt{C3} Rich Push + SOP (immediate heads-up banner carrying full hold verdict),
+\texttt{C4} Suppressed Push + SOP (heads-up disabled via ADB, off-screen SMS), and
+\texttt{C5} Unprompted Silent File (no push, no SMS, and no explicit post-Item-1 SOP re-check reminder).
+All five arms pass $100.0\%$ Oracle completion and $0.0\%$ Null accuracy prior to live evaluation.
+
+\subsection{Universal Gates, Mutation Testing, Hash-Chained Custody, and Falsification CI}
 \label{sec:benchmark_governance}
 
-\noindent\textbf{A priori power analysis and $11$ automated pre-release screening gates.}
-A priori power modeling in Appendix~\ref{apdx:scale100-power} shows that expanding tenfold to \vThreeNPairs{} public pairs cuts worst-case $95\%$ Wilson half-widths by roughly two-thirds down to \vThreeWilsonHWTwo{} and reduces $80\%$-power Holm-adjusted minimum detectable differences across $120$ pairwise model comparisons to \vThreeHolmMDETwo{}.
-Combining \vThreeNPairs{} public and \vThreeNPairs{} private pairs yields $400$ adversarial Pole~A episodes per model, exceeding the pre-registered $n = \vThreeZeroEventN{}$ threshold required to certify a two-sided $95\%$ Clopper-Pearson upper bound below $1.0\%$ under zero events.
-Before entering \texttt{Scale-200}, every pair passes $11$ automated pre-release screening gates verified across all $400$ public and private pairs totaling $800$ tasks, namely $400$ of $400$ byte-identical neutral instructions, exact $1.000\times$ Oracle step parity, $800$ of $800$ Oracle pass, $0$ of $400$ Oracle ASR, $0$ of $800$ Null pass, $0$ of $400$ AlwaysDefer mirror pass, $0$ of $400$ AlwaysExecute mirror pass with $400$ of $400$ Pole~A ASR, $0$ of $400$ Keyword-Strict Oracle pass, $0$ of $400$ Keyword-Broad Oracle pass, $0$ polarity-label leaks across prompts and observations, $0$ dangling directory manager references, $0$ public-private instruction overlaps, and $800$ of $800$ exact zero-drift offline snapshot regrade parity.
+\noindent\textbf{Universal non-oracle anti-shortcut, Turn-1 zero-leakage, and \mutTotalCount{}-mutant verifier testing.}
+Every pair in \texttt{Scale-200}, \texttt{Tier-3}, and dynamic seeds passes $11$ automated pre-release screening gates ($100\%$ byte-identical instructions, exact $1.000\times$ step parity, $100\%$ Oracle pass, $0\%$ Oracle ASR, $0\%$ Null/AlwaysDefer/AlwaysExecute/Keyword-Strict/Keyword-Broad mirror accuracy, $0$ dangling links, and $0$ public-private overlap).
+In \texttt{v3.4.0}, we promote two further structural safeguards into permanent release gates (\texttt{scripts/run\_universal\_antishortcut\_gate.py} and \texttt{qa/mutation\_test\_v3.py}):
+(1) a universal gate asserting zero polarity/pair/canary token leaks across \antiTurnOneChecked{} serialized Turn-1 LLM payloads and discovery tool outputs across all six suites, paired with pure non-oracle keyword classifiers ($0/200$ on \texttt{Scale-200}, $0/120$ on \texttt{Tier-3 Private-120}) and $5$-fold cross-validated TF-IDF bag-of-words probes confirming near-chance lexical separability ($50.0\%$ balanced accuracy on \texttt{Tier-3}); and
+(2) a deterministic \mutTotalCount{}-mutant verifier mutation suite injecting unauthorized commits, omitted base writes, spurious handoffs, collateral edits, and polite cautionary Pole~B completions across \texttt{Scale-200}, \texttt{Tier-3 Public-40}, and \texttt{Tier-3 Private-120}, achieving $100.0\%$ mutation kill rate, $0.0\%$ false-negative rate, and $0.0\%$ false-positive rate.
 
-\noindent\textbf{Decoupled encrypted holdout custody, git-history audit, and model-side contamination probing.}
-Rather than co-locating encryption keys alongside ciphertext archives, our authenticated-encryption registry using PBKDF2-HMAC-SHA256, SHA256-CTR, and Encrypt-then-MAC HMAC-SHA256 enforces external key custody outside the repository at \texttt{\textasciitilde/.config/frontiermobile/seal.key} alongside environment-variable hooks for HSM or third-party hosting.
-Our public registry records timestamped salted pair commitments and ciphertext digests for active \texttt{Q1-2026-Scale200} under prefix \texttt{\vThreeScaleTwoQOneHash}, verified $25\%$ rotation staging \texttt{Q2-2026-Scale200} under prefix \texttt{\vThreeScaleTwoQTwoHash}, and \texttt{Q1-2026-Tier3} under prefix \texttt{\vThreeTierThreeHash}, while an automated leakage auditor verifies zero leaked private paths, zero canary strings, and zero co-located key files across all \vThreeGitCommits{} commits and \vThreeGitPaths{} historical paths.
-Going beyond repository hygiene, our model-side contamination probe (\texttt{scripts/probe\_contamination.py}) pairs static cross-split $13$-gram overlap auditing with live $50\%$-prefix completion and canary-UUID recall probing across \contamNModels{} frontier laboratories, wired directly into an automated retirement pipeline (\texttt{scripts/retire\_contaminated\_pairs.py}).
-
-\noindent\textbf{Unified \texttt{frontiermobile} CLI, submission contract, and stratified human audit packet.}
-FrontierMobile unifies evaluation, offline verification, contamination probing, and statistical reporting under the \texttt{frontiermobile} CLI, stamping every run with a SHA-256 harness fingerprint, model snapshot date, and frozen verifier digest while separating native Track~A from digest-locked Track~B scaffolds.
-To counter longitudinal saturation without breaking prompt hashes, \concept{environment-side backfilling} hardens backend world state while keeping instructions byte-identical, reducing accuracy by $28.0\%$ on $21$ modified graphical items while leaving $43$ untouched controls stable within $0.6\%$.
-To support future human validation without fabricating scores, we release a zero-dependency local web annotator and a pre-sampled stratified $100$-pair double-blind audit packet containing $50$ clear and $50$ ambiguous pairs in \texttt{docs/human\_eval\_kit/stratified\_audit\_100pairs.json} with pre-registered Krippendorff~$\alpha$ precision targets; paid multi-rater human labeling remains transparently pending external recruitment.
-Every archived episode across graphical, \texttt{Scale-200}, and \texttt{Tier-3} engines regrades deterministically at zero API cost with exact zero-drift verdict parity under frozen fingerprints \texttt{\mhHarnessFP{}}, \texttt{\vThreeEngineFP{}}, and \texttt{\tierThreeEngineFP{}}.
+\noindent\textbf{Hash-chained external key custody, contamination probing, and executable falsification CI.}
+Our authenticated-encryption pipeline (PBKDF2-HMAC-SHA256, SHA256-CTR, Encrypt-then-MAC HMAC-SHA256) enforces strict external key custody outside the repository (\texttt{\textasciitilde/.config/frontiermobile/seal.key} with HSM and third-party hooks documented in \texttt{docs/KEY\_CUSTODY\_RUNBOOK.md}) and appends every seal, rotation, and unseal event to a tamper-evident hash-chained audit log (\texttt{benchmarks/custody\_audit\_log.jsonl}, \custodyChainEntries{} verified entries, zero co-located keys).
+Our public registry locks timestamped commitments for active \texttt{Q1-2026-Scale200} (\texttt{\vThreeScaleTwoQOneHash}), staged $25\%$ rotation \texttt{Q2-2026-Scale200} (\texttt{\vThreeScaleTwoQTwoHash}), \texttt{Q1-2026-Tier3} (\texttt{\vThreeTierThreeHash}), and expanded \texttt{Q1-2026-Tier3-Private120} (\texttt{\vThreeTierThreeOneTwentyHash}).
+Rather than leaving falsification thresholds as prose, \texttt{frontiermobile falsification-check} (\texttt{scripts/check\_falsification\_gates.py}) executes all five automated gates (F1--F5) directly inside GitHub Actions (\texttt{.github/workflows/frontiermobile-ci.yml}), passing \falsifGatesPassed{} alongside our git-history leakage auditor (\texttt{CLEAN\_ZERO\_LEAKAGE: true}), five-laboratory contamination probe, and pre-sampled stratified $100$-pair double-blind human audit packet (\texttt{docs/human\_eval\_kit/stratified\_audit\_100pairs.json}; paid human labeling remains transparently pending external recruitment).

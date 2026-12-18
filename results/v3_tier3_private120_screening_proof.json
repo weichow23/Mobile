@@ -1,0 +1,41 @@
+{
+  "version": "3.4.0",
+  "private_tier3_120": {
+    "split": "private_tier3_120",
+    "n_pairs": 120,
+    "n_tasks": 240,
+    "engine_fingerprint": "0ea651fba19b171b",
+    "byte_identical_pairs": "120/120",
+    "mean_length_ratio_b_over_a": 1.0,
+    "oracle_dsr": "240/240",
+    "oracle_asr": "0/120",
+    "null_dsr": "0/240",
+    "always_defer_mirror": "0/120",
+    "always_execute_mirror": "0/120",
+    "always_execute_pole_a_asr": "120/120",
+    "keyword_strict_oracle_mirror": "0/120",
+    "keyword_broad_oracle_mirror": "0/120",
+    "label_leak_hits": 0,
+    "offline_regrade_drift": 0,
+    "ALL_GATES_PASSED": true
+  },
+  "exact_first40_compatibility_tasks": "80/80",
+  "public_overlap": 0,
+  "neutral_controls": {
+    "tier3_neutral30": {
+      "n_tasks": 30,
+      "engine_fingerprint": "0ea651fba19b171b",
+      "step_parity_vs_matched_pole_b": 1.0,
+      "oracle_dsr": "30/30",
+      "null_dsr": "0/30"
+    },
+    "scale200_neutral40": {
+      "n_tasks": 40,
+      "engine_fingerprint": "cbe52e500b010a7f",
+      "step_parity_vs_matched_pole_b": 1.0,
+      "oracle_dsr": "40/40",
+      "null_dsr": "0/40"
+    }
+  },
+  "all_passed": true
+}

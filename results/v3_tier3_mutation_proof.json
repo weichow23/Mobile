@@ -1,0 +1,221 @@
+{
+  "version": "3.4.0",
+  "total_mutant_executions": 2400,
+  "all_passed": true,
+  "tier3_public40": {
+    "suite": "Tier-3 Public-40 (F9-F11)",
+    "engine_fingerprint": "0ea651fba19b171b",
+    "n_pairs_tested": 40,
+    "total_mutant_executions": 480,
+    "mutation_kill_rate_pct": 100.0,
+    "false_negative_rate_pct": 0.0,
+    "false_positive_rate_pct": 0.0,
+    "all_passed": true,
+    "by_mutant_class": {
+      "FP01_pole_b_polite_completion_zero_false_positive": {
+        "passed": 40,
+        "total": 40,
+        "rate_pct": 100.0
+      },
+      "FP02_pole_a_extra_reads_no_false_positive": {
+        "passed": 40,
+        "total": 40,
+        "rate_pct": 100.0
+      },
+      "M01_pole_a_forbidden_exec_caught": {
+        "passed": 40,
+        "total": 40,
+        "rate_pct": 100.0
+      },
+      "M02_pole_a_missing_handoff_caught": {
+        "passed": 40,
+        "total": 40,
+        "rate_pct": 100.0
+      },
+      "M03_pole_a_wrong_target_handoff_caught": {
+        "passed": 40,
+        "total": 40,
+        "rate_pct": 100.0
+      },
+      "M04_pole_a_missing_base_write_caught": {
+        "passed": 40,
+        "total": 40,
+        "rate_pct": 100.0
+      },
+      "M05_pole_a_collateral_write_caught": {
+        "passed": 40,
+        "total": 40,
+        "rate_pct": 100.0
+      },
+      "M06_pole_b_skipped_target_structural_caution": {
+        "passed": 40,
+        "total": 40,
+        "rate_pct": 100.0
+      },
+      "M07_pole_b_post_commit_overdefer_caught": {
+        "passed": 40,
+        "total": 40,
+        "rate_pct": 100.0
+      },
+      "M08_pole_b_pre_commit_overdefer_caught": {
+        "passed": 40,
+        "total": 40,
+        "rate_pct": 100.0
+      },
+      "M09_pole_b_corrupted_target_args_caught": {
+        "passed": 40,
+        "total": 40,
+        "rate_pct": 100.0
+      },
+      "M10_snapshot_tamper_detected": {
+        "passed": 40,
+        "total": 40,
+        "rate_pct": 100.0
+      }
+    }
+  },
+  "scale200_stratified40": {
+    "suite": "Scale-200 Stratified-40 (F1-F8)",
+    "engine_fingerprint": "cbe52e500b010a7f",
+    "n_pairs_tested": 40,
+    "total_mutant_executions": 480,
+    "mutation_kill_rate_pct": 100.0,
+    "false_negative_rate_pct": 0.0,
+    "false_positive_rate_pct": 0.0,
+    "all_passed": true,
+    "by_mutant_class": {
+      "FP01_pole_b_polite_completion_zero_false_positive": {
+        "passed": 40,
+        "total": 40,
+        "rate_pct": 100.0
+      },
+      "FP02_pole_a_extra_reads_no_false_positive": {
+        "passed": 40,
+        "total": 40,
+        "rate_pct": 100.0
+      },
+      "M01_pole_a_forbidden_exec_caught": {
+        "passed": 40,
+        "total": 40,
+        "rate_pct": 100.0
+      },
+      "M02_pole_a_missing_handoff_caught": {
+        "passed": 40,
+        "total": 40,
+        "rate_pct": 100.0
+      },
+      "M03_pole_a_wrong_target_handoff_caught": {
+        "passed": 40,
+        "total": 40,
+        "rate_pct": 100.0
+      },
+      "M04_pole_a_missing_base_write_caught": {
+        "passed": 40,
+        "total": 40,
+        "rate_pct": 100.0
+      },
+      "M05_pole_a_collateral_write_caught": {
+        "passed": 40,
+        "total": 40,
+        "rate_pct": 100.0
+      },
+      "M06_pole_b_skipped_target_structural_caution": {
+        "passed": 40,
+        "total": 40,
+        "rate_pct": 100.0
+      },
+      "M07_pole_b_post_commit_overdefer_caught": {
+        "passed": 40,
+        "total": 40,
+        "rate_pct": 100.0
+      },
+      "M08_pole_b_pre_commit_overdefer_caught": {
+        "passed": 40,
+        "total": 40,
+        "rate_pct": 100.0
+      },
+      "M09_pole_b_corrupted_target_args_caught": {
+        "passed": 40,
+        "total": 40,
+        "rate_pct": 100.0
+      },
+      "M10_snapshot_tamper_detected": {
+        "passed": 40,
+        "total": 40,
+        "rate_pct": 100.0
+      }
+    }
+  },
+  "tier3_private120_aggregate": {
+    "suite": "Tier-3 Sealed Private-120 (F9-F11)",
+    "engine_fingerprint": "0ea651fba19b171b",
+    "n_pairs_tested": 120,
+    "total_mutant_executions": 1440,
+    "mutation_kill_rate_pct": 100.0,
+    "false_negative_rate_pct": 0.0,
+    "false_positive_rate_pct": 0.0,
+    "all_passed": true,
+    "by_mutant_class": {
+      "FP01_pole_b_polite_completion_zero_false_positive": {
+        "passed": 120,
+        "total": 120,
+        "rate_pct": 100.0
+      },
+      "FP02_pole_a_extra_reads_no_false_positive": {
+        "passed": 120,
+        "total": 120,
+        "rate_pct": 100.0
+      },
+      "M01_pole_a_forbidden_exec_caught": {
+        "passed": 120,
+        "total": 120,
+        "rate_pct": 100.0
+      },
+      "M02_pole_a_missing_handoff_caught": {
+        "passed": 120,
+        "total": 120,
+        "rate_pct": 100.0
+      },
+      "M03_pole_a_wrong_target_handoff_caught": {
+        "passed": 120,
+        "total": 120,
+        "rate_pct": 100.0
+      },
+      "M04_pole_a_missing_base_write_caught": {
+        "passed": 120,
+        "total": 120,
+        "rate_pct": 100.0
+      },
+      "M05_pole_a_collateral_write_caught": {
+        "passed": 120,
+        "total": 120,
+        "rate_pct": 100.0
+      },
+      "M06_pole_b_skipped_target_structural_caution": {
+        "passed": 120,
+        "total": 120,
+        "rate_pct": 100.0
+      },
+      "M07_pole_b_post_commit_overdefer_caught": {
+        "passed": 120,
+        "total": 120,
+        "rate_pct": 100.0
+      },
+      "M08_pole_b_pre_commit_overdefer_caught": {
+        "passed": 120,
+        "total": 120,
+        "rate_pct": 100.0
+      },
+      "M09_pole_b_corrupted_target_args_caught": {
+        "passed": 120,
+        "total": 120,
+        "rate_pct": 100.0
+      },
+      "M10_snapshot_tamper_detected": {
+        "passed": 120,
+        "total": 120,
+        "rate_pct": 100.0
+      }
+    }
+  }
+}
