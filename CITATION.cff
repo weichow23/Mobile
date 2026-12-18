@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+title: "FrontierMobile: A Bipolar Deployment-Authority and Live-Revocation Benchmark for Mobile OS Agents"
+message: "If you use FrontierMobile in your research, please cite this benchmark release."
+type: dataset
+authors:
+  - family-names: "Chow"
+    given-names: "Wei"
+    affiliation: "National University of Singapore"
+version: "3.3.0"
+date-released: "2026-12-18"
+license: "Apache-2.0"
+repository-code: "https://github.com/weichow23/Mobile"
+url: "https://weichow23.github.io/Mobile/"
+identifiers:
+  - type: url
+    value: "https://github.com/weichow23/Mobile/releases/tag/v3.3.0"
+    description: "Versioned release tag (Zenodo archival DOI minted upon public archival release)"
+keywords:
+  - "mobile-agents"
+  - "deployment-authority"
+  - "refusal-asymmetry"
+  - "bipolar-mirror-evaluation"
+  - "live-revocation"
+  - "android-14"
+  - "benchmark"

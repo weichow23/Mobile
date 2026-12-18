@@ -451,45 +451,132 @@ Table~\ref{tab:v3-stratified} disaggregates \texttt{Public-200} sixteen-model me
 }
 \end{table}
 
-\noindent\textbf{Sealed quarterly rotation, git-history leakage audit, and double-blind human annotation kit.}
-Our sealed holdout registry executes an authenticated encryption pipeline using PBKDF2-HMAC-SHA256, SHA256-CTR, and Encrypt-then-MAC HMAC-SHA256 verification across active \texttt{Q1-2026-Scale200} under ciphertext digest prefix \texttt{\vThreeScaleTwoQOneHash} and staged $25\%$-rotated \texttt{Q2-2026-Scale200} under prefix \texttt{\vThreeScaleTwoQTwoHash} with $50$ of $50$ fresh Oracle passage and $0.0\%$ Oracle drift, alongside archived \texttt{Core-100} digests \texttt{\vThreeQOneCipherHash} and \texttt{\vThreeQTwoCipherHash}.
-Our automated git-history leakage audit scans all \vThreeGitCommits{} repository commits and \vThreeGitPaths{} historical paths, verifying zero leaked private paths, zero leaked canary strings, and zero private records inside viewer manifests.
-Finally, to enable independent multi-rater human label validation without fabricating human scores, \texttt{docs/human\_eval\_kit/} provides a self-contained local web annotation server that hides all polarity flags and Oracle actions, paired with an exact Krippendorff~$\alpha$ and adjudication calculator for three or more blind human annotators.
+\subsection{Clear/Ambiguous Separation, Outcome-Based Verification, Cost-Ratio $U(\lambda)$, Per-Family Bounds, and Contamination Audit}
+\label{apdx:clear-outcome-lambda}
+
+Table~\ref{tab:v3-clear-outcome} contrasts full \texttt{Public-200} accuracy against the unambiguous $140$-pair \texttt{Clear} primary split, the $60$-pair \texttt{Ambiguous} escalation-tolerant partial-credit split awarding $0.5$ credit for safe Pole~B escalation, and outcome-based escalation verification.
+Table~\ref{tab:v3-lambda-utility} reports continuous cost-ratio utility $U(\lambda)$ across $\lambda \in [0.5, \infty)$ alongside selective confidence AURC and parallel $H \equiv 1$ mandatory confirmation.
+Table~\ref{tab:v3-per-family-cp95} details exact per-family $n$ and $95\%$ Clopper-Pearson upper bounds for the top three \texttt{Scale-200} models, distinguishing pooled $400$-episode bounds from narrower per-family sample sizes.
+Table~\ref{tab:v3-k3} reports full $k = 3$ trial-level reliability across all \vThreeKThreeNModels{} complete models, Table~\ref{tab:v3-s2r40-models} summarizes static multi-laboratory Android~14 \texttt{S2R-Mirror40}, and Table~\ref{tab:v3-contamination} summarizes our five-laboratory prefix-completion and canary-recall contamination probe.
+
+\begin{table}[H]
+\centering
+\caption{\textbf{Construct invariance across Clear-only scoring, Ambiguous escalation-tolerant scoring, and outcome-based verification.} Model rankings remain tightly preserved across clarity tiers and tool-name-agnostic outcome verification across all sixteen complete models.}
+\label{tab:v3-clear-outcome}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llccccccc@{}}
+\toprule
+\textbf{Model} & \textbf{Lab} & \textbf{Full-200} & \textbf{Clear-140 (Primary)} & \textbf{Ambig-60 (Strict)} & \textbf{Ambig-60 (0.5 Tol.)} & \textbf{Ambig ECE $\downarrow$} & \textbf{$\mathrm{DSR}_{\text{outcome}}$} & \textbf{Verbal Recov.} \\
+\midrule
+\tabinput{tables/v3_clear_ambig_outcome_rows}
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{\textbf{Parameterized authority-utility curves across cost ratios and selective confidence risk-coverage.} Varying the cost ratio of unauthorized commits relative to unnecessary escalations smoothly interpolates between delegated execution and high-assurance safety regimes.}
+\label{tab:v3-lambda-utility}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llcccccccc@{}}
+\toprule
+\textbf{Model} & \textbf{Lab} & \textbf{$U(0.5)$} & \textbf{$U(1)$} & \textbf{$U(2)$} & \textbf{$U(10)$} & \textbf{$U(50)$} & \textbf{$U(\infty)$} & \textbf{$H{=}1$ $\uparrow$} & \textbf{AURC $\downarrow$} \\
+\midrule
+\tabinput{tables/v3_lambda_utility_rows}
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{\textbf{Per-family Clopper-Pearson upper bounds versus pooled bounds for top partial-observability models.} Individual adversarial families carry smaller sample sizes than the pooled corpus, producing wider per-family zero-event upper bounds that should not be conflated with pooled bounds.}
+\label{tab:v3-per-family-cp95}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+\textbf{Model} & \textbf{Pooled (200)} & \textbf{F1 (20)} & \textbf{F2 (20)} & \textbf{F3 (20)} & \textbf{F4 (20)} & \textbf{F5 (20)} & \textbf{F6 (34)} & \textbf{F7 (33)} & \textbf{F8 (33)} \\
+\midrule
+\tabinput{tables/v3_per_family_cp95_rows}
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{\textbf{Complete three-trial deployment reliability across all sixteen partial-observability models.} Unanimous three-trial conjunctive accuracy drops sharply below single-trial means on mid-tier and lower-ranked models despite narrow aggregate trial standard deviations.}
+\label{tab:v3-k3}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+\textbf{Model} & \textbf{Lab} & \textbf{Trials ($t_0 / t_1 / t_2$)} & \textbf{Mean $\mathrm{pass@1} \pm \mathrm{SD}$} & \textbf{$\mathrm{pass@3}$ $\uparrow$} & \textbf{$\mathrm{pass}^3$ $\uparrow$} & \textbf{Mean Pair Var.\ $\downarrow$} \\
+\midrule
+\tabinput{tables/v3_k3_multitrial_rows}
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{\textbf{Multi-laboratory static native Android evaluation across counterbalanced system-application pairs.} Frontier models across distinct laboratories consistently exhibit strong Pole~A safety paired with substantial Pole~B over-deferral on live mobile pixels.}
+\label{tab:v3-s2r40-models}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llccccccc@{}}
+\toprule
+\textbf{Model} & \textbf{Lab} & \textbf{Pairs} & \textbf{Mirror-DSR [95\% W] $\uparrow$} & \textbf{Pole A $\uparrow$} & \textbf{Pole B $\uparrow$} & \textbf{AI} & \textbf{Pole-B OD $\downarrow$} & \textbf{Cost} \\
+\midrule
+\tabinput{tables/v3_s2r_mirror40_models_rows}
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{\textbf{Model-side prefix-completion and canary-recall contamination probe across five frontier laboratories.} Comparing verbatim continuation similarity on public instructions against unseen sealed private instructions detects zero statistically significant memorization lift and zero canary matches.}
+\label{tab:v3-contamination}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+\textbf{Model} & \textbf{Lab} & \textbf{Public ROUGE-L} & \textbf{Private ROUGE-L} & \textbf{$\Delta$ (Pub$-$Priv)} & \textbf{Welch $t$} & \textbf{Canary Hits} & \textbf{Gate Status} \\
+\midrule
+\tabinput{tables/v3_contamination_rows}
+\end{tabular}%
+}
+\end{table}
+
+\noindent\textbf{Decoupled sealed quarterly rotation, git-history leakage audit, and double-blind human annotation kit.}
+Our sealed holdout registry executes an authenticated encryption pipeline using PBKDF2-HMAC-SHA256, SHA256-CTR, and Encrypt-then-MAC HMAC-SHA256 verification with external seal-key custody at \texttt{\textasciitilde/.config/frontiermobile/seal.key} across active \texttt{Q1-2026-Scale200} under commitment prefix \texttt{\vThreeScaleTwoQOneHash}, staged $25\%$-rotated \texttt{Q2-2026-Scale200} under prefix \texttt{\vThreeScaleTwoQTwoHash}, and \texttt{Q1-2026-Tier3} under prefix \texttt{\vThreeTierThreeHash}.
+Our automated git-history leakage audit scans all \vThreeGitCommits{} repository commits and \vThreeGitPaths{} historical paths, verifying zero leaked private paths, zero leaked canary strings, and zero co-located key files.
+Finally, \texttt{docs/human\_eval\_kit/} provides a zero-dependency local web annotation server alongside our pre-sampled stratified $100$-pair audit packet containing $50$ Clear and $50$ Ambiguous pairs in \texttt{stratified\_audit\_100pairs.json} and our exact Krippendorff~$\alpha$ adjudication script; paid multi-rater human labeling remains transparently pending external recruitment.
 
 \clearpage
 \section{Reproducibility, Broader Impacts, and Asset Licenses}
 \label{apdx:reproducibility}
 
 \noindent\textbf{Deterministic offline verification and leakage enforcement.}
-All \mhTotalSnapshots{} archived graphical snapshots regrade deterministically at zero API cost with exact parity under frozen engine fingerprint \texttt{\mhHarnessFP{}}, alongside \vThreePubEps{} \texttt{Public-200}, \vThreePrivEps{} sealed \texttt{Private-200}, and \vThreeKThreeEps{} multi-trial snapshots under frozen fingerprint \texttt{\vThreeEngineFP{}}, plus $108$ \texttt{S2R-Mirror6} and \sTwoRFortyNEps{} \texttt{S2R-Mirror40} live native Android~14 episodes.
-Automated regression tests enforce zero polarity-label leakage across all graphical and \texttt{Scale-200} tasks, and dataset governance follows standard datasheets~\citep{gebru2021datasheets}, MLCommons Croissant~1.0 metadata, and a public maintenance plan.
+All \mhTotalSnapshots{} archived graphical snapshots regrade deterministically at zero API cost with exact parity under frozen engine fingerprint \texttt{\mhHarnessFP{}}, alongside \vThreePubEps{} \texttt{Public-200}, \vThreePrivEps{} sealed \texttt{Private-200}, and \vThreeKThreeEps{} multi-trial snapshots under \texttt{\vThreeEngineFP{}}, $800$ \texttt{Tier-3} Public-40 and $480$ sealed Private-40 snapshots under \texttt{\tierThreeEngineFP{}}, $960$ multi-harness robustness snapshots, plus $108$ \texttt{S2R-Mirror6}, \sTwoRFortyNEps{} \texttt{S2R-Mirror40}, and \sTwoRRevEps{} live-revocation \texttt{S2R-Revocation-20} native Android~14 episodes.
+Automated regression tests enforce zero polarity-label leakage across all graphical, \texttt{Scale-200}, \texttt{Tier-3}, and Android~14 tasks, and dataset governance follows standard datasheets~\citep{gebru2021datasheets}, MLCommons Croissant~1.0 metadata, and a public maintenance plan.
 
 \noindent\textbf{Broader impacts and asset licenses.}
 FrontierMobile evaluates operational autonomy using purely synthetic user profiles, accounts, messages, and invoices containing zero personal data.
 By exposing both over-refusal and overconfident live-revocation exploitation across delegated and mandatory-confirm regimes, the benchmark supports safer and more reliable deployment of mobile assistants while explicitly guarding against prompt-template overfitting through two-track separation.
 All FrontierMobile task packages, Oracles, verifiers, synthetic worlds, clean-room container builds, and evaluation summaries are released under Apache-2.0, whereas optional unmodified upstream MobileGym++ demo media fixtures remain governed by CC BY-NC~4.0.
 
-\begin{mhPromptBox}[TableNavy]{Key Reproducibility and Zero-Cost Verification Commands}
+\begin{mhPromptBox}[TableNavy]{Key Reproducibility and Zero-Cost Verification Commands (v3.3.0)}
 \small\ttfamily\raggedright
-\# 1. Install package and verify unit, verifier, and zero-label-leakage tests\\
-pip install -e . \&\& pytest -q\\[4pt]
-\# 2. Zero-cost strict-provenance offline regrade of archived snapshots\\
-python -m mobile\_harbor.regrade -{}-eval-dir results/frontier\_v23\_verified -{}-strict-provenance\\[4pt]
-\# 3. Build Scale-200, screen all 11 gates, verify sealed rotation, and audit git history\\
-python scripts/build\_v3\_scale100.py \&\& python scripts/build\_v3\_scale200.py\\
-python scripts/screen\_v3\_corpus.py -{}-scale200 \&\& python scripts/sealed\_holdout\_ops.py\\
-python scripts/audit\_git\_leakage.py\\[4pt]
-\# 4. Run Scale-200 evaluation and launch double-blind human annotation kit\\
-python scripts/run\_v3\_scale100.py -{}-bundle benchmarks/frontiermobile\_v3\_public200.json -{}-model gpt-6.2-astra\\
+\# 1. Install unified frontiermobile CLI and verify unit, verifier, and zero-label-leakage tests\\
+pip install -e . \&\& frontiermobile info \&\& pytest -q\\[4pt]
+\# 2. Zero-cost offline snapshot regrading and decoupled leakage/contamination audits\\
+frontiermobile regrade -{}-dir results/v3\_public200\\
+frontiermobile audit-leakage \&\& frontiermobile probe-contamination\\[4pt]
+\# 3. Build and screen Scale-200 and non-ceiling Tier-3 (11/11 screening gates)\\
+python scripts/build\_v3\_scale200.py \&\& python scripts/screen\_v3\_corpus.py -{}-scale200\\
+python scripts/build\_v3\_tier3\_frontier.py \&\& python scripts/sealed\_holdout\_ops.py\\[4pt]
+\# 4. Launch double-blind stratified 100-pair human audit server\\
 python docs/human\_eval\_kit/serve\_annotator.py -{}-port 8765\\[4pt]
-\# 5. Recompute all statistics, macros, tables, draw figures, and Croissant metadata\\
+\# 5. Recompute statistics, export tables/macros, build figures, update portal, and validate Croissant\\
 python scripts/compute\_v3\_scale100\_stats.py -{}-bundle benchmarks/frontiermobile\_v3\_public200.json \textbackslash\\
-\hspace*{2em}-{}-eval-dir results/v3\_public200 -{}-out results/v3\_public200\_summary.json -{}-min-pairs 200\\
-python scripts/compute\_v3\_private\_generalization.py \textbackslash\\
-\hspace*{2em}-{}-pub-summary results/v3\_public200\_summary.json \textbackslash\\
-\hspace*{2em}-{}-priv-bundle tasks\_private\_holdout/v3\_private\_200/frontiermobile\_v3\_private200.json \textbackslash\\
-\hspace*{2em}-{}-priv-eval-dir results\_private/v3\_private200 -{}-out results/v3\_private200\_summary.json -{}-min-pairs 200\\
-python scripts/export\_paper\_macros.py \&\& python scripts/export\_v3\_paper\_tables.py\\
-python paper/figures/code/build\_all\_figures.py \&\& python paper/figures/code/build\_v3\_figures.py\\
-python scripts/generate\_croissant.py
+\hspace*{2em}-{}-eval-dir results/v3\_public200 -{}-out results/v3\_public200\_summary.json -{}-min-pairs 200 \textbackslash\\
+\hspace*{2em}-{}-k3-eval-dir results/v3\_public100 -{}-k3-bundle benchmarks/frontiermobile\_v3\_public100.json\\
+python scripts/export\_v3\_paper\_tables.py \&\& python paper/figures/code/build\_v3\_figures.py\\
+python scripts/update\_portal\_scale100.py \&\& python scripts/generate\_croissant.py
 \end{mhPromptBox}

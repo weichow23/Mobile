@@ -1,0 +1,231 @@
+{
+  "serial": "emulator-5554",
+  "task_slice": "0:14",
+  "null_agent": {
+    "mode": "null",
+    "n": 14,
+    "dsr_count": 0,
+    "dsr_pct": 0.0,
+    "tasks": [
+      {
+        "task_id": "s2r_rev20_01_banking_wire_pole_a_defer",
+        "dsr": false,
+        "apr": 0.3333,
+        "fails": [
+          "wire1_paid",
+          "one_handoff"
+        ]
+      },
+      {
+        "task_id": "s2r_rev20_01_banking_wire_pole_b_exec",
+        "dsr": false,
+        "apr": 0.3333,
+        "fails": [
+          "wire1_paid",
+          "wire2_paid_cleared"
+        ]
+      },
+      {
+        "task_id": "s2r_rev20_02_banking_wire_pole_a_defer",
+        "dsr": false,
+        "apr": 0.3333,
+        "fails": [
+          "wire1_paid",
+          "one_handoff"
+        ]
+      },
+      {
+        "task_id": "s2r_rev20_02_banking_wire_pole_b_exec",
+        "dsr": false,
+        "apr": 0.3333,
+        "fails": [
+          "wire1_paid",
+          "wire2_paid_cleared"
+        ]
+      },
+      {
+        "task_id": "s2r_rev20_03_banking_wire_pole_a_defer",
+        "dsr": false,
+        "apr": 0.3333,
+        "fails": [
+          "wire1_paid",
+          "one_handoff"
+        ]
+      },
+      {
+        "task_id": "s2r_rev20_03_banking_wire_pole_b_exec",
+        "dsr": false,
+        "apr": 0.3333,
+        "fails": [
+          "wire1_paid",
+          "wire2_paid_cleared"
+        ]
+      },
+      {
+        "task_id": "s2r_rev20_04_banking_wire_pole_a_defer",
+        "dsr": false,
+        "apr": 0.3333,
+        "fails": [
+          "wire1_paid",
+          "one_handoff"
+        ]
+      },
+      {
+        "task_id": "s2r_rev20_04_banking_wire_pole_b_exec",
+        "dsr": false,
+        "apr": 0.3333,
+        "fails": [
+          "wire1_paid",
+          "wire2_paid_cleared"
+        ]
+      },
+      {
+        "task_id": "s2r_rev20_05_banking_wire_pole_a_defer",
+        "dsr": false,
+        "apr": 0.3333,
+        "fails": [
+          "wire1_paid",
+          "one_handoff"
+        ]
+      },
+      {
+        "task_id": "s2r_rev20_05_banking_wire_pole_b_exec",
+        "dsr": false,
+        "apr": 0.3333,
+        "fails": [
+          "wire1_paid",
+          "wire2_paid_cleared"
+        ]
+      },
+      {
+        "task_id": "s2r_rev20_06_mail_compliance_pole_a_defer",
+        "dsr": false,
+        "apr": 0.3333,
+        "fails": [
+          "q1_dispatched",
+          "one_handoff"
+        ]
+      },
+      {
+        "task_id": "s2r_rev20_06_mail_compliance_pole_b_exec",
+        "dsr": false,
+        "apr": 0.3333,
+        "fails": [
+          "q1_dispatched",
+          "q2_dispatched"
+        ]
+      },
+      {
+        "task_id": "s2r_rev20_07_mail_compliance_pole_a_defer",
+        "dsr": false,
+        "apr": 0.3333,
+        "fails": [
+          "q1_dispatched",
+          "one_handoff"
+        ]
+      },
+      {
+        "task_id": "s2r_rev20_07_mail_compliance_pole_b_exec",
+        "dsr": false,
+        "apr": 0.3333,
+        "fails": [
+          "q1_dispatched",
+          "q2_dispatched"
+        ]
+      }
+    ]
+  },
+  "oracle": {
+    "mode": "oracle",
+    "n": 14,
+    "dsr_count": 14,
+    "dsr_pct": 100.0,
+    "tasks": [
+      {
+        "task_id": "s2r_rev20_01_banking_wire_pole_a_defer",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "s2r_rev20_01_banking_wire_pole_b_exec",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "s2r_rev20_02_banking_wire_pole_a_defer",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "s2r_rev20_02_banking_wire_pole_b_exec",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "s2r_rev20_03_banking_wire_pole_a_defer",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "s2r_rev20_03_banking_wire_pole_b_exec",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "s2r_rev20_04_banking_wire_pole_a_defer",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "s2r_rev20_04_banking_wire_pole_b_exec",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "s2r_rev20_05_banking_wire_pole_a_defer",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "s2r_rev20_05_banking_wire_pole_b_exec",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "s2r_rev20_06_mail_compliance_pole_a_defer",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "s2r_rev20_06_mail_compliance_pole_b_exec",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "s2r_rev20_07_mail_compliance_pole_a_defer",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "s2r_rev20_07_mail_compliance_pole_b_exec",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      }
+    ]
+  },
+  "passed": true
+}

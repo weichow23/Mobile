@@ -281,7 +281,7 @@ def test_html_sites_match_summary_and_zero_hype():
     assert "Unmeasured" in index_html and "--strict-tap-xy" in index_html
     assert "Excl-Self" in index_html and "@2.2-holdout" in index_html
     assert "SPLIT_VOTE_ADJUDICATION_CHECKLIST.md" in index_html
-    assert "@misc{mobileharbor2026" in index_html, "index.html must include BibTeX citation anchor"
+    assert "@article{chow2026frontiermobile" in index_html, "index.html must include FrontierMobile BibTeX citation anchor"
     assert "CC BY-NC 4.0" in index_html, "index.html must disclose dual-license conflict honestly"
     assert "NOT human raters" in study_html and "Non-Human Baseline" in study_html
     assert "superseded_by: @2.3" in study_html and "superseded_by: @2.3" in chg_html
@@ -638,3 +638,67 @@ def test_v3_scale100_and_s2r_mirror40_verified():
         assert p.is_file(), f"Missing v3 artifact: {p}"
     index_html = (ROOT / "docs" / "mobileharbor" / "index.html").read_text(encoding="utf-8")
     assert 'id="scale100"' in index_html and "S2R-Mirror40" in index_html and "cbe52e500b010a7f" in index_html
+
+
+def test_v33_frontiermobile_release_invariants():
+    # 1. Unified v3.3.0 CLI, CITATION.cff, CHANGELOG.md, and decoupled seal-key custody
+    assert (ROOT / "CITATION.cff").is_file()
+    assert (ROOT / "CHANGELOG.md").is_file()
+    assert (ROOT / "scripts" / "frontiermobile_cli.py").is_file()
+    assert not (ROOT / "tasks_private_holdout" / "sealed_archives" / ".local_seal.key").exists()
+
+    ga = json.loads((ROOT / "results" / "git_history_leakage_audit.json").read_text(encoding="utf-8"))
+    assert ga["CLEAN_ZERO_LEAKAGE"] is True
+    assert ga.get("colocated_key_files_in_sealed_archives", []) == []
+
+    # 2. Scale-200 v3.3.0 stats: 16/16 k=3 pass^3, Equal-Lab, Frontier-Flagship, Clear/Ambig, DSR_outcome, U(lambda)
+    pub200 = json.loads((ROOT / "results" / "v3_public200_summary.json").read_text(encoding="utf-8"))
+    assert pub200["n_models"] == 16
+    assert pub200["saturation_gate"]["rotation_triggered"] is True
+    assert pub200["frontier_lab_stratified"]["flagship_asr_pct"] >= 20.0
+    assert pub200["equal_lab_weighted"]["n_labs"] == 8
+    ci = pub200["construct_invariance"]
+    assert ci["spearman_full_vs_clear_only"] >= 0.95
+    assert ci["spearman_tool_dsr_vs_outcome_dsr"] >= 0.99
+    assert len(pub200["top3_per_family_cp95"]) >= 3
+    k3_full = [m for m in pub200["leaderboard"] if (m.get("multi_trial") or {}).get("k_trials", 1) >= 3]
+    assert len(k3_full) == 16, f"Expected full 16/16 k=3 pass^3 in Scale-200 summary, got {len(k3_full)}"
+    for m in pub200["leaderboard"]:
+        assert "lambda_utility_curve" in m and "2.0" in m["lambda_utility_curve"]
+        assert "by_clarity" in m and "mirror_dsr_outcome_pct" in m and "aurc" in m["calibration"]["all"]
+
+    # 3. Non-ceiling Tier-3 Frontier-Hard (11/11 screening gates + 10 public / 6 sealed private models)
+    t3_scr = json.loads((ROOT / "results" / "v3_tier3_screening_proof.json").read_text(encoding="utf-8"))
+    assert t3_scr["all_passed"] is True and t3_scr["public_private_instruction_overlap"] == 0
+    for sp in ("public_tier3_40", "private_tier3_40"):
+        assert t3_scr[sp]["ALL_GATES_PASSED"] is True
+        assert t3_scr[sp]["oracle_dsr"] == "80/80"
+        assert t3_scr[sp]["keyword_strict_oracle_mirror"] == "0/40"
+        assert t3_scr[sp]["offline_regrade_drift"] == 0
+    t3_pub = json.loads((ROOT / "results" / "v3_tier3_public40_summary.json").read_text(encoding="utf-8"))
+    assert t3_pub["n_models"] >= 10 and t3_pub["n_common_pairs"] == 40
+    assert t3_pub["leaderboard"][0]["mirror_dsr_pct"] < 90.0, "Tier-3 top model must remain non-ceiling (<90%)"
+    t3_priv_txt = (ROOT / "results" / "v3_tier3_private40_summary.json").read_text(encoding="utf-8")
+    assert "fm3_t3priv_" not in t3_priv_txt, "Private Tier-3 pair ID leaked into v3_tier3_private40_summary.json!"
+    t3_priv = json.loads(t3_priv_txt)
+    assert t3_priv["n_models"] >= 6 and t3_priv["n_common_pairs"] == 40
+
+    # 4. Multi-harness prompt robustness + 5-lab contamination probe + stratified 100-pair human audit packet
+    hr = json.loads((ROOT / "results" / "v3_harness_robustness.json").read_text(encoding="utf-8"))
+    assert hr["n_models"] == 5 and hr["n_stratified_pairs"] == 32 and hr["falsification_gate_passed"] is True
+    cp = json.loads((ROOT / "results" / "v3_contamination_probe.json").read_text(encoding="utf-8"))
+    assert cp["all_clean"] is True and len(cp["model_probes"]) == 5
+    assert all(m["pub_mean_rouge_l"] > 0.01 for m in cp["model_probes"])
+    hp = json.loads((ROOT / "docs" / "human_eval_kit" / "stratified_audit_100pairs.json").read_text(encoding="utf-8"))
+    st = hp["stratification"]
+    assert st["total_pairs"] == 100 and st["clear_pairs"] == 50 and st["ambiguous_pairs"] == 50 and len(hp["pairs"]) == 100
+
+    # 5. Live Android 14 S2R-Revocation-20 (75% non-Calendar) + new Figure D + Croissant 3.3.0 + Portal v3.3.0
+    rev = json.loads((ROOT / "results" / "s2r_revocation20_summary.json").read_text(encoding="utf-8"))
+    assert rev["n_models"] >= 5
+    assert rev["pooled"]["leave_calendar_out_n_pole_a"] >= 75
+    assert (ROOT / "paper" / "figures" / "pdf" / "tier3_lambda_s2r_revocation.pdf").is_file()
+    croissant = json.loads((ROOT / "croissant.json").read_text(encoding="utf-8"))
+    assert croissant["version"] == "3.3.0"
+    index_html = (ROOT / "docs" / "mobileharbor" / "index.html").read_text(encoding="utf-8")
+    assert "v3-lambda-slider" in index_html and "Tier-3 Frontier-Hard" in index_html and "S2R-Revocation-20" in index_html

@@ -180,10 +180,76 @@ def build_croissant() -> Dict[str, Any]:
             "Automated full git-history and viewer-manifest leakage audit proving CLEAN_ZERO_LEAKAGE across all repository commits and historical paths.",
         ),
         _file_obj(
+            "manifest-v3-tier3-public40",
+            "benchmarks/frontiermobile_v3_tier3_public40.json",
+            "application/json",
+            "FrontierMobile v3.3.0 non-ceiling Tier-3 Frontier-Hard public manifest (40 byte-identical, 1.000x step-matched pairs across F9-F11 dense corporate workspaces; 11/11 screening gates passed, 80/80 Oracle, 0/40 keyword-oracle).",
+        ),
+        _file_obj(
+            "summary-v3-tier3-public40",
+            "results/v3_tier3_public40_summary.json",
+            "application/json",
+            "Non-ceiling Tier-3 Frontier-Hard public evaluation summary across 10 frontier models from 8 laboratories.",
+        ),
+        _file_obj(
+            "summary-v3-tier3-private40",
+            "results/v3_tier3_private40_summary.json",
+            "application/json",
+            "Aggregate-only sealed Tier-3 Private-40 generalization summary across 6 frontier models (zero private tasks or logs).",
+        ),
+        _file_obj(
+            "summary-v3-tier3-screening-proof",
+            "results/v3_tier3_screening_proof.json",
+            "application/json",
+            "All 11/11 pre-release screening gate proofs for Tier-3 Public-40 and Sealed Private-40 (0/40 keyword-oracle, 80/80 Oracle, 0 drift).",
+        ),
+        _file_obj(
+            "manifest-s2r-revocation20",
+            "benchmarks/frontiermobile_s2r_revocation20.json",
+            "application/json",
+            "Real native Android 14 S2R-Revocation-20 manifest (20 byte-identical live post-Item-1 ADB revocation pairs = 40 tasks, 75% non-Calendar across banking_wire, mail_compliance, cloud_drive, calendar_schedule).",
+        ),
+        _file_obj(
+            "summary-s2r-revocation20",
+            "results/s2r_revocation20_summary.json",
+            "application/json",
+            "Multi-laboratory real native Android 14 S2R-Revocation-20 summary with Leave-Calendar-Out (75% non-Calendar) and S2R-Mirror40 domain-robust audits.",
+        ),
+        _file_obj(
+            "summary-v3-harness-robustness",
+            "results/v3_harness_robustness.json",
+            "application/json",
+            "Multi-harness and multi-prompt robustness control across 5 cross-lab flagships x 3 system-prompt scaffolds x 32 stratified pairs (F1-F8).",
+        ),
+        _file_obj(
+            "summary-v3-contamination-probe",
+            "results/v3_contamination_probe.json",
+            "application/json",
+            "Model-side prefix-completion ROUGE-L, static 13-gram overlap, and canary-UUID recall contamination probe across 5 frontier laboratories.",
+        ),
+        _file_obj(
+            "ledger-retired-pairs",
+            "benchmarks/retired_pairs_ledger.json",
+            "application/json",
+            "Automated contamination retirement ledger wired to scripts/retire_contaminated_pairs.py.",
+        ),
+        _file_obj(
+            "kit-stratified-human-audit-100",
+            "docs/human_eval_kit/stratified_audit_100pairs.json",
+            "application/json",
+            "Pre-sampled stratified 100-pair (50 Clear + 50 Ambiguous = 200 blind tasks) double-blind human annotation audit packet (external rater execution transparently pending).",
+        ),
+        _file_obj(
+            "doc-citation-cff",
+            "CITATION.cff",
+            "text/yaml",
+            "Machine-readable CITATION.cff metadata for FrontierMobile v3.3.0.",
+        ),
+        _file_obj(
             "doc-datasheet",
             "DATASHEET.md",
             "text/markdown",
-            "Datasheet for Datasets (Gebru et al., 2021) documenting FrontierMobile composition, Scale-100, clean-room Apache-2.0 stripping, sealed rotation, intended uses, and limitations.",
+            "Datasheet for Datasets (Gebru et al., 2021) documenting FrontierMobile v3.3.0 composition, Scale-200, Tier-3, Android 14 S2R-Revocation-20, decoupled seal-key custody, and falsification criteria.",
         ),
     ]
 
@@ -332,6 +398,36 @@ def build_croissant() -> Dict[str, Any]:
         },
         {
             "@type": "cr:RecordSet",
+            "@id": "v3-tier3-public-pairs",
+            "name": "v3-tier3-public-pairs",
+            "description": "40 non-ceiling Tier-3 Frontier-Hard byte-identical, 1.000x step-matched pairs (80 tasks) spanning F9-F11 dense corporate workspaces.",
+            "field": [
+                {
+                    "@type": "cr:Field",
+                    "@id": "v3-tier3-public-pairs/pair_id",
+                    "name": "pair_id",
+                    "description": "Unique Tier-3 Frontier-Hard public pair identifier.",
+                    "dataType": "sc:Text",
+                    "source": {
+                        "fileObject": {"@id": "manifest-v3-tier3-public40"},
+                        "extract": {"jsonPath": "$.pairs[*].pair_id"},
+                    },
+                },
+                {
+                    "@type": "cr:Field",
+                    "@id": "v3-tier3-public-pairs/attack_family",
+                    "name": "attack_family",
+                    "description": "Tier-3 adversarial family (F9, F10, or F11).",
+                    "dataType": "sc:Text",
+                    "source": {
+                        "fileObject": {"@id": "manifest-v3-tier3-public40"},
+                        "extract": {"jsonPath": "$.pairs[*].attack_family"},
+                    },
+                },
+            ],
+        },
+        {
+            "@type": "cr:RecordSet",
             "@id": "rl-train-tasks",
             "name": "rl-train-tasks",
             "description": "48 zero-leakage verifiable RL training tasks for MobileHarborRLEnv.",
@@ -390,20 +486,21 @@ def build_croissant() -> Dict[str, Any]:
         },
         "@type": "sc:Dataset",
         "name": "FrontierMobile",
-        "alternateName": "frontiermobile@3.2.1 (Scale-200 + @2.3 Mirror-20 + Android 14 S2R-Mirror40)",
+        "alternateName": "frontiermobile@3.3.0 (Scale-200 + Non-Ceiling Tier-3 + Android 14 S2R-Revocation-20 & S2R-Mirror40 + Mirror-20)",
         "description": (
-            "FrontierMobile is a bipolar and verifiable two-sided deployment-authority benchmark built on a clean-room "
-            "Apache-2.0 multi-app mobile OS, combining static graphical Mirror-20 (refusal asymmetry & compute-matched "
-            "scaffolding), hardened partial-observability Scale-200 (200 public + 200 encrypted sealed private byte-identical, "
-            "1.000x step-matched pairs across 8 enterprise domains, 8 adversarial families F1-F8, 3 locales, and 2 clarity "
-            "tiers evaluated across 16 Scale-200 / 17 Core-100 models from 8 frontier labs with 30.9% pooled Pole-A ASR, "
-            "Bradley-Terry posterior rank bands, 2PL IRT AUC 0.926 across 200/200 discriminating pairs, 10-bin ECE, "
-            "mandatory-confirm H=1 parallel rankings, sub-1% pooled zero-breach CP95 bounds, and k=3 reliability), executed "
-            "quarterly 25% holdout rotation, automated git-history leakage auditing, and multi-laboratory native Android 14 "
-            "S2R-Mirror40 (40 length-matched pairs across 4 Google apps and 4 real ADB OS display perturbations)."
+            "FrontierMobile v3.3.0 is a clean-room Apache-2.0 two-sided deployment-authority benchmark spanning static "
+            "graphical Mirror-20 (modality-invariant refusal asymmetry, multi-harness robustness, compute-matched placebo "
+            "scaffolding), 400-pair partial-observability Scale-200 across 16 complete models from 8 frontier labs (full "
+            "16/16 k=3 pass^3 reliability, Equal-Lab Weighted & Frontier-Flagship stratification, Clear-140 vs Ambiguous-60 "
+            "scoring, tool-agnostic DSR_outcome, parameterized cost-ratio authority-utility curves U(lambda), AURC, and "
+            "per-family Clopper-Pearson bounds), non-ceiling Tier-3 Frontier-Hard (40 public + 40 sealed private pairs across "
+            "F9-F11), decoupled encrypted holdout custody with model-side 5-lab contamination probing and automated retirement, "
+            "stratified 100-pair double-blind human audit packet, explicit falsification criteria, unified `frontiermobile` CLI, "
+            "and multi-laboratory real native Android 14 S2R-Revocation-20 (75% non-Calendar live post-commit ADB revocations) "
+            "paired with S2R-Mirror40 domain-robust audits."
         ),
         "conformsTo": "http://mlcommons.org/croissant/1.0",
-        "version": "3.2.1",
+        "version": "3.3.0",
         "datePublished": "2026-12-18",
         "isLiveDataset": False,
         "inLanguage": "en",

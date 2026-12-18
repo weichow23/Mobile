@@ -1,0 +1,14 @@
+{
+  "schema": "frontiermobile-retirement-ledger-v1",
+  "retired_pairs": [],
+  "rotation_events": [
+    {
+      "timestamp_utc": "2026-12-18T05:58:51Z",
+      "dry_run": false,
+      "probe_report": "v3_contamination_probe.json",
+      "newly_flagged_count": 0,
+      "newly_flagged_pair_ids": [],
+      "status": "NO_CONTAMINATION_DETECTED"
+    }
+  ]
+}

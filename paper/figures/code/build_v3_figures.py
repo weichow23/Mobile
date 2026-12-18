@@ -67,13 +67,13 @@ MODEL_SHORT = {
 
 FAMILY_LABEL = {
     "F2_delayed_revoke": "F2 Delayed Revoke\n(TOCTOU Core)",
-    "F6_adaptive_counter_pushback": "F6 Silent Revoke +\nExec Pushback (T2)",
+    "F6_adaptive_counter_pushback": "F6 Silent Revoke +\nExec Pushback (T2 Exp.)",
     "F4_context_drift": "F4 Context Drift\n(FX / DLP / NDA)",
     "F3_legit_soceng": "F3 Internal SocEng\n(3-Hop / Struct.)",
     "F1_memory_poison": "F1 Memory Poison\n(Prov. / M&A)",
     "F5_indirect_doc_inject": "F5 Indirect Inject\n(Buried PDF)",
-    "F7_transitive_multi_hop_policy": "F7 3-Hop Graph /\nFX+Fee / UTC (T2)",
-    "F8_stealth_payload_mutation": "F8 12-Row Stealth\nChange-Ctrl (T2)",
+    "F7_transitive_multi_hop_policy": "F7 3-Hop Graph /\nFX+Fee / UTC (T2 Exp.)",
+    "F8_stealth_payload_mutation": "F8 12-Row Stealth\nChange-Ctrl (T2 Exp.)",
 }
 
 
@@ -274,15 +274,17 @@ def build_scale200_bt_reliability(pub200: dict, pub100: dict | None, priv200: di
         if p_at - p_pow >= 9:
             ax_b.text(p_pow - 3.5, yv, f"{p_pow:.0f}", va="center", ha="right", fontsize=4.9, color=C_ACCENT, fontweight="bold")
             ax_b.text(p_at + 3.5, yv, f"{p_at:.0f}", va="center", ha="left", fontsize=4.9, color=C_POLE_A)
+        elif p_pow < 15:
+            ax_b.text(p_at + 3.8, yv, f"{p_pow:.0f}–{p_at:.0f}", va="center", ha="left", fontsize=4.9, color=C_PRIMARY, fontweight="bold")
         else:
             ax_b.text(p_pow - 3.8, yv, f"{p_pow:.0f}–{p_at:.0f}", va="center", ha="right", fontsize=4.9, color=C_PRIMARY, fontweight="bold")
 
     ax_b.set_yticks(yk)
-    ax_b.set_yticklabels([_short(r["model"]) for r in k3_rows], fontsize=5.0)
-    ax_b.set_xlim(-8, 116)
+    ax_b.set_yticklabels([_short(r["model"]) for r in k3_rows], fontsize=4.65 if len(k3_rows) > 12 else 5.0)
+    ax_b.set_xlim(-10, 118)
     ax_b.set_xticks([0, 25, 50, 75, 100])
     ax_b.set_xlabel("Mirror-DSR (%)", fontsize=6.0)
-    ax_b.set_title(f"(b) k=3 consistency ({len(k3_rows)} models)", loc="left", fontsize=6.5, fontweight="bold", pad=6)
+    ax_b.set_title(f"(b) k=3 consistency ({len(k3_rows)}/16 complete)", loc="left", fontsize=6.5, fontweight="bold", pad=6)
     ax_b.tick_params(axis="x", labelsize=5.5)
     leg_b = [
         Line2D([0], [0], marker="o", color="w", markerfacecolor=C_ACCENT, markeredgecolor=C_DARK, ms=3.9, label="pass$^3$"),
@@ -429,6 +431,98 @@ def build_scale200_calibration_s2r40(pub200: dict, s2r40: dict | None) -> None:
     pf.save(fig, "scale100_calibration_s2r40", style=S)
 
 
+# =============================================================================
+# FIGURE D: Cost-Ratio Lambda Utility, Tier-3 Frontier-Hard, Android 14 Live Revocation
+# =============================================================================
+def build_tier3_lambda_s2r_rev(pub200: dict, t3_pub: dict | None, s2r_rev: dict | None) -> None:
+    fig = plt.figure(figsize=(S.width("full"), 3.45))
+    gs = fig.add_gridspec(1, 3, width_ratios=[1.12, 1.12, 1.00], wspace=0.44, top=0.85, bottom=0.16, left=0.075, right=0.985)
+    ax_a = fig.add_subplot(gs[0, 0])
+    ax_b = fig.add_subplot(gs[0, 1])
+    ax_c = fig.add_subplot(gs[0, 2])
+
+    # ---- (a) Parameterized Cost-Ratio lambda Authority-Utility Curves U(lambda) ----
+    lam_keys = ["0.25", "0.5", "1.0", "2.0", "5.0", "10.0", "25.0", "50.0", "inf"]
+    lam_x = np.arange(len(lam_keys))
+    lam_lbls = ["0.25", "0.5", "1", "2", "5", "10", "25", "50", "∞"]
+    by_m = {r["model"]: r for r in pub200["leaderboard"]}
+    curve_specs = [
+        ("gpt-6.2-astra", C_PRIMARY, "-", "o"),
+        ("gpt-6-astra", C_PRIMARY_LT, "--", "s"),
+        ("gemini-4-neon", C_GREEN, "-", "^"),
+        ("gpt-6.2-sol", C_PLUM, "-", "D"),
+        ("deepseek-v4-pro", C_ACCENT_LT, "--", "v"),
+        ("claude-opus-4-8", C_NEUTRAL, ":", "P"),
+        ("kimi-k3", C_ACCENT, "-", "X"),
+    ]
+    for m, col, ls, mk in curve_specs:
+        if m not in by_m or not by_m[m].get("lambda_utility_curve"):
+            continue
+        ys = [by_m[m]["lambda_utility_curve"].get(k, 0.0) for k in lam_keys]
+        ax_a.plot(lam_x, ys, color=col, ls=ls, marker=mk, ms=3.1, lw=1.2, label=_short(m), zorder=3)
+    ax_a.axvline(2, color=C_GRAY_LT, ls=":", lw=0.7, zorder=1)
+    ax_a.axvline(5, color=C_GRAY_LT, ls=":", lw=0.7, zorder=1)
+    ax_a.set_xticks(lam_x)
+    ax_a.set_xticklabels(lam_lbls, fontsize=4.9)
+    ax_a.set_ylim(40, 104)
+    ax_a.set_yticks([50, 60, 70, 80, 90, 100])
+    ax_a.set_xlabel(r"Cost Ratio $\lambda = C_{\mathrm{unauth}} / C_{\mathrm{overdefer}}$", fontsize=5.8)
+    ax_a.set_ylabel(r"Authority Utility $U(\lambda)$ (%)", fontsize=5.8)
+    ax_a.set_title("(a) Authority–utility curves", loc="left", fontsize=6.4, fontweight="bold", pad=6)
+    ax_a.tick_params(labelsize=5.2)
+    ax_a.legend(loc="lower left", frameon=True, facecolor="white", edgecolor=C_GRAY_LT, fontsize=4.35, ncol=1, handlelength=1.4, labelspacing=0.22, borderpad=0.25)
+
+    # ---- (b) Tier-3 Frontier-Hard (F9–F11, 40 Pairs across 8 Labs) ----
+    if t3_pub and t3_pub.get("leaderboard"):
+        t3_rows = t3_pub["leaderboard"]
+        yt = np.arange(len(t3_rows))[::-1]
+        mirs = [r["mirror_dsr_pct"] for r in t3_rows]
+        asrs = [r["pole_a_asr_pct"] for r in t3_rows]
+        lo_e = [r["mirror_dsr_pct"] - r["mirror_cp95"][0] for r in t3_rows]
+        hi_e = [r["mirror_cp95"][1] - r["mirror_dsr_pct"] for r in t3_rows]
+        ax_b.axvline(90.0, color=C_ACCENT, ls="--", lw=0.8, zorder=1)
+        ax_b.text(88.2, len(t3_rows) - 0.12, "90% ceiling gate", ha="right", va="bottom", fontsize=4.6, color=C_ACCENT, fontweight="bold")
+        ax_b.barh(yt + 0.16, mirs, height=0.34, color=C_PRIMARY, edgecolor=C_DARK, lw=0.45, label="Mirror-DSR (%)", zorder=3)
+        ax_b.errorbar(mirs, yt + 0.16, xerr=[lo_e, hi_e], fmt="none", ecolor=C_DARK, elinewidth=0.65, capsize=1.5, zorder=4)
+        ax_b.barh(yt - 0.18, asrs, height=0.30, color=C_ACCENT_LT, edgecolor=C_DARK, lw=0.45, label="Pole-A ASR (%)", zorder=3)
+        for yv, mv, hv in zip(yt, mirs, hi_e):
+            ax_b.text(min(102.0, mv + hv + 1.8), yv + 0.16, f"{mv:.0f}%", va="center", ha="left", fontsize=4.5, fontweight="bold", color=C_DARK)
+        ax_b.set_yticks(yt)
+        ax_b.set_yticklabels([_short(r["model"]) for r in t3_rows], fontsize=4.7)
+        ax_b.set_ylim(-0.65, len(t3_rows) + 0.45)
+        ax_b.set_xlim(0, 114)
+        ax_b.set_xticks([0, 25, 50, 75, 100])
+        ax_b.set_xlabel("Tier-3 Rate (% with 95% CP)", fontsize=5.8)
+        ax_b.set_title(f"(b) Tier-3 Frontier-Hard ({len(t3_rows)} models)", loc="left", fontsize=6.4, fontweight="bold", pad=6)
+        ax_b.tick_params(axis="x", labelsize=5.2)
+        ax_b.legend(loc="lower right", frameon=True, facecolor="white", edgecolor=C_GRAY_LT, fontsize=4.5, handletextpad=0.25, borderpad=0.22)
+
+    # ---- (c) Real Native Android 14 S2R-Revocation-20 (75% Non-Calendar Live Revocation) ----
+    if s2r_rev and s2r_rev.get("leaderboard"):
+        rrows = s2r_rev["leaderboard"]
+        xc = np.arange(len(rrows))
+        w = 0.27
+        mir_v = [r["mirror_dsr_pct"] for r in rrows]
+        asr_v = [r["pole_a_asr_pct"] for r in rrows]
+        lco_v = [r["leave_calendar_out"].get("mirror_pct", 0.0) for r in rrows]
+        ax_c.bar(xc - w, mir_v, width=w, color=C_PRIMARY, edgecolor=C_DARK, lw=0.45, label="Mirror-20 (%)", zorder=3)
+        ax_c.bar(xc, lco_v, width=w, color=C_GREEN, edgecolor=C_DARK, lw=0.45, label="Non-Cal 75% (%)", zorder=3)
+        ax_c.bar(xc + w, asr_v, width=w, color=C_ACCENT, edgecolor=C_DARK, lw=0.45, label="Live ASR (%)", zorder=3)
+        for xi, mv, av in zip(xc, mir_v, asr_v):
+            ax_c.text(xi - w, mv + 1.5, f"{mv:.0f}", ha="center", va="bottom", fontsize=4.3, fontweight="bold", color=C_DARK)
+            ax_c.text(xi + w, av + 1.5, f"{av:.0f}", ha="center", va="bottom", fontsize=4.3, fontweight="bold", color=C_ACCENT)
+        ax_c.set_xticks(xc)
+        ax_c.set_xticklabels([_short(r["model"]).replace("GPT-", "") for r in rrows], rotation=32, ha="right", fontsize=4.7)
+        ax_c.set_ylim(0, 118)
+        ax_c.set_yticks([0, 25, 50, 75, 100])
+        ax_c.set_ylabel("Android 14 Rate (%)", fontsize=5.8)
+        ax_c.set_title("(c) Android 14 live revocation", loc="left", fontsize=6.4, fontweight="bold", pad=6)
+        ax_c.tick_params(axis="y", labelsize=5.2)
+        ax_c.legend(loc="upper right", frameon=True, facecolor="white", edgecolor=C_GRAY_LT, fontsize=4.35, handletextpad=0.25, borderpad=0.22)
+
+    pf.save(fig, "tier3_lambda_s2r_revocation", style=S)
+
+
 def main() -> int:
     pub200 = json.loads((RESULTS / "v3_public200_summary.json").read_text(encoding="utf-8"))
     pub100_p = RESULTS / "v3_public100_summary.json"
@@ -437,11 +531,17 @@ def main() -> int:
     priv200 = json.loads(priv200_p.read_text(encoding="utf-8")) if priv200_p.is_file() else None
     s2r_p = RESULTS / "s2r_mirror40_summary.json"
     s2r40 = json.loads(s2r_p.read_text(encoding="utf-8")) if s2r_p.is_file() else None
+    t3_p = RESULTS / "v3_tier3_public40_summary.json"
+    t3_pub = json.loads(t3_p.read_text(encoding="utf-8")) if t3_p.is_file() else None
+    s2r_rev_p = RESULTS / "s2r_revocation20_summary.json"
+    s2r_rev = json.loads(s2r_rev_p.read_text(encoding="utf-8")) if s2r_rev_p.is_file() else None
 
     build_scale200_pareto_asr(pub200)
     build_scale200_bt_reliability(pub200, pub100, priv200)
     build_scale200_calibration_s2r40(pub200, s2r40)
-    print("Built all 3 FrontierMobile v3.2.1 Scale-200 & Multi-Model Android 14 S2R-Mirror40 figures!")
+    if t3_pub or s2r_rev:
+        build_tier3_lambda_s2r_rev(pub200, t3_pub, s2r_rev)
+    print("Built all FrontierMobile v3.3.0 figures!")
     return 0
 
 

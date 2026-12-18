@@ -25,6 +25,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PRIVATE_CANARIES = [
     "mobileharbor:v2.4:private_mirror8:9f3c7e1a-5b42-4d88-a209-6e1c4b8f2a71",
     "frontiermobile:v3.0:private100_q1:e41b9a72-3d08-4f6c-9e15-77a2c8d3f609",
+    "frontiermobile:v3.3:tier3_private40:f37a9c52-1d84-4e2f-8b10-6a3d7c92e145",
 ]
 
 FORBIDDEN_PATH_SUBSTRS = [
@@ -32,6 +33,8 @@ FORBIDDEN_PATH_SUBSTRS = [
     "results_private/",
     "mobileharbor_private_mirror8_holdout.json",
     "frontiermobile_v3_private100.json",
+    "frontiermobile_v3_private200.json",
+    "frontiermobile_v3_tier3_private40.json",
 ]
 
 
@@ -75,7 +78,7 @@ def main() -> int:
         if not p.is_file():
             continue
         txt = p.read_text(encoding="utf-8", errors="ignore")
-        if "priv_h01_q3_" in txt or "fm3_priv_001_a" in txt:
+        if "priv_h01_q3_" in txt or "fm3_priv_001_a" in txt or "fm3_t3priv_001_a" in txt:
             priv_tid_hits.append(rel)
 
     # Check viewer manifest specifically
@@ -83,9 +86,13 @@ def main() -> int:
     vm = ROOT / "docs" / "mobileharbor" / "viewer_data" / "manifest.js"
     if vm.is_file():
         vtxt = vm.read_text(encoding="utf-8", errors="ignore")
-        for tok in ("v21h_", "v22h_", "v23h_", "priv_h", "fm3_priv_"):
+        for tok in ("v21h_", "v22h_", "v23h_", "priv_h", "fm3_priv_", "fm3_t3priv_"):
             if tok in vtxt:
                 viewer_leaks += 1
+
+    # Item #14: Verify ZERO .key files are co-located with sealed ciphertext archives
+    sealed_dir = ROOT / "tasks_private_holdout" / "sealed_archives"
+    colocated_keys = [str(p.name) for p in sealed_dir.glob("*key*")] if sealed_dir.is_dir() else []
 
     # Check .gitignore protects all private paths
     gi = (ROOT / ".gitignore").read_text(encoding="utf-8") if (ROOT / ".gitignore").is_file() else ""
@@ -101,12 +108,14 @@ def main() -> int:
         "private_canary_git_history_hits": canary_git_hits,
         "tracked_private_task_id_hits": priv_tid_hits,
         "viewer_manifest_private_leaks": viewer_leaks,
+        "colocated_key_files_in_sealed_archives": colocated_keys,
         "gitignore_protections": gi_rules,
         "CLEAN_ZERO_LEAKAGE": (
             len(forbidden_path_hits) == 0
             and all(len(v) == 0 for v in canary_git_hits.values())
             and len(priv_tid_hits) == 0
             and viewer_leaks == 0
+            and len(colocated_keys) == 0
             and all(gi_rules.values())
         ),
     }

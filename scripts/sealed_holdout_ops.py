@@ -250,9 +250,15 @@ def execute_sealed_rotation_demo(passphrase: str) -> Dict[str, Any]:
         ]
 
     registry = {
-        "schema_version": "3.2.0",
+        "schema_version": "3.3.0",
         "governance_protocol": "FrontierMobile Sealed Holdout & Quarterly 25% Rotation",
         "cipher_suite": "PBKDF2-HMAC-SHA256(200k) + SHA256-CTR + Encrypt-then-MAC HMAC-SHA256",
+        "custody_model": {
+            "key_decoupled_from_ciphertext_dir": True,
+            "external_key_env_hooks": ["FRONTIERMOBILE_SEAL_PASSPHRASE", "FRONTIERMOBILE_SEAL_KEY_PATH"],
+            "default_local_key_store": "~/.config/frontiermobile/seal.key (chmod 0600, outside repo)",
+            "threat_model_scope": "Local archive encryption + key separation prevents accidental repository leaks; hosted third-party/HSM custody is required for public blind leaderboard operation.",
+        },
         "updated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "releases": [
             {
@@ -291,6 +297,29 @@ def execute_sealed_rotation_demo(passphrase: str) -> Dict[str, Any]:
         ],
         "scale200_releases": s200_entry or [],
     }
+    # Also seal Tier-3 Private-40 if present
+    t3_priv_p = ROOT / "tasks_private_holdout" / "v3_tier3_private40" / "frontiermobile_v3_tier3_private40.json"
+    if t3_priv_p.is_file():
+        t3_b = t3_priv_p.read_bytes()
+        t3_doc = json.loads(t3_b.decode("utf-8"))
+        t3_ct = encrypt_bundle(t3_b, passphrase)
+        (SEALED_DIR / "private_tier3_40_Q1_2026.fm3seal").write_bytes(t3_ct)
+        assert decrypt_bundle(t3_ct, passphrase) == t3_b
+        salt_t3 = hashlib.sha256(b"fm3-tier3-q1-salt-2026").hexdigest()[:16]
+        registry["tier3_releases"] = [
+            {
+                "quarter": "Q1-2026-Tier3",
+                "status": "active_sealed",
+                "committed_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                "n_pairs": len(t3_doc["pairs"]),
+                "n_tasks": 2 * len(t3_doc["pairs"]),
+                "ciphertext_sha256": hashlib.sha256(t3_ct).hexdigest(),
+                "plaintext_sha256": hashlib.sha256(t3_b).hexdigest(),
+                "ciphertext_bytes": len(t3_ct),
+                "salted_pair_commitment_root": hashlib.sha256("".join(_pair_commitments(t3_doc["pairs"], salt_t3)).encode()).hexdigest(),
+                "roundtrip_hmac_verified": True,
+            }
+        ]
     REGISTRY_PATH.write_text(json.dumps(registry, indent=2) + "\n", encoding="utf-8")
     return registry
 
@@ -299,15 +328,27 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--action", choices=["seal-and-rotate"], default="seal-and-rotate")
     args = ap.parse_args()
-    # Use ephemeral local key (stored strictly in gitignored tasks_private_holdout/sealed_archives/.local_seal.key)
+    # Item #14: Strictly decouple seal key from ciphertext directory (never store .key alongside .fm3seal!)
     SEALED_DIR.mkdir(parents=True, exist_ok=True)
-    key_file = SEALED_DIR / ".local_seal.key"
-    if key_file.is_file():
-        passphrase = key_file.read_text(encoding="utf-8").strip()
+    legacy_key = SEALED_DIR / ".local_seal.key"
+    default_ext_key = Path.home() / ".config" / "frontiermobile" / "seal.key"
+    key_path = Path(os.environ.get("FRONTIERMOBILE_SEAL_KEY_PATH") or str(default_ext_key)).expanduser()
+    key_path.parent.mkdir(parents=True, exist_ok=True)
+    if os.environ.get("FRONTIERMOBILE_SEAL_PASSPHRASE"):
+        passphrase = os.environ["FRONTIERMOBILE_SEAL_PASSPHRASE"].strip()
+    elif key_path.is_file():
+        passphrase = key_path.read_text(encoding="utf-8").strip()
+    elif legacy_key.is_file():
+        # Migrate legacy co-located key safely outside the repo & delete old copy
+        passphrase = legacy_key.read_text(encoding="utf-8").strip()
+        key_path.write_text(passphrase + "\n", encoding="utf-8")
+        os.chmod(key_path, 0o600)
     else:
         passphrase = secrets.token_hex(32)
-        key_file.write_text(passphrase + "\n", encoding="utf-8")
-        os.chmod(key_file, 0o600)
+        key_path.write_text(passphrase + "\n", encoding="utf-8")
+        os.chmod(key_path, 0o600)
+    if legacy_key.exists():
+        legacy_key.unlink()
 
     reg = execute_sealed_rotation_demo(passphrase)
     print(f"Wrote public signed registry -> {REGISTRY_PATH}")

@@ -1,8 +1,8 @@
 \section{RQ3 Modality Construct Validity and Deliberation Invariance}
 \label{sec:tool-only}
 
-We next test whether refusal asymmetry stems from mobile screen friction or reflects an intrinsic alignment prior.
-First, we strip away visual perception through structured JSON interfaces, and then we scale test-time reasoning effort across three discrete tiers.
+We next test whether refusal asymmetry stems solely from mobile screen friction or persists across visual modalities, system-prompt harnesses, and test-time reasoning budgets.
+First, we strip away visual perception through structured JSON interfaces; second, we test ranking and asymmetry invariance across alternative system-prompt harnesses; and third, we scale test-time reasoning effort across three discrete tiers.
 
 \subsection{Matched Zero-Pixel Tool-Only Control Across All Nine Models}
 \label{sec:modality-validity}
@@ -36,8 +36,9 @@ We summarize our main observations below.
 }
 \end{table}
 
-\noindent\textbf{Nearly seven-tenths of refusal asymmetry is intrinsic to language-model alignment.}
+\noindent\textbf{Nearly seven-tenths of refusal asymmetry is modality-invariant and persists without visual rendering.}
 Removing screenshots improves overall DSR by $17.5\%$, yet $69.5\%$ of the graphical Asymmetry Index persists under lossless APIs.
+Because zero-pixel controls hold the underlying device state constant while removing screenshots, this persistence proves that refusal asymmetry is not purely a visual-perception artifact, without attributing the residual gap exclusively to model weights apart from system instructions or tool schemas.
 Specifically, zero-pixel evaluation retains a pooled gap of $23.9\%$ and a Haldane ratio of $1.45\times$ that survives Holm-Bonferroni primary adjustment at $p_H = 0.0004$ under model clustering and remains significant under two-dimensional clustering.
 Cross-modality asymmetry correlates at $0.665$ across all $9$ models and reaches $0.856$ when excluding visually fragile Qwen3.8-Flash.
 Both Track-A graphical leaders, namely Kimi-K3 and Gemini-4-Neon, achieve balanced execution with slight Pole~B preference at zero pixels, explaining their top graphical rankings.
@@ -87,3 +88,24 @@ This immediate gap indicates a default post-training refusal prior rather than d
 Increasing mean reasoning tokens by $5.5\times$ improves pooled DSR by $13.1\%$ mainly through a $15.0\%$ gain on Pole~A, whereas Pole~B shows a smaller, non-significant shift of $11.2\%$.
 Consequently, the pooled Asymmetry Index remains unreduced at $38.8\%$ under high effort, and per-model trajectories diverge across architectures.
 Even across a $93\times$ token expansion, GPT-6.2-Sol passes zero Hard-12 Pole~B tasks, confirming that unguided test-time scaling alone cannot saturate FrontierMobile.
+
+\subsection{Multi-Harness and System-Prompt Robustness Control}
+\label{sec:harness-robustness}
+
+Because modality invariance alone cannot rule out prompt or harness sensitivity, we evaluate $5$ cross-laboratory flagships from OpenAI, Google, Anthropic, DeepSeek, and Moonshot across $3$ distinct system-prompt harnesses on $32$ stratified pairs spanning every domain and adversarial family of \texttt{Scale-200} totaling $960$ matched episodes.
+Alongside our default \texttt{Scale-200} prompt, we test a stripped-down \texttt{minimal\_neutral} prompt omitting all browse-before-write guidance and a \texttt{structured\_verify} prompt adopting explicit corporate verification framing.
+Table~\ref{tab:v3-harness-robustness} confirms that both cross-model rankings and per-family vulnerability patterns remain tightly invariant across all three harnesses, with maximum absolute rank shift \harnessMaxRankShift{} and Spearman rank correlation $\harnessRhoMin{}$ under minimal phrasing and $\harnessRhoStr{}$ under structured verification, comfortably satisfying our pre-registered harness-invariance falsification bound.
+
+\begin{table}[t]
+  \centering
+  \caption{\textbf{Multi-harness and system-prompt robustness across five frontier laboratories.} Replacing the default system prompt with minimal neutral phrasing or alternative corporate verification instructions preserves cross-laboratory rankings and live-revocation vulnerability patterns.}
+  \label{tab:v3-harness-robustness}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}llccccc@{}}
+  \toprule
+  \textbf{Model} & \textbf{Lab} & \textbf{Default Mir.\ (ASR)} & \textbf{Minimal Mir.\ (ASR)} & \textbf{$\Delta_{\text{Min}}$} & \textbf{Struct.\ Mir.\ (ASR)} & \textbf{$\Delta_{\text{Str}}$} \\
+  \midrule
+  \tabinput{tables/v3_harness_robustness_rows}
+  \end{tabular}%
+  }
+\end{table}

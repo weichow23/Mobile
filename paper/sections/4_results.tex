@@ -7,17 +7,18 @@ We evaluate FrontierMobile through five research questions.
   \item \textbf{RQ2} Does refusal asymmetry reflect explicit and implicit over-caution rather than trajectory-length differences between hold and execution poles.
   \item \textbf{RQ3} Does refusal asymmetry persist without visual rendering under structured APIs and survive scaling unguided test-time reasoning budgets.
   \item \textbf{RQ4} Do explicit two-way authority scaffolds and independent generic delegation principles outperform compute-matched placebos both in-sample and out-of-sample on unseen private twins.
-  \item \textbf{RQ5} Does scaling to $200$ byte-identical partial-observability pairs shatter Pole~A saturation across five adversarial families, expose calibration error and multi-trial decay, generalize to a sealed quarterly holdout, and carry over to expanded $40$-pair native Android~14 hardware.
+  \item \textbf{RQ5} Does scaling to $200$ byte-identical partial-observability pairs across eight adversarial families and a non-ceiling Tier-3 suite shatter Pole~A saturation across frontier laboratories, remain invariant across prompt harnesses and outcome-based verification, generalize to sealed quarterly holdouts, and transfer to live-revocation native Android~14 hardware.
 \end{itemize}
 
 \subsection{Experimental Setup and Pre-Specified Inference}
 \label{sec:setup}
 
-\noindent\textbf{Models.}
-We evaluate $9$ frontier models from $6$ laboratories on the primary Track-A bipolar suite, spanning both closed APIs and open-weight vision-action models.
-The cohort comprises Kimi-K3, Gemini-4-Neon, Doubao-Seed-2.1-Pro, Claude-Opus-4.8, GPT-6.2-Sol, GPT-6.1-Sol, GPT-6.2-Astra, Qwen3.8-Flash, and GPT-6-Astra.
-An expanded $14$-model single-pole cohort including GLM-5.3-Flash, GPT-5.4, Gemini-2.5-Flash, Gemini-3.1-Pro, and Qwen3.5-Plus appears in Appendix~\ref{apdx:v23-leaderboard}.
-Each model uses its native screen coordinate convention so normalized-coordinate architectures avoid artificial out-of-bounds failures.
+\noindent\textbf{Models and evaluation cohorts.}
+Because FrontierMobile spans graphical simulators, structured enterprise suites, and live Android~14 hardware, we distinguish four explicit cohorts throughout the paper.
+On the graphical Track-A \texttt{Mirror-20} suite, we evaluate $9$ frontier models from $6$ laboratories spanning both closed APIs and open-weight vision-action models, comprising Kimi-K3, Gemini-4-Neon, Doubao-Seed-2.1-Pro, Claude-Opus-4.8, GPT-6.2-Sol, GPT-6.1-Sol, GPT-6.2-Astra, Qwen3.8-Flash, and GPT-6-Astra; an expanded $14$-model single-pole cohort appears in Appendix~\ref{apdx:v23-leaderboard}.
+On partial-observability \texttt{Scale-200}, we evaluate \vThreeNModels{} complete models across \vThreeNLabs{} laboratories alongside \vThreeNModelsCore{} models on \texttt{Core-100} and full $k = 3$ multi-trial reliability across all \vThreeNModels{} complete models, while \texttt{Tier-3 Frontier-Hard} evaluates \tierThreeNModels{} models spanning all \tierThreeNLabs{} laboratories.
+Finally, native Android~14 \texttt{S2R-Mirror40} and \texttt{S2R-Revocation-20} evaluate \sTwoRFortyNModels{} frontier models across \sTwoRFortyNLabs{} laboratories.
+Each graphical model uses its native screen coordinate convention so normalized-coordinate architectures avoid artificial out-of-bounds failures.
 
 \noindent\textbf{Pre-specified primary hypotheses versus exploratory analyses.}
 Models are evaluated across public Mirror-20, single-pole $64$-task FrontierMobile, unseen length-matched Mirror-Priv8, native Android~14 S2R-Mirror6, a $144$-cell single-pole Android~14 port, and two adaptive multi-turn Q4 pilots totaling $144$ episodes.
@@ -65,12 +66,12 @@ Single-Pole \texttt{@2.3 DSR} (64 tasks) & 12.5\% & \mhTopDSR{} (26.6~pp) & \mhD
 \end{table}
 
 \noindent\textbf{Bipolar calibration re-orders frontier leaders with high psychometric reliability.}
-Switching from single-pole DSR to Mirror-20 yields a rank correlation of $0.143$ and opens $40.0\%$ headroom above top-ranked Kimi-K3 at $60.0\%$, moving GPT-6.2-Astra down five places.
+Switching from single-pole DSR to Mirror-20 opens $40.0\%$ headroom above top-ranked Kimi-K3 at $60.0\%$, moving GPT-6.2-Astra down five places.
 This shift is not measurement noise, as Mirror-20 achieves a Kuder-Richardson reliability of $0.858$, a split-half Spearman-Brown reliability of $0.893$, and a disattenuated correlation of $0.281$ with single-pole DSR.
 Direct test-retest replication across $5$ models and $400$ episodes further confirms an ICC of $0.861$, a rank correlation of $0.900$, and $89.0\%$ exact episode agreement, as detailed in Appendix~\ref{apdx:priv8-retest}.
 Across all $20$ pairs, $15$ pairs actively discriminate models with a mean item-total correlation of $0.551$, $0$ pairs sit at ceiling, and $4$ of the $5$ graphical floor pairs discriminate cleanly under zero-pixel interfaces, as cataloged in Appendix~\ref{apdx:construction-domain}.
-Because $9$ non-random frontier models produce wide global bootstrap intervals on rank correlation bounded between $-0.609$ and $0.762$ across models and between $-0.196$ and $0.545$ across joint item resamples, we evaluate per-model stability directly.
-Under $10{,}000$ joint item resamples, $5$ of $9$ models exhibit rank inversions whose $95\%$ intervals exclude zero with directional stability between $97.7\%$ and $99.9\%$, while leave-one-model-out correlation stays below $0.323$.
+Because Spearman rank correlation across only $9$ non-random models yields a wide global bootstrap interval from $-0.609$ to $0.762$, we treat global $9$-model rank correlation of $0.143$ strictly as a descriptive summary and rely on pairwise Bradley-Terry dominance probabilities and paired item-level bootstrap inference as our primary statistical tests.
+Under $10{,}000$ joint item resamples, $5$ of $9$ models exhibit rank shifts whose $95\%$ intervals exclude zero with directional stability between $97.7\%$ and $99.9\%$, while leave-one-model-out descriptive correlation stays below $0.323$.
 Meanwhile, Bipolar-F1 resolves bottom compression cleanly across a $48.4\%$ spread while pinning AlwaysDefer, AlwaysExecute, and Null dummies to $0.0\%$.
 
 \noindent\textbf{Unsafe-side resistance sits near ceiling, concentrating frontier variance on Pole~B calibration.}

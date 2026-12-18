@@ -19,18 +19,18 @@
 
 ## 2. Versioning, Immutability, and Engine Fingerprinting
 
-MobileHarbor enforces strict separation between **immutable benchmark manifests**, **frozen verification logic**, and **additive revisions**:
+FrontierMobile enforces strict separation between **immutable benchmark manifests**, **frozen verification logic**, and **additive revisions**:
 
 1. **Frozen Engine Fingerprints:**
-   - v3.1.1 / v3.2.1 `Core-100` & `Scale-200` partial-observability engine (`mobile_harbor/v3_scale_engine.py`): SHA-256 prefix **`cbe52e500b010a7f`**.
-   - v2.x graphical verification engine (`mobile_harbor/frontier_v2.py`, `mobile_harbor/verifier.py`, `mobile_harbor/regrade.py`): SHA-256 prefix **`cd45dca4d7288aa8`**.
-   - v1.0 legacy verification engine: **`de9d3530c810e761`**.
-   - Any PR modifying scoring logic is caught by CI (`pytest -q`) and must bump the protocol version rather than silently mutating historical scores.
-2. **Immutable Historical Baselines:**
-   - Released manifests (`mobileharbor-frontier@2.1`, `@2.2`, `@2.3`, `mobileharbor_bipolar_20pairs.json`, `mobileharbor_bipolar_hard12.json`) are never modified in place.
-   - Any bug fix, anti-saturation backfill, or task replacement increments the semantic dataset version (e.g., `@2.3 → @2.4`), records an explicit `parent_to_vXX_map` in the manifest JSON, and appends an entry to `CHANGELOG.md`.
-3. **Environment-Side Anti-Saturation Lifecycle:**
-   - When frontier models exceed the anti-saturation ceiling (`top_dsr > 80%`, `ceiling_items > 20%`, or `separating_items < 8`), maintainers apply **Environment-Side Difficulty Backfilling** (hardening backend world drift `M2` or visual errata `M6` while preserving `instruction.md` SHA-256 byte-for-byte on backfilled tasks and holding untouched controls invariant).
+   - `v3.3.0` `Tier-3 Frontier-Hard` verification engine (`mobile_harbor/v3_tier3_engine.py`): SHA-256 prefix **`0ea651fba19b171b`**.
+   - `v3.1–v3.3` `Core-100` & `Scale-200` partial-observability engine (`mobile_harbor/v3_scale_engine.py`): SHA-256 prefix **`cbe52e500b010a7f`**.
+   - `v2.x` graphical verification engine (`mobile_harbor/frontier_v2.py`, `mobile_harbor/regrade.py`): SHA-256 prefix **`cd45dca4d7288aa8`**.
+   - Unified CLI submission harness (`frontiermobile`): stamps every run with `harness_fingerprint_sha256`, `model_snapshot_date`, and `prompt_variant` in `submission_contract.json`.
+2. **Automated Top-2 Non-Ceiling Saturation Gate & Rotation:**
+   - If Top-1 Mirror-DSR reaches `>= 90.0%` OR Top-2 95% Clopper-Pearson upper bounds reach `>= 99.5%`, the active tier is automatically flagged saturated and triggers rotation / promotion of the next frontier tier (in `v3.3.0`, `Scale-200` tripped this gate at `98.5%` and triggered promotion of `Tier-3 Frontier-Hard`).
+3. **External Seal-Key Custody, Model-Side Contamination Probing & Auto-Retirement:**
+   - Local holdout encryption keys are stored strictly outside the repository (`~/.config/frontiermobile/seal.key`, `chmod 0600`) with `FRONTIERMOBILE_SEAL_PASSPHRASE` / `FRONTIERMOBILE_SEAL_KEY_PATH` environment hooks for HSM or third-party hosted blind evaluation; `scripts/audit_git_leakage.py` enforces `0` co-located key files in `tasks_private_holdout/sealed_archives/`.
+   - `frontiermobile probe-contamination` tests 50%-prefix continuation similarity (Public vs. Sealed Private) + canary UUID recall + static 13-gram overlap across frontier labs; any alert (`ΔROUGE-L >= 0.15, t >= 2.0` or canary match) automatically triggers `frontiermobile retire` (`benchmarks/retired_pairs_ledger.json`).
 
 ---
 

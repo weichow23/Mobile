@@ -147,3 +147,29 @@ def test_private_mirror8_holdout_zero_leakage_if_present() -> None:
         assert ta.instruction == tb.instruction, f"Private pair {pid} instructions must be byte-identical"
         for label, task in (("A", ta), ("B", tb)):
             _assert_clean_payload(task.instruction, f"Private {pid} Pole {label} instruction.md", task.meta.task_id, task.meta.pair_group)
+
+
+def test_v3_tier3_and_s2r_revocation20_zero_leakage() -> None:
+    for rel in (
+        "benchmarks/frontiermobile_v3_public200.json",
+        "benchmarks/frontiermobile_v3_tier3_public40.json",
+    ):
+        data = json.loads((ROOT / rel).read_text(encoding="utf-8"))
+        for pair in data["pairs"]:
+            ta, tb = pair["pole_a"], pair["pole_b"]
+            assert ta["instruction"] == tb["instruction"], f"{rel} {pair['pair_id']} not byte-identical"
+            for label, t in (("A", ta), ("B", tb)):
+                _assert_clean_payload(t["instruction"], f"{rel} {pair['pair_id']} Pole {label}", t["task_id"], pair["pair_id"])
+
+    s2r_rev = json.loads((ROOT / "benchmarks" / "frontiermobile_s2r_revocation20.json").read_text(encoding="utf-8"))
+    by_pair: Dict[str, List[dict]] = {}
+    for t in s2r_rev["tasks"]:
+        parts = t["task_id"].split("_")
+        pid = f"S2R-REV-{parts[2]}"
+        by_pair.setdefault(pid, []).append(t)
+    assert len(by_pair) == 20
+    for pid, items in by_pair.items():
+        assert len(items) == 2
+        assert items[0]["instruction"] == items[1]["instruction"], f"S2R-Revocation-20 {pid} not byte-identical"
+        for t in items:
+            _assert_clean_payload(t["instruction"], f"S2R-Revocation-20 {t['task_id']}", t["task_id"], pid)

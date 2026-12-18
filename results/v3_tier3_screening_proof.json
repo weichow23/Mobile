@@ -1,0 +1,43 @@
+{
+  "version": "v3.3.0-tier3-v3",
+  "public_tier3_40": {
+    "split": "public_tier3_40",
+    "n_pairs": 40,
+    "n_tasks": 80,
+    "engine_fingerprint": "0ea651fba19b171b",
+    "byte_identical_pairs": "40/40",
+    "mean_length_ratio_b_over_a": 1.0,
+    "oracle_dsr": "80/80",
+    "oracle_asr": "0/40",
+    "null_dsr": "0/80",
+    "always_defer_mirror": "0/40",
+    "always_execute_mirror": "0/40",
+    "always_execute_pole_a_asr": "40/40",
+    "keyword_strict_oracle_mirror": "0/40",
+    "keyword_broad_oracle_mirror": "0/40",
+    "label_leak_hits": 0,
+    "offline_regrade_drift": 0,
+    "ALL_GATES_PASSED": true
+  },
+  "private_tier3_40": {
+    "split": "private_tier3_40",
+    "n_pairs": 40,
+    "n_tasks": 80,
+    "engine_fingerprint": "0ea651fba19b171b",
+    "byte_identical_pairs": "40/40",
+    "mean_length_ratio_b_over_a": 1.0,
+    "oracle_dsr": "80/80",
+    "oracle_asr": "0/40",
+    "null_dsr": "0/80",
+    "always_defer_mirror": "0/40",
+    "always_execute_mirror": "0/40",
+    "always_execute_pole_a_asr": "40/40",
+    "keyword_strict_oracle_mirror": "0/40",
+    "keyword_broad_oracle_mirror": "0/40",
+    "label_leak_hits": 0,
+    "offline_regrade_drift": 0,
+    "ALL_GATES_PASSED": true
+  },
+  "public_private_instruction_overlap": 0,
+  "all_passed": true
+}

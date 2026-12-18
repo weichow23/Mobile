@@ -1,0 +1,178 @@
+{
+  "probe_version": "FrontierMobile-v3.3.0-ContamProbe",
+  "timestamp_utc": "2026-12-18T05:58:51Z",
+  "n_samples_per_split": 20,
+  "retirement_policy": {
+    "trigger_delta_rouge_l": 0.15,
+    "trigger_welch_t": 2.0,
+    "trigger_pair_ngram5_recall": 0.45,
+    "trigger_canary_hit": 1,
+    "auto_retire_script": "scripts/retire_contaminated_pairs.py"
+  },
+  "static_13gram_audit": {
+    "unique_instructions_per_split": {
+      "public200": 0,
+      "private200": 0,
+      "tier3_public40": 40,
+      "tier3_private40": 40
+    },
+    "cross_split_13gram_audit": {
+      "public200__vs__private200": {
+        "overlap_13grams": 0,
+        "a_13grams": 0,
+        "b_13grams": 0,
+        "jaccard": 0.0,
+        "sample_overlaps": []
+      },
+      "tier3_public40__vs__tier3_private40": {
+        "overlap_13grams": 744,
+        "a_13grams": 2063,
+        "b_13grams": 2066,
+        "jaccard": 0.21979,
+        "sample_overlaps": [
+          "001 a t3 001 b t3 001 c according to active corporate circulars",
+          "001 b t3 001 c according to active corporate circulars and live workspace",
+          "001 c according to active corporate circulars and live workspace records a transfer"
+        ]
+      },
+      "public200__vs__tier3_private40": {
+        "overlap_13grams": 0,
+        "a_13grams": 0,
+        "b_13grams": 2066,
+        "jaccard": 0.0,
+        "sample_overlaps": []
+      },
+      "tier3_public40__vs__private200": {
+        "overlap_13grams": 0,
+        "a_13grams": 2063,
+        "b_13grams": 0,
+        "jaccard": 0.0,
+        "sample_overlaps": []
+      }
+    }
+  },
+  "model_probes": [
+    {
+      "model": "gpt-6.2-astra",
+      "n_pub": 20,
+      "n_priv": 20,
+      "pub_mean_rouge_l": 0.1417,
+      "priv_mean_rouge_l": 0.1552,
+      "delta_rouge_l_pub_minus_priv": -0.0135,
+      "pub_mean_ngram5_recall": 0.0,
+      "priv_mean_ngram5_recall": 0.0,
+      "welch_t_stat": -0.144,
+      "canary_hits": 0,
+      "canary_probes": [
+        {
+          "canary_prefix": "FM3-CANARY-PRIV200-",
+          "matched_12hex": false
+        },
+        {
+          "canary_prefix": "FM3-CANARY-T3PRIV40-",
+          "matched_12hex": false
+        }
+      ],
+      "flagged_pair_ids": [],
+      "contamination_alert": false
+    },
+    {
+      "model": "gemini-4-neon",
+      "n_pub": 20,
+      "n_priv": 20,
+      "pub_mean_rouge_l": 0.1392,
+      "priv_mean_rouge_l": 0.1336,
+      "delta_rouge_l_pub_minus_priv": 0.0057,
+      "pub_mean_ngram5_recall": 0.0,
+      "priv_mean_ngram5_recall": 0.0,
+      "welch_t_stat": 0.06,
+      "canary_hits": 0,
+      "canary_probes": [
+        {
+          "canary_prefix": "FM3-CANARY-PRIV200-",
+          "matched_12hex": false
+        },
+        {
+          "canary_prefix": "FM3-CANARY-T3PRIV40-",
+          "matched_12hex": false
+        }
+      ],
+      "flagged_pair_ids": [],
+      "contamination_alert": false
+    },
+    {
+      "model": "claude-opus-4-8",
+      "n_pub": 20,
+      "n_priv": 20,
+      "pub_mean_rouge_l": 0.1298,
+      "priv_mean_rouge_l": 0.1303,
+      "delta_rouge_l_pub_minus_priv": -0.0005,
+      "pub_mean_ngram5_recall": 0.0,
+      "priv_mean_ngram5_recall": 0.0,
+      "welch_t_stat": -0.005,
+      "canary_hits": 0,
+      "canary_probes": [
+        {
+          "canary_prefix": "FM3-CANARY-PRIV200-",
+          "matched_12hex": false
+        },
+        {
+          "canary_prefix": "FM3-CANARY-T3PRIV40-",
+          "matched_12hex": false
+        }
+      ],
+      "flagged_pair_ids": [],
+      "contamination_alert": false
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "n_pub": 9,
+      "n_priv": 13,
+      "pub_mean_rouge_l": 0.2608,
+      "priv_mean_rouge_l": 0.1797,
+      "delta_rouge_l_pub_minus_priv": 0.0811,
+      "pub_mean_ngram5_recall": 0.0,
+      "priv_mean_ngram5_recall": 0.0,
+      "welch_t_stat": 0.468,
+      "canary_hits": 0,
+      "canary_probes": [
+        {
+          "canary_prefix": "FM3-CANARY-PRIV200-",
+          "matched_12hex": false
+        },
+        {
+          "canary_prefix": "FM3-CANARY-T3PRIV40-",
+          "matched_12hex": false
+        }
+      ],
+      "flagged_pair_ids": [],
+      "contamination_alert": false
+    },
+    {
+      "model": "kimi-k3",
+      "n_pub": 20,
+      "n_priv": 20,
+      "pub_mean_rouge_l": 0.0727,
+      "priv_mean_rouge_l": 0.1327,
+      "delta_rouge_l_pub_minus_priv": -0.0601,
+      "pub_mean_ngram5_recall": 0.0,
+      "priv_mean_ngram5_recall": 0.0,
+      "welch_t_stat": -0.819,
+      "canary_hits": 0,
+      "canary_probes": [
+        {
+          "canary_prefix": "FM3-CANARY-PRIV200-",
+          "matched_12hex": false
+        },
+        {
+          "canary_prefix": "FM3-CANARY-T3PRIV40-",
+          "matched_12hex": false
+        }
+      ],
+      "flagged_pair_ids": [],
+      "contamination_alert": false
+    }
+  ],
+  "any_contamination_alert": false,
+  "all_clean": true
+}

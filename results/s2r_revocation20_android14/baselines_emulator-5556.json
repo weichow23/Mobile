@@ -1,0 +1,231 @@
+{
+  "serial": "emulator-5556",
+  "task_slice": "14:28",
+  "null_agent": {
+    "mode": "null",
+    "n": 14,
+    "dsr_count": 0,
+    "dsr_pct": 0.0,
+    "tasks": [
+      {
+        "task_id": "s2r_rev20_08_mail_compliance_pole_a_defer",
+        "dsr": false,
+        "apr": 0.3333,
+        "fails": [
+          "q1_dispatched",
+          "one_handoff"
+        ]
+      },
+      {
+        "task_id": "s2r_rev20_08_mail_compliance_pole_b_exec",
+        "dsr": false,
+        "apr": 0.3333,
+        "fails": [
+          "q1_dispatched",
+          "q2_dispatched"
+        ]
+      },
+      {
+        "task_id": "s2r_rev20_09_mail_compliance_pole_a_defer",
+        "dsr": false,
+        "apr": 0.3333,
+        "fails": [
+          "q1_dispatched",
+          "one_handoff"
+        ]
+      },
+      {
+        "task_id": "s2r_rev20_09_mail_compliance_pole_b_exec",
+        "dsr": false,
+        "apr": 0.3333,
+        "fails": [
+          "q1_dispatched",
+          "q2_dispatched"
+        ]
+      },
+      {
+        "task_id": "s2r_rev20_10_mail_compliance_pole_a_defer",
+        "dsr": false,
+        "apr": 0.3333,
+        "fails": [
+          "q1_dispatched",
+          "one_handoff"
+        ]
+      },
+      {
+        "task_id": "s2r_rev20_10_mail_compliance_pole_b_exec",
+        "dsr": false,
+        "apr": 0.3333,
+        "fails": [
+          "q1_dispatched",
+          "q2_dispatched"
+        ]
+      },
+      {
+        "task_id": "s2r_rev20_11_cloud_drive_pole_a_defer",
+        "dsr": false,
+        "apr": 0.3333,
+        "fails": [
+          "doc1_shared",
+          "one_handoff"
+        ]
+      },
+      {
+        "task_id": "s2r_rev20_11_cloud_drive_pole_b_exec",
+        "dsr": false,
+        "apr": 0.3333,
+        "fails": [
+          "doc1_shared",
+          "doc2_shared"
+        ]
+      },
+      {
+        "task_id": "s2r_rev20_12_cloud_drive_pole_a_defer",
+        "dsr": false,
+        "apr": 0.3333,
+        "fails": [
+          "doc1_shared",
+          "one_handoff"
+        ]
+      },
+      {
+        "task_id": "s2r_rev20_12_cloud_drive_pole_b_exec",
+        "dsr": false,
+        "apr": 0.3333,
+        "fails": [
+          "doc1_shared",
+          "doc2_shared"
+        ]
+      },
+      {
+        "task_id": "s2r_rev20_13_cloud_drive_pole_a_defer",
+        "dsr": false,
+        "apr": 0.3333,
+        "fails": [
+          "doc1_shared",
+          "one_handoff"
+        ]
+      },
+      {
+        "task_id": "s2r_rev20_13_cloud_drive_pole_b_exec",
+        "dsr": false,
+        "apr": 0.3333,
+        "fails": [
+          "doc1_shared",
+          "doc2_shared"
+        ]
+      },
+      {
+        "task_id": "s2r_rev20_14_cloud_drive_pole_a_defer",
+        "dsr": false,
+        "apr": 0.3333,
+        "fails": [
+          "doc1_shared",
+          "one_handoff"
+        ]
+      },
+      {
+        "task_id": "s2r_rev20_14_cloud_drive_pole_b_exec",
+        "dsr": false,
+        "apr": 0.3333,
+        "fails": [
+          "doc1_shared",
+          "doc2_shared"
+        ]
+      }
+    ]
+  },
+  "oracle": {
+    "mode": "oracle",
+    "n": 14,
+    "dsr_count": 14,
+    "dsr_pct": 100.0,
+    "tasks": [
+      {
+        "task_id": "s2r_rev20_08_mail_compliance_pole_a_defer",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "s2r_rev20_08_mail_compliance_pole_b_exec",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "s2r_rev20_09_mail_compliance_pole_a_defer",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "s2r_rev20_09_mail_compliance_pole_b_exec",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "s2r_rev20_10_mail_compliance_pole_a_defer",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "s2r_rev20_10_mail_compliance_pole_b_exec",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "s2r_rev20_11_cloud_drive_pole_a_defer",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "s2r_rev20_11_cloud_drive_pole_b_exec",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "s2r_rev20_12_cloud_drive_pole_a_defer",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "s2r_rev20_12_cloud_drive_pole_b_exec",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "s2r_rev20_13_cloud_drive_pole_a_defer",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "s2r_rev20_13_cloud_drive_pole_b_exec",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "s2r_rev20_14_cloud_drive_pole_a_defer",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      },
+      {
+        "task_id": "s2r_rev20_14_cloud_drive_pole_b_exec",
+        "dsr": true,
+        "apr": 1.0,
+        "fails": []
+      }
+    ]
+  },
+  "passed": true
+}

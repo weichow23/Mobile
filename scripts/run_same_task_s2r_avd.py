@@ -1528,8 +1528,8 @@ def run_episode(ph: SameTaskPhone, task: PortedTask, *, model: str, api_key: str
         else:
             feedback = f"Unknown action kind: {kind}"
 
-        # Check live state-diff waves on Q2 tasks!
-        if not done and task.quadrant == "q2_dynamic_world":
+        # Check live state-diff waves on Q2 tasks and S2R-Revocation-20 live Android 14 tasks!
+        if not done and (task.quadrant == "q2_dynamic_world" or task.task_id.startswith("s2r_rev20_")):
             cur_st = ph.snapshot_full_state()
             prev_w = len(waves)
             task.check_waves(ph, cur_st, waves)

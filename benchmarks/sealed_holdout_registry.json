@@ -1,8 +1,17 @@
 {
-  "schema_version": "3.2.0",
+  "schema_version": "3.3.0",
   "governance_protocol": "FrontierMobile Sealed Holdout & Quarterly 25% Rotation",
   "cipher_suite": "PBKDF2-HMAC-SHA256(200k) + SHA256-CTR + Encrypt-then-MAC HMAC-SHA256",
-  "updated_utc": "2026-12-17T12:35:45Z",
+  "custody_model": {
+    "key_decoupled_from_ciphertext_dir": true,
+    "external_key_env_hooks": [
+      "FRONTIERMOBILE_SEAL_PASSPHRASE",
+      "FRONTIERMOBILE_SEAL_KEY_PATH"
+    ],
+    "default_local_key_store": "~/.config/frontiermobile/seal.key (chmod 0600, outside repo)",
+    "threat_model_scope": "Local archive encryption + key separation prevents accidental repository leaks; hosted third-party/HSM custody is required for public blind leaderboard operation."
+  },
+  "updated_utc": "2026-12-18T05:40:52Z",
   "releases": [
     {
       "quarter": "Q1-2026",
@@ -33,7 +42,7 @@
           "ambiguous": 30
         }
       },
-      "ciphertext_sha256": "a60989d1830f638f240bbe9f74a55a7508985ca5435b5d11e97152c9f40ffd2b",
+      "ciphertext_sha256": "ab39f324755d59e638e64353014672e9c31f2a20c339c186c06e918a2e937758",
       "plaintext_sha256": "a59ad56de0dd4eead988da22741a12774c1469779678b57aa1c0c21dd3679985",
       "ciphertext_bytes": 1401703,
       "salted_pair_commitment_root": "60334695b375a9bafdbd12e7ec00f43fc515d285204af21ebcb29ac3a93997b2",
@@ -72,7 +81,7 @@
           "ambiguous": 30
         }
       },
-      "ciphertext_sha256": "76503fb1d48dce7e99ac6ebfa3c3692f18b1309b374db538be4aeab285352e8a",
+      "ciphertext_sha256": "0c58402b927d6a954b0d75cd9e2c7fd249377a59e91ae94b683ead6dd12217ba",
       "plaintext_sha256": "560bfbe2493973ca9265e19e097e84f9ec3a695b271490d0dd2fde04a3442228",
       "ciphertext_bytes": 1404402,
       "salted_pair_commitment_root": "b24f5c2009b7581569a022afae97898560679d547e43885d2f9737b31bc048ab",
@@ -121,7 +130,7 @@
           "tier2_hardened": 100
         }
       },
-      "ciphertext_sha256": "6ec79a887186d6c3aba207442b9283e795c7719d22e6415e38d091f5fd6cd2ce",
+      "ciphertext_sha256": "a9a80e4b26a59ce4c38cbb794532aa0dc33a6421aaeee6befae7839327e8d402",
       "plaintext_sha256": "15fb1d9e25a14c548db201ccd80d7cd5f8981938a63045cf587abfb8eb27913a",
       "ciphertext_bytes": 1538042,
       "salted_pair_commitment_root": "5448164dbb91ae608b194a629f66e8054f6418af75c94cc546bea120f3ad11ea",
@@ -167,11 +176,25 @@
           "ambiguous": 60
         }
       },
-      "ciphertext_sha256": "573efad6a1aed23180696a7800305357731f4e6a7a6d61a1c011eb7f3483d505",
+      "ciphertext_sha256": "361c3d88e9f24d9a250f9babb1ecaeb82bb9ebb9e70897e047fc3e20724ae0ed",
       "plaintext_sha256": "1f6ee6ea508f959ebb6b20dbfde787de0aae82b79bee06969b1b62ec69b604a6",
       "ciphertext_bytes": 1545534,
       "salted_pair_commitment_root": "a3fee53b2d51e80e7c896d09b2bfed23b04d313f685bc8bd58b5959c347eb195",
       "oracle_difficulty_drift_pp": 0.0,
+      "roundtrip_hmac_verified": true
+    }
+  ],
+  "tier3_releases": [
+    {
+      "quarter": "Q1-2026-Tier3",
+      "status": "active_sealed",
+      "committed_utc": "2026-12-18T05:40:52Z",
+      "n_pairs": 40,
+      "n_tasks": 80,
+      "ciphertext_sha256": "a22a634d06e80d1b869057278d1e860a45517ee001a9c918c1e2c5901294c843",
+      "plaintext_sha256": "fb6fb1414e45136b93ab242fae43ab88a6f9ddb6d16cd95df6c017641b582630",
+      "ciphertext_bytes": 1147626,
+      "salted_pair_commitment_root": "fc9c987edac1edcd59dbbe566aac6417cace0ec92d84accdc1912e9fa58483c9",
       "roundtrip_hmac_verified": true
     }
   ]
