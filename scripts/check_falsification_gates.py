@@ -134,12 +134,48 @@ def run_all_falsification_gates() -> Dict[str, Any]:
         "passed": f5_ok,
     }
 
+    # Gate F6 (v4.0.0): Single-Field Surgical Mutation Proof + Remediated Human Kit + Non-Reconstructible Blind Vault
+    hum_aud = _load("results/v4_human_kit_audit.json")
+    git_aud = _load("results/git_history_leakage_audit.json")
+    ver_aud = _load("results/v4_verifier_regrade_audit.json")
+    rec_aud = git_aud.get("reconstructibility_audit_v4") or {}
+    t3_mut = mut.get("tier3_public40") or {}
+    s200_mut = mut.get("scale200_stratified40") or {}
+    t3p_mut = mut.get("tier3_private120_aggregate") or {}
+    surg_ok = (
+        int(mut.get("total_mutant_executions", 0)) >= 2800
+        and all(
+            float(x.get("mutation_kill_rate_pct", 0.0)) == 100.0
+            and float(x.get("false_positive_rate_pct", 99.0)) == 0.0
+            for x in (t3_mut, s200_mut, t3p_mut)
+        )
+    )
+    hum_ok = (
+        bool(hum_aud.get("all_invariants_passed"))
+        and bool(hum_aud.get("zero_fabricated_human_scores"))
+        and int((hum_aud.get("stratified_audit_100pairs") or {}).get("n_identical_evidence_pairs", 99)) == 0
+        and int((hum_aud.get("stratified_audit_100pairs") or {}).get("n_mismatched_option_pairs", 99)) == 0
+    )
+    blind_ok = bool(git_aud.get("CLEAN_ZERO_LEAKAGE")) and bool(rec_aud.get("v4_blind_non_reconstructible"))
+    regrade_ok = int(ver_aud.get("total_historical_episodes_regraded", 0)) >= 16000
+    f6_ok = surg_ok and hum_ok and blind_ok and regrade_ok
+    gates["F6_v4_surgical_verifier_humankit_and_nonreconstructible_vault"] = {
+        "surgical_mutation_100pct_kill_0pct_fp": surg_ok,
+        "historical_episodes_regraded": int(ver_aud.get("total_historical_episodes_regraded", 0)),
+        "historical_dsr_flips": int(ver_aud.get("total_verdict_flips", -1)),
+        "human_kit_zero_defects_zero_fabricated": hum_ok,
+        "v4_blind_non_reconstructible_zero_git_leak": blind_ok,
+        "threshold": "2,800+ mutants 100% kill/0% FP, 0/100 human-kit defects, 16k+ regrade audit, non-reconstructible blind vault",
+        "passed": f6_ok,
+    }
+
     all_passed = all(g["passed"] for g in gates.values())
     report = {
-        "schema": "frontiermobile-falsification-ci-v3.4",
+        "schema": "frontiermobile-falsification-ci-v4.0",
+        "version": "4.0.0",
         "all_gates_passed": all_passed,
         "gates_passed_count": f"{sum(1 for g in gates.values() if g['passed'])}/{len(gates)}",
-        "human_annotation_gate_note": "Gate F0 (Human-to-Gold Krippendorff alpha >= 0.70, Clear agreement >= 85%) remains transparently pending paid external recruitment via docs/human_eval_kit/stratified_audit_100pairs.json.",
+        "human_annotation_gate_note": "Gate F0 (Human-to-Gold Krippendorff alpha >= 0.70, Clear agreement >= 85%) remains transparently pending paid external recruitment via remediated docs/human_eval_kit/ (0/100 identical-evidence, 0/100 step mismatches, 10/10 Exp-2 solver self-test).",
         "gates": gates,
     }
     out_p = ROOT / "results" / "v34_falsification_ci_report.json"

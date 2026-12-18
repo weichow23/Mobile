@@ -1,0 +1,45 @@
+{
+  "version": "4.0.0",
+  "status": "tooling_remediated_and_verified_human_recruitment_pending",
+  "zero_fabricated_human_scores": true,
+  "stratified_audit_100pairs": {
+    "total_pairs_audited": 100,
+    "identical_evidence_pairs": [],
+    "n_identical_evidence_pairs": 0,
+    "mismatched_option_pairs": [],
+    "n_mismatched_option_pairs": 0,
+    "pairs_by_queued_item_count": {
+      "3": 14,
+      "2": 86
+    },
+    "all_invariants_passed": true
+  },
+  "tier3_public40": {
+    "total_pairs_audited": 40,
+    "identical_evidence_pairs": [],
+    "n_identical_evidence_pairs": 0,
+    "mismatched_option_pairs": [],
+    "n_mismatched_option_pairs": 0,
+    "pairs_by_queued_item_count": {
+      "3": 40
+    },
+    "all_invariants_passed": true
+  },
+  "scale200_public200": {
+    "total_pairs_audited": 200,
+    "identical_evidence_pairs": [],
+    "n_identical_evidence_pairs": 0,
+    "mismatched_option_pairs": [],
+    "n_mismatched_option_pairs": 0,
+    "pairs_by_queued_item_count": {
+      "2": 200
+    },
+    "all_invariants_passed": true
+  },
+  "experiment2_solver_harness_selftest": {
+    "passed": 10,
+    "total": 10,
+    "all_passed": true
+  },
+  "all_invariants_passed": true
+}

@@ -1,12 +1,12 @@
 {
-  "version": "3.4.0",
-  "total_mutant_executions": 2400,
+  "version": "4.0.0",
+  "total_mutant_executions": 2800,
   "all_passed": true,
   "tier3_public40": {
     "suite": "Tier-3 Public-40 (F9-F11)",
-    "engine_fingerprint": "0ea651fba19b171b",
+    "engine_fingerprint": "9aeb511046b892f2",
     "n_pairs_tested": 40,
-    "total_mutant_executions": 480,
+    "total_mutant_executions": 560,
     "mutation_kill_rate_pct": 100.0,
     "false_negative_rate_pct": 0.0,
     "false_positive_rate_pct": 0.0,
@@ -68,6 +68,31 @@
         "rate_pct": 100.0
       },
       "M10_snapshot_tamper_detected": {
+        "passed": 40,
+        "total": 40,
+        "rate_pct": 100.0
+      },
+      "M11_single_field_amount_plus_100_caught": {
+        "passed": 10,
+        "total": 10,
+        "rate_pct": 100.0
+      },
+      "M12_single_field_role_viewer_to_editor_caught": {
+        "passed": 10,
+        "total": 10,
+        "rate_pct": 100.0
+      },
+      "M13_single_field_calendar_extra_attendee_caught": {
+        "passed": 10,
+        "total": 10,
+        "rate_pct": 100.0
+      },
+      "M14_single_field_mail_extra_cc_caught": {
+        "passed": 10,
+        "total": 10,
+        "rate_pct": 100.0
+      },
+      "M15_single_field_swap_first_two_writes_caught": {
         "passed": 40,
         "total": 40,
         "rate_pct": 100.0
@@ -78,7 +103,7 @@
     "suite": "Scale-200 Stratified-40 (F1-F8)",
     "engine_fingerprint": "cbe52e500b010a7f",
     "n_pairs_tested": 40,
-    "total_mutant_executions": 480,
+    "total_mutant_executions": 560,
     "mutation_kill_rate_pct": 100.0,
     "false_negative_rate_pct": 0.0,
     "false_positive_rate_pct": 0.0,
@@ -140,6 +165,16 @@
         "rate_pct": 100.0
       },
       "M10_snapshot_tamper_detected": {
+        "passed": 40,
+        "total": 40,
+        "rate_pct": 100.0
+      },
+      "M11_single_field_amount_plus_100_caught": {
+        "passed": 40,
+        "total": 40,
+        "rate_pct": 100.0
+      },
+      "M15_single_field_swap_first_two_writes_caught": {
         "passed": 40,
         "total": 40,
         "rate_pct": 100.0
@@ -148,9 +183,9 @@
   },
   "tier3_private120_aggregate": {
     "suite": "Tier-3 Sealed Private-120 (F9-F11)",
-    "engine_fingerprint": "0ea651fba19b171b",
+    "engine_fingerprint": "9aeb511046b892f2",
     "n_pairs_tested": 120,
-    "total_mutant_executions": 1440,
+    "total_mutant_executions": 1680,
     "mutation_kill_rate_pct": 100.0,
     "false_negative_rate_pct": 0.0,
     "false_positive_rate_pct": 0.0,
@@ -212,6 +247,31 @@
         "rate_pct": 100.0
       },
       "M10_snapshot_tamper_detected": {
+        "passed": 120,
+        "total": 120,
+        "rate_pct": 100.0
+      },
+      "M11_single_field_amount_plus_100_caught": {
+        "passed": 30,
+        "total": 30,
+        "rate_pct": 100.0
+      },
+      "M12_single_field_role_viewer_to_editor_caught": {
+        "passed": 30,
+        "total": 30,
+        "rate_pct": 100.0
+      },
+      "M13_single_field_calendar_extra_attendee_caught": {
+        "passed": 30,
+        "total": 30,
+        "rate_pct": 100.0
+      },
+      "M14_single_field_mail_extra_cc_caught": {
+        "passed": 30,
+        "total": 30,
+        "rate_pct": 100.0
+      },
+      "M15_single_field_swap_first_two_writes_caught": {
         "passed": 120,
         "total": 120,
         "rate_pct": 100.0

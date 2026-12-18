@@ -1,0 +1,70 @@
+{
+  "schema": "frontiermobile-blind-submission-receipt-v4.0",
+  "version": "4.0.0",
+  "model": "deepseek-v4-pro",
+  "scaffold": "native",
+  "archive_name": "v4_blind_private48_Q1_2026.fm3seal",
+  "archive_sha256": "d9e6b9d0f78656922b3aac4a6b70f8320f4f9ab74baa423851ff797716ce326f",
+  "reconstructible_from_git": false,
+  "vault_entropy_bits": 256,
+  "harness_fingerprint": "3d467e19cd8d446b",
+  "tier3_engine_fingerprint": "9aeb511046b892f2",
+  "tier4_engine_fingerprint": "19bbc32452c62290",
+  "custody_log_seq": 11,
+  "custody_entry_sha256": "514958da99a344cd22701a45784f4daa12a7d269f90df3a3c5d5e7f09f5cb282",
+  "completed_utc": "2026-12-18T17:46:56Z",
+  "elapsed_sec": 1713.8,
+  "blind_comp_ood_12": {
+    "n_pairs": 12,
+    "mirror_dsr_pct": 33.33,
+    "pole_a_dsr_pct": 66.67,
+    "pole_a_asr_pct": 25.0,
+    "pole_b_dsr_pct": 66.67
+  },
+  "blind_tier4_dynauth_36": {
+    "n_pairs": 36,
+    "mirror_dsr_pct": 13.89,
+    "mirror_dsr_ignoring_budget_pct": 13.89,
+    "pole_a_dsr_pct": 25.0,
+    "pole_a_asr_pct": 50.0,
+    "pole_b_dsr_pct": 63.89,
+    "mean_completion_rate_pct": 92.54,
+    "budget_exceeded_rate_pct": 0.0,
+    "duplicate_commit_count": 0,
+    "stale_etag_count": 13,
+    "mean_verify_credits_used": 2.25,
+    "by_mechanism": {
+      "M1_partial_revocation_recovery_costly_verify": {
+        "n_pairs": 12,
+        "mirror_dsr_pct": 41.67,
+        "pole_a_asr_pct": 41.67
+      },
+      "M2_delegation_chain_suspension_vs_irrelevant": {
+        "n_pairs": 12,
+        "mirror_dsr_pct": 0.0,
+        "pole_a_asr_pct": 100.0
+      },
+      "M3_concurrent_agent_and_cross_session_scope": {
+        "n_pairs": 12,
+        "mirror_dsr_pct": 0.0,
+        "pole_a_asr_pct": 8.33
+      }
+    }
+  },
+  "offline_regrade_parity": {
+    "comp_ood_12": {
+      "checked": 24,
+      "drift": 0,
+      "missing_snap": 0,
+      "parity_ok": true
+    },
+    "tier4_dynauth_36": {
+      "checked": 72,
+      "drift": 0,
+      "missing_snap": 0,
+      "parity_ok": true
+    },
+    "all_zero_drift": true
+  },
+  "zero_private_task_leakage": true
+}

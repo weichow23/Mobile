@@ -94,6 +94,49 @@ def main() -> int:
     sealed_dir = ROOT / "tasks_private_holdout" / "sealed_archives"
     colocated_keys = [str(p.name) for p in sealed_dir.glob("*key*")] if sealed_dir.is_dir() else []
 
+    # v4.0.0 Reconstructibility Audit Gate: verify out-of-repo private vault entities, canary, and seed
+    # NEVER appear in git history or tracked files!
+    vault_dir = Path.home() / ".config" / "frontiermobile" / "private_vault"
+    v4_vault_entity_leaks: List[str] = []
+    v4_vault_canary_hits: List[str] = []
+    v4_blind_tid_hits: List[str] = []
+    import re as _re
+    _v4_tid_re = _re.compile(r"fm4_blind_(?:comp|m[123])_\d{3}")
+    _v4_dom_re = _re.compile(r"[a-z0-9-]+\.blindvault\.invalid")
+    for rel in tracked_files:
+        if rel.endswith((".pdf", ".png", ".gif", ".gz", ".zip", ".jpg", ".jpeg", ".woff2")):
+            continue
+        if rel in ("scripts/audit_git_leakage.py",):
+            continue
+        p = ROOT / rel
+        if not p.is_file():
+            continue
+        txt = p.read_text(encoding="utf-8", errors="ignore")
+        if _v4_tid_re.search(txt) or _v4_dom_re.search(txt):
+            v4_blind_tid_hits.append(rel)
+
+    if (vault_dir / "private_canary.txt").is_file():
+        v4_can = (vault_dir / "private_canary.txt").read_text(encoding="utf-8").strip()
+        out = _run(["git", "log", "--all", "-S", v4_can, "--pretty=format:%H"])
+        v4_vault_canary_hits = [h.strip() for h in out.splitlines() if h.strip()]
+
+    if (vault_dir / "private_entities_v4.json").is_file():
+        v4_ents = json.loads((vault_dir / "private_entities_v4.json").read_text(encoding="utf-8")).get("orgs", [])
+        # Sample first 12 blind vault domains + codes and verify 0 hits across git history
+        for org_name, org_code, org_dom in v4_ents[:12]:
+            out = _run(["git", "log", "--all", "-S", org_dom, "--pretty=format:%H"])
+            if out.strip():
+                v4_vault_entity_leaks.append(org_dom)
+
+    v4_vault_outside_repo = not str(vault_dir.resolve()).startswith(str(ROOT.resolve()))
+    v4_non_reconstructible_ok = (
+        v4_vault_outside_repo
+        and (vault_dir / "vault_seed.bin").is_file()
+        and len(v4_vault_entity_leaks) == 0
+        and len(v4_vault_canary_hits) == 0
+        and len(v4_blind_tid_hits) == 0
+    )
+
     # Check .gitignore protects all private paths
     gi = (ROOT / ".gitignore").read_text(encoding="utf-8") if (ROOT / ".gitignore").is_file() else ""
     gi_rules = {
@@ -109,6 +152,15 @@ def main() -> int:
         "tracked_private_task_id_hits": priv_tid_hits,
         "viewer_manifest_private_leaks": viewer_leaks,
         "colocated_key_files_in_sealed_archives": colocated_keys,
+        "reconstructibility_audit_v4": {
+            "vault_outside_repo": v4_vault_outside_repo,
+            "vault_256bit_seed_present": (vault_dir / "vault_seed.bin").is_file(),
+            "vault_entity_git_hits": v4_vault_entity_leaks,
+            "vault_canary_git_hits": v4_vault_canary_hits,
+            "tracked_v4_blind_tid_hits": v4_blind_tid_hits,
+            "v4_blind_non_reconstructible": v4_non_reconstructible_ok,
+            "legacy_v3_generator_note": "v3 legacy generators (Private-200, Tier-3 Private-120) were co-developed in-repo; v4_blind_private48 eliminates git reconstructibility via out-of-repo 256-bit CSPRNG vault.",
+        },
         "gitignore_protections": gi_rules,
         "CLEAN_ZERO_LEAKAGE": (
             len(forbidden_path_hits) == 0
@@ -116,6 +168,7 @@ def main() -> int:
             and len(priv_tid_hits) == 0
             and viewer_leaks == 0
             and len(colocated_keys) == 0
+            and v4_non_reconstructible_ok
             and all(gi_rules.values())
         ),
     }

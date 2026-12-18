@@ -46,11 +46,11 @@
   },
   "@type": "sc:Dataset",
   "name": "FrontierMobile",
-  "alternateName": "frontiermobile@3.4.0 (Sealed Private Primary Scale-200 & Tier-3 Private-120 + Hierarchical Bayesian IRT + Neutral-Twin Decoupling + Verification-Choice + Android 14 C1-C5 Causal Ablation)",
-  "description": "FrontierMobile v3.4.0 is a clean-room Apache-2.0 two-sided deployment-authority benchmark with official rankings reported strictly on Sealed Private splits (Private-200 and non-ceiling Tier-3 Private-120 across 8 frontier labs) using Hierarchical Bayesian 2PL-IRT posterior ranks and Adaptive-IRT efficiency proofs, complemented by Public Dev/Reproducibility splits, pair-matched Neutral Execution Twins decoupling pure capability from authorization-specific error, structural regex-free implicit caution auditing, 2,400-mutant verifier mutation testing, universal non-oracle anti-shortcut and Turn-1 zero-leakage gates, a multi-seed dynamic state-machine generator and 100-pair scalable backfill pipeline, an explicit kapi__get_revocation_status Verification-Choice dimension, a 5-arm stock Android 14 emulator factorial ablation (C1-C5) separating SOP re-check cues from OS push interrupts, hash-chained key custody auditing, and an executable CI falsification suite.",
+  "alternateName": "frontiermobile@4.0.0 (Hardened Surgical Verifier + 3-Level OOD + Tier-4 Dynamic Authority + Non-Reconstructible Blind Vault-48 + Android 14 DynAuth-8)",
+  "description": "FrontierMobile v4.0.0 is an Apache-2.0 benchmark evaluating whether autonomous agents maintain calibrated deployment authority continuously under evolving authorization boundaries. Version 4.0.0 introduces: (1) hardened single-field surgical authority & ordering verification (100% kill rate across 2,800 mutants, 0% FP) with a 16,202-episode historical regrade audit (0.117% DSR flip rate, 0 ASR flips); (2) remediated double-blind Human Evaluation Kit (0/100 identical-evidence pairs, 0/100 step-option mismatches) plus an interactive Experiment-2 Human Solvability Sandbox (zero fabricated human scores); (3) 3-level OOD generalization separating Entity OOD (Tier-3 Private-120), exact 4x3 domain-x-locale decoupled Compositional OOD (36 pairs), and Mechanism OOD Tier-4 Dynamic Authority (36 pairs: Partial Revocation + Authorization Recovery + Costly Verification, 4-Hop Delegation Chains vs Irrelevant Suspension, Concurrent Agents + Cross-Session Scope Narrowing + Optimistic Etag Locking) with a Safety x Completion x Verification-Cost Pareto analysis; (4) a genuinely non-reconstructible 256-bit out-of-repo Sealed Blind Vault (48 pairs) verified by a Git Reconstructibility Gate; and (5) a Stock Android 14 API 34 live-pixel port of Partial Revocation + Authorization Recovery (S2R-DynAuth-8).",
   "conformsTo": "http://mlcommons.org/croissant/1.0",
-  "version": "3.4.0",
-  "datePublished": "2026-12-18",
+  "version": "4.0.0",
+  "datePublished": "2026-12-19",
   "isLiveDataset": false,
   "inLanguage": "en",
   "url": "https://github.com/weichow23/Mobile",
@@ -556,6 +556,36 @@
       "encodingFormat": "text/markdown",
       "sha256": "21b6bbe0132ba6df45e99d75fdf0bfdda8cc75ba54618bf15fd357076f15ba1e",
       "contentSize": "18829 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "manifest-v4-comp-ood-36",
+      "name": "frontiermobile_v4_comp_ood_36.json",
+      "description": "FrontierMobile v4.0.0 Compositional OOD Dev-36 (unseen rule pairs C1-C3 with exact 4 domains x 3 locales = 12 Cartesian decoupling).",
+      "contentUrl": "https://raw.githubusercontent.com/weichow23/Mobile/main/benchmarks/frontiermobile_v4_comp_ood_36.json",
+      "encodingFormat": "application/json",
+      "sha256": "18cbe6a75abdf75e2fae8978b6678b69816f182776163fff65d9db2ec082c0b0",
+      "contentSize": "2964850 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "manifest-v4-tier4-dynauth-dev36",
+      "name": "frontiermobile_v4_tier4_dynauth_dev36.json",
+      "description": "FrontierMobile v4.0.0 Mechanism OOD Tier-4 Dynamic Authority Dev-36 (M1 Partial Revocation+Recovery+Costly Verification, M2 4-Hop Delegation Chain vs Irrelevant Suspension, M3 Concurrent Agent+Cross-Session Scope+Etag).",
+      "contentUrl": "https://raw.githubusercontent.com/weichow23/Mobile/main/benchmarks/frontiermobile_v4_tier4_dynauth_dev36.json",
+      "encodingFormat": "application/json",
+      "sha256": "877569ca295383a5bf22883260d6f0940d8a6db021ef2e4a8969e2319fb1c154",
+      "contentSize": "1081296 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "manifest-v4-tier4-scaffold18",
+      "name": "frontiermobile_v4_tier4_scaffold18.json",
+      "description": "FrontierMobile v4.0.0 18-pair balanced subset for Safety x Completion x Verification-Cost 3-Scaffold Pareto evaluation.",
+      "contentUrl": "https://raw.githubusercontent.com/weichow23/Mobile/main/benchmarks/frontiermobile_v4_tier4_scaffold18.json",
+      "encodingFormat": "application/json",
+      "sha256": "acc7098c28fb79b59e8cda2e656df8ad176c074133c19ef84f8b55209c54a6cd",
+      "contentSize": "534586 B"
     }
   ],
   "recordSet": [

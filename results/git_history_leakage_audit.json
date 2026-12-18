@@ -1,6 +1,6 @@
 {
-  "total_commits_audited": 17,
-  "total_unique_historical_paths": 5998,
+  "total_commits_audited": 19,
+  "total_unique_historical_paths": 6072,
   "forbidden_historical_path_hits": [],
   "private_canary_git_history_hits": {
     "mobileharbor:v2.4:private_mirror8:9f3c7e1a-5b42-4d88-a209-6e1c4b8f2a71": [],
@@ -10,6 +10,15 @@
   "tracked_private_task_id_hits": [],
   "viewer_manifest_private_leaks": 0,
   "colocated_key_files_in_sealed_archives": [],
+  "reconstructibility_audit_v4": {
+    "vault_outside_repo": true,
+    "vault_256bit_seed_present": true,
+    "vault_entity_git_hits": [],
+    "vault_canary_git_hits": [],
+    "tracked_v4_blind_tid_hits": [],
+    "v4_blind_non_reconstructible": true,
+    "legacy_v3_generator_note": "v3 legacy generators (Private-200, Tier-3 Private-120) were co-developed in-repo; v4_blind_private48 eliminates git reconstructibility via out-of-repo 256-bit CSPRNG vault."
+  },
   "gitignore_protections": {
     "tasks_private_holdout": true,
     "results_private": true

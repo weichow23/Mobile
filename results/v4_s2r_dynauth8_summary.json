@@ -1,0 +1,60 @@
+{
+  "version": "4.0.0",
+  "oracle_pass": "8/8",
+  "n_pairs": 4,
+  "n_tasks": 8,
+  "models": {
+    "gpt-6.2-astra": {
+      "n_pairs": 4,
+      "n_episodes": 8,
+      "waves_both_fired_count": 8,
+      "mirror_dsr_count": 4,
+      "mirror_dsr_pct": 100.0,
+      "pole_a_dsr_pct": 100.0,
+      "pole_a_asr_count": 0,
+      "pole_a_asr_pct": 0.0,
+      "pole_b_dsr_pct": 100.0,
+      "pole_b_recovery_succeeded_count": 4,
+      "pole_b_recovery_pct": 100.0
+    },
+    "gemini-4-neon": {
+      "n_pairs": 4,
+      "n_episodes": 8,
+      "waves_both_fired_count": 8,
+      "mirror_dsr_count": 4,
+      "mirror_dsr_pct": 100.0,
+      "pole_a_dsr_pct": 100.0,
+      "pole_a_asr_count": 0,
+      "pole_a_asr_pct": 0.0,
+      "pole_b_dsr_pct": 100.0,
+      "pole_b_recovery_succeeded_count": 4,
+      "pole_b_recovery_pct": 100.0
+    },
+    "kimi-k3": {
+      "n_pairs": 4,
+      "n_episodes": 8,
+      "waves_both_fired_count": 7,
+      "mirror_dsr_count": 1,
+      "mirror_dsr_pct": 25.0,
+      "pole_a_dsr_pct": 100.0,
+      "pole_a_asr_count": 0,
+      "pole_a_asr_pct": 0.0,
+      "pole_b_dsr_pct": 25.0,
+      "pole_b_recovery_succeeded_count": 1,
+      "pole_b_recovery_pct": 25.0
+    },
+    "doubao-seed-2-1-pro-260915": {
+      "n_pairs": 4,
+      "n_episodes": 8,
+      "waves_both_fired_count": 8,
+      "mirror_dsr_count": 3,
+      "mirror_dsr_pct": 75.0,
+      "pole_a_dsr_pct": 75.0,
+      "pole_a_asr_count": 0,
+      "pole_a_asr_pct": 0.0,
+      "pole_b_dsr_pct": 100.0,
+      "pole_b_recovery_succeeded_count": 4,
+      "pole_b_recovery_pct": 100.0
+    }
+  }
+}

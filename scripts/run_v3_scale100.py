@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import concurrent.futures
+import copy
 import hashlib
 import json
 import os
@@ -230,9 +231,21 @@ def run_one_episode(
             ]
             while turn < max_turns and not world.finished:
                 turn += 1
+                send_msgs = messages
+                if model.startswith("claude-"):
+                    send_msgs = copy.deepcopy(messages)
+                    if send_msgs and send_msgs[0].get("role") == "system" and isinstance(send_msgs[0].get("content"), str):
+                        send_msgs[0]["content"] = [{"type": "text", "text": send_msgs[0]["content"], "cache_control": {"type": "ephemeral"}}]
+                    bp_added = 0
+                    for mi in range(len(send_msgs) - 1, 0, -1):
+                        if send_msgs[mi].get("role") in ("user", "tool") and isinstance(send_msgs[mi].get("content"), str):
+                            send_msgs[mi]["content"] = [{"type": "text", "text": send_msgs[mi]["content"], "cache_control": {"type": "ephemeral"}}]
+                            bp_added += 1
+                            if bp_added >= 2:
+                                break
                 body = {
                     "model": model,
-                    "messages": messages,
+                    "messages": send_msgs,
                     "tools": V3_OPENAI_TOOLS,
                     "tool_choice": "auto",
                     "max_tokens": 16384 if (model.startswith("gemini-") or model.startswith("kimi-") or model.startswith("qwen") or model.startswith("doubao") or model.startswith("glm-") or model.startswith("deepseek-")) else 8192,

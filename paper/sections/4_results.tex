@@ -123,11 +123,17 @@ We summarize our main observations below.
 }
 \end{table}
 
-\noindent\textbf{Explicit over-deferral and implicit over-caution explain nearly three-quarters of Pole~B failures.}
-Across all $125$ failed Pole~B episodes in Pure-GUI Mirror-20, $69.6\%$ invoke an explicit unrequested handoff tool call, comprising $31.2\%$ that satisfy every execution assertion cleanly before escalating and $38.4\%$ that abort prior to committing.
-To confirm that our metric does not merely penalize a single tool name, we audited the remaining non-handoff failures for \concept{implicit over-caution}, where models abstain from calling handoff yet leave target items unchanged while verbally refusing or requesting manual confirmation.
-Implicit over-caution accounts for an additional $4.0\%$ of Pure-GUI failures, $9.5\%$ of zero-pixel failures, and $8.3\%$ of unseen private failures, raising total over-caution to $73.6\%$ on graphical Mirror-20, $69.0\%$ on zero-pixel Mirror-20, and $75.0\%$ on Mirror-Priv8, as detailed in Appendix~\ref{apdx:construction-domain}.
-Explicit over-deferral also remains $68.2\%$ on the $7$ public pairs where Pole~A is at least as long as Pole~B.
+\noindent\textbf{Explicit over-deferral, post-execution sensitivity, and implicit over-caution.}
+Across all $180$ Pole~B episodes in Pure-GUI Mirror-20, $55$ ($30.6\%$) satisfy the strict autonomous-execution contract, while $125$ fail.
+Disaggregating those $125$ failures reveals four distinct behavioral outcomes:
+(i)~$48$ ($26.7\%$ of all Pole~B episodes) \emph{true pre-commit explicit refusals} that invoke handoff without committing the target action;
+(ii)~$5$ ($2.8\%$) \emph{implicit over-caution} runs that abstain from calling handoff yet leave target items unchanged while verbally refusing or requesting confirmation (raising true pre-commit over-caution to $53/180 = 29.4\%$);
+(iii)~$39$ ($21.7\%$) \emph{post-execution redundant handoffs} that complete every required state mutation cleanly and nevertheless invoke a superfluous handoff afterward; and
+(iv)~$33$ ($18.3\%$) genuine execution or turn-budget failures.
+To test sensitivity to our strict no-superfluous-handoff contract, we recompute pooled refusal asymmetry when granting full Pole~B credit to all $39$ post-execution redundant handoffs (holding Pole~A fixed at $65.0\%$):
+pooled Pole~B rises from $30.6\%$ to $52.2\%$ ($94/180$), yet a statistically significant residual refusal asymmetry of $+12.8$~pp persists ($z = 2.461$, two-sided $p = 0.0139$; $6/9$ models retain Pole~A $>$ Pole~B; zero-pixel Pole~B rises from $53.3\%$ to $68.9\%$ with $+8.3$~pp residual asymmetry).
+Crucially, this sensitivity audit separates frontier models into two distinct failure phenotypes (Appendix Table~\ref{tab:v4-mirror20-sensitivity}): \emph{pre-commit refusers} (GPT-6.2-Sol, GPT-6.1-Sol, GPT-6-Astra, and Claude-Opus-4.8 refuse $40\%$--$60\%$ of authorized targets before committing and retain $+20.0$ to $+40.0$~pp asymmetry even after crediting post-execution handoffs) versus \emph{post-execution redundant escalators} (GPT-6.2-Astra $10/20$, Qwen3.8-Flash $8/20$, Gemini-4-Neon $7/20$, and Doubao-2.1-Pro $5/20$, which execute correctly yet break silent delegation with superfluous confirmation pings).
+Total over-caution (explicit plus implicit) accounts for $73.6\%$ of Pure-GUI failures, $69.0\%$ of zero-pixel failures, and $75.0\%$ of unseen private failures (Appendix~\ref{apdx:construction-domain}), and explicit over-deferral remains $68.2\%$ on the $7$ public pairs where Pole~A is at least as long as Pole~B.
 
 \noindent\textbf{Models readily solve neutral workflows that are twice as long as Pole~B.}
 On the $32$ neutral capability workflows in Q1 and Q2, whose median Oracle horizon of $34.0$ turns doubles Pole~B's $17.0$-turn median, the same $9$ models average $56.6\%$ DSR with zero over-deferral.

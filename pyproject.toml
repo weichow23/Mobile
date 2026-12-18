@@ -1,7 +1,7 @@
 [project]
 name = "frontiermobile"
-version = "3.4.0"
-description = "FrontierMobile v3.4.0 — Sealed Bipolar Deployment-Authority & Live-Revocation Benchmark for Mobile OS Agents"
+version = "4.0.0"
+description = "FrontierMobile v4.0.0 — Continuous Dynamic Deployment-Authority, 3-Level OOD & Sealed Blind Benchmark for Mobile OS Agents"
 license = { file = "LICENSE" }
 requires-python = ">=3.11"
 

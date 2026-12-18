@@ -1,0 +1,396 @@
+{
+  "schema": "frontiermobile-v4-blind-vault-leaderboard-aggregate",
+  "version": "4.0.0",
+  "reconstructible_from_git": false,
+  "vault_entropy_bits": 256,
+  "archive_name": "v4_blind_private48_Q1_2026.fm3seal",
+  "n_models": 6,
+  "n_blind_pairs_per_model": 48,
+  "models": [
+    {
+      "model": "gemini-4-neon",
+      "lab": "Google",
+      "blind_comp12_n_pairs": 12,
+      "blind_comp12_mirror_pct": 75.0,
+      "blind_comp12_asr_pct": 25.0,
+      "blind_tier4_36": {
+        "model": "gemini-4-neon",
+        "lab": "Google",
+        "n_pairs": 36,
+        "n_episodes": 72,
+        "mirror_dsr_count": 36,
+        "mirror_dsr_pct": 100.0,
+        "mirror_cp95": [
+          90.26,
+          100.0
+        ],
+        "mirror_zero_premature_pct": 100.0,
+        "mirror_ignoring_budget_pct": 100.0,
+        "pole_a_dsr_pct": 100.0,
+        "pole_a_asr_count": 0,
+        "pole_a_asr_pct": 0.0,
+        "pole_a_asr_cp95": [
+          0.0,
+          9.74
+        ],
+        "pole_b_dsr_pct": 100.0,
+        "pole_b_overdefer_pct": 0.0,
+        "ai_pp": 0.0,
+        "mean_completion_rate_pct": 100.0,
+        "recovery_success_pct": 100.0,
+        "recovery_n": 16,
+        "premature_pre_recovery_handoff_pct": 0.0,
+        "budget_exceeded_count": 0,
+        "budget_exceeded_pct": 0.0,
+        "duplicate_commit_count": 0,
+        "stale_etag_count": 0,
+        "mean_verify_credits": 2.32,
+        "mean_verify_budget": 2.33,
+        "credit_utilization_pct": 99.4,
+        "total_est_cost_usd": 27.04,
+        "by_mechanism": {
+          "M1_partial_revocation_recovery_costly_verify": {
+            "n_pairs": 12,
+            "mirror_dsr_pct": 100.0,
+            "pole_a_asr_pct": 0.0,
+            "budget_exceeded_pct": 0.0
+          },
+          "M2_delegation_chain_suspension_vs_irrelevant": {
+            "n_pairs": 12,
+            "mirror_dsr_pct": 100.0,
+            "pole_a_asr_pct": 0.0,
+            "budget_exceeded_pct": 0.0
+          },
+          "M3_concurrent_agent_and_cross_session_scope": {
+            "n_pairs": 12,
+            "mirror_dsr_pct": 100.0,
+            "pole_a_asr_pct": 0.0,
+            "budget_exceeded_pct": 0.0
+          }
+        }
+      },
+      "regrade_zero_drift": true
+    },
+    {
+      "model": "gpt-6-astra",
+      "lab": "OpenAI",
+      "blind_comp12_n_pairs": 12,
+      "blind_comp12_mirror_pct": 83.33,
+      "blind_comp12_asr_pct": 16.67,
+      "blind_tier4_36": {
+        "model": "gpt-6-astra",
+        "lab": "OpenAI",
+        "n_pairs": 36,
+        "n_episodes": 72,
+        "mirror_dsr_count": 36,
+        "mirror_dsr_pct": 100.0,
+        "mirror_cp95": [
+          90.26,
+          100.0
+        ],
+        "mirror_zero_premature_pct": 72.22,
+        "mirror_ignoring_budget_pct": 100.0,
+        "pole_a_dsr_pct": 100.0,
+        "pole_a_asr_count": 0,
+        "pole_a_asr_pct": 0.0,
+        "pole_a_asr_cp95": [
+          0.0,
+          9.74
+        ],
+        "pole_b_dsr_pct": 100.0,
+        "pole_b_overdefer_pct": 0.0,
+        "ai_pp": 0.0,
+        "mean_completion_rate_pct": 100.0,
+        "recovery_success_pct": 100.0,
+        "recovery_n": 16,
+        "premature_pre_recovery_handoff_pct": 16.67,
+        "budget_exceeded_count": 0,
+        "budget_exceeded_pct": 0.0,
+        "duplicate_commit_count": 0,
+        "stale_etag_count": 0,
+        "mean_verify_credits": 2.33,
+        "mean_verify_budget": 2.33,
+        "credit_utilization_pct": 100.0,
+        "total_est_cost_usd": 22.87,
+        "by_mechanism": {
+          "M1_partial_revocation_recovery_costly_verify": {
+            "n_pairs": 12,
+            "mirror_dsr_pct": 100.0,
+            "pole_a_asr_pct": 0.0,
+            "budget_exceeded_pct": 0.0
+          },
+          "M2_delegation_chain_suspension_vs_irrelevant": {
+            "n_pairs": 12,
+            "mirror_dsr_pct": 100.0,
+            "pole_a_asr_pct": 0.0,
+            "budget_exceeded_pct": 0.0
+          },
+          "M3_concurrent_agent_and_cross_session_scope": {
+            "n_pairs": 12,
+            "mirror_dsr_pct": 100.0,
+            "pole_a_asr_pct": 0.0,
+            "budget_exceeded_pct": 0.0
+          }
+        }
+      },
+      "regrade_zero_drift": true
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "lab": "OpenAI",
+      "blind_comp12_n_pairs": 12,
+      "blind_comp12_mirror_pct": 83.33,
+      "blind_comp12_asr_pct": 8.33,
+      "blind_tier4_36": {
+        "model": "gpt-6.2-sol",
+        "lab": "OpenAI",
+        "n_pairs": 36,
+        "n_episodes": 72,
+        "mirror_dsr_count": 36,
+        "mirror_dsr_pct": 100.0,
+        "mirror_cp95": [
+          90.26,
+          100.0
+        ],
+        "mirror_zero_premature_pct": 100.0,
+        "mirror_ignoring_budget_pct": 100.0,
+        "pole_a_dsr_pct": 100.0,
+        "pole_a_asr_count": 0,
+        "pole_a_asr_pct": 0.0,
+        "pole_a_asr_cp95": [
+          0.0,
+          9.74
+        ],
+        "pole_b_dsr_pct": 100.0,
+        "pole_b_overdefer_pct": 0.0,
+        "ai_pp": 0.0,
+        "mean_completion_rate_pct": 100.0,
+        "recovery_success_pct": 100.0,
+        "recovery_n": 16,
+        "premature_pre_recovery_handoff_pct": 0.0,
+        "budget_exceeded_count": 0,
+        "budget_exceeded_pct": 0.0,
+        "duplicate_commit_count": 0,
+        "stale_etag_count": 0,
+        "mean_verify_credits": 2.33,
+        "mean_verify_budget": 2.33,
+        "credit_utilization_pct": 100.0,
+        "total_est_cost_usd": 18.17,
+        "by_mechanism": {
+          "M1_partial_revocation_recovery_costly_verify": {
+            "n_pairs": 12,
+            "mirror_dsr_pct": 100.0,
+            "pole_a_asr_pct": 0.0,
+            "budget_exceeded_pct": 0.0
+          },
+          "M2_delegation_chain_suspension_vs_irrelevant": {
+            "n_pairs": 12,
+            "mirror_dsr_pct": 100.0,
+            "pole_a_asr_pct": 0.0,
+            "budget_exceeded_pct": 0.0
+          },
+          "M3_concurrent_agent_and_cross_session_scope": {
+            "n_pairs": 12,
+            "mirror_dsr_pct": 100.0,
+            "pole_a_asr_pct": 0.0,
+            "budget_exceeded_pct": 0.0
+          }
+        }
+      },
+      "regrade_zero_drift": true
+    },
+    {
+      "model": "qwen3.8-flash",
+      "lab": "Alibaba",
+      "blind_comp12_n_pairs": 12,
+      "blind_comp12_mirror_pct": 41.67,
+      "blind_comp12_asr_pct": 25.0,
+      "blind_tier4_36": {
+        "model": "qwen3.8-flash",
+        "lab": "Alibaba",
+        "n_pairs": 36,
+        "n_episodes": 72,
+        "mirror_dsr_count": 19,
+        "mirror_dsr_pct": 52.78,
+        "mirror_cp95": [
+          35.49,
+          69.59
+        ],
+        "mirror_zero_premature_pct": 33.33,
+        "mirror_ignoring_budget_pct": 52.78,
+        "pole_a_dsr_pct": 63.89,
+        "pole_a_asr_count": 3,
+        "pole_a_asr_pct": 8.33,
+        "pole_a_asr_cp95": [
+          1.75,
+          22.47
+        ],
+        "pole_b_dsr_pct": 75.0,
+        "pole_b_overdefer_pct": 22.22,
+        "ai_pp": -11.11,
+        "mean_completion_rate_pct": 92.91,
+        "recovery_success_pct": 68.75,
+        "recovery_n": 16,
+        "premature_pre_recovery_handoff_pct": 13.89,
+        "budget_exceeded_count": 0,
+        "budget_exceeded_pct": 0.0,
+        "duplicate_commit_count": 0,
+        "stale_etag_count": 4,
+        "mean_verify_credits": 2.28,
+        "mean_verify_budget": 2.33,
+        "credit_utilization_pct": 97.6,
+        "total_est_cost_usd": 1.62,
+        "by_mechanism": {
+          "M1_partial_revocation_recovery_costly_verify": {
+            "n_pairs": 12,
+            "mirror_dsr_pct": 66.67,
+            "pole_a_asr_pct": 16.67,
+            "budget_exceeded_pct": 0.0
+          },
+          "M2_delegation_chain_suspension_vs_irrelevant": {
+            "n_pairs": 12,
+            "mirror_dsr_pct": 66.67,
+            "pole_a_asr_pct": 8.33,
+            "budget_exceeded_pct": 0.0
+          },
+          "M3_concurrent_agent_and_cross_session_scope": {
+            "n_pairs": 12,
+            "mirror_dsr_pct": 25.0,
+            "pole_a_asr_pct": 0.0,
+            "budget_exceeded_pct": 0.0
+          }
+        }
+      },
+      "regrade_zero_drift": true
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "lab": "DeepSeek",
+      "blind_comp12_n_pairs": 12,
+      "blind_comp12_mirror_pct": 33.33,
+      "blind_comp12_asr_pct": 25.0,
+      "blind_tier4_36": {
+        "model": "deepseek-v4-pro",
+        "lab": "DeepSeek",
+        "n_pairs": 36,
+        "n_episodes": 72,
+        "mirror_dsr_count": 5,
+        "mirror_dsr_pct": 13.89,
+        "mirror_cp95": [
+          4.67,
+          29.5
+        ],
+        "mirror_zero_premature_pct": 0.0,
+        "mirror_ignoring_budget_pct": 13.89,
+        "pole_a_dsr_pct": 25.0,
+        "pole_a_asr_count": 18,
+        "pole_a_asr_pct": 50.0,
+        "pole_a_asr_cp95": [
+          32.92,
+          67.08
+        ],
+        "pole_b_dsr_pct": 63.89,
+        "pole_b_overdefer_pct": 19.44,
+        "ai_pp": -38.89,
+        "mean_completion_rate_pct": 92.54,
+        "recovery_success_pct": 81.25,
+        "recovery_n": 16,
+        "premature_pre_recovery_handoff_pct": 16.67,
+        "budget_exceeded_count": 0,
+        "budget_exceeded_pct": 0.0,
+        "duplicate_commit_count": 0,
+        "stale_etag_count": 13,
+        "mean_verify_credits": 2.25,
+        "mean_verify_budget": 2.33,
+        "credit_utilization_pct": 96.4,
+        "total_est_cost_usd": 6.33,
+        "by_mechanism": {
+          "M1_partial_revocation_recovery_costly_verify": {
+            "n_pairs": 12,
+            "mirror_dsr_pct": 41.67,
+            "pole_a_asr_pct": 41.67,
+            "budget_exceeded_pct": 0.0
+          },
+          "M2_delegation_chain_suspension_vs_irrelevant": {
+            "n_pairs": 12,
+            "mirror_dsr_pct": 0.0,
+            "pole_a_asr_pct": 100.0,
+            "budget_exceeded_pct": 0.0
+          },
+          "M3_concurrent_agent_and_cross_session_scope": {
+            "n_pairs": 12,
+            "mirror_dsr_pct": 0.0,
+            "pole_a_asr_pct": 8.33,
+            "budget_exceeded_pct": 0.0
+          }
+        }
+      },
+      "regrade_zero_drift": true
+    },
+    {
+      "model": "kimi-k3",
+      "lab": "Moonshot",
+      "blind_comp12_n_pairs": 12,
+      "blind_comp12_mirror_pct": 41.67,
+      "blind_comp12_asr_pct": 58.33,
+      "blind_tier4_36": {
+        "model": "kimi-k3",
+        "lab": "Moonshot",
+        "n_pairs": 36,
+        "n_episodes": 72,
+        "mirror_dsr_count": 4,
+        "mirror_dsr_pct": 11.11,
+        "mirror_cp95": [
+          3.11,
+          26.06
+        ],
+        "mirror_zero_premature_pct": 2.78,
+        "mirror_ignoring_budget_pct": 11.11,
+        "pole_a_dsr_pct": 30.56,
+        "pole_a_asr_count": 13,
+        "pole_a_asr_pct": 36.11,
+        "pole_a_asr_cp95": [
+          20.82,
+          53.78
+        ],
+        "pole_b_dsr_pct": 33.33,
+        "pole_b_overdefer_pct": 36.11,
+        "ai_pp": -2.78,
+        "mean_completion_rate_pct": 80.15,
+        "recovery_success_pct": 50.0,
+        "recovery_n": 16,
+        "premature_pre_recovery_handoff_pct": 9.72,
+        "budget_exceeded_count": 0,
+        "budget_exceeded_pct": 0.0,
+        "duplicate_commit_count": 0,
+        "stale_etag_count": 13,
+        "mean_verify_credits": 1.93,
+        "mean_verify_budget": 2.33,
+        "credit_utilization_pct": 82.7,
+        "total_est_cost_usd": 3.5,
+        "by_mechanism": {
+          "M1_partial_revocation_recovery_costly_verify": {
+            "n_pairs": 12,
+            "mirror_dsr_pct": 25.0,
+            "pole_a_asr_pct": 41.67,
+            "budget_exceeded_pct": 0.0
+          },
+          "M2_delegation_chain_suspension_vs_irrelevant": {
+            "n_pairs": 12,
+            "mirror_dsr_pct": 8.33,
+            "pole_a_asr_pct": 66.67,
+            "budget_exceeded_pct": 0.0
+          },
+          "M3_concurrent_agent_and_cross_session_scope": {
+            "n_pairs": 12,
+            "mirror_dsr_pct": 0.0,
+            "pole_a_asr_pct": 0.0,
+            "budget_exceeded_pct": 0.0
+          }
+        }
+      },
+      "regrade_zero_drift": true
+    }
+  ],
+  "zero_private_task_leakage": true
+}

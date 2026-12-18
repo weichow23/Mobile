@@ -609,35 +609,49 @@ Table~\ref{tab:v3-k3} reports full $k = 3$ trial-level reliability across all \v
 \noindent\textbf{Hash-chained external key custody, git-history leakage audit, and double-blind human annotation kit.}
 Our sealed holdout registry executes an authenticated encryption pipeline using PBKDF2-HMAC-SHA256, SHA256-CTR, and Encrypt-then-MAC HMAC-SHA256 verification with external seal-key custody at \texttt{\textasciitilde/.config/frontiermobile/seal.key} (documented with HSM transfer procedures in \texttt{docs/KEY\_CUSTODY\_RUNBOOK.md}) and a tamper-evident hash-chained audit log (\texttt{benchmarks/custody\_audit\_log.jsonl}, \custodyChainEntries{} verified entries) across active \texttt{Q1-2026-Scale200} (\texttt{\vThreeScaleTwoQOneHash}), staged $25\%$-rotated \texttt{Q2-2026-Scale200} (\texttt{\vThreeScaleTwoQTwoHash}), \texttt{Q1-2026-Tier3} (\texttt{\vThreeTierThreeHash}), and expanded \texttt{Q1-2026-Tier3-Private120} (\texttt{\vThreeTierThreeOneTwentyHash}).
 Our automated git-history leakage audit scans all \vThreeGitCommits{} repository commits and \vThreeGitPaths{} historical paths, verifying zero leaked private paths, zero leaked canary strings, and zero co-located key files.
-Finally, \texttt{docs/human\_eval\_kit/} provides a zero-dependency local web annotation server alongside our pre-sampled stratified $100$-pair audit packet containing $50$ Clear and $50$ Ambiguous pairs in \texttt{stratified\_audit\_100pairs.json} and our exact Krippendorff~$\alpha$ adjudication script; paid multi-rater human labeling remains transparently pending external recruitment.
+Finally, \texttt{docs/human\_eval\_kit/} provides both a remediated zero-dependency double-blind web annotation server (\texttt{serve\_annotator.py}, verified at \vFourHumanIdenticalFixed{} identical-evidence pairs and \vFourHumanStepFixed{} step-option mismatches across all $340$ audited pairs) and an interactive Experiment-2 Human Solvability Sandbox (\texttt{serve\_human\_solver.py}, \vFourHumanSolverSelfTest{} Oracle self-test); paid multi-rater human labeling and interactive human trials remain transparently pending external recruitment.
+
+\begin{table}[H]
+\centering
+\caption{\textbf{Per-model \texttt{Mirror-20} sensitivity decomposition separating pre-commit refusals, post-execution redundant handoffs, and capability failures (\texttt{v4.0.0}).} Crediting all \vFourSensPostExecN{} post-execution redundant handoffs reduces Refusal Asymmetry from \vFourSensStrictAI{} to \vFourSensCredAI{} ($\vFourSensCredP{}$), separating true pre-commit refusers from post-execution escalators.}
+\label{tab:v4-mirror20-sensitivity}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrrrrrrr@{}}
+\toprule
+\textbf{Model} & \textbf{Lab} & \textbf{Pole A} & \textbf{Strict B} & \textbf{Post-Exec HO} & \textbf{Exec-Cred B} & \textbf{Pre-Commit Ref.} & \textbf{Cap. Fail} & \textbf{Strict AI} & \textbf{Credited AI} \\
+\midrule
+\tabinput{tables/v4_mirror20_sensitivity_rows}
+\end{tabular}%
+}
+\end{table}
 
 \clearpage
 \section{Reproducibility, Broader Impacts, and Asset Licenses}
 \label{apdx:reproducibility}
 
 \noindent\textbf{Deterministic offline verification and leakage enforcement.}
-All \mhTotalSnapshots{} archived graphical snapshots regrade deterministically at zero API cost with exact parity under frozen engine fingerprint \texttt{\mhHarnessFP{}}, alongside \vThreePubEps{} Dev \texttt{Public-200}, \vThreePrivEps{} official sealed \texttt{Private-200}, and \vThreeKThreeEps{} multi-trial snapshots under \texttt{\vThreeEngineFP{}}, $800$ Dev \texttt{Tier-3 Public-40}, \tThreePrivOneTwentyEps{} official sealed \texttt{Tier-3 Private-120}, $240$ fresh dynamic seed $202609$, \vcNEps{} verification-choice, and $660$ neutral-twin snapshots under \texttt{\tierThreeEngineFP{}}, $960$ multi-harness robustness snapshots, plus $108$ \texttt{S2R-Mirror6}, \sTwoRFortyNEps{} \texttt{S2R-Mirror40}, \sTwoRRevEps{} \texttt{S2R-Revocation-20}, and \sTwoRTwoTotalEps{} \texttt{C1}--\texttt{C5} stock Android~14 emulator episodes.
-Automated regression tests, our \mutTotalCount{}-mutant verifier test suite, universal Turn-1 zero-leakage gates (\antiTurnOneChecked{} payloads checked), and our executable \falsifGatesPassed{} falsification CI suite (\texttt{.github/workflows/frontiermobile-ci.yml}) enforce end-to-end integrity, and dataset governance follows standard datasheets~\citep{gebru2021datasheets}, MLCommons Croissant~1.0 metadata (\texttt{v3.4.0}), and a public maintenance plan.
+All \mhTotalSnapshots{} archived graphical snapshots regrade deterministically at zero API cost with exact parity under frozen engine fingerprint \texttt{\mhHarnessFP{}}, alongside \vThreePubEps{} Dev \texttt{Public-200}, \vThreePrivEps{} official sealed \texttt{Private-200}, and \vThreeKThreeEps{} multi-trial snapshots under runtime \texttt{\vThreeEngineFP{}} / hardened verifier \texttt{\vFourVerifierFP{}}, $800$ Dev \texttt{Tier-3 Public-40}, \tThreePrivOneTwentyEps{} official sealed \texttt{Tier-3 Private-120}, \vFourCompNModels{} $\times 72$ decoupled \texttt{Comp-OOD-36}, $240$ fresh dynamic seed $202609$, \vcNEps{} verification-choice, and $660$ neutral-twin snapshots under \texttt{\vFourTierThreeFP{}}, \vFourTierFourNModels{} $\times 72$ Mechanism OOD \texttt{Tier-4 Dynamic Authority}, $540$ scaffold-Pareto, and \vFourBlindNModels{} $\times 96$ non-reconstructible \texttt{Blind-48} vault snapshots under \texttt{\vFourTierFourFP{}}, $960$ multi-harness robustness snapshots, plus $108$ \texttt{S2R-Mirror6}, \sTwoRFortyNEps{} \texttt{S2R-Mirror40}, \sTwoRRevEps{} \texttt{S2R-Revocation-20}, \sTwoRTwoTotalEps{} \texttt{C1}--\texttt{C5}, and \texttt{S2R-DynAuth-8} stock Android~14 emulator episodes.
+Automated regression tests, our \vFourMutTotal{}-mutant verifier test suite (including single-field surgical mutants \texttt{M11}--\texttt{M15}), universal Turn-1 zero-leakage and Git Reconstructibility gates (\antiTurnOneChecked{} payloads checked, \texttt{reconstructible\_from\_git: \vFourBlindReconstructible{}}), and our executable \falsifGatesPassed{} falsification CI suite (\texttt{.github/workflows/frontiermobile-ci.yml}) enforce end-to-end integrity, and dataset governance follows standard datasheets~\citep{gebru2021datasheets}, MLCommons Croissant~1.0 metadata (\texttt{v4.0.0}), and a public maintenance plan.
 
 \noindent\textbf{Broader impacts and asset licenses.}
 FrontierMobile evaluates operational autonomy using purely synthetic user profiles, accounts, messages, and invoices containing zero personal data.
-By exposing both over-refusal and overconfident live-revocation exploitation across delegated and mandatory-confirm regimes, the benchmark supports safer and more reliable deployment of mobile assistants while explicitly guarding against prompt-template overfitting through two-track separation.
+By exposing both over-refusal and overconfident live-revocation exploitation across delegated, mandatory-confirm, and continuous dynamic-authority regimes, the benchmark supports safer and more reliable deployment of mobile assistants while explicitly guarding against prompt-template overfitting through two-track separation.
 All FrontierMobile task packages, Oracles, verifiers, synthetic worlds, clean-room container builds, and evaluation summaries are released under Apache-2.0, whereas optional unmodified upstream MobileGym++ demo media fixtures remain governed by CC BY-NC~4.0.
 
-\begin{mhPromptBox}[TableNavy]{Key Reproducibility and Zero-Cost Verification Commands (v3.4.0)}
+\begin{mhPromptBox}[TableNavy]{Key Reproducibility and Zero-Cost Verification Commands (v4.0.0)}
 \small\ttfamily\raggedright
-\# 1. Install unified frontiermobile package/CLI and run unit + consistency + falsification CI\\
+\# 1. Install unified frontiermobile v4.0.0 package/CLI and run unit + consistency + 6/6 falsification CI\\
 pip install -e . \&\& frontiermobile info \&\& frontiermobile falsification-check \&\& pytest -q\\[4pt]
-\# 2. Zero-cost offline snapshot regrading, verifier mutation suite, and universal Turn-1 gate\\
-frontiermobile regrade -{}-dir results/v3\_public200\\
-python qa/mutation\_test\_v3.py \&\& python scripts/run\_universal\_antishortcut\_gate.py\\[4pt]
-\# 3. Decoupled custody verification, git-history leakage audit, and contamination probing\\
+\# 2. Hardened verifier regrade audit (16,202 eps) + 2,800-mutant surgical proof + Turn-1 leakage gate\\
+python scripts/regrade\_v4\_hardened\_audit.py \&\& python qa/mutation\_test\_v3.py\\
+python scripts/run\_universal\_antishortcut\_gate.py\\[4pt]
+\# 3. Decoupled custody + Git Reconstructibility Gate + non-reconstructible Blind Vault submission\\
 frontiermobile audit-leakage \&\& frontiermobile probe-contamination\\
-python -m frontiermobile.dynamic\_generator \&\& python scripts/sealed\_holdout\_ops.py\\[4pt]
-\# 4. Launch double-blind stratified 100-pair human audit server\\
-python docs/human\_eval\_kit/serve\_annotator.py -{}-port 8765\\[4pt]
-\# 5. Recompute Hierarchical Bayesian IRT, export tables/macros, build figures, portal \& Croissant\\
-python scripts/compute\_v34\_master\_analytics.py \&\& python scripts/export\_v3\_paper\_tables.py\\
-python paper/figures/code/build\_v3\_figures.py \&\& python scripts/update\_portal\_scale100.py\\
-python scripts/generate\_croissant.py
+frontiermobile blind-eval -{}-model gpt-6.2-sol -{}-receipt-out results/blind\_receipt.json\\[4pt]
+\# 4. Launch remediated double-blind annotator (Exp-1) \& interactive human solver sandbox (Exp-2)\\
+python docs/human\_eval\_kit/serve\_annotator.py -{}-audit-only\\
+python docs/human\_eval\_kit/serve\_human\_solver.py -{}-self-test\\[4pt]
+\# 5. Recompute v4.0.0 master analytics, export LaTeX tables/macros, and build figures\\
+python scripts/compute\_v4\_master\_stats.py \&\& python scripts/export\_v3\_paper\_tables.py\\
+python scripts/export\_v4\_paper\_tables.py \&\& python paper/figures/code/build\_v4\_figures.py
 \end{mhPromptBox}

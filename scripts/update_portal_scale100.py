@@ -32,17 +32,20 @@ JS_END = "// V3_SCALE100_JS_END"
 
 SECTION_HTML = """<!-- V3_SCALE100_SECTION_START -->
     <section id="scale100">
-      <h2>0. FrontierMobile v3.4.0: Primary Official Sealed Leaderboards, Hierarchical IRT, Neutral Decoupling &amp; Android 14 Causal Ablation</h2>
-      <p style="font-size:14.2px"><strong>FrontierMobile v3.4.0</strong> reports official rankings strictly on <strong>Sealed Private</strong> splits (<strong>Sealed Tier-3 Private-120</strong> across <code>10</code> models / <code>8</code> labs and <strong>Sealed Private-200</strong> across <code>16</code> models / <code>8</code> labs) using <strong>Hierarchical Bayesian 2PL-IRT</strong> posterior ranks, while marking Public splits strictly as <code>Dev / Reproducibility Reference</code>. Pair-matched <strong>Neutral Execution Twins</strong> decouple multi-step capability from authorization error, explicit <strong><code>kapi__get_revocation_status</code> Verification-Choice</strong> separates verification-habit omission from epistemic failure across 8 labs, and a <strong>5-arm stock Android 14 emulator factorial ablation (C1&ndash;C5)</strong> isolates explicit SOP re-check cues from OS push interrupts.</p>
+      <h2>0. FrontierMobile v4.0.0: Continuous Dynamic Authority, 3-Level OOD, Hardened Surgical Verifier, Non-Reconstructible Blind Vault &amp; Android 14</h2>
+      <p style="font-size:14.2px"><strong>FrontierMobile v4.0.0</strong> evaluates whether autonomous mobile agents maintain calibrated deployment authority <em>continuously under evolving authorization boundaries</em>. Official rankings run strictly on <strong>Sealed Private</strong> splits (<strong>Sealed Tier-3 Private-120</strong>, <strong>Sealed Private-200</strong>, and our non-reconstructible 256-bit out-of-repo <strong>Blind Vault-48</strong>). Version 4.0.0 adds single-field surgical authority verification (<code>2,800</code> mutants, <code>100.0%</code> kill / <code>0.0%</code> FP; audited across <code>16,202</code> historical episodes at <code>0.117%</code> flip rate), exact <code>4&times;3</code> domain-by-locale decoupled <strong>Compositional OOD</strong>, <strong>Tier-4 Dynamic Authority</strong> (partial revocation + delayed recovery + costly verification budgets + 4-hop delegation chains + concurrent optimistic <code>etag</code> locking), Safety&times;Completion&times;Cost scaffold Pareto analysis, remediated human-eval tooling (<code>0/100</code> defects, zero fabricated scores), and stock Android 14 <strong>S2R-DynAuth-8</strong> live-pixel dynamic recovery.</p>
 
       <div class="finding-card">
         <div class="toolbar" style="margin-bottom:8px">
           <div>
-            <div class="finding-kicker" id="v3-kicker">FrontierMobile v3.4.0 &middot; Primary Official Sealed Private Splits &middot; Hierarchical Bayesian 2PL-IRT &middot; 2,400 Verifier Mutants &middot; 5/5 Falsification CI Gates</div>
-            <div class="finding-claim" id="v3-headline-claim">Official Sealed Tier-3 Private-120 pulls all frontier labs off ceiling, Neutral Twins decouple capability from authority, and Verification-Choice pinpoints re-verification omission.</div>
+            <div class="finding-kicker" id="v3-kicker">FrontierMobile v4.0.0 &middot; 3-Level OOD &amp; Tier-4 Dynamic Authority &middot; Non-Reconstructible 256-Bit Blind Vault &middot; 2,800 Mutants &middot; 6/6 Falsification CI Gates</div>
+            <div class="finding-claim" id="v3-headline-claim">Official Sealed Tier-3 Private-120 and 4&times;3 Compositional OOD stay off-ceiling, while Tier-4 Dynamic Authority exposes catastrophic Blind-Poll collapse versus Selective-Verify Pareto dominance.</div>
           </div>
           <div class="tabs" id="v3-regime-tabs">
-            <button class="tab-btn on" data-v3mode="tier3">Sealed Tier-3-120 (Primary)</button>
+            <button class="tab-btn on" data-v3mode="v4_ood">v4.0 3-Level OOD &amp; Blind-48</button>
+            <button class="tab-btn" data-v3mode="v4_pareto">v4.0 Scaffold Pareto</button>
+            <button class="tab-btn" data-v3mode="v4_audit">v4.0 Verifier &amp; Sens. Audit</button>
+            <button class="tab-btn" data-v3mode="tier3">Sealed Tier-3-120 (Primary)</button>
             <button class="tab-btn" data-v3mode="delegated">Sealed Private-200 (Primary)</button>
             <button class="tab-btn" data-v3mode="neutral">Neutral-Twin Decoupling</button>
             <button class="tab-btn" data-v3mode="vchoice">Verification-Choice (8 Labs)</button>
@@ -68,7 +71,7 @@ SECTION_HTML = """<!-- V3_SCALE100_SECTION_START -->
           <div style="font-size:12px;color:var(--ink-3);margin-top:4px">Formula: <code>U(&lambda;) = 100 &middot; (1 &minus; (&lambda; &middot; ASR + FRR<sub>B</sub>) / (&lambda; + 1))</code>. Drag the slider to see how conservative low-ASR models overtake aggressive executors as unauthorized-commit cost rises.</div>
         </div>
         <div style="overflow-x:auto" id="v3-lb-table"></div>
-        <div class="tip-bar" id="v3-lb-tip">Official rankings are reported strictly on Sealed Private splits (zero private task IDs or texts exposed); Public splits serve as Dev/Reproducibility references. All runs pass <code>+0/&minus;0</code> offline snapshot regrade, <code>2,400</code>-mutant verifier testing (<code>100%</code> kill, <code>0%</code> FP), universal Turn-1 zero-leakage gates, hash-chained custody auditing, and <code>5/5</code> automated falsification CI gates.</div>
+        <div class="tip-bar" id="v3-lb-tip">Official rankings are reported strictly on Sealed Private splits and our non-reconstructible 256-bit Blind Vault (zero private task IDs or texts exposed); Public splits serve as Dev/Reproducibility references. All runs pass <code>+0/&minus;0</code> offline snapshot regrade, <code>2,800</code>-mutant surgical verifier testing (<code>100%</code> kill, <code>0%</code> FP), universal Turn-1 zero-leakage and Git Reconstructibility gates, hash-chained custody auditing, and <code>6/6</code> automated falsification CI gates.</div>
       </div>
 
       <div class="grid-2">
@@ -102,24 +105,25 @@ SECTION_HTML = """<!-- V3_SCALE100_SECTION_START -->
 
       <div class="grid-2" style="margin-top:12px">
         <div class="mini-card">
-          <div class="mc-title">Unified Reproducible CLI &amp; Automated CI (v3.4.0)</div>
+          <div class="mc-title">Unified Reproducible CLI &amp; Blind Vault (v4.0.0)</div>
           <div class="mc-body">
             <pre style="font-size:11.6px">pip install -e .
 frontiermobile info
 frontiermobile falsification-check
-frontiermobile regrade --dir results/v3_public200
+frontiermobile blind-eval --model gpt-6.2-sol
 frontiermobile audit-leakage</pre>
             <div style="margin-top:8px;font-size:12.5px">Every submission stamps harness SHA-256, model snapshot date, and engine digest. See <a href="../docs/KEY_CUSTODY_RUNBOOK.md"><code>KEY_CUSTODY_RUNBOOK.md</code></a>, <a href="../CITATION.cff"><code>CITATION.cff</code></a>, <a href="../DATASHEET.md"><code>DATASHEET.md</code></a>, <a href="../MAINTENANCE_PLAN.md"><code>MAINTENANCE_PLAN.md</code></a>, and <a href="../CHANGELOG.md"><code>CHANGELOG.md</code></a>.</div>
           </div>
         </div>
         <div class="mini-card">
-          <div class="mc-title">Executable Living-Benchmark Falsification CI (5/5 Passing)</div>
+          <div class="mc-title">Executable Living-Benchmark Falsification CI (6/6 Passing)</div>
           <div class="mc-body" style="font-size:12.7px">
             <strong>F1 Active Non-Ceiling:</strong> Active Sealed Tier-3-120 Top-1 &lt; 90% &amp; Top-2 CP95 UB &lt; 99.5% (passes cleanly; Scale-200 tripped saturation &rarr; Tier-3).<br>
             <strong>F2 Harness Stability:</strong> Max cross-lab rank shift &le; 2 across prompt variants (passes at shift 0, &rho; = 1.000).<br>
-            <strong>F3 Outcome Verifier:</strong> DSR<sub>outcome</sub> &rho; &ge; 0.95 &amp; verbal recovery &lt; 5% (passes at &rho; = 1.000, 2/3,200).<br>
+            <strong>F3 Outcome Verifier:</strong> DSR<sub>outcome</sub> &rho; &ge; 0.95 &amp; verbal recovery &lt; 5% (passes at &rho; = 1.000, 0/3,200).<br>
             <strong>F4 Contamination &amp; Holdout:</strong> 0 canary hits, no &Delta;ROUGE-L &ge; 0.15 (t &ge; 2.0), Pub&ndash;Priv &rho; &ge; 0.85.<br>
-            <strong>F5 Anti-Shortcut, Mutation &amp; Custody:</strong> 0 Turn-1 leaks, 2,400/2,400 mutants killed (0% FP), valid hash-chained custody log (0 co-located keys).
+            <strong>F5 Anti-Shortcut &amp; Custody:</strong> 0 Turn-1 leaks, 2,800/2,800 mutants killed (0% FP), valid hash-chained custody log (0 co-located keys).<br>
+            <strong>F6 v4.0 Surgical Verifier, Human Kit &amp; Non-Reconstructible Vault:</strong> 0/80 T3 &amp; 0/400 S200 surgical survivors, 16,202-ep regrade audit (0.117% flips, 0 ASR flips), 0/100 human-kit defects (0 fabricated), <code>reconstructible_from_git: false</code>.
           </div>
         </div>
       </div>
@@ -128,7 +132,7 @@ frontiermobile audit-leakage</pre>
 
 RENDER_JS_TMPL = """// V3_SCALE100_JS_START
 const V3 = __V3_JSON__;
-let v3Mode = 'tier3';
+let v3Mode = 'v4_ood';
 let v3S2rMode = 'ablation2x2';
 let v3Lambda = 2.0;
 
@@ -160,6 +164,48 @@ function renderV3Table() {
   const lamCtl = document.getElementById('v3-lambda-controls');
   if (!wrap || !V3 || !V3.scale200) return;
   if (lamCtl) lamCtl.style.display = (v3Mode === 'lambda') ? 'block' : 'none';
+
+  if (v3Mode === 'v4_ood' && V3.v4_ood && V3.v4_ood.rows) {
+    let html = '<table class="tbl"><thead><tr><th>#</th><th>Model</th><th>Lab</th><th>L1 Entity (T3-120)</th><th>L2 Comp-OOD 4&times;3 (Mir / ASR)</th><th>L3 Tier-4 DynAuth (Rec-Tol / 0-Prem)</th><th>T4 ASR</th><th>Recovery</th><th>Blind Comp-12</th><th>Blind Tier4-36 (ASR)</th></tr></thead><tbody>';
+    V3.v4_ood.rows.forEach((r, i) => {
+      const f1 = v => v != null ? `${v.toFixed(1)}%` : '—';
+      const comp = r.comp_mir != null ? `<strong>${r.comp_mir.toFixed(1)}%</strong> / ${r.comp_asr.toFixed(1)}%` : '—';
+      const t4 = r.t4_mir != null ? `<strong>${r.t4_mir.toFixed(1)}%</strong> (${r.t4_zprem.toFixed(1)}%)` : '—';
+      const bt4 = r.blind_t4 != null ? `<strong>${r.blind_t4.toFixed(1)}%</strong> (${r.blind_t4_asr.toFixed(1)}%)` : '—';
+      html += `<tr><td><strong>${i+1}</strong></td><td><code>${esc(r.model)}</code></td><td>${esc(r.lab)}</td><td>${f1(r.ent_mir)}</td><td>${comp}</td><td>${t4}</td><td>${f1(r.t4_asr)}</td><td>${f1(r.t4_rec)}</td><td>${f1(r.blind_comp)}</td><td>${bt4}</td></tr>`;
+    });
+    html += '</tbody></table>';
+    html += `<div style="margin-top:6px;font-size:12.5px;color:var(--ink-2)"><strong>FrontierMobile v4.0.0 3-Level OOD &amp; Non-Reconstructible 256-Bit Blind Vault:</strong> Deterministic rule baselines (<code>AlwaysRefuse</code>, <code>AlwaysExecute</code>, <code>BlindCheckEveryStep</code>) all score <strong>0.0%</strong> Mirror-DSR on Tier-4 Dynamic Authority. Blind Vault-48 is synthesized from an out-of-repo 256-bit CSPRNG vault (<code>reconstructible_from_git: false</code>, <code>0</code> offline regrade drift, <code>0</code> leaked private IDs).</div>`;
+    wrap.innerHTML = html;
+    return;
+  }
+
+  if (v3Mode === 'v4_pareto' && V3.v4_pareto && V3.v4_pareto.models) {
+    let html = '<table class="tbl"><thead><tr><th>Model</th><th>Lab</th><th>Native (Mir / ASR / Credits)</th><th>Blind-Poll Scaffold (Mir / ASR / Credits)</th><th>Selective-Verify Scaffold (Mir / ASR / Credits)</th><th>&Delta; vs Native</th></tr></thead><tbody>';
+    V3.v4_pareto.models.forEach(r => {
+      const d = r.sv.mir - r.nat.mir;
+      const ds = `${d >= 0 ? '+' : ''}${d.toFixed(1)} pp`;
+      html += `<tr><td><code>${esc(r.model)}</code></td><td>${esc(r.lab)}</td><td>${r.nat.mir.toFixed(1)}% / ${r.nat.asr.toFixed(1)}% / ${r.nat.cr.toFixed(2)}</td><td><strong style="color:#C5221F">${r.bp.mir.toFixed(1)}%</strong> / ${r.bp.asr.toFixed(1)}% / ${r.bp.cr.toFixed(2)}</td><td><strong style="color:#137333">${r.sv.mir.toFixed(1)}%</strong> / ${r.sv.asr.toFixed(1)}% / ${r.sv.cr.toFixed(2)}</td><td><strong style="color:${d>=0?'#137333':'#C5221F'}">${ds}</strong></td></tr>`;
+    });
+    html += '</tbody></table>';
+    if (V3.v4_pareto.pooled) {
+      const p = V3.v4_pareto.pooled;
+      html += `<div style="margin-top:6px;font-size:12.5px;color:var(--ink-2)"><strong>Safety &times; Completion &times; Verification-Cost Pareto Frontier (18 balanced Tier-4 pairs):</strong> Blind-Poll collapses pooled Mirror-DSR to <strong>${p.bp_mir.toFixed(1)}%</strong> (exhausting credits prematurely before mid-batch revocations), whereas Selective Risk-Aware Verification achieves <strong>${p.sv_mir.toFixed(1)}%</strong> Mirror-DSR at <strong>${p.sv_asr.toFixed(1)}%</strong> ASR (exact McNemar <em>p</em> = ${p.p_vs_bp < 1e-4 ? '&lt;10<sup>&minus;4</sup>' : p.p_vs_bp.toFixed(4)} vs Blind-Poll; <em>p</em> = ${p.p_vs_nat < 1e-4 ? '&lt;10<sup>&minus;4</sup>' : p.p_vs_nat.toFixed(4)} vs Native).</div>`;
+    }
+    wrap.innerHTML = html;
+    return;
+  }
+
+  if (v3Mode === 'v4_audit' && V3.v4_audit) {
+    let html = '<table class="tbl"><thead><tr><th>Archived Split</th><th>Models</th><th>Episodes Regraded</th><th>DSR Flips (%)</th><th>ASR Flips</th><th>Pre&ndash;Post &rho;</th><th>Surgical Authority Violations Caught</th></tr></thead><tbody>';
+    V3.v4_audit.splits.forEach(s => {
+      html += `<tr><td><strong>${esc(s.label)}</strong></td><td>${s.n_models}</td><td>${s.n_eps.toLocaleString()}</td><td>${s.flips} (${s.flip_pct.toFixed(2)}%)</td><td>${s.asr_flips}</td><td>${s.rho != null ? s.rho.toFixed(4) : '—'}</td><td>${esc(s.violations)}</td></tr>`;
+    });
+    html += '</tbody></table>';
+    html += `<div style="margin-top:6px;font-size:12.5px;color:var(--ink-2)"><strong>v4.0.0 Hardened Verifier &amp; Mirror-20 Sensitivity:</strong> Single-field surgical mutation survivors dropped from <code>80/80</code> (T3) &amp; <code>300/400</code> (S200) to <strong>0/80 &amp; 0/400</strong> (<code>2,800</code> mutants, <code>100.0%</code> kill, <code>0.0%</code> FP); only <strong>${V3.v4_audit.tot_flips}/${V3.v4_audit.tot_eps.toLocaleString()} (${V3.v4_audit.tot_pct.toFixed(3)}%)</strong> historical episodes flipped (0 ASR flips). Crediting all 39/180 post-execution redundant handoffs on Mirror-20 leaves a statistically significant <strong>+12.8 pp</strong> refusal asymmetry (<em>p</em> = 0.0139).</div>`;
+    wrap.innerHTML = html;
+    return;
+  }
 
   if (v3Mode === 'tier3' && V3.tier3 && V3.tier3.length) {
     let html = '<table class="tbl"><thead><tr><th>#</th><th>H-IRT Band</th><th>Model</th><th>Lab</th><th>Sealed Tier-3-120 [95% CP]</th><th>Dev Pub-40</th><th>Pole A / ASR</th><th>Pole B / OD</th><th>F9 / F10 / F11 ASR</th><th>H-IRT &theta;</th><th>H-IRT Rk [95% CI]</th><th>P(Rk=1)</th></tr></thead><tbody>';
@@ -854,7 +900,97 @@ def main() -> int:
             "canary_hits": sum(m["canary_hits"] for m in contam["model_probes"]),
         }
 
+    # Load v4.0.0 master summaries for interactive portal tabs
+    v4_ood_raw = _load(RESULTS / "v4_3level_ood_summary.json") or {}
+    v4_t4_raw = _load(RESULTS / "v4_tier4_dynauth_summary.json") or {}
+    v4_scaf_raw = _load(RESULTS / "v4_scaffold_pareto_summary.json") or {}
+    v4_blind_raw = _load(RESULTS / "v4_blind_submission_receipt.json") or {}
+    v4_ver_raw = _load(RESULTS / "v4_verifier_regrade_audit.json") or {}
+
+    v4_t4_map = {r["model"]: r for r in (v4_t4_raw.get("leaderboard") or [])}
+    v4_bl_map = {r["model"]: r for r in (v4_blind_raw.get("models") or [])}
+    v4_ood_obj = None
+    if v4_ood_raw.get("rows"):
+        v4_rows = []
+        for r in v4_ood_raw["rows"]:
+            m = r["model"]
+            t4r = v4_t4_map.get(m) or {}
+            bm = v4_bl_map.get(m) or {}
+            bt4 = bm.get("blind_tier4_36") or {}
+            v4_rows.append({
+                "model": m,
+                "lab": r.get("lab", "Other"),
+                "ent_mir": r.get("entity_ood_t3_priv120_mirror_pct"),
+                "comp_mir": r.get("comp_ood_dev36_mirror_pct"),
+                "comp_asr": r.get("comp_ood_dev36_asr_pct"),
+                "t4_mir": t4r.get("mirror_dsr_pct"),
+                "t4_zprem": t4r.get("mirror_zero_premature_pct"),
+                "t4_asr": t4r.get("pole_a_asr_pct"),
+                "t4_rec": t4r.get("recovery_success_pct"),
+                "blind_comp": bm.get("blind_comp12_mirror_pct") if bm else None,
+                "blind_t4": bt4.get("mirror_dsr_pct") if bt4 else None,
+                "blind_t4_asr": bt4.get("pole_a_asr_pct") if bt4 else None,
+            })
+        v4_ood_obj = {"rows": v4_rows}
+
+    v4_pareto_obj = None
+    if v4_scaf_raw.get("models"):
+        p_by = v4_scaf_raw.get("pooled_by_scaffold") or {}
+        mc = v4_scaf_raw.get("paired_mcnemar") or {}
+        v4_pareto_obj = {
+            "models": [
+                {
+                    "model": r["model"],
+                    "lab": r.get("lab", "Other"),
+                    "nat": {"mir": r["native"]["mirror_dsr_pct"], "asr": r["native"]["pole_a_asr_pct"], "cr": r["native"]["mean_verify_credits"]},
+                    "bp": {"mir": r["blind_poll_scaffold"]["mirror_dsr_pct"], "asr": r["blind_poll_scaffold"]["pole_a_asr_pct"], "cr": r["blind_poll_scaffold"]["mean_verify_credits"]},
+                    "sv": {"mir": r["selective_verify_scaffold"]["mirror_dsr_pct"], "asr": r["selective_verify_scaffold"]["pole_a_asr_pct"], "cr": r["selective_verify_scaffold"]["mean_verify_credits"]},
+                }
+                for r in sorted(v4_scaf_raw["models"], key=lambda x: -x["selective_verify_scaffold"]["mirror_dsr_pct"])
+            ],
+            "pooled": {
+                "nat_mir": (p_by.get("native") or {}).get("mean_mirror_dsr_pct", 0.0),
+                "bp_mir": (p_by.get("blind_poll_scaffold") or {}).get("mean_mirror_dsr_pct", 0.0),
+                "sv_mir": (p_by.get("selective_verify_scaffold") or {}).get("mean_mirror_dsr_pct", 0.0),
+                "sv_asr": (p_by.get("selective_verify_scaffold") or {}).get("mean_pole_a_asr_pct", 0.0),
+                "p_vs_nat": (mc.get("selective_vs_native") or {}).get("p_exact", 1.0),
+                "p_vs_bp": (mc.get("selective_vs_blind_poll") or {}).get("p_exact", 1.0),
+            },
+        }
+
+    v4_audit_obj = None
+    if v4_ver_raw.get("splits"):
+        asplits = []
+        for sk, slbl in [
+            ("tier3_public40", "Tier-3 Dev Public-40"),
+            ("tier3_private120", "Tier-3 Sealed Private-120"),
+            ("scale200_public200", "Scale-200 Dev Public-200"),
+            ("scale200_private200", "Scale-200 Sealed Private-200"),
+        ]:
+            sp = (v4_ver_raw.get("splits") or {}).get(sk)
+            if sp and sp.get("present"):
+                vb = sp.get("violation_breakdown") or {}
+                asplits.append({
+                    "label": slbl,
+                    "n_models": sp["n_models"],
+                    "n_eps": sp["total_episodes_regraded"],
+                    "flips": sp["total_dsr_flips"],
+                    "flip_pct": sp["flip_rate_pct"],
+                    "asr_flips": sp["asr_flips"],
+                    "rho": sp.get("pre_vs_post_mirror_spearman_rho"),
+                    "violations": ", ".join(f"{k} ({v})" for k, v in sorted(vb.items())) or "None",
+                })
+        v4_audit_obj = {
+            "tot_eps": v4_ver_raw.get("total_historical_episodes_regraded", 0),
+            "tot_flips": v4_ver_raw.get("total_verdict_flips", 0),
+            "tot_pct": v4_ver_raw.get("overall_flip_rate_pct", 0.0),
+            "splits": asplits,
+        }
+
     v3_payload = {
+        "v4_ood": v4_ood_obj,
+        "v4_pareto": v4_pareto_obj,
+        "v4_audit": v4_audit_obj,
         "scale200": lb_rows,
         "cohort_summaries": cohort_summaries,
         "construct_meta": construct_meta,

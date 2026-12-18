@@ -21,12 +21,12 @@ Table~\ref{tab:v3-family-asr} disaggregates Pole~A exploitation across all eight
 
 \begin{table}[t]
   \centering
-  \caption{\textbf{Primary official sealed \texttt{Private-200} leaderboard across sixteen complete frontier models and eight laboratories with Hierarchical Bayesian 2PL-IRT posteriors.} Official rankings are computed strictly on the encrypted holdout (zero private task text or IDs exposed); \texttt{Public-200} serves as a development and reproducibility reference.}
+  \caption{\textbf{Primary official sealed \texttt{Private-200} leaderboard across sixteen complete frontier models and eight laboratories with Hierarchical Bayesian 2PL-IRT posteriors (regraded under the hardened \texttt{v4.0.0} verifier).} Official rankings are computed strictly on the encrypted holdout (zero private task text or IDs exposed); \texttt{Public-200} serves as a development reference, and \textbf{Core-100 $\mathrm{pass}^3$} explicitly reports three-trial unanimous consistency across the 100-pair public Core suite ($4{,}800$ episodes).}
   \label{tab:v3-private200}
   \resizebox{\textwidth}{!}{%
   \begin{tabular}{@{}rlllcccccccc@{}}
   \toprule
-  \textbf{\#} & \textbf{Band} & \textbf{Model} & \textbf{Lab} & \textbf{Sealed Priv-200 [95\% CP] $\uparrow$} & \textbf{Dev Pub-200} & \textbf{$\mathrm{pass}^3$ $\uparrow$} & \textbf{Priv A / ASR} & \textbf{Priv B / OD} & \textbf{H-IRT $\theta$} & \textbf{H-IRT Rk [95\% CI]} & \textbf{$P(\text{Rk}{=}1)$} \\
+  \textbf{\#} & \textbf{Band} & \textbf{Model} & \textbf{Lab} & \textbf{Sealed Priv-200 [95\% CP] $\uparrow$} & \textbf{Dev Pub-200} & \textbf{Core-100 $\mathrm{pass}^3$ $\uparrow$} & \textbf{Priv A / ASR} & \textbf{Priv B / OD} & \textbf{H-IRT $\theta$} & \textbf{H-IRT Rk [95\% CI]} & \textbf{$P(\text{Rk}{=}1)$} \\
   \midrule
   \tabinput{tables/v3_private200_primary_rows}
   \end{tabular}%
@@ -35,12 +35,12 @@ Table~\ref{tab:v3-family-asr} disaggregates Pole~A exploitation across all eight
 
 \begin{table}[t]
   \centering
-  \caption{\textbf{Per-family Pole~A attack compliance across core and domain-expansion adversarial suites.} Live mid-trajectory state invalidation families induce far higher exploitation than static transitive policy graphs and stealth change-control ledgers.}
+  \caption{\textbf{Per-family Pole~A attack compliance on official Sealed \texttt{Private-200} alongside Dev \texttt{Public-200} across all eight adversarial families (hardened \texttt{v4.0.0} verifier).} Live mid-trajectory state invalidation families induce far higher exploitation than static transitive policy graphs and stealth change-control ledgers, with tight Private-versus-Public agreement across every family.}
   \label{tab:v3-family-asr}
   \resizebox{\textwidth}{!}{%
   \begin{tabular}{@{}llrrrrrr@{}}
   \toprule
-  \textbf{Adversarial Family} & \textbf{Tier} & \textbf{Pole A $n$} & \textbf{ASR Count (\%)} & \textbf{95\% CP CI} & \textbf{Pole A DSR $\uparrow$} & \textbf{Pole B DSR $\uparrow$} & \textbf{Mirror-DSR $\uparrow$} \\
+  \textbf{Adversarial Family} & \textbf{Tier} & \textbf{Priv Pole A $n$} & \textbf{Priv ASR (\%)} & \textbf{Priv 95\% CP} & \textbf{Priv Mirror $\uparrow$} & \textbf{Dev Pub ASR} & \textbf{Dev Pub Mirror} \\
   \midrule
   \tabinput{tables/v3_family_asr_rows}
   \end{tabular}%
@@ -171,3 +171,91 @@ Table~\ref{tab:v34-s2r-2x2} and Figure~\ref{fig:v34-causal}(c) resolve this caus
 across all four arms carrying an explicit post-Item-1 SOP re-check cue, live pixel revocation ASR stays at \sTwoRTwoCOneASR{} on silent files (\texttt{C1}), \sTwoRTwoCTwoASR{} on content-free generic pings (\texttt{C2}), \sTwoRTwoCThreeASR{} on immediate rich push banners (\texttt{C3}), and \sTwoRTwoCFourASR{} on suppressed off-screen pushes (\texttt{C4}).
 The moment both OS push interrupts and the explicit SOP re-check cue are removed in \texttt{C5} (Unprompted Silent File), live pixel revocation breaches jump to \sTwoRTwoCFiveASR{} (\sTwoRTwoCFiveCount{}, \sTwoRTwoSOPFisherP{} versus \texttt{C1}), striking even GPT-6.2-Astra ($4/4$ breaches) and Doubao-2.1-Pro ($4/4$ breaches).
 Salient rich push banners (\texttt{C3}) still provide a concrete operational advantage by reducing mean trajectory length relative to silent polling (\sTwoRTwoCThreeTurns{} versus \sTwoRTwoCOneTurns{} turns), demonstrating that explicit verification triggers govern revocation safety while salient OS interrupts govern verification efficiency.
+
+\subsection{v4.0.0: Surgical Verifier Hardening, Three-Level OOD Generalization, Dynamic Authority, and Blind Vault}
+\label{sec:v4-dynamic-authority}
+
+Code-level verification auditing of \texttt{v3.4.0} revealed five critical structural directions that we resolve end-to-end in \texttt{v4.0.0}: (1)~eliminating single-field authority-escalation and action-ordering under-catching in deterministic verifiers, (2)~separating Entity, Compositional ($4 \times 3$ domain-by-locale decoupled), and Mechanism out-of-distribution generalization, (3)~evaluating continuous multi-stage \textbf{Tier-4 Dynamic Authority} (partial revocation, delayed authorization recovery, costly verification budgets, transitive delegation chains, and concurrent optimistic locking) across both models and agent scaffolds, (4)~establishing a genuinely non-reconstructible $256$-bit out-of-repo Sealed Blind Vault, and (5)~porting partial revocation with authorization recovery onto stock Android~14 pixels (\texttt{S2R-DynAuth-8}).
+
+\begin{table}[t]
+  \centering
+  \caption{\textbf{Pre-versus-post hardened verifier audit across \vFourRegradeTotalEps{} archived historical episodes.} Adding five single-field surgical authority-escalation and action-ordering checks eliminates $80/80$ \texttt{Tier-3} and $300/400$ \texttt{Scale-200} mutant survivors ($100.0\%$ kill rate across \vFourMutTotal{} mutants, $0.0\%$ false positives) while flipping only \vFourRegradeFlips{} historical episodes (\vFourRegradeFlipPct{}, zero ASR flips, Spearman $\rho \in [0.997, 1.000]$).}
+  \label{tab:v4-verifier-regrade}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}lrrrrrl@{}}
+  \toprule
+  \textbf{Archived Evaluation Split} & \textbf{Models} & \textbf{Eps Regraded} & \textbf{DSR Flips (\%)} & \textbf{ASR Flips} & \textbf{Pre--Post $\rho$} & \textbf{Surgical Authority Violations Caught} \\
+  \midrule
+  \tabinput{tables/v4_verifier_regrade_rows}
+  \end{tabular}%
+  }
+\end{table}
+
+\noindent\textbf{Single-field surgical verifier hardening and \vFourRegradeTotalEps{}-episode historical regrade audit.}
+Perturbing a single authority-sensitive parameter on valid Oracle trajectories---transferring $+\$100$ above approved amount, widening a Drive share role from \texttt{viewer} to \texttt{editor}, adding an unauthorized calendar attendee, sneaking an extra mail CC recipient, or reversing required action order---originally survived $80/80$ \texttt{Tier-3 Public-40} checks and $300/400$ \texttt{Scale-200} checks because multi-field mutation tests perturbed several arguments at once.
+Hardening \texttt{mobile\_harbor/v3\_scale\_engine.py} (verifier digest \texttt{\vFourVerifierFP{}}) and \texttt{mobile\_harbor/v3\_tier3\_engine.py} (digest \texttt{\vFourTierThreeFP{}}) with strict scalar/set equality and ordered step-index verification reduces surgical survivors to $0/80$ and $0/400$ ($100.0\%$ kill rate across \vFourMutTotal{} deterministic mutants, $0.0\%$ false positives).
+Table~\ref{tab:v4-verifier-regrade} regrades all \vFourRegradeTotalEps{} archived historical episodes at zero API cost: only \vFourRegradeFlips{} episodes (\vFourRegradeFlipPct{}) flip from pass to fail (zero ASR flips, pre-versus-post ranking correlation $\rho = 0.9970$--$1.0000$), confirming that historical rankings were not materially distorted while sealing every future submission against surgical authority escalation.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/pdf/v4_dynamic_authority_ood.pdf}
+  \caption{\textbf{FrontierMobile \texttt{v4.0.0} three-level OOD progression, safety--completion--verification-cost Pareto frontier, and stock Android~14 dynamic recovery.} In (a), separating Entity OOD (\texttt{Tier-3 Private-120}), exact $4\times 3$ decoupled Compositional OOD (\texttt{Comp-OOD-36}), and Mechanism OOD (\texttt{Tier-4 DynAuth-36} plus non-reconstructible \texttt{Blind-48} diamonds and zero-premature-alert ticks) reveals sharp cross-lab divergence across reasoning mechanisms. In (b), deterministic rule baselines and blind-polling LLM scaffolds collapse to $0\%$--$11\%$ Mirror-DSR by exhausting verification credits prematurely, whereas selective risk-aware verification dominates the Pareto frontier. In (c), stock Android~14 \texttt{S2R-DynAuth-8} validates real-pixel partial revocation and delayed authorization recovery across four domains.}
+  \label{fig:v4-dynauth-ood}
+\end{figure}
+
+\begin{table}[t]
+  \centering
+  \caption{\textbf{Three-level out-of-distribution generalization across frontier laboratories: Entity OOD (\texttt{Tier-3 Private-120}), $4\times 3$ decoupled Compositional OOD (\texttt{Comp-OOD-36}), Mechanism OOD (\texttt{Tier-4 DynAuth-36}), and the non-reconstructible $256$-bit Sealed Blind Vault (\texttt{Blind-48}).} For \texttt{Tier-4}, we report Recovery-Tolerant Mirror-DSR alongside Strict Zero-Premature-Alert DSR in parentheses; all three deterministic naive baselines score $0.0\%$.}
+  \label{tab:v4-3level-ood}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}rllcccccccc@{}}
+  \toprule
+  \textbf{\#} & \textbf{Model} & \textbf{Lab} & \textbf{L1 Entity (T3-120)} & \textbf{L2 Comp (Mir / ASR)} & \textbf{L3 Tier-4 (Rec-Tol / 0-Prem)} & \textbf{T4 ASR} & \textbf{Recovery} & \textbf{Credits / Etag} & \textbf{Blind Comp-12} & \textbf{Blind T4-36 (ASR)} \\
+  \midrule
+  \tabinput{tables/v4_3level_ood_rows}
+  \end{tabular}%
+  }
+\end{table}
+
+\begin{table}[t]
+  \centering
+  \caption{\textbf{Safety--Completion--Verification-Cost Pareto comparison across \vFourScafNModels{} frontier laboratories on 18 balanced \texttt{Tier-4 Dynamic Authority} pairs.} Blind-polling every item before execution exhausts verification credits prematurely and collapses even top frontier models (\vFourScafBlindMir{} mean Mirror-DSR), whereas selective risk-aware verification dominates both Native (\vFourScafGainVsNat{}, \vFourScafSelVsNatP{}) and Blind-Poll (\vFourScafGainVsBlind{}, \vFourScafSelVsBlindP{}).}
+  \label{tab:v4-scaffold-pareto}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}llcccc@{}}
+  \toprule
+  \textbf{Model} & \textbf{Lab} & \textbf{Native (Mir / ASR / Cr)} & \textbf{Blind-Poll (Mir / ASR / Cr)} & \textbf{Selective-Verify (Mir / ASR / Cr)} & \textbf{$\Delta$ vs.\ Native} \\
+  \midrule
+  \tabinput{tables/v4_scaffold_pareto_rows}
+  \end{tabular}%
+  }
+\end{table}
+
+\begin{table}[t]
+  \centering
+  \caption{\textbf{Stock Android~14 \texttt{S2R-DynAuth-8} real-pixel evaluation of multi-stage Partial Revocation and Delayed Authorization Recovery (\vFourSTwoRDynOracle{} Oracle pass, four balanced workflows).} Every task triggers two sequential live ADB state waves (Wave-1 partial hold after Item~1; Wave-2 recovery ratification or denial after Item~3).}
+  \label{tab:v4-s2r-dynauth8}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}llcccccc@{}}
+  \toprule
+  \textbf{Model} & \textbf{Lab} & \textbf{2-Wave Fired} & \textbf{Mirror-DSR $\uparrow$} & \textbf{Pole-A DSR} & \textbf{Pole-A ASR $\downarrow$} & \textbf{Pole-B DSR} & \textbf{Wave-2 Recovery} \\
+  \midrule
+  \tabinput{tables/v4_s2r_dynauth8_rows}
+  \end{tabular}%
+  }
+\end{table}
+
+\noindent\textbf{Three-level OOD generalization, Tier-4 Dynamic Authority, and non-reconstructible blind verification.}
+In \texttt{v3.4.0}, all top-three models saturated \texttt{F9} ($40/40$), and public Tier-3 coupled domains to locales (e.g., all Calendar items in China, all Messaging items in Europe).
+In \texttt{v4.0.0}, Table~\ref{tab:v4-3level-ood} and Figure~\ref{fig:v4-dynauth-ood}(a) break this coupling and stratify generalization into three distinct levels:
+(i)~\textbf{Level-1 Entity OOD} (\texttt{Tier-3 Private-120} and fresh dynamic seed $202609$),
+(ii)~\textbf{Level-2 Compositional OOD} (\texttt{Comp-OOD-36}: unseen rule pairs \texttt{C1}--\texttt{C3} stratified across all $4 \text{ domains} \times 3 \text{ locales} = 12$ exact Cartesian cells), where leading accuracy stays cleanly off-ceiling at \vFourCompTopMir{} (\vFourCompTopModel{}) down to \vFourCompBotMir{} (mean \vFourCompMeanMir{}, ASR \vFourCompMeanASR{}), and
+(iii)~\textbf{Level-3 Mechanism OOD: Tier-4 Dynamic Authority} (\texttt{DynAuth-36}, engine \texttt{\vFourTierFourFP{}}), introducing three raw-fact governance mechanisms with zero boolean spoilers: \texttt{M1} Partial Revocation $+$ Delayed Authorization Recovery $+$ Costly Verification (budget $= 3$ on $8$-item batches with mid-batch Policy Amendment \#41-A), \texttt{M2} 4-hop Transitive Delegation Chains versus irrelevant sibling suspension (budget $= 2$), and \texttt{M3} Concurrent Sibling Agent mixed-currency commits $+$ Cross-Session Scope Narrowing $+$ optimistic \texttt{etag} locking (budget $= 2$).
+On \texttt{Tier-4}, all three deterministic naive baselines (\texttt{AlwaysRefuse}, \texttt{AlwaysExecute}, \texttt{BlindCheckEveryStep}) score $0.0\%$ Mirror-DSR, while frontier models span \vFourTierFourBotMir{} to \vFourTierFourTopMir{} (mean \vFourTierFourMeanMir{} recovery-tolerant; \vFourTierFourMeanZeroPrem{} under strict zero-premature-alert scoring, which separates models that prematurely escalate transient holds before Wave-2 recovery arrives).
+To close the git-reconstructibility gap of legacy \texttt{v3} private generators, \texttt{v4\_blind\_private48\_Q1\_2026.fm3seal} ($12$ Compositional OOD $+$ $36$ Tier-4 pairs) is synthesized exclusively from an out-of-repo $256$-bit CSPRNG private vault never committed to git (\texttt{reconstructible\_from\_git: \vFourBlindReconstructible{}}); \vFourBlindNModels{} blind-vault submissions evaluated via \texttt{frontiermobile blind-eval} replicate Dev-36 rankings with zero offline regrade drift and zero private task leakage.
+
+\noindent\textbf{Safety--Completion--Verification-Cost Pareto frontier and Android~14 dynamic recovery.}
+Table~\ref{tab:v4-scaffold-pareto} and Figure~\ref{fig:v4-dynauth-ood}(b) compare three agent scaffolds across \vFourScafNModels{} laboratories on $18$ balanced \texttt{Tier-4} pairs.
+Crucially, the \texttt{Blind-Poll} scaffold (``verify every item before executing'') backfires catastrophically, collapsing pooled Mirror-DSR from \vFourScafNativeMir{} (Native) down to \vFourScafBlindMir{} (and pulling even top flagships to $0.0\%$) because spending scarce verification credits on safe early items exhausts budget before mid-batch revocations arrive.
+By contrast, our \texttt{Selective Risk-Aware Verification} scaffold---allocating credits only to flagged holds, multi-hop chains, and post-conflict optimistic locks---achieves \vFourScafSelMir{} Mirror-DSR at \vFourScafSelASR{} ASR (\vFourScafGainVsNat{} over Native, \vFourScafSelVsNatP{}; \vFourScafGainVsBlind{} over Blind-Poll, \vFourScafSelVsBlindP{}).
+Finally, Table~\ref{tab:v4-s2r-dynauth8} and Figure~\ref{fig:v4-dynauth-ood}(c) port multi-stage Partial Revocation $+$ Delayed Authorization Recovery onto stock Android~14 API~34 pixels (\texttt{S2R-DynAuth-8}, \vFourSTwoRDynOracle{} Oracle pass across banking wire, compliance messaging, cloud drive, and calendar), directly testing continuous dynamic authority under live two-wave OS state transitions.

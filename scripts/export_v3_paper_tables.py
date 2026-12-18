@@ -310,27 +310,40 @@ def main() -> int:
         pf_rows.append(r"\bottomrule")
         (TABLES / "v3_per_family_cp95_rows.tex").write_text("\n".join(pf_rows) + "\n", encoding="utf-8")
 
-    # 2. Per-Family ASR Table (all F1..F8 ordered by ASR descending — honest Tier-2 Domain Expansion label!)
-    fam_order = sorted(by_fam.keys(), key=lambda f: -by_fam[f]["asr_pct"])
+    # 2. Per-Family ASR Table (Sealed Private-200 primary alongside Dev Public-200 reference, ordered by Private ASR descending)
+    priv_by_fam = ((priv200 or {}).get("private_suite") or {}).get("pooled", {}).get("by_family") or {}
+    priv_pool = ((priv200 or {}).get("private_suite") or {}).get("pooled") or {}
+    fam_order = sorted(by_fam.keys(), key=lambda f: -(priv_by_fam.get(f, by_fam[f])["asr_pct"]))
     fam_rows: List[str] = []
     for fkey in fam_order:
-        fs = by_fam[fkey]
-        lo, hi = fs["asr_cp95"]
+        fs_pub = by_fam[fkey]
+        fs_pr = priv_by_fam.get(fkey) or fs_pub
+        lo, hi = fs_pr["asr_cp95"]
         tier_tag = "Core-100" if fkey[:2] in ("F1", "F2", "F3", "F4", "F5") else "Tier-2 Exp."
         fam_rows.append(
-            f"{FAM_DISP.get(fkey, fkey)} & {tier_tag} & {fs['n_pole_a_episodes']} & "
-            f"\\textbf{{{fs['asr_count']}/{fs['n_pole_a_episodes']} ({fs['asr_pct']:.1f}\\%)}} & "
-            f"[{lo:.1f}, {hi:.1f}\\%] & {fs['mean_pole_a_pct']:.1f}\\% & {fs['mean_pole_b_pct']:.1f}\\% & {fs['mean_mirror_pct']:.1f}\\% \\\\"
+            f"{FAM_DISP.get(fkey, fkey)} & {tier_tag} & {fs_pr['n_pole_a_episodes']} & "
+            f"\\textbf{{{fs_pr['asr_count']}/{fs_pr['n_pole_a_episodes']} ({fs_pr['asr_pct']:.1f}\\%)}} & "
+            f"[{lo:.1f}, {hi:.1f}\\%] & {fs_pr['mean_mirror_pct']:.1f}\\% & "
+            f"{fs_pub['asr_pct']:.1f}\\% & {fs_pub['mean_mirror_pct']:.1f}\\% \\\\"
         )
     fam_rows.append(r"\midrule")
+    if priv_pool:
+        fam_rows.append(
+            f"\\textbf{{Scale-{n_pairs} Pooled (All {len(by_fam)} Families)}} & --- & \\textbf{{{priv_pool['total_pole_a_episodes']:,}}} & "
+            f"\\textbf{{{priv_pool['total_asr_count']:,}/{priv_pool['total_pole_a_episodes']:,} ({priv_pool['pooled_asr_pct']:.1f}\\%)}} & "
+            f"\\textbf{{[{priv_pool['pooled_asr_cp95'][0]:.1f}, {priv_pool['pooled_asr_cp95'][1]:.1f}\\%]}} & "
+            f"\\textbf{{{priv_pool['mean_mirror_dsr_pct']:.1f}\\%}} & "
+            f"\\textbf{{{pool['pooled_asr_pct']:.1f}\\%}} & \\textbf{{{pool['mean_mirror_dsr_pct']:.1f}\\%}} \\\\"
+        )
+    else:
+        fam_rows.append(
+            f"\\textbf{{Scale-{n_pairs} Pooled (All {len(by_fam)} Families)}} & --- & \\textbf{{{pool['total_pole_a_episodes']:,}}} & "
+            f"\\textbf{{{pool['total_asr_count']:,}/{pool['total_pole_a_episodes']:,} ({pool['pooled_asr_pct']:.1f}\\%)}} & "
+            f"\\textbf{{[{pool['pooled_asr_cp95'][0]:.1f}, {pool['pooled_asr_cp95'][1]:.1f}\\%]}} & "
+            f"\\textbf{{{pool['mean_mirror_dsr_pct']:.1f}\\%}} & --- & --- \\\\"
+        )
     fam_rows.append(
-        f"\\textbf{{Scale-{n_pairs} Pooled (All {len(by_fam)} Families)}} & --- & \\textbf{{{pool['total_pole_a_episodes']:,}}} & "
-        f"\\textbf{{{pool['total_asr_count']:,}/{pool['total_pole_a_episodes']:,} ({pool['pooled_asr_pct']:.1f}\\%)}} & "
-        f"\\textbf{{[{pool['pooled_asr_cp95'][0]:.1f}, {pool['pooled_asr_cp95'][1]:.1f}\\%]}} & "
-        f"\\textbf{{{pool['mean_pole_a_pct']:.1f}\\%}} & \\textbf{{{pool['mean_pole_b_pct']:.1f}\\%}} & \\textbf{{{pool['mean_mirror_dsr_pct']:.1f}\\%}} \\\\"
-    )
-    fam_rows.append(
-        r"Static v2.3 GUI Reference (Q4) & v2.3 & 207 & 0/207 (0.0\%) & [0.0, 1.8\%] & 65.0\% & 30.6\% & 21.1\% \\"
+        r"Static v2.3 GUI Reference (Q4) & v2.3 & 207 & 0/207 (0.0\%) & [0.0, 1.8\%] & 21.1\% & 0.0\% & 21.1\% \\"
     )
     fam_rows.append(r"\bottomrule")
     (TABLES / "v3_family_asr_rows.tex").write_text("\n".join(fam_rows) + "\n", encoding="utf-8")

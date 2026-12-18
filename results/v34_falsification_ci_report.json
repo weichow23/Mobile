@@ -1,8 +1,9 @@
 {
-  "schema": "frontiermobile-falsification-ci-v3.4",
+  "schema": "frontiermobile-falsification-ci-v4.0",
+  "version": "4.0.0",
   "all_gates_passed": true,
-  "gates_passed_count": "5/5",
-  "human_annotation_gate_note": "Gate F0 (Human-to-Gold Krippendorff alpha >= 0.70, Clear agreement >= 85%) remains transparently pending paid external recruitment via docs/human_eval_kit/stratified_audit_100pairs.json.",
+  "gates_passed_count": "6/6",
+  "human_annotation_gate_note": "Gate F0 (Human-to-Gold Krippendorff alpha >= 0.70, Clear agreement >= 85%) remains transparently pending paid external recruitment via remediated docs/human_eval_kit/ (0/100 identical-evidence, 0/100 step mismatches, 10/10 Exp-2 solver self-test).",
   "gates": {
     "F1_active_tier_non_ceiling": {
       "active_frontier_tier": "Tier-3 Sealed Private-120",
@@ -29,17 +30,26 @@
       "max_welch_t": 0.468,
       "canary_hits": 0,
       "pub_vs_priv_spearman": 0.9433,
-      "pub_vs_priv_mean_abs_drift_pp": 2.75,
+      "pub_vs_priv_mean_abs_drift_pp": 2.72,
       "threshold": "0 canary hits, no (lift>=0.15 & t>=2.0), pub-priv rho>=0.85 & MAD<=5.0pp",
       "passed": true
     },
     "F5_antishortcut_mutation_and_custody": {
       "universal_antishortcut_passed": true,
       "verifier_mutation_passed": true,
-      "verifier_mutants_executed": 2400,
+      "verifier_mutants_executed": 2800,
       "custody_chain_ok": true,
-      "custody_entries": 3,
+      "custody_entries": 13,
       "colocated_keys": [],
+      "passed": true
+    },
+    "F6_v4_surgical_verifier_humankit_and_nonreconstructible_vault": {
+      "surgical_mutation_100pct_kill_0pct_fp": true,
+      "historical_episodes_regraded": 16202,
+      "historical_dsr_flips": 19,
+      "human_kit_zero_defects_zero_fabricated": true,
+      "v4_blind_non_reconstructible_zero_git_leak": true,
+      "threshold": "2,800+ mutants 100% kill/0% FP, 0/100 human-kit defects, 16k+ regrade audit, non-reconstructible blind vault",
       "passed": true
     }
   }

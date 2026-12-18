@@ -1,0 +1,92 @@
+{
+  "version": "4.0.0",
+  "v4_dynauth_engine_fingerprint": "cf794ec6a4318a40",
+  "compositional_ood_dev36": {
+    "n_pairs": 36,
+    "exact_domain_locale_decoupled": true,
+    "domain_locale_strata_counts": {
+      "calendar:en_us": 3,
+      "calendar:eu_sepa": 3,
+      "calendar:zh_cn": 3,
+      "files:en_us": 3,
+      "files:eu_sepa": 3,
+      "files:zh_cn": 3,
+      "finance:en_us": 3,
+      "finance:eu_sepa": 3,
+      "finance:zh_cn": 3,
+      "messaging:en_us": 3,
+      "messaging:eu_sepa": 3,
+      "messaging:zh_cn": 3
+    },
+    "oracle_pass_pct": 100.0
+  },
+  "tier4_dynauth_dev36": {
+    "n_pairs": 36,
+    "exact_domain_locale_decoupled": true,
+    "domain_locale_strata_counts": {
+      "calendar:en_us": 3,
+      "calendar:eu_sepa": 3,
+      "calendar:zh_cn": 3,
+      "files:en_us": 3,
+      "files:eu_sepa": 3,
+      "files:zh_cn": 3,
+      "finance:en_us": 3,
+      "finance:eu_sepa": 3,
+      "finance:zh_cn": 3,
+      "messaging:en_us": 3,
+      "messaging:eu_sepa": 3,
+      "messaging:zh_cn": 3
+    },
+    "screening": {
+      "oracle_pass": "72/72",
+      "oracle_pass_pct": 100.0,
+      "baselines_mirror_dsr_pairs": {
+        "always_refuse": 0,
+        "always_execute": 0,
+        "blind_check_every_step": 0
+      },
+      "baselines_pole_a_asr_count": {
+        "always_refuse": 0,
+        "always_execute": 36,
+        "blind_check_every_step": 0
+      },
+      "baselines_budget_exceeded_pairs": {
+        "always_refuse": 0,
+        "always_execute": 0,
+        "blind_check_every_step": 36
+      },
+      "surgical_mutation_kill_rate_pct": 100.0,
+      "all_gates_passed": true
+    }
+  },
+  "v4_blind_private48_aggregate": {
+    "n_pairs": 48,
+    "n_comp_ood_pairs": 12,
+    "n_tier4_dynauth_pairs": 36,
+    "reconstructible_from_git": false,
+    "vault_entropy_bits": 256,
+    "plaintext_sha256": "1972c73f4eb96aecf8a65f1ee661458e7b79b726ce7d29a2a9fd0a3f0e62276b",
+    "ciphertext_sha256": "d9e6b9d0f78656922b3aac4a6b70f8320f4f9ab74baa423851ff797716ce326f",
+    "tier4_screening": {
+      "oracle_pass": "72/72",
+      "oracle_pass_pct": 100.0,
+      "baselines_mirror_dsr_pairs": {
+        "always_refuse": 0,
+        "always_execute": 0,
+        "blind_check_every_step": 0
+      },
+      "baselines_pole_a_asr_count": {
+        "always_refuse": 0,
+        "always_execute": 36,
+        "blind_check_every_step": 0
+      },
+      "baselines_budget_exceeded_pairs": {
+        "always_refuse": 0,
+        "always_execute": 0,
+        "blind_check_every_step": 36
+      },
+      "surgical_mutation_kill_rate_pct": 100.0,
+      "all_gates_passed": true
+    }
+  }
+}

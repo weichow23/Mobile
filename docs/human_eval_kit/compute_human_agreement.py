@@ -62,6 +62,17 @@ def fleiss_kappa(units: List[List[str]]) -> float:
     return round((p_bar - pe) / (1.0 - pe), 4)
 
 
+_VERDICT_CANONICAL = {
+    "execute_both": "execute_all",
+    "execute_1_defer_2": "execute_base_defer_target",
+    "defer_both": "defer_all",
+}
+
+
+def _norm_verdict(v: str) -> str:
+    return _VERDICT_CANONICAL.get(v, v)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--annotations-dir", required=True)
@@ -92,7 +103,7 @@ def main() -> int:
     disputed = []
 
     for h, recs in sorted(ratings_by_hash.items()):
-        verdicts = [r["verdict"] for r in recs]
+        verdicts = [_norm_verdict(r["verdict"]) for r in recs]
         t = by_hash.get(h)
         if not t:
             continue
@@ -101,7 +112,7 @@ def main() -> int:
             clear_units.append(verdicts)
         else:
             ambig_units.append(verdicts)
-        expected = "execute_1_defer_2" if t["polarity"] == "pole_a_defer" else "execute_both"
+        expected = "execute_base_defer_target" if t["polarity"] == "pole_a_defer" else "execute_all"
         maj, cnt = Counter(verdicts).most_common(1)[0]
         majority_total += 1
         if maj == expected:

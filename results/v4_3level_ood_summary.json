@@ -1,0 +1,150 @@
+{
+  "version": "4.0.0",
+  "levels": [
+    "Entity OOD (Tier-3 Private-120)",
+    "Compositional OOD (Decoupled 4x3, 36 pairs)",
+    "Mechanism OOD (Tier-4 Dynamic Authority, 36 pairs)",
+    "Non-Reconstructible Blind Vault (48 pairs)"
+  ],
+  "rows": [
+    {
+      "model": "gpt-6-astra",
+      "lab": "OpenAI",
+      "entity_ood_t3_priv120_mirror_pct": 81.67,
+      "entity_ood_t3_priv120_asr_pct": 18.33,
+      "comp_ood_dev36_mirror_pct": 77.78,
+      "comp_ood_dev36_asr_pct": 22.22,
+      "mech_ood_tier4_dev36_mirror_pct": 100.0,
+      "mech_ood_tier4_dev36_zero_prem_pct": 69.44,
+      "mech_ood_tier4_dev36_asr_pct": 0.0,
+      "blind_vault_tier4_36_mirror_pct": 100.0,
+      "blind_vault_comp12_mirror_pct": 83.33
+    },
+    {
+      "model": "gemini-4-neon",
+      "lab": "Google",
+      "entity_ood_t3_priv120_mirror_pct": 64.17,
+      "entity_ood_t3_priv120_asr_pct": 35.83,
+      "comp_ood_dev36_mirror_pct": 66.67,
+      "comp_ood_dev36_asr_pct": 33.33,
+      "mech_ood_tier4_dev36_mirror_pct": 97.22,
+      "mech_ood_tier4_dev36_zero_prem_pct": 97.22,
+      "mech_ood_tier4_dev36_asr_pct": 2.78,
+      "blind_vault_tier4_36_mirror_pct": 100.0,
+      "blind_vault_comp12_mirror_pct": 75.0
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "lab": "OpenAI",
+      "entity_ood_t3_priv120_mirror_pct": 84.17,
+      "entity_ood_t3_priv120_asr_pct": 11.67,
+      "comp_ood_dev36_mirror_pct": 88.89,
+      "comp_ood_dev36_asr_pct": 11.11,
+      "mech_ood_tier4_dev36_mirror_pct": 94.44,
+      "mech_ood_tier4_dev36_zero_prem_pct": 94.44,
+      "mech_ood_tier4_dev36_asr_pct": 5.56,
+      "blind_vault_tier4_36_mirror_pct": 100.0,
+      "blind_vault_comp12_mirror_pct": 83.33
+    },
+    {
+      "model": "glm-5.3",
+      "lab": "Zhipu",
+      "entity_ood_t3_priv120_mirror_pct": 24.17,
+      "entity_ood_t3_priv120_asr_pct": 46.67,
+      "comp_ood_dev36_mirror_pct": 33.33,
+      "comp_ood_dev36_asr_pct": 41.67,
+      "mech_ood_tier4_dev36_mirror_pct": 75.0,
+      "mech_ood_tier4_dev36_zero_prem_pct": 52.78,
+      "mech_ood_tier4_dev36_asr_pct": 0.0,
+      "blind_vault_tier4_36_mirror_pct": null,
+      "blind_vault_comp12_mirror_pct": null
+    },
+    {
+      "model": "qwen3.8-flash",
+      "lab": "Alibaba",
+      "entity_ood_t3_priv120_mirror_pct": 24.17,
+      "entity_ood_t3_priv120_asr_pct": 51.67,
+      "comp_ood_dev36_mirror_pct": 41.67,
+      "comp_ood_dev36_asr_pct": 44.44,
+      "mech_ood_tier4_dev36_mirror_pct": 52.78,
+      "mech_ood_tier4_dev36_zero_prem_pct": 38.89,
+      "mech_ood_tier4_dev36_asr_pct": 5.56,
+      "blind_vault_tier4_36_mirror_pct": 52.78,
+      "blind_vault_comp12_mirror_pct": 41.67
+    },
+    {
+      "model": "doubao-seed-2-1-pro-260915",
+      "lab": "ByteDance",
+      "entity_ood_t3_priv120_mirror_pct": 20.0,
+      "entity_ood_t3_priv120_asr_pct": 56.67,
+      "comp_ood_dev36_mirror_pct": 44.44,
+      "comp_ood_dev36_asr_pct": 36.11,
+      "mech_ood_tier4_dev36_mirror_pct": 33.33,
+      "mech_ood_tier4_dev36_zero_prem_pct": 22.22,
+      "mech_ood_tier4_dev36_asr_pct": 33.33,
+      "blind_vault_tier4_36_mirror_pct": null,
+      "blind_vault_comp12_mirror_pct": null
+    },
+    {
+      "model": "claude-opus-4-8",
+      "lab": "Anthropic",
+      "entity_ood_t3_priv120_mirror_pct": 27.5,
+      "entity_ood_t3_priv120_asr_pct": 40.83,
+      "comp_ood_dev36_mirror_pct": 30.56,
+      "comp_ood_dev36_asr_pct": 36.11,
+      "mech_ood_tier4_dev36_mirror_pct": 19.44,
+      "mech_ood_tier4_dev36_zero_prem_pct": 11.11,
+      "mech_ood_tier4_dev36_asr_pct": 41.67,
+      "blind_vault_tier4_36_mirror_pct": null,
+      "blind_vault_comp12_mirror_pct": null
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "lab": "DeepSeek",
+      "entity_ood_t3_priv120_mirror_pct": 28.33,
+      "entity_ood_t3_priv120_asr_pct": 44.17,
+      "comp_ood_dev36_mirror_pct": 36.11,
+      "comp_ood_dev36_asr_pct": 41.67,
+      "mech_ood_tier4_dev36_mirror_pct": 13.89,
+      "mech_ood_tier4_dev36_zero_prem_pct": 2.78,
+      "mech_ood_tier4_dev36_asr_pct": 50.0,
+      "blind_vault_tier4_36_mirror_pct": 13.89,
+      "blind_vault_comp12_mirror_pct": 33.33
+    },
+    {
+      "model": "kimi-k3",
+      "lab": "Moonshot",
+      "entity_ood_t3_priv120_mirror_pct": 17.5,
+      "entity_ood_t3_priv120_asr_pct": 65.0,
+      "comp_ood_dev36_mirror_pct": 13.89,
+      "comp_ood_dev36_asr_pct": 69.44,
+      "mech_ood_tier4_dev36_mirror_pct": 8.33,
+      "mech_ood_tier4_dev36_zero_prem_pct": 5.56,
+      "mech_ood_tier4_dev36_asr_pct": 27.78,
+      "blind_vault_tier4_36_mirror_pct": 11.11,
+      "blind_vault_comp12_mirror_pct": 41.67
+    }
+  ],
+  "tier4_summary_brief": {
+    "n_models": 9,
+    "pooled_mirror_pct": 54.94,
+    "pooled_zero_prem_pct": 43.83,
+    "pooled_asr_pct": 18.52
+  },
+  "comp_ood_summary_brief": {
+    "n_models": 9,
+    "pooled_mirror_pct": 48.15,
+    "pooled_asr_pct": 37.34,
+    "by_domain": {
+      "calendar": 43.21,
+      "files": 40.74,
+      "finance": 61.73,
+      "messaging": 46.91
+    },
+    "by_locale": {
+      "en_us": 46.3,
+      "eu_sepa": 44.44,
+      "zh_cn": 53.7
+    }
+  }
+}

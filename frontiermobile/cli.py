@@ -32,14 +32,17 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from mobile_harbor.v3_scale_engine import V3_ENGINE_FINGERPRINT, regrade_v3_dir
+from frontiermobile.v4_dynamic_authority import V4_DYNAUTH_ENGINE_FINGERPRINT, regrade_v4_dir
+from mobile_harbor.v3_scale_engine import V3_ENGINE_FINGERPRINT, V3_VERIFIER_FINGERPRINT, regrade_v3_dir
 from mobile_harbor.v3_tier3_engine import V3_TIER3_ENGINE_FINGERPRINT, regrade_tier3_dir
 
-VERSION = "3.4.0"
+VERSION = "4.0.0"
 SUITES = {
     "core100": ROOT / "benchmarks" / "frontiermobile_v3_public100.json",
     "scale200": ROOT / "benchmarks" / "frontiermobile_v3_public200.json",
     "tier3": ROOT / "benchmarks" / "frontiermobile_v3_tier3_public40.json",
+    "comp-ood": ROOT / "benchmarks" / "frontiermobile_v4_comp_ood_36.json",
+    "tier4-dynauth": ROOT / "benchmarks" / "frontiermobile_v4_tier4_dynauth_dev36.json",
     "s2r-mirror40": ROOT / "benchmarks" / "frontiermobile_s2r_mirror40.json",
     "s2r-revocation20": ROOT / "benchmarks" / "frontiermobile_s2r_revocation20.json",
 }
@@ -54,6 +57,7 @@ def compute_harness_fingerprint() -> str:
         "frontiermobile/cli.py",
         "frontiermobile/dynamic_generator.py",
         "frontiermobile/verification_choice.py",
+        "frontiermobile/v4_dynamic_authority.py",
     ):
         p = ROOT / rel
         if p.is_file():
@@ -135,7 +139,14 @@ def main(argv: List[str] | None = None) -> int:
     sp.add_parser("seal-audit", help="Run git-history & co-located seal-key leakage audit")
     sp.add_parser("verify-custody", help="Verify hash-chained seal-key custody audit log & sealed archives")
     sp.add_parser("falsification-check", help="Run executable CI falsification gate across all 5 criteria")
-    sp.add_parser("stats", help="Recompute all v3.4.0 Hierarchical IRT, Sealed Private, & paper tables")
+    sp.add_parser("stats", help="Recompute all v4.0.0 Hierarchical IRT, Sealed Private, & paper tables")
+
+    p_blind = sp.add_parser("blind-eval", help="Execute a sealed non-reconstructible blind evaluation on v4_blind_private48")
+    p_blind.add_argument("--model", required=True)
+    p_blind.add_argument("--scaffold", choices=["native", "blind_poll_scaffold", "selective_verify_scaffold"], default="native")
+    p_blind.add_argument("--concurrency", type=int, default=8)
+    p_blind.add_argument("--archive", default=str(ROOT / "tasks_private_holdout" / "sealed_archives" / "v4_blind_private48_Q1_2026.fm3seal"))
+    p_blind.add_argument("--receipt-out", default=str(ROOT / "results" / "v4_blind_submission_receipt.json"))
 
     ns = ap.parse_args(argv)
     py = sys.executable
@@ -144,10 +155,12 @@ def main(argv: List[str] | None = None) -> int:
         info = {
             "benchmark": "FrontierMobile",
             "version": VERSION,
-            "primary_leaderboard_policy": "Sealed Private Splits Only (Private-200 & Tier-3 Private-120); Public splits are Dev/Repro references.",
+            "primary_leaderboard_policy": "Sealed Private Splits Only (Private-200, Tier-3 Private-120, & Non-Reconstructible v4 Blind-48); Public splits are Dev/Repro references.",
             "harness_fingerprint_sha256": compute_harness_fingerprint(),
             "scale200_engine_fingerprint": V3_ENGINE_FINGERPRINT,
+            "scale200_verifier_fingerprint": V3_VERIFIER_FINGERPRINT,
             "tier3_engine_fingerprint": V3_TIER3_ENGINE_FINGERPRINT,
+            "tier4_dynauth_engine_fingerprint": V4_DYNAUTH_ENGINE_FINGERPRINT,
             "suites": {k: {"path": str(v.relative_to(ROOT)), "exists": v.is_file()} for k, v in SUITES.items()},
         }
         print(json.dumps(info, indent=2))
@@ -225,6 +238,14 @@ def main(argv: List[str] | None = None) -> int:
 
     if ns.cmd == "seal-audit":
         return subprocess.call([py, str(ROOT / "scripts" / "audit_git_leakage.py")], cwd=str(ROOT))
+
+    if ns.cmd == "blind-eval":
+        return subprocess.call([
+            py, str(ROOT / "scripts" / "run_v4_blind_submission.py"),
+            "--model", ns.model, "--scaffold", ns.scaffold,
+            "--concurrency", str(ns.concurrency), "--archive", ns.archive,
+            "--receipt-out", ns.receipt_out,
+        ], cwd=str(ROOT))
 
     if ns.cmd == "stats":
         rc = subprocess.call([py, str(ROOT / "scripts" / "compute_v3_scale100_stats.py")], cwd=str(ROOT))

@@ -440,8 +440,12 @@ class AdbPhone:
             if not loc.exists():
                 return []
             conn = sqlite3.connect(str(loc))
-            rows = conn.execute("SELECT _id, hour, minutes, enabled, label FROM alarm_templates").fetchall()
-            conn.close()
+            try:
+                rows = conn.execute("SELECT _id, hour, minutes, enabled, label FROM alarm_templates").fetchall()
+            except sqlite3.OperationalError:
+                rows = []
+            finally:
+                conn.close()
             return [
                 {"id": int(r[0]), "hour": int(r[1]), "minutes": int(r[2]), "enabled": bool(r[3]), "label": str(r[4] or "")}
                 for r in rows

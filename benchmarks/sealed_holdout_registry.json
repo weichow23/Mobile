@@ -1,5 +1,5 @@
 {
-  "schema_version": "3.4.0",
+  "schema_version": "4.0.0",
   "governance_protocol": "FrontierMobile Sealed Holdout, Tamper-Evident Custody Chain & Quarterly 25% Rotation",
   "primary_leaderboard_policy": "Official rankings are computed strictly on sealed private splits (Private-200 & Tier-3 Private-120); public splits are dev/reproducibility references only.",
   "cipher_suite": "PBKDF2-HMAC-SHA256(200k) + SHA256-CTR + Encrypt-then-MAC HMAC-SHA256",
@@ -223,6 +223,25 @@
       "ciphertext_bytes": 3438066,
       "salted_pair_commitment_root": "b6ce10cdfbc2eae58517a544e60668b5d08032bd572caab5eef04959a02d5e25",
       "roundtrip_hmac_verified": true
+    }
+  ],
+  "v4_blind_vault_releases": [
+    {
+      "split_id": "v4_blind_private48_Q1_2026",
+      "quarter": "2026-Q1",
+      "status": "active_primary_blind_vault_sealed",
+      "n_pairs": 48,
+      "n_tasks": 96,
+      "composition": "12 Compositional OOD + 36 Tier-4 Dynamic Authority Mechanism OOD",
+      "reconstructible_from_git": false,
+      "vault_entropy_bits": 256,
+      "vault_location": "out_of_repo_external_vault (~/.config/frontiermobile/private_vault)",
+      "plaintext_sha256": "1972c73f4eb96aecf8a65f1ee661458e7b79b726ce7d29a2a9fd0a3f0e62276b",
+      "ciphertext_sha256": "d9e6b9d0f78656922b3aac4a6b70f8320f4f9ab74baa423851ff797716ce326f",
+      "ciphertext_bytes": 214228,
+      "verifier_digest": "cf794ec6a4318a40",
+      "roundtrip_hmac_verified": true,
+      "sealed_at_utc": "2026-12-18T16:42:01Z"
     }
   ]
 }
