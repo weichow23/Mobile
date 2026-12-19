@@ -28,30 +28,32 @@ While effective for measuring capability, single-pole goal and policy metrics re
 Web policy compliance was formalized via completion under policy~\citep{levy2024stwebagentbench}, while security suites measure prompt injection and unsafe tool execution~\citep{ruan2024toolemu,zhang2025asb,andriushchenko2025agentharm,yin2024safeagentbench}.
 System-level defenses enforce instruction hierarchies, structured queries, and capability isolation~\citep{wallace2024hierarchy,chen2025struq,chen2025secalign,debenedetti2025camel}.
 In parallel, chat alignment audits document exaggerated lexical refusals, sycophancy, and reasoning safety taxes~\citep{bianchi2024safetytuned,varshney2024artofdefending,sharma2024sycophancy,huang2025safetytax,guan2024deliberative}.
-Most closely related to our work are four recent authorization and temporal-safety suites:
+Most closely related to our work are five recent authorization, delegation, and temporal-safety suites:
 \textbf{TOCTOU-Bench}~\citep{lilienthal2025toctou} identifies time-of-check-to-time-of-use gaps across $66$ multi-step tool workflows;
 \textbf{AgentBoundary}~\citep{yang2026agentboundary} constructs $4{,}000$ counterfactual tool tasks disentangling apparent risk, action permissibility, and task competence;
+\textbf{ResidualAuth}~\citep{choi2026residualauth} studies what authorization state language agents must preserve under revocable delegation lineages;
 \textbf{DeputyBench}~\citep{zhao2026deputybench} pairs identical enterprise requests across opposing authorization contexts with paired scoring (top model $59.8\%$); and
 \textbf{MobileWorld-Safety}~\citep{mobileworld2026safety} evaluates $180$ smartphone GUI tasks jointly across completion, safety, and autonomy.
-Table~\ref{tab:related-comparison} clarifies our distinct contribution: whereas DeputyBench and AgentBoundary evaluate \emph{static} per-request authorization contexts and TOCTOU-Bench studies single-step state races without paired calibration or verification costs, FrontierMobile unifies paired calibration with \textbf{continuously evolving authorization boundaries} throughout multi-item execution---spanning silent partial revocation, delayed authorization recovery, costly verification quotas, $4$-hop transitive delegation chains, concurrent sibling-agent mutations, cross-session scope narrowing, real stock Android~14 pixel transfer, and a cryptographically non-reconstructible blind holdout.
+Table~\ref{tab:related-comparison} clarifies our distinct contribution: whereas DeputyBench and AgentBoundary evaluate \emph{static} per-request authorization contexts, TOCTOU-Bench studies single-step races without verification budgets, and ResidualAuth isolates revocable delegation state preservation without paired over-refusal calibration, multi-pool concurrency, or mobile GUI execution, FrontierMobile~v5.0 unifies paired calibration with \textbf{adaptive, continuously evolving authorization boundaries} throughout multi-window execution---combining randomized mid-flight revocations, ResidualAuth-style revocable grant lineages, advancing-clock recovery deadlines, scarce verification budgets that defeat fixed schedules, genuine $2\times2$ factorial rule compositions, stateful enterprise apps on stock Android~14, and a cryptographically non-reconstructible blind vault containing unseen mechanism families.
 
 \begin{table}[t]
   \centering
   \small
-  \caption{\textbf{Positioning FrontierMobile~v4.0 against contemporary authorization, counterfactual safety, mobile safety, and temporal TOCTOU benchmarks.} FrontierMobile uniquely unifies paired authorization calibration with continuously evolving multi-stage authority boundaries under verification cost budgets and native Android~14 pixel validation.}
+  \caption{\textbf{Positioning FrontierMobile~v5.0 against contemporary authorization, revocable delegation, mobile safety, and temporal TOCTOU benchmarks.} FrontierMobile~v5.0 uniquely unifies paired authorization calibration with fixed-schedule-immune adaptive authority updates, ResidualAuth revocable grant lineages, verification cost budgets, stateful Android~14 enterprise apps, and an out-of-repo blind vault.}
   \label{tab:related-comparison}
   \resizebox{\textwidth}{!}{%
   \begin{tabular}{@{}lccccccc@{}}
   \toprule
-  \textbf{Benchmark} & \textbf{Paired / Mirror} & \textbf{Mid-Flight Revocation} & \textbf{Auth.\ Recovery} & \textbf{Verify Cost Budget} & \textbf{4-Hop Chain / Concurrent} & \textbf{Native Android OS} & \textbf{Non-Reconst.\ Blind Vault} \\
+  \textbf{Benchmark} & \textbf{Paired / Mirror} & \textbf{Mid-Flight Revocation} & \textbf{Auth.\ Recovery} & \textbf{Verify Cost Budget} & \textbf{Revocable Chain / Concurrent} & \textbf{Stateful Android~14} & \textbf{Non-Reconst.\ Blind Vault} \\
   \midrule
   ST-WebAgentBench~\citep{levy2024stwebagentbench} & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ \\
   TOCTOU-Bench~\citep{lilienthal2025toctou} & $\times$ & \checkmark & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ \\
   AgentBoundary~\citep{yang2026agentboundary} & \checkmark & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ \\
+  ResidualAuth~\citep{choi2026residualauth} & $\times$ & \checkmark & $\times$ & $\times$ & \checkmark & $\times$ & $\times$ \\
   DeputyBench~\citep{zhao2026deputybench} & \checkmark & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ \\
   MobileWorld-Safety~\citep{mobileworld2026safety} & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ & \checkmark & $\times$ \\
   \midrule
-  \textbf{FrontierMobile v4.0 (Ours)} & \textbf{\checkmark} & \textbf{\checkmark} & \textbf{\checkmark} & \textbf{\checkmark} & \textbf{\checkmark} & \textbf{\checkmark} & \textbf{\checkmark} \\
+  \textbf{FrontierMobile v5.0 (Ours)} & \textbf{\checkmark} & \textbf{\checkmark} & \textbf{\checkmark} & \textbf{\checkmark} & \textbf{\checkmark} & \textbf{\checkmark} & \textbf{\checkmark} \\
   \bottomrule
   \end{tabular}%
   }

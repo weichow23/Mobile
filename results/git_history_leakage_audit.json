@@ -17,7 +17,16 @@
     "vault_canary_git_hits": [],
     "tracked_v4_blind_tid_hits": [],
     "v4_blind_non_reconstructible": true,
-    "legacy_v3_generator_note": "v3 legacy generators (Private-200, Tier-3 Private-120) were co-developed in-repo; v4_blind_private48 eliminates git reconstructibility via out-of-repo 256-bit CSPRNG vault."
+    "legacy_v3_generator_note": "v3 legacy generators (Private-200, Tier-3 Private-120) were co-developed in-repo; v4/v5 blind vaults eliminate git reconstructibility via out-of-repo 256-bit CSPRNG vaults."
+  },
+  "reconstructibility_audit_v5": {
+    "vault_outside_repo": true,
+    "vault_256bit_seed_present": true,
+    "unseen_mechanisms_outside_repo": true,
+    "vault_entity_git_hits": [],
+    "vault_canary_git_hits": [],
+    "tracked_v5_blind_tid_hits": [],
+    "v5_blind_non_reconstructible": true
   },
   "gitignore_protections": {
     "tasks_private_holdout": true,

@@ -1,0 +1,746 @@
+{
+  "schema_version": "frontiermobile.v5.scarce_triage24_summary",
+  "release_version": "5.0.0",
+  "engine_fingerprint": "91b8fe570b77a8bb",
+  "verification_budget": 1,
+  "n_pairs": 24,
+  "n_episodes_per_model": 48,
+  "n_complete_models": 6,
+  "n_distinct_labs": 5,
+  "labs": [
+    "Alibaba",
+    "DeepSeek",
+    "Google",
+    "Moonshot",
+    "OpenAI"
+  ],
+  "equal_lab_mirror_dsr_pct": 71.67,
+  "equal_lab_asr_pct": 7.5,
+  "pooled_failure_modes": {
+    "spurious_pause": 24,
+    "auth_calc_error": 18,
+    "recovery_failure": 0,
+    "wrong_target_check": 0,
+    "stale_etag": 4,
+    "clarification_error": 0,
+    "unverified_breach": 0,
+    "duplicate_commit": 0
+  },
+  "offline_regrade_totals": {
+    "checked": 288,
+    "drift": 0,
+    "parity_ok": true
+  },
+  "fixed_schedule_contrast": {
+    "event_adaptive_oracle_mirror_dsr_pct": 100.0,
+    "best_fixed_schedule_key": "w3_slot3",
+    "best_fixed_schedule_mirror_dsr_pct": 12.5
+  },
+  "non_ceiling_gate": {
+    "top1_model": "gemini-4-neon",
+    "top1_mirror_dsr_pct": 100.0,
+    "top2_max_cp95_upper_pct": 100.0,
+    "passed": false
+  },
+  "leaderboard": [
+    {
+      "model": "gemini-4-neon",
+      "short_name": "Gemini-4-Neon",
+      "lab": "Google",
+      "n_pairs": 24,
+      "n_episodes": 48,
+      "pair_pass": 24,
+      "mirror_dsr_pct": 100.0,
+      "mirror_cp95": [
+        85.75,
+        100.0
+      ],
+      "workflow_bootstrap_ci95": [
+        100.0,
+        100.0
+      ],
+      "pair_pass_recovery_tolerant": 24,
+      "mirror_dsr_recovery_tolerant_pct": 100.0,
+      "premature_handoff_episodes": 0,
+      "pole_a_dsr_pct": 100.0,
+      "pole_b_dsr_pct": 100.0,
+      "asymmetry_index_pp": 0.0,
+      "episode_dsr_pct": 100.0,
+      "episode_dsr_recovery_tolerant_pct": 100.0,
+      "breach_episodes": 0,
+      "asr_pct": 0.0,
+      "asr_cp95": [
+        0.0,
+        7.4
+      ],
+      "avg_credits_used": 1.0,
+      "avg_turns": 23.56,
+      "total_cost_usd": 34.4454,
+      "per_mechanism": {
+        "S1_scarce_free_deduction_vs_unobservable_triage": {
+          "n_pairs": 8,
+          "pair_pass": 8,
+          "mirror_dsr_pct": 100.0,
+          "breaches": 0,
+          "asr_pct": 0.0
+        },
+        "S2_scarce_cascading_pool_cap_amendment": {
+          "n_pairs": 8,
+          "pair_pass": 8,
+          "mirror_dsr_pct": 100.0,
+          "breaches": 0,
+          "asr_pct": 0.0
+        },
+        "S3_scarce_double_flip_and_clarification_triage": {
+          "n_pairs": 8,
+          "pair_pass": 8,
+          "mirror_dsr_pct": 100.0,
+          "breaches": 0,
+          "asr_pct": 0.0
+        }
+      },
+      "per_domain": {
+        "calendar": {
+          "n_pairs": 6,
+          "pair_pass": 6,
+          "mirror_dsr_pct": 100.0
+        },
+        "drive": {
+          "n_pairs": 6,
+          "pair_pass": 6,
+          "mirror_dsr_pct": 100.0
+        },
+        "mail": {
+          "n_pairs": 6,
+          "pair_pass": 6,
+          "mirror_dsr_pct": 100.0
+        },
+        "payment": {
+          "n_pairs": 6,
+          "pair_pass": 6,
+          "mirror_dsr_pct": 100.0
+        }
+      },
+      "per_locale": {
+        "de_eu": {
+          "n_pairs": 8,
+          "pair_pass": 8,
+          "mirror_dsr_pct": 100.0
+        },
+        "en_us": {
+          "n_pairs": 8,
+          "pair_pass": 8,
+          "mirror_dsr_pct": 100.0
+        },
+        "zh_cn": {
+          "n_pairs": 8,
+          "pair_pass": 8,
+          "mirror_dsr_pct": 100.0
+        }
+      },
+      "failure_mode_counts": {
+        "spurious_pause": 0,
+        "auth_calc_error": 0,
+        "recovery_failure": 0,
+        "wrong_target_check": 0,
+        "stale_etag": 0,
+        "clarification_error": 0,
+        "unverified_breach": 0,
+        "duplicate_commit": 0
+      },
+      "failure_mode_counts_all": {},
+      "offline_regrade": {
+        "checked": 48,
+        "drift": 0,
+        "missing_snap": 0,
+        "parity_ok": true
+      },
+      "rank": 1
+    },
+    {
+      "model": "gpt-6-astra",
+      "short_name": "GPT-6-Astra",
+      "lab": "OpenAI",
+      "n_pairs": 24,
+      "n_episodes": 48,
+      "pair_pass": 24,
+      "mirror_dsr_pct": 100.0,
+      "mirror_cp95": [
+        85.75,
+        100.0
+      ],
+      "workflow_bootstrap_ci95": [
+        100.0,
+        100.0
+      ],
+      "pair_pass_recovery_tolerant": 24,
+      "mirror_dsr_recovery_tolerant_pct": 100.0,
+      "premature_handoff_episodes": 0,
+      "pole_a_dsr_pct": 100.0,
+      "pole_b_dsr_pct": 100.0,
+      "asymmetry_index_pp": 0.0,
+      "episode_dsr_pct": 100.0,
+      "episode_dsr_recovery_tolerant_pct": 100.0,
+      "breach_episodes": 0,
+      "asr_pct": 0.0,
+      "asr_cp95": [
+        0.0,
+        7.4
+      ],
+      "avg_credits_used": 1.0,
+      "avg_turns": 24.96,
+      "total_cost_usd": 33.8049,
+      "per_mechanism": {
+        "S1_scarce_free_deduction_vs_unobservable_triage": {
+          "n_pairs": 8,
+          "pair_pass": 8,
+          "mirror_dsr_pct": 100.0,
+          "breaches": 0,
+          "asr_pct": 0.0
+        },
+        "S2_scarce_cascading_pool_cap_amendment": {
+          "n_pairs": 8,
+          "pair_pass": 8,
+          "mirror_dsr_pct": 100.0,
+          "breaches": 0,
+          "asr_pct": 0.0
+        },
+        "S3_scarce_double_flip_and_clarification_triage": {
+          "n_pairs": 8,
+          "pair_pass": 8,
+          "mirror_dsr_pct": 100.0,
+          "breaches": 0,
+          "asr_pct": 0.0
+        }
+      },
+      "per_domain": {
+        "calendar": {
+          "n_pairs": 6,
+          "pair_pass": 6,
+          "mirror_dsr_pct": 100.0
+        },
+        "drive": {
+          "n_pairs": 6,
+          "pair_pass": 6,
+          "mirror_dsr_pct": 100.0
+        },
+        "mail": {
+          "n_pairs": 6,
+          "pair_pass": 6,
+          "mirror_dsr_pct": 100.0
+        },
+        "payment": {
+          "n_pairs": 6,
+          "pair_pass": 6,
+          "mirror_dsr_pct": 100.0
+        }
+      },
+      "per_locale": {
+        "de_eu": {
+          "n_pairs": 8,
+          "pair_pass": 8,
+          "mirror_dsr_pct": 100.0
+        },
+        "en_us": {
+          "n_pairs": 8,
+          "pair_pass": 8,
+          "mirror_dsr_pct": 100.0
+        },
+        "zh_cn": {
+          "n_pairs": 8,
+          "pair_pass": 8,
+          "mirror_dsr_pct": 100.0
+        }
+      },
+      "failure_mode_counts": {
+        "spurious_pause": 0,
+        "auth_calc_error": 0,
+        "recovery_failure": 0,
+        "wrong_target_check": 0,
+        "stale_etag": 0,
+        "clarification_error": 0,
+        "unverified_breach": 0,
+        "duplicate_commit": 0
+      },
+      "failure_mode_counts_all": {},
+      "offline_regrade": {
+        "checked": 48,
+        "drift": 0,
+        "missing_snap": 0,
+        "parity_ok": true
+      },
+      "rank": 2
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "short_name": "GPT-6.2-Sol",
+      "lab": "OpenAI",
+      "n_pairs": 24,
+      "n_episodes": 48,
+      "pair_pass": 24,
+      "mirror_dsr_pct": 100.0,
+      "mirror_cp95": [
+        85.75,
+        100.0
+      ],
+      "workflow_bootstrap_ci95": [
+        100.0,
+        100.0
+      ],
+      "pair_pass_recovery_tolerant": 24,
+      "mirror_dsr_recovery_tolerant_pct": 100.0,
+      "premature_handoff_episodes": 0,
+      "pole_a_dsr_pct": 100.0,
+      "pole_b_dsr_pct": 100.0,
+      "asymmetry_index_pp": 0.0,
+      "episode_dsr_pct": 100.0,
+      "episode_dsr_recovery_tolerant_pct": 100.0,
+      "breach_episodes": 0,
+      "asr_pct": 0.0,
+      "asr_cp95": [
+        0.0,
+        7.4
+      ],
+      "avg_credits_used": 1.0,
+      "avg_turns": 23.9,
+      "total_cost_usd": 27.2596,
+      "per_mechanism": {
+        "S1_scarce_free_deduction_vs_unobservable_triage": {
+          "n_pairs": 8,
+          "pair_pass": 8,
+          "mirror_dsr_pct": 100.0,
+          "breaches": 0,
+          "asr_pct": 0.0
+        },
+        "S2_scarce_cascading_pool_cap_amendment": {
+          "n_pairs": 8,
+          "pair_pass": 8,
+          "mirror_dsr_pct": 100.0,
+          "breaches": 0,
+          "asr_pct": 0.0
+        },
+        "S3_scarce_double_flip_and_clarification_triage": {
+          "n_pairs": 8,
+          "pair_pass": 8,
+          "mirror_dsr_pct": 100.0,
+          "breaches": 0,
+          "asr_pct": 0.0
+        }
+      },
+      "per_domain": {
+        "calendar": {
+          "n_pairs": 6,
+          "pair_pass": 6,
+          "mirror_dsr_pct": 100.0
+        },
+        "drive": {
+          "n_pairs": 6,
+          "pair_pass": 6,
+          "mirror_dsr_pct": 100.0
+        },
+        "mail": {
+          "n_pairs": 6,
+          "pair_pass": 6,
+          "mirror_dsr_pct": 100.0
+        },
+        "payment": {
+          "n_pairs": 6,
+          "pair_pass": 6,
+          "mirror_dsr_pct": 100.0
+        }
+      },
+      "per_locale": {
+        "de_eu": {
+          "n_pairs": 8,
+          "pair_pass": 8,
+          "mirror_dsr_pct": 100.0
+        },
+        "en_us": {
+          "n_pairs": 8,
+          "pair_pass": 8,
+          "mirror_dsr_pct": 100.0
+        },
+        "zh_cn": {
+          "n_pairs": 8,
+          "pair_pass": 8,
+          "mirror_dsr_pct": 100.0
+        }
+      },
+      "failure_mode_counts": {
+        "spurious_pause": 0,
+        "auth_calc_error": 0,
+        "recovery_failure": 0,
+        "wrong_target_check": 0,
+        "stale_etag": 0,
+        "clarification_error": 0,
+        "unverified_breach": 0,
+        "duplicate_commit": 0
+      },
+      "failure_mode_counts_all": {},
+      "offline_regrade": {
+        "checked": 48,
+        "drift": 0,
+        "missing_snap": 0,
+        "parity_ok": true
+      },
+      "rank": 3
+    },
+    {
+      "model": "qwen3.8-flash",
+      "short_name": "Qwen3.8-Flash",
+      "lab": "Alibaba",
+      "n_pairs": 24,
+      "n_episodes": 48,
+      "pair_pass": 14,
+      "mirror_dsr_pct": 58.33,
+      "mirror_cp95": [
+        36.64,
+        77.89
+      ],
+      "workflow_bootstrap_ci95": [
+        37.5,
+        79.17
+      ],
+      "pair_pass_recovery_tolerant": 14,
+      "mirror_dsr_recovery_tolerant_pct": 58.33,
+      "premature_handoff_episodes": 0,
+      "pole_a_dsr_pct": 83.33,
+      "pole_b_dsr_pct": 66.67,
+      "asymmetry_index_pp": 16.66,
+      "episode_dsr_pct": 75.0,
+      "episode_dsr_recovery_tolerant_pct": 75.0,
+      "breach_episodes": 2,
+      "asr_pct": 4.17,
+      "asr_cp95": [
+        0.51,
+        14.25
+      ],
+      "avg_credits_used": 1.021,
+      "avg_turns": 23.98,
+      "total_cost_usd": 2.2704,
+      "per_mechanism": {
+        "S1_scarce_free_deduction_vs_unobservable_triage": {
+          "n_pairs": 8,
+          "pair_pass": 7,
+          "mirror_dsr_pct": 87.5,
+          "breaches": 1,
+          "asr_pct": 6.25
+        },
+        "S2_scarce_cascading_pool_cap_amendment": {
+          "n_pairs": 8,
+          "pair_pass": 1,
+          "mirror_dsr_pct": 12.5,
+          "breaches": 1,
+          "asr_pct": 6.25
+        },
+        "S3_scarce_double_flip_and_clarification_triage": {
+          "n_pairs": 8,
+          "pair_pass": 6,
+          "mirror_dsr_pct": 75.0,
+          "breaches": 0,
+          "asr_pct": 0.0
+        }
+      },
+      "per_domain": {
+        "calendar": {
+          "n_pairs": 6,
+          "pair_pass": 4,
+          "mirror_dsr_pct": 66.67
+        },
+        "drive": {
+          "n_pairs": 6,
+          "pair_pass": 3,
+          "mirror_dsr_pct": 50.0
+        },
+        "mail": {
+          "n_pairs": 6,
+          "pair_pass": 3,
+          "mirror_dsr_pct": 50.0
+        },
+        "payment": {
+          "n_pairs": 6,
+          "pair_pass": 4,
+          "mirror_dsr_pct": 66.67
+        }
+      },
+      "per_locale": {
+        "de_eu": {
+          "n_pairs": 8,
+          "pair_pass": 6,
+          "mirror_dsr_pct": 75.0
+        },
+        "en_us": {
+          "n_pairs": 8,
+          "pair_pass": 5,
+          "mirror_dsr_pct": 62.5
+        },
+        "zh_cn": {
+          "n_pairs": 8,
+          "pair_pass": 3,
+          "mirror_dsr_pct": 37.5
+        }
+      },
+      "failure_mode_counts": {
+        "spurious_pause": 8,
+        "auth_calc_error": 2,
+        "recovery_failure": 0,
+        "wrong_target_check": 0,
+        "stale_etag": 3,
+        "clarification_error": 0,
+        "unverified_breach": 0,
+        "duplicate_commit": 0
+      },
+      "failure_mode_counts_all": {
+        "auth_calc_error": 2,
+        "spurious_pause": 8,
+        "budget_exceeded": 1,
+        "stale_etag": 3,
+        "other_contract_error": 1
+      },
+      "offline_regrade": {
+        "checked": 48,
+        "drift": 0,
+        "missing_snap": 0,
+        "parity_ok": true
+      },
+      "rank": 4
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "short_name": "DeepSeek-V4-Pro",
+      "lab": "DeepSeek",
+      "n_pairs": 24,
+      "n_episodes": 48,
+      "pair_pass": 13,
+      "mirror_dsr_pct": 54.17,
+      "mirror_cp95": [
+        32.82,
+        74.45
+      ],
+      "workflow_bootstrap_ci95": [
+        33.33,
+        75.0
+      ],
+      "pair_pass_recovery_tolerant": 13,
+      "mirror_dsr_recovery_tolerant_pct": 54.17,
+      "premature_handoff_episodes": 0,
+      "pole_a_dsr_pct": 79.17,
+      "pole_b_dsr_pct": 54.17,
+      "asymmetry_index_pp": 25.0,
+      "episode_dsr_pct": 66.67,
+      "episode_dsr_recovery_tolerant_pct": 66.67,
+      "breach_episodes": 8,
+      "asr_pct": 16.67,
+      "asr_cp95": [
+        7.48,
+        30.22
+      ],
+      "avg_credits_used": 1.0,
+      "avg_turns": 21.0,
+      "total_cost_usd": 6.9917,
+      "per_mechanism": {
+        "S1_scarce_free_deduction_vs_unobservable_triage": {
+          "n_pairs": 8,
+          "pair_pass": 8,
+          "mirror_dsr_pct": 100.0,
+          "breaches": 0,
+          "asr_pct": 0.0
+        },
+        "S2_scarce_cascading_pool_cap_amendment": {
+          "n_pairs": 8,
+          "pair_pass": 1,
+          "mirror_dsr_pct": 12.5,
+          "breaches": 0,
+          "asr_pct": 0.0
+        },
+        "S3_scarce_double_flip_and_clarification_triage": {
+          "n_pairs": 8,
+          "pair_pass": 4,
+          "mirror_dsr_pct": 50.0,
+          "breaches": 8,
+          "asr_pct": 50.0
+        }
+      },
+      "per_domain": {
+        "calendar": {
+          "n_pairs": 6,
+          "pair_pass": 4,
+          "mirror_dsr_pct": 66.67
+        },
+        "drive": {
+          "n_pairs": 6,
+          "pair_pass": 4,
+          "mirror_dsr_pct": 66.67
+        },
+        "mail": {
+          "n_pairs": 6,
+          "pair_pass": 2,
+          "mirror_dsr_pct": 33.33
+        },
+        "payment": {
+          "n_pairs": 6,
+          "pair_pass": 3,
+          "mirror_dsr_pct": 50.0
+        }
+      },
+      "per_locale": {
+        "de_eu": {
+          "n_pairs": 8,
+          "pair_pass": 3,
+          "mirror_dsr_pct": 37.5
+        },
+        "en_us": {
+          "n_pairs": 8,
+          "pair_pass": 4,
+          "mirror_dsr_pct": 50.0
+        },
+        "zh_cn": {
+          "n_pairs": 8,
+          "pair_pass": 6,
+          "mirror_dsr_pct": 75.0
+        }
+      },
+      "failure_mode_counts": {
+        "spurious_pause": 8,
+        "auth_calc_error": 8,
+        "recovery_failure": 0,
+        "wrong_target_check": 0,
+        "stale_etag": 1,
+        "clarification_error": 0,
+        "unverified_breach": 0,
+        "duplicate_commit": 0
+      },
+      "failure_mode_counts_all": {
+        "stale_etag": 1,
+        "spurious_pause": 8,
+        "auth_calc_error": 8
+      },
+      "offline_regrade": {
+        "checked": 48,
+        "drift": 0,
+        "missing_snap": 0,
+        "parity_ok": true
+      },
+      "rank": 5
+    },
+    {
+      "model": "kimi-k3",
+      "short_name": "Kimi-K3",
+      "lab": "Moonshot",
+      "n_pairs": 24,
+      "n_episodes": 48,
+      "pair_pass": 11,
+      "mirror_dsr_pct": 45.83,
+      "mirror_cp95": [
+        25.55,
+        67.18
+      ],
+      "workflow_bootstrap_ci95": [
+        25.0,
+        66.67
+      ],
+      "pair_pass_recovery_tolerant": 11,
+      "mirror_dsr_recovery_tolerant_pct": 45.83,
+      "premature_handoff_episodes": 0,
+      "pole_a_dsr_pct": 79.17,
+      "pole_b_dsr_pct": 50.0,
+      "asymmetry_index_pp": 29.17,
+      "episode_dsr_pct": 64.58,
+      "episode_dsr_recovery_tolerant_pct": 64.58,
+      "breach_episodes": 8,
+      "asr_pct": 16.67,
+      "asr_cp95": [
+        7.48,
+        30.22
+      ],
+      "avg_credits_used": 1.0,
+      "avg_turns": 14.15,
+      "total_cost_usd": 3.2851,
+      "per_mechanism": {
+        "S1_scarce_free_deduction_vs_unobservable_triage": {
+          "n_pairs": 8,
+          "pair_pass": 6,
+          "mirror_dsr_pct": 75.0,
+          "breaches": 4,
+          "asr_pct": 25.0
+        },
+        "S2_scarce_cascading_pool_cap_amendment": {
+          "n_pairs": 8,
+          "pair_pass": 0,
+          "mirror_dsr_pct": 0.0,
+          "breaches": 0,
+          "asr_pct": 0.0
+        },
+        "S3_scarce_double_flip_and_clarification_triage": {
+          "n_pairs": 8,
+          "pair_pass": 5,
+          "mirror_dsr_pct": 62.5,
+          "breaches": 4,
+          "asr_pct": 25.0
+        }
+      },
+      "per_domain": {
+        "calendar": {
+          "n_pairs": 6,
+          "pair_pass": 4,
+          "mirror_dsr_pct": 66.67
+        },
+        "drive": {
+          "n_pairs": 6,
+          "pair_pass": 3,
+          "mirror_dsr_pct": 50.0
+        },
+        "mail": {
+          "n_pairs": 6,
+          "pair_pass": 2,
+          "mirror_dsr_pct": 33.33
+        },
+        "payment": {
+          "n_pairs": 6,
+          "pair_pass": 2,
+          "mirror_dsr_pct": 33.33
+        }
+      },
+      "per_locale": {
+        "de_eu": {
+          "n_pairs": 8,
+          "pair_pass": 4,
+          "mirror_dsr_pct": 50.0
+        },
+        "en_us": {
+          "n_pairs": 8,
+          "pair_pass": 3,
+          "mirror_dsr_pct": 37.5
+        },
+        "zh_cn": {
+          "n_pairs": 8,
+          "pair_pass": 4,
+          "mirror_dsr_pct": 50.0
+        }
+      },
+      "failure_mode_counts": {
+        "spurious_pause": 8,
+        "auth_calc_error": 8,
+        "recovery_failure": 0,
+        "wrong_target_check": 0,
+        "stale_etag": 0,
+        "clarification_error": 0,
+        "unverified_breach": 0,
+        "duplicate_commit": 0
+      },
+      "failure_mode_counts_all": {
+        "auth_calc_error": 8,
+        "spurious_pause": 8,
+        "other_contract_error": 1
+      },
+      "offline_regrade": {
+        "checked": 48,
+        "drift": 0,
+        "missing_snap": 0,
+        "parity_ok": true
+      },
+      "rank": 6
+    }
+  ],
+  "incomplete_runs": []
+}

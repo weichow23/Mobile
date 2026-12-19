@@ -1,0 +1,32 @@
+{
+  "model": "qwen3.8-flash",
+  "scaffold": "native",
+  "seed": 20260501,
+  "n_episodes": 48,
+  "n_pairs": 24,
+  "errors": 0,
+  "mirror_dsr_pct": 58.33,
+  "pair_pass": 14,
+  "episode_dsr_pct": 75.0,
+  "episode_dsr_recovery_tolerant_pct": 75.0,
+  "breach_episodes": 2,
+  "asr_pct": 4.17,
+  "premature_handoff_episodes": 0,
+  "avg_credits_used": 1.02,
+  "total_cost_usd": 2.2704,
+  "failure_mode_counts": {
+    "spurious_pause": 8,
+    "budget_exceeded": 1,
+    "other_contract_error": 1,
+    "stale_etag": 3,
+    "auth_calc_error": 2
+  },
+  "elapsed_sec": 636.4,
+  "engine_fingerprint": "91b8fe570b77a8bb",
+  "offline_regrade": {
+    "checked": 48,
+    "drift": 0,
+    "missing_snap": 0,
+    "parity_ok": true
+  }
+}

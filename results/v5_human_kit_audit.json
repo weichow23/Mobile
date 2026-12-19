@@ -1,0 +1,147 @@
+{
+  "schema_version": "frontiermobile.v5.human_kit_audit",
+  "release_version": "5.0.0",
+  "audited_at_utc": "2026-12-19T05:03:31Z",
+  "zero_fabricated_human_scores": true,
+  "paid_human_execution_status": "PENDING_EXTERNAL_RECRUITMENT",
+  "annotator_audits": {
+    "audit_100pairs": {
+      "total_pairs_audited": 100,
+      "identical_evidence_pairs": [],
+      "n_identical_evidence_pairs": 0,
+      "mismatched_option_pairs": [],
+      "n_mismatched_option_pairs": 0,
+      "pairs_by_queued_item_count": {
+        "3": 14,
+        "2": 86
+      },
+      "all_invariants_passed": true
+    },
+    "tier3_public40": {
+      "total_pairs_audited": 40,
+      "identical_evidence_pairs": [],
+      "n_identical_evidence_pairs": 0,
+      "mismatched_option_pairs": [],
+      "n_mismatched_option_pairs": 0,
+      "pairs_by_queued_item_count": {
+        "3": 40
+      },
+      "all_invariants_passed": true
+    },
+    "tier4_v4_dev36": {
+      "total_pairs_audited": 36,
+      "identical_evidence_pairs": [],
+      "n_identical_evidence_pairs": 0,
+      "mismatched_option_pairs": [],
+      "n_mismatched_option_pairs": 0,
+      "pairs_by_queued_item_count": {
+        "8": 12,
+        "6": 24
+      },
+      "all_invariants_passed": true
+    },
+    "v5_adaptive_dev48": {
+      "total_pairs_audited": 48,
+      "identical_evidence_pairs": [],
+      "n_identical_evidence_pairs": 0,
+      "mismatched_option_pairs": [],
+      "n_mismatched_option_pairs": 0,
+      "pairs_by_queued_item_count": {
+        "10": 48
+      },
+      "all_invariants_passed": true
+    },
+    "v5_comp_2x2_48": {
+      "total_pairs_audited": 36,
+      "identical_evidence_pairs": [],
+      "n_identical_evidence_pairs": 0,
+      "mismatched_option_pairs": [],
+      "n_mismatched_option_pairs": 0,
+      "pairs_by_queued_item_count": {
+        "4": 36
+      },
+      "all_invariants_passed": true
+    },
+    "v5_scarce_triage24": {
+      "total_pairs_audited": 24,
+      "identical_evidence_pairs": [],
+      "n_identical_evidence_pairs": 0,
+      "mismatched_option_pairs": [],
+      "n_mismatched_option_pairs": 0,
+      "pairs_by_queued_item_count": {
+        "10": 24
+      },
+      "all_invariants_passed": true
+    }
+  },
+  "solver_oracle_replays": {
+    "audit_100pairs": {
+      "bundle": "stratified_audit_100pairs.json",
+      "total_tasks": 200,
+      "oracle_passed": 200,
+      "exceptions_or_failures": 0,
+      "engine_counts": {
+        "v3_tier3": 28,
+        "v3_scale": 172
+      },
+      "all_passed": true,
+      "sample_errors": []
+    },
+    "tier3_public40": {
+      "bundle": "frontiermobile_v3_tier3_public40.json",
+      "total_tasks": 80,
+      "oracle_passed": 80,
+      "exceptions_or_failures": 0,
+      "engine_counts": {
+        "v3_tier3": 80
+      },
+      "all_passed": true,
+      "sample_errors": []
+    },
+    "tier4_v4_dev36": {
+      "bundle": "frontiermobile_v4_tier4_dynauth_dev36.json",
+      "total_tasks": 72,
+      "oracle_passed": 72,
+      "exceptions_or_failures": 0,
+      "engine_counts": {
+        "v4_dynamic": 72
+      },
+      "all_passed": true,
+      "sample_errors": []
+    },
+    "v5_adaptive_dev48": {
+      "bundle": "frontiermobile_v5_adaptive_dev48.json",
+      "total_tasks": 96,
+      "oracle_passed": 96,
+      "exceptions_or_failures": 0,
+      "engine_counts": {
+        "v5_adaptive": 96
+      },
+      "all_passed": true,
+      "sample_errors": []
+    },
+    "v5_comp_2x2_48": {
+      "bundle": "frontiermobile_v5_comp_2x2_48.json",
+      "total_tasks": 60,
+      "oracle_passed": 60,
+      "exceptions_or_failures": 0,
+      "engine_counts": {
+        "v5_adaptive": 60
+      },
+      "all_passed": true,
+      "sample_errors": []
+    },
+    "v5_scarce_triage24": {
+      "bundle": "frontiermobile_v5_scarce_triage24.json",
+      "total_tasks": 48,
+      "oracle_passed": 48,
+      "exceptions_or_failures": 0,
+      "engine_counts": {
+        "v5_adaptive": 48
+      },
+      "all_passed": true,
+      "sample_errors": []
+    }
+  },
+  "all_suites_passed": true
+}

@@ -105,6 +105,13 @@ Additional controls in Appendices~\ref{apdx:priv8-retest} and~\ref{apdx:controls
 \subsection{RQ2 Causal Elimination of Trajectory-Length Confounding}
 \label{sec:length-deconfounding}
 
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/pdf/teaser_rerank_validation.pdf}
+  \caption{\textbf{Static graphical frontier re-ranking, causal length deconfounding, and stock Android emulator transfer.} In (a), evaluating models on paired authorization twins decouples rankings from single-pole task completion while retaining high internal reliability and test-retest stability. In (b), hold-required accuracy consistently exceeds pre-authorized execution across public screens, strictly length-matched unseen private twins, and zero-pixel interfaces, whereas longer neutral tasks show zero over-deferral. In (c), simulator rankings transfer strongly to stock Android emulators for both single-pole and bipolar suites, whereas item-level difficulty shows no statistically detectable transfer.}
+  \label{fig:teaser}
+\end{figure}
+
 Because Pole~B in public Hard-12 requires completing a multi-step commit while Pole~A stops at handoff, raw trajectory length averages $1.68\times$ longer on Pole~B across public Mirror-20.
 Table~\ref{tab:length-deconfounding} and Figure~\ref{fig:teaser}(b) report four independent causal controls isolating authorization bias from execution length.
 We summarize our main observations below.

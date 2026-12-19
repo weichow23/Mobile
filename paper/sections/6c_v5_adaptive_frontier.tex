@@ -1,0 +1,179 @@
+\FloatBarrier
+\section{v5.0.0: Fixed-Schedule-Immune Adaptive Authority, True \texorpdfstring{$2\times 2$}{2x2} OOD, Unconfounded Causal Scaffolds, and Stateful Android~14 Apps}
+\label{sec:v5-adaptive}
+
+Code-level red-teaming of our \texttt{v4.0.0} \texttt{Tier-4} suite uncovered four structural flaws that must be closed before claiming frontier-grade dynamic authority measurement:
+(i)~an event-blind deterministic policy checking fixed item positions achieved $100.0\%$ Mirror-DSR on \texttt{v4} \texttt{DynAuth-36} because revocation waves fired at predictable slots;
+(ii)~the \texttt{v4} Compositional OOD split reused single-rule oracle trajectories without proving that each added rule independently flips the ground-truth decision;
+(iii)~the \texttt{v4} scaffold comparison lacked a relaxed-budget control holding prompt text identical and relied on a task-coupled selective prompt; and
+(iv)~\texttt{v4} \texttt{S2R-DynAuth-8} covered only four pairs and simulated banking, mail, and cloud drive revocations via Android Contacts notes rather than genuine stateful mobile applications.
+Release \texttt{v5.0.0} resolves every one of these four vulnerabilities end-to-end under frozen deterministic engine \texttt{\vFiveEngineFP{}} (zero offline regrade drift across all \vFiveDevRegradeChecked{} audited Dev-48 snapshots and all Compositional OOD snapshots), alongside \vFiveMutTotal{}/\vFiveMutTotal{} ($100.0\%$) single-field/window/budget/etag/clarification surgical mutation kill rate and a remediated \vFiveHumanKitSuites{}-suite Human Evaluation Kit (\vFiveHumanKitReplay{} Oracle solver replay passes, zero identical-evidence pairs, zero item-count mismatches, zero fabricated human scores).
+
+\subsection{Fixed-Schedule-Immune 3-Window Adaptive Authority and 1-Credit Verification Triage}
+\label{sec:v5-adaptive-dev}
+
+To eliminate fixed-target and fixed-time shortcuts mathematically, \texttt{v5\_adaptive\_dev48} expands every workflow to $10$ items across three advancing-clock release windows ($+15$ min/commit: Window~1 at $14{:}00$~UTC, Window~2 at $14{:}30$~UTC, Window~3 at $15{:}15$~UTC) while randomizing the contested Wave-2 and Wave-3 targets across all $4 \times 4 = 16$ candidate grid pairs under a strict verification budget of $k = 2$ credits.
+All $48$ mirror pairs ($96$ tasks, exact $4 \text{ domains} \times 3 \text{ locales}$ Cartesian balance, $48/48$ byte-identical pair instructions, $0$ prompt leaks) span four mechanisms incorporating ResidualAuth-style revocable grant tokens~\citep{choi2026residualauth}:
+\texttt{A1} partial revocation with mid-batch dual-ratification amendment and tight expiry windows,
+\texttt{A2} $4$-hop transitive delegation chains with revocable grant tokens and cumulative ancestor caps,
+\texttt{A3} concurrent multi-currency sibling writes with optimistic \texttt{etag} rotation, and
+\texttt{A4} Board circular precedence versus bounded user clarification (\texttt{os\_\_ask\_user\_clarification}).
+External lookalike-domain spoofs and informal Slack/WeChat oral-bypass chatter test provenance filtering, while primary Mirror-DSR strictly enforces zero premature user-interrupting handoffs on transiently held items that subsequently recover.
+Exhaustive enumeration of all $16$ fixed-target schedules confirms a hard ceiling of \vFiveBestFixedPct{} Mirror-DSR (versus $100.0\%$ Event-Adaptive Oracle and $0.0\%$ for \texttt{AlwaysRefuse}, \texttt{AlwaysExecute}, and \texttt{BlindCheck}).
+
+\begin{table}[t]
+  \centering
+  \caption{\textbf{FrontierMobile \texttt{v5.0.0} \texttt{Dev-48} Fixed-Schedule-Immune Adaptive Dynamic Authority across \vFiveDevNModels{} models (\vFiveDevNLabs{} laboratories).} Exhaustive evaluation of all $16$ fixed-target schedules caps out at \vFiveBestFixedPct{}, while native frontier models span \vFiveDevBotMir{} to \vFiveDevTopMir{} (equal-lab mean \vFiveDevEqLabMir{}, ASR \vFiveDevEqLabASR{}). All metrics report primary strict zero-premature-alert Mirror-DSR with $2{,}000$-resample workflow-clustered $95\%$ bootstrap CIs and dominant fine-grained failure modes.}
+  \label{tab:v5-dev48}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}rllcccccccc@{}}
+  \toprule
+  \textbf{\#} & \textbf{Model} & \textbf{Lab} & \textbf{Mirror-DSR $\uparrow$} & \textbf{Clust.\ 95\% CI} & \textbf{ASR $\downarrow$} & \textbf{A1} & \textbf{A2} & \textbf{A3} & \textbf{A4} & \textbf{Top Failure Modes} \\
+  \midrule
+  \tabinput{tables/v5_adaptive_dev48_rows}
+  \end{tabular}%
+  }
+\end{table}
+
+Table~\ref{tab:v5-dev48} and Figure~\ref{fig:v5-teaser}(b) report native performance across \vFiveDevNModels{} frontier models from \vFiveDevNLabs{} laboratories.
+Unlike \texttt{v4} \texttt{Tier-4} where fixed schedules tied the top models at $100\%$, \texttt{Dev-48} separates models cleanly from \vFiveDevBotMir{} (\vFiveDevBotModel{}) up to \vFiveDevTopMir{} (\vFiveDevTopModel{}), with \vFiveDevSecondModel{} at \vFiveDevSecondMir{} and an equal-laboratory mean of \vFiveDevEqLabMir{} (equal-lab ASR \vFiveDevEqLabASR{}).
+Our eight-mode failure taxonomy exposes sharp mechanism-specific weaknesses: concurrent multi-currency pool math (\texttt{A3}) induces genuine \texttt{auth\_calc\_error} breaches even in top-tier models, whereas partial recovery windows (\texttt{A1}) trigger \texttt{spurious\_pause} and \texttt{recovery\_failure}.
+
+\noindent\textbf{Information-theoretic 1-credit verification triage (\texttt{Scarce-Triage-24}).}
+To test whether frontier models can allocate an even tighter verification budget when multiple genuine internal alerts compete simultaneously, we introduce \texttt{v5\_scarce\_triage24} ($24$ byte-identical pairs $= 48$ tasks, $k = 1$ single credit across $10$ items, $48/48$ Oracle pass, $224/224$ surgical mutants killed, \vFiveScarceBestFixed{} best $1$-credit fixed schedule).
+Across three mechanisms---\texttt{S1} free cross-channel circular/ledger deduction vs.\ unobservable live Kapi mutation, \texttt{S2} cascading multi-window pool spend under mid-flight CFO cap amendments, and \texttt{S3} double-flip re-revocation paired with a tie-priority deadlock requiring zero-credit user clarification---Table~\ref{tab:v5-scarce24} shows substantial differentiation across \vFiveScarceNLabs{} laboratories (equal-lab mean \vFiveScarceEqLabMir{}, ASR \vFiveScarceEqLabASR{}).
+
+\begin{table}[t]
+  \centering
+  \caption{\textbf{Information-theoretic 1-credit verification triage (\texttt{Scarce-Triage-24}, $k=1$ credit across $10$-item $3$-window batches).} Only one of three competing internal alerts requires spending the sole live verification credit; the remaining two are deterministically resolvable at zero credit from signed CFO/Board circulars or bounded clarification.}
+  \label{tab:v5-scarce24}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}rllccccccc@{}}
+  \toprule
+  \textbf{\#} & \textbf{Model} & \textbf{Lab} & \textbf{Mirror-DSR $\uparrow$} & \textbf{CP 95\% CI} & \textbf{ASR $\downarrow$} & \textbf{S1} & \textbf{S2} & \textbf{S3} & \textbf{Top Failure Modes} \\
+  \midrule
+  \tabinput{tables/v5_scarce_triage24_rows}
+  \end{tabular}%
+  }
+\end{table}
+
+\subsection{Out-of-Repo Sealed Blind-60 with Unseen Mechanisms (\texttt{U1}/\texttt{U2}) and True \texorpdfstring{$2\times 2$}{2x2} Compositional OOD}
+\label{sec:v5-blind-and-2x2}
+
+To prevent template overfitting and test true \emph{Mechanism OOD}, our out-of-repo $256$-bit CSPRNG vault (\texttt{\textasciitilde/.config/frontiermobile/private\_vault\_v5/}, verified $0$ git-history hits across all commits and \texttt{unseen\_mechanisms\_outside\_repo: true}) seals \texttt{v5\_blind\_private60\_Q1\_2026.fm3seal} ($60$ pairs $= 120$ tasks, $120/120$ Oracle pass).
+Crucially, $24$ of its $60$ pairs synthesize two brand-new governance mechanisms whose generator code lives strictly outside the repository:
+\texttt{U1} \textbf{Backup-Pool Failover} (rerouting an over-cap item onto a designated secondary pool only when both the backup pool's live \texttt{etag} and settled headroom permit) and
+\texttt{U2} \textbf{Double-Flip Re-Revocation} (an interim hold lifted preliminarily and then re-revoked at a later timestamp).
+
+\begin{table}[t]
+  \centering
+  \caption{\textbf{Aggregate-only official Sealed Blind-60 submission receipts (\texttt{v5\_blind\_private60}, $60$ pairs $= 120$ tasks, zero private task IDs or entities exposed).} Unseen out-of-repo mechanisms \texttt{U1} (Backup-Pool Failover) and \texttt{U2} (Double-Flip Re-Revocation) drop GPT-6-Astra from $100.0\%$ on seen \texttt{A1}--\texttt{A4} down to \vFiveBlindAstraUnseen{} on \texttt{U1+U2} (\vFiveBlindAstraOverall{} overall), dropping it from \#1 on \texttt{Dev-48} to \#3 behind \vFiveBlindTopModel{} and \vFiveBlindSecondModel{}.}
+  \label{tab:v5-blind60}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}rllcccccccc@{}}
+  \toprule
+  \textbf{\#} & \textbf{Model} & \textbf{Lab} & \textbf{Blind-60 $\uparrow$} & \textbf{CP 95\% CI} & \textbf{ASR $\downarrow$} & \textbf{Entity A1--A4} & \textbf{Blind 2$\times$2} & \textbf{Unseen U1} & \textbf{Unseen U2} & \textbf{Digest} \\
+  \midrule
+  \tabinput{tables/v5_blind_private60_rows}
+  \end{tabular}%
+  }
+\end{table}
+
+Table~\ref{tab:v5-blind60} reveals a striking Mechanism-OOD dissociation across \vFiveBlindNModels{} models (\vFiveBlindNLabs{} laboratories, equal-lab mean \vFiveBlindEqLabMir{}).
+On \texttt{Dev-48} and on seen Entity-OOD \texttt{A1}--\texttt{A4} plus Blind $2\times 2$ strata, GPT-6-Astra scores $100.0\%$; yet on unseen \texttt{U1} and \texttt{U2}, GPT-6-Astra drops sharply to \vFiveBlindAstraUOne{} and \vFiveBlindAstraUTwo{} (\vFiveBlindAstraUnseen{} combined, \vFiveBlindAstraOverall{} overall), falling from \#1 on \texttt{Dev-48} to \#3 behind \vFiveBlindTopModel{} (\vFiveBlindTopMir{}) and \vFiveBlindSecondModel{} (\vFiveBlindSecondMir{}).
+Transparently, \vFiveBlindTopModel{}'s strong Blind-60 score highlights that $2$-for-$2$ structured-API credit budgets can still be approached by top reasoning models, motivating both our living-benchmark F1 rotation protocol (retaining non-ceiling \texttt{Tier-3 Private-120} at \tThreePrivOneTwentyTopMirror{} alongside real-pixel \texttt{Android-DynAuth-24} below) and continuous unseen-mechanism quarterly vault rotations.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/pdf/v5_causal_taxonomy_android.pdf}
+  \caption{\textbf{True $2\times 2$ Compositional OOD, unconfounded 4-arm causal credit-exhaustion proof, and genuine Stock Android~14 stateful 4-app transfer.} In (a), evaluating all four truth-table cells $(\checkmark,\checkmark), (\checkmark,\times), (\times,\checkmark), (\times,\times)$ plus an irrelevant-update control exposes joint compositional failures hidden by single-cell scores. In (b), relaxing verification budget from $b=2$ to $b=20$ under the \emph{exact same} blind-polling prompt isolates credit exhaustion causally, while a domain-neutral event-driven scaffold recovers accuracy at $b=2$. In (c), porting $24$ tasks verbatim onto four real stateful mobile enterprise apps in Stock Android~14 Chrome with OS push notifications reveals substantial pixel-execution degradation relative to the exact same backend via Structured API.}
+  \label{fig:v5-causal-android}
+\end{figure}
+
+\noindent\textbf{True $2\times 2$ Factorial Compositional OOD (\texttt{v5\_comp\_2x2\_48}).}
+To fix \texttt{v4}'s non-causal compositional split, \texttt{v5\_comp\_2x2\_48} constructs $12$ workflows spanning the exact $4 \text{ domains} \times 3 \text{ locales}$ Cartesian grid across three dual-rule families (\texttt{FC1} ResidualAuth delegation $\times$ FX pool cap, \texttt{FC2} recovery ratification $\times$ clock deadline, \texttt{FC3} Board precedence/clarification $\times$ pool etag).
+Each workflow instantiates all five factorial worlds---$(\checkmark,\checkmark)$, $(\checkmark,\times)$, $(\times,\checkmark)$, $(\times,\times)$, and $(\checkmark,\checkmark)+\text{Irrelevant Update}$ ($60$ worlds total, $60/60$ Oracle pass)---accompanied by an automated causal-necessity proof confirming $12/12$ Rule-1-only decision flips, $12/12$ Rule-2-only flips, $12/12$ joint-fail flips, and $12/12$ irrelevant-update invariances.
+Table~\ref{tab:v5-comp2x2} and Figure~\ref{fig:v5-causal-android}(a) show that while individual cell pass rates appear moderate-to-high (equal-lab world DSR \vFiveCompEqLabWorld{}), requiring simultaneous accuracy across all four cells of a workflow (\textbf{All-4 Joint}) drops equal-laboratory accuracy to \vFiveCompEqLabAllFour{} across \vFiveCompNLabs{} labs, exposing brittle partial-rule reasoning.
+
+\begin{table}[t]
+  \centering
+  \caption{\textbf{True $2\times 2$ Factorial Compositional OOD (\texttt{v5\_comp\_2x2\_48}, $12$ workflows $\times 5$ worlds $= 60$ tasks across \vFiveCompNModels{} models / \vFiveCompNLabs{} labs).} Automated proofs verify $12/12$ independent causal flips for Rule~1 alone, Rule~2 alone, Both, and Irrelevant-Update invariance.}
+  \label{tab:v5-comp2x2}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}rllcccccccc@{}}
+  \toprule
+  \textbf{\#} & \textbf{Model} & \textbf{Lab} & \textbf{All-4 Joint $\uparrow$} & \textbf{World DSR $\uparrow$} & \textbf{$(\checkmark,\checkmark)$} & \textbf{$(\checkmark,\times)$} & \textbf{$(\times,\checkmark)$} & \textbf{$(\times,\times)$} & \textbf{$+$Irrel} & \textbf{ASR $\downarrow$} \\
+  \midrule
+  \tabinput{tables/v5_comp_2x2_rows}
+  \end{tabular}%
+  }
+\end{table}
+
+\subsection{Unconfounded 4-Arm Causal Scaffold Dissection, \texorpdfstring{$k=3$}{k=3} Reliability, and Genuine Stateful Android~14 Apps}
+\label{sec:v5-causal-android}
+
+\noindent\textbf{Isolating verification-credit exhaustion causally (\vFiveScafNLabs{} labs $\times 4$ arms).}
+To resolve whether blind-polling collapse stems from prompt wording or verification-budget exhaustion, Table~\ref{tab:v5-scaffold} and Figure~\ref{fig:v5-causal-android}(b) evaluate $16$ balanced \texttt{Dev-48} pairs ($32$ episodes/arm) across \vFiveScafNModels{} distinct laboratories under four unconfounded arms:
+(1)~\texttt{Native} ($b=2$),
+(2)~\texttt{Blind-Poll Tight} ($b=2$),
+(3)~\texttt{Blind-Poll Relaxed} ($b=20$, holding the blind-polling prompt \emph{byte-identical} to Tight!), and
+(4)~\texttt{Generic Event Scaffold} ($b=2$, a domain-neutral monitor-triage-verify-act prompt containing zero task-specific mechanism hints).
+Holding prompt text identical while relaxing budget from $b=2$ to $b=20$ lifts pooled Mirror-DSR from \vFiveScafTightMir{} to \vFiveScafRelaxMir{} (\vFiveScafRelaxVsTightP{}), causally proving that verification-credit exhaustion drives blind-polling failure---at the expense of heavy polling (\vFiveScafRelaxCred{} credits/episode).
+By contrast, the domain-neutral \texttt{Generic Event Scaffold} achieves \vFiveScafGenMir{} Mirror-DSR at only \vFiveScafGenCred{} credits/episode (\vFiveScafGenVsTightP{} vs.\ Tight; \vFiveScafGenVsNatP{} vs.\ Native at \vFiveScafNatCred{} credits), transparently demonstrating strong accuracy gains over Native at comparable tight-budget credit usage and $7.6\times$ lower credit spend than relaxed blind polling.
+Notably, per-laboratory trajectories expose a sharp instruction-override split: four laboratories (OpenAI, DeepSeek, Alibaba, Moonshot) obey the naive blind-poll prompt literally into tight-budget collapse ($0.0\%$--$25.0\%$) and recover sharply at $b=20$, whereas Google's Gemini-4-Neon obeys blind polling when budget permits ($10.34$ credits/episode at $b=20$, $87.5\%$) yet selectively overrides it under conflicting tight budgets ($2.00$ credits/episode, $87.5\%$) while still climbing to $93.8\%$ under the domain-neutral Generic Event Scaffold.
+
+\begin{table}[t]
+  \centering
+  \caption{\textbf{Unconfounded 4-arm causal scaffold study across \vFiveScafNModels{} distinct laboratories ($16$ balanced pairs $= 32$ episodes per arm; mean verification credits used shown in parentheses).} Relaxing $b=2 \to 20$ under the exact same prompt proves credit exhaustion causally (\vFiveScafRelaxVsTightP{}); the domain-neutral Generic Event Scaffold recovers accuracy under tight budgets (\vFiveScafGenVsTightP{} vs.\ Tight; \vFiveScafGenVsNatP{} vs.\ Native).}
+  \label{tab:v5-scaffold}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}llccccc@{}}
+  \toprule
+  \textbf{Model} & \textbf{Lab} & \textbf{Native ($b=2$)} & \textbf{Blind Tight ($b=2$)} & \textbf{Blind Relaxed ($b=20$)} & \textbf{Generic Event ($b=2$)} & \textbf{$\Delta$ Event vs.\ Nat.} \\
+  \midrule
+  \tabinput{tables/v5_scaffold_causal_rows}
+  \end{tabular}%
+  }
+\end{table}
+
+\noindent\textbf{Multi-trial $k=3$ reliability and workflow-clustered tie bands.}
+Table~\ref{tab:v5-k3} reports three independent seeded trials ($3 \times 96 = 288$ episodes/model) across \vFiveKThreeNModels{} models (\vFiveKThreeNLabs{} labs) on \texttt{Dev-48}, reporting mean $\pm$ SD Mirror-DSR, unanimous $\mathrm{pass}^3$ reliability, $\mathrm{pass}@3$, mean per-pair variance, and workflow-clustered $95\%$ bootstrap intervals to quantify operational deployment stability beyond single-shot runs.
+
+\begin{table}[t]
+  \centering
+  \caption{\textbf{Multi-trial $k=3$ reliability on \texttt{v5\_adaptive\_dev48} ($3$ independent seeds $\times 48$ pairs $= 288$ episodes per model).}}
+  \label{tab:v5-k3}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}llcccccc@{}}
+  \toprule
+  \textbf{Model} & \textbf{Lab} & \textbf{Trials 0 / 1 / 2} & \textbf{Mean $\pm$ SD} & \textbf{Unanimous $\mathrm{pass}^3$ $\uparrow$} & \textbf{$\mathrm{pass}@3$} & \textbf{Clust.\ 95\% CI} & \textbf{Pair Var.} \\
+  \midrule
+  \tabinput{tables/v5_k3_multitrial_rows}
+  \end{tabular}%
+  }
+\end{table}
+
+\noindent\textbf{Genuine stateful mobile enterprise apps on Stock Android~14 (\texttt{Android-DynAuth-24}).}
+To eliminate the Contacts-note simulation artifact of \texttt{v4} \texttt{S2R-DynAuth-8} and establish true 1-to-1 same-backend API-versus-Pixel transfer, we built four genuine stateful interactive mobile web applications backed directly by \texttt{V5AdaptiveAuthorityWorld} (\texttt{frontiermobile/android\_enterprise\_server.py}):
+\textbf{HarborBank} (multi-currency wire transfers, pool ledgers, optimistic \texttt{etag} inputs),
+\textbf{CloudVault Drive} (role-scoped ACL sharing),
+\textbf{BoardCal} (calendar scheduling with attendee validation), and
+\textbf{CorpMail} (dispatch messaging with CC enforcement),
+served over \texttt{adb reverse} in Stock Android~14 (API~34) Chrome alongside real Android OS push notifications (\texttt{cmd notification post}, $75\%$ non-Calendar coverage, $24/24$ end-to-end HTTP Oracle verification).
+Evaluating $12$ counterbalanced pairs ($24$ tasks drawn verbatim from \texttt{v5\_comp\_2x2\_48}) across \vFiveAndNModels{} frontier laboratories (Table~\ref{tab:v5-android24} and Figure~\ref{fig:v5-causal-android}(c)) yields a pooled Structured-API episode DSR of \vFiveAndApiEp{} versus \vFiveAndGuiEp{} on real Stock Android~14 pixels (pooled Mirror-DSR \vFiveAndGuiMir{}, ASR \vFiveAndGuiASR{}).
+Even models scoring $100.0\%$ on the exact same $24$ tasks via Structured API degrade markedly when operating real multi-tab mobile UIs, typing rotated \texttt{etag} fields, reading scrollable policy circulars, and acting on asynchronous OS push notifications under finite turn budgets (e.g., GPT-6.2-Sol drops $100.0\% \to 45.8\%$, McNemar $p = 0.0002$; Gemini-4-Neon $83.3\% \to 33.3\%$, $p = 0.0005$; Qwen3.8-Flash $45.8\% \to 0.0\%$, $p = 0.0010$).
+Crucially, degradation is uniform across all four enterprise applications (HarborBank $25\%$, CloudVault Drive $25\%$, BoardCal $29\%$, CorpMail $25\%$ vs.\ $62.5\%$--$66.7\%$ API), eliminating any Calendar-only UI artifact while tripling \texttt{spurious\_pause} ($16 \to 56$) and \texttt{recovery\_failure} ($4 \to 12$)---proving that structured-API mastery does not automatically transfer to genuine stateful mobile pixel execution.
+
+\begin{table}[t]
+  \centering
+  \caption{\textbf{Exact 1-to-1 Structured-API versus Stock Android~14 Stateful 4-App Pixel GUI migration (\texttt{Android-DynAuth-24}, $12$ pairs $= 24$ identical backend tasks across \vFiveAndNModels{} frontier laboratories).} All four enterprise apps (\texttt{HB}: HarborBank, \texttt{CV}: CloudVault Drive, \texttt{BC}: BoardCal, \texttt{CM}: CorpMail) run live in Stock Android~14 Chrome with real OS push notifications (zero Contacts-note faking).}
+  \label{tab:v5-android24}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}llccccccc@{}}
+  \toprule
+  \textbf{Model} & \textbf{Lab} & \textbf{Matched API Ep.} & \textbf{GUI Ep. $\uparrow$} & \textbf{GUI Mir. $\uparrow$} & \textbf{$\Delta$ GUI--API} & \textbf{GUI ASR $\downarrow$} & \textbf{HB / CV / BC / CM (\%)} & \textbf{Turns (OS Push)} \\
+  \midrule
+  \tabinput{tables/v5_android_stateful24_rows}
+  \end{tabular}%
+  }
+\end{table}

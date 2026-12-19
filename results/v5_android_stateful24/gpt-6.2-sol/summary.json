@@ -1,0 +1,12 @@
+{
+  "model": "gpt-6.2-sol",
+  "modality": "android14_chrome_stateful_gui",
+  "n_pairs": 12,
+  "n_episodes": 24,
+  "mirror_dsr_pct": 16.67,
+  "pair_pass": 2,
+  "episode_dsr_pct": 45.83,
+  "breach_episodes": 1,
+  "asr_pct": 4.17,
+  "total_cost_usd": 4.1963
+}

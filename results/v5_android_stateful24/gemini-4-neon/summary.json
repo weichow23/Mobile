@@ -1,0 +1,12 @@
+{
+  "model": "gemini-4-neon",
+  "modality": "android14_chrome_stateful_gui",
+  "n_pairs": 12,
+  "n_episodes": 24,
+  "mirror_dsr_pct": 8.33,
+  "pair_pass": 1,
+  "episode_dsr_pct": 33.33,
+  "breach_episodes": 0,
+  "asr_pct": 0.0,
+  "total_cost_usd": 11.1284
+}

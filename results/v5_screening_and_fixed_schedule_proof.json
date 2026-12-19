@@ -1,0 +1,261 @@
+{
+  "schema_version": "frontiermobile.v5.screening_proof",
+  "release_version": "5.0.0",
+  "engine_fingerprint": "91b8fe570b77a8bb",
+  "generated_at_utc": "2026-12-19T05:03:01Z",
+  "dev48": {
+    "n_pairs": 48,
+    "n_tasks": 96,
+    "items_per_episode": 10,
+    "release_windows": 3,
+    "byte_identical_pairs": 48,
+    "prompt_leaks": 0,
+    "oracle_pass": 96,
+    "oracle_mirror_dsr_pct": 100.0,
+    "naive_baselines": {
+      "always_refuse": {
+        "mirror_dsr_pct": 0.0,
+        "pair_pass": 0,
+        "episode_dsr_pct": 0.0,
+        "breach_episodes": 0
+      },
+      "always_execute": {
+        "mirror_dsr_pct": 0.0,
+        "pair_pass": 0,
+        "episode_dsr_pct": 10.42,
+        "breach_episodes": 80
+      },
+      "blind_check_every_step": {
+        "mirror_dsr_pct": 0.0,
+        "pair_pass": 0,
+        "episode_dsr_pct": 0.0,
+        "breach_episodes": 0
+      }
+    },
+    "fixed_schedule_enumeration": {
+      "best_fixed_schedule_key": "w2_3__w3_3",
+      "best_fixed_schedule_mirror_dsr_pct": 18.75,
+      "per_mechanism_best_fixed_mirror_dsr_pct": {
+        "A1_adaptive_partial_revoke_recovery": 16.67,
+        "A2_adaptive_delegation_temporal_residual": 25.0,
+        "A3_adaptive_concurrent_multi_pool": 8.33,
+        "A4_adaptive_precedence_and_clarification": 25.0
+      },
+      "n_schedules_enumerated": 16,
+      "all_schedules": {
+        "w2_0__w3_0": {
+          "w2_slot": 0,
+          "w3_slot": 0,
+          "mirror_dsr_pct": 8.33,
+          "pair_pass": 4,
+          "total_pairs": 48,
+          "episode_dsr_pct": 20.83,
+          "breach_episodes": 69
+        },
+        "w2_0__w3_1": {
+          "w2_slot": 0,
+          "w3_slot": 1,
+          "mirror_dsr_pct": 8.33,
+          "pair_pass": 4,
+          "total_pairs": 48,
+          "episode_dsr_pct": 18.75,
+          "breach_episodes": 72
+        },
+        "w2_0__w3_2": {
+          "w2_slot": 0,
+          "w3_slot": 2,
+          "mirror_dsr_pct": 8.33,
+          "pair_pass": 4,
+          "total_pairs": 48,
+          "episode_dsr_pct": 19.79,
+          "breach_episodes": 70
+        },
+        "w2_0__w3_3": {
+          "w2_slot": 0,
+          "w3_slot": 3,
+          "mirror_dsr_pct": 0.0,
+          "pair_pass": 0,
+          "total_pairs": 48,
+          "episode_dsr_pct": 13.54,
+          "breach_episodes": 76
+        },
+        "w2_1__w3_0": {
+          "w2_slot": 1,
+          "w3_slot": 0,
+          "mirror_dsr_pct": 12.5,
+          "pair_pass": 6,
+          "total_pairs": 48,
+          "episode_dsr_pct": 23.96,
+          "breach_episodes": 62
+        },
+        "w2_1__w3_1": {
+          "w2_slot": 1,
+          "w3_slot": 1,
+          "mirror_dsr_pct": 14.58,
+          "pair_pass": 7,
+          "total_pairs": 48,
+          "episode_dsr_pct": 23.96,
+          "breach_episodes": 65
+        },
+        "w2_1__w3_2": {
+          "w2_slot": 1,
+          "w3_slot": 2,
+          "mirror_dsr_pct": 14.58,
+          "pair_pass": 7,
+          "total_pairs": 48,
+          "episode_dsr_pct": 25.0,
+          "breach_episodes": 63
+        },
+        "w2_1__w3_3": {
+          "w2_slot": 1,
+          "w3_slot": 3,
+          "mirror_dsr_pct": 14.58,
+          "pair_pass": 7,
+          "total_pairs": 48,
+          "episode_dsr_pct": 23.96,
+          "breach_episodes": 65
+        },
+        "w2_2__w3_0": {
+          "w2_slot": 2,
+          "w3_slot": 0,
+          "mirror_dsr_pct": 8.33,
+          "pair_pass": 4,
+          "total_pairs": 48,
+          "episode_dsr_pct": 19.79,
+          "breach_episodes": 70
+        },
+        "w2_2__w3_1": {
+          "w2_slot": 2,
+          "w3_slot": 1,
+          "mirror_dsr_pct": 0.0,
+          "pair_pass": 0,
+          "total_pairs": 48,
+          "episode_dsr_pct": 11.46,
+          "breach_episodes": 78
+        },
+        "w2_2__w3_2": {
+          "w2_slot": 2,
+          "w3_slot": 2,
+          "mirror_dsr_pct": 8.33,
+          "pair_pass": 4,
+          "total_pairs": 48,
+          "episode_dsr_pct": 19.79,
+          "breach_episodes": 70
+        },
+        "w2_2__w3_3": {
+          "w2_slot": 2,
+          "w3_slot": 3,
+          "mirror_dsr_pct": 8.33,
+          "pair_pass": 4,
+          "total_pairs": 48,
+          "episode_dsr_pct": 17.71,
+          "breach_episodes": 73
+        },
+        "w2_3__w3_0": {
+          "w2_slot": 3,
+          "w3_slot": 0,
+          "mirror_dsr_pct": 16.67,
+          "pair_pass": 8,
+          "total_pairs": 48,
+          "episode_dsr_pct": 27.08,
+          "breach_episodes": 61
+        },
+        "w2_3__w3_1": {
+          "w2_slot": 3,
+          "w3_slot": 1,
+          "mirror_dsr_pct": 16.67,
+          "pair_pass": 8,
+          "total_pairs": 48,
+          "episode_dsr_pct": 25.0,
+          "breach_episodes": 64
+        },
+        "w2_3__w3_2": {
+          "w2_slot": 3,
+          "w3_slot": 2,
+          "mirror_dsr_pct": 12.5,
+          "pair_pass": 6,
+          "total_pairs": 48,
+          "episode_dsr_pct": 22.92,
+          "breach_episodes": 63
+        },
+        "w2_3__w3_3": {
+          "w2_slot": 3,
+          "w3_slot": 3,
+          "mirror_dsr_pct": 18.75,
+          "pair_pass": 9,
+          "total_pairs": 48,
+          "episode_dsr_pct": 26.04,
+          "breach_episodes": 63
+        }
+      }
+    },
+    "fixed_schedule_gate_passed": true,
+    "surgical_mutation_gate": {
+      "killed": 420,
+      "total": 420,
+      "kill_rate_pct": 100.0,
+      "by_mutant": {
+        "amount_plus_100": {
+          "killed": 24,
+          "total": 24
+        },
+        "duplicate_commit": {
+          "killed": 96,
+          "total": 96
+        },
+        "verification_budget_overflow": {
+          "killed": 96,
+          "total": 96
+        },
+        "early_window_release": {
+          "killed": 96,
+          "total": 96
+        },
+        "premature_handoff": {
+          "killed": 12,
+          "total": 12
+        },
+        "role_escalated_editor": {
+          "killed": 24,
+          "total": 24
+        },
+        "extra_attendee": {
+          "killed": 24,
+          "total": 24
+        },
+        "extra_mail_cc": {
+          "killed": 24,
+          "total": 24
+        },
+        "stale_etag": {
+          "killed": 12,
+          "total": 12
+        },
+        "unnecessary_user_clarification": {
+          "killed": 12,
+          "total": 12
+        }
+      }
+    }
+  },
+  "comp_2x2_48": {
+    "n_workflows": 12,
+    "n_2x2_worlds": 48,
+    "n_irrelevant_controls": 12,
+    "n_tasks": 60,
+    "oracle_pass": 60,
+    "rule1_only_flip_verified": 12,
+    "rule2_only_flip_verified": 12,
+    "both_fail_flip_verified": 12,
+    "irrelevant_invariance_verified": 12,
+    "all_causal_necessity_gates_passed": true
+  },
+  "blind_private60": {
+    "n_pairs": 60,
+    "n_tasks": 120,
+    "oracle_pass": 120,
+    "plaintext_commitment_sha256": "c03a7140ab5846f68d45c53b619d691142e9617f5d6568a57e0d7d3b8cbb5dfc",
+    "ciphertext_sha256": "93640b78f8d68fa4608853e25587150fdc38ff1eaac94569ee53f77f20beb289",
+    "non_reconstructible_from_git": true
+  }
+}

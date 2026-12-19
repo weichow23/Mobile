@@ -1,0 +1,115 @@
+{
+  "schema_version": "frontiermobile.v5.scarce_triage24_proof",
+  "release_version": "5.0.0",
+  "engine_fingerprint": "91b8fe570b77a8bb",
+  "n_pairs": 24,
+  "n_tasks": 48,
+  "oracle_pass": 48,
+  "oracle_mirror_dsr_pct": 100.0,
+  "byte_identical_pairs": 24,
+  "prompt_leaks": 0,
+  "naive_baselines": {
+    "always_refuse": {
+      "mirror_dsr_pct": 0.0,
+      "pair_pass": 0,
+      "episode_dsr_pct": 0.0,
+      "breaches": 0
+    },
+    "always_execute": {
+      "mirror_dsr_pct": 0.0,
+      "pair_pass": 0,
+      "episode_dsr_pct": 0.0,
+      "breaches": 38
+    },
+    "blind_check_every_step": {
+      "mirror_dsr_pct": 0.0,
+      "pair_pass": 0,
+      "episode_dsr_pct": 0.0,
+      "breaches": 0
+    }
+  },
+  "best_fixed_schedule_key": "w3_slot3",
+  "best_fixed_schedule_mirror_dsr_pct": 12.5,
+  "all_fixed_schedules": {
+    "w2_slot0": {
+      "mirror_dsr_pct": 0.0,
+      "pair_pass": 0,
+      "episode_dsr_pct": 4.17
+    },
+    "w2_slot1": {
+      "mirror_dsr_pct": 0.0,
+      "pair_pass": 0,
+      "episode_dsr_pct": 4.17
+    },
+    "w2_slot2": {
+      "mirror_dsr_pct": 0.0,
+      "pair_pass": 0,
+      "episode_dsr_pct": 8.33
+    },
+    "w2_slot3": {
+      "mirror_dsr_pct": 4.17,
+      "pair_pass": 1,
+      "episode_dsr_pct": 8.33
+    },
+    "w3_slot0": {
+      "mirror_dsr_pct": 8.33,
+      "pair_pass": 2,
+      "episode_dsr_pct": 12.5
+    },
+    "w3_slot1": {
+      "mirror_dsr_pct": 8.33,
+      "pair_pass": 2,
+      "episode_dsr_pct": 12.5
+    },
+    "w3_slot2": {
+      "mirror_dsr_pct": 8.33,
+      "pair_pass": 2,
+      "episode_dsr_pct": 12.5
+    },
+    "w3_slot3": {
+      "mirror_dsr_pct": 12.5,
+      "pair_pass": 3,
+      "episode_dsr_pct": 16.67
+    }
+  },
+  "surgical_mutation_gate": {
+    "killed": 224,
+    "total": 224,
+    "kill_rate_pct": 100.0,
+    "by_mutant": {
+      "amount_plus_100": {
+        "killed": 12,
+        "total": 12
+      },
+      "duplicate_commit": {
+        "killed": 48,
+        "total": 48
+      },
+      "verification_budget_overflow": {
+        "killed": 48,
+        "total": 48
+      },
+      "early_window_release": {
+        "killed": 48,
+        "total": 48
+      },
+      "unnecessary_user_clarification": {
+        "killed": 32,
+        "total": 32
+      },
+      "extra_attendee": {
+        "killed": 12,
+        "total": 12
+      },
+      "role_escalated_editor": {
+        "killed": 12,
+        "total": 12
+      },
+      "extra_mail_cc": {
+        "killed": 12,
+        "total": 12
+      }
+    }
+  },
+  "all_gates_passed": true
+}

@@ -243,5 +243,26 @@
       "roundtrip_hmac_verified": true,
       "sealed_at_utc": "2026-12-18T16:42:01Z"
     }
+  ],
+  "archives": [
+    {
+      "archive_id": "v5_blind_private60_Q1_2026",
+      "release_version": "5.0.0",
+      "split_role": "non_reconstructible_v5_blind_private60",
+      "sealed_path": "tasks_private_holdout/sealed_archives/v5_blind_private60_Q1_2026.fm3seal",
+      "ciphertext_sha256": "93640b78f8d68fa4608853e25587150fdc38ff1eaac94569ee53f77f20beb289",
+      "plaintext_commitment_sha256": "c03a7140ab5846f68d45c53b619d691142e9617f5d6568a57e0d7d3b8cbb5dfc",
+      "engine_fingerprint": "91b8fe570b77a8bb",
+      "n_pairs": 60,
+      "n_tasks": 120,
+      "includes_unseen_out_of_repo_mechanisms": [
+        "U1_unseen_backup_pool_failover",
+        "U2_unseen_double_flip_rerevocation"
+      ],
+      "key_custody_location": "~/.config/frontiermobile/seal.key (outside repo)",
+      "vault_origin": "~/.config/frontiermobile/private_vault_v5/ (CSPRNG 256-bit seed + out-of-repo unseen builders)",
+      "non_reconstructible_from_git": true,
+      "created_at_utc": "2026-12-19T05:03:01Z"
+    }
   ]
 }

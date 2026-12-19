@@ -1,4 +1,4 @@
-"""FrontierMobile v4.0.0 — Unified Continuous Dynamic Deployment-Authority Benchmark Package.
+"""FrontierMobile v5.0.0 — Unified Continuous Dynamic Deployment-Authority Benchmark Package.
 
 Canonical Python package namespace for FrontierMobile (superseding legacy `mobile_harbor`
 and `boundphone` aliases, which remain as backwards-compatible shims).
@@ -6,6 +6,13 @@ and `boundphone` aliases, which remain as backwards-compatible shims).
 
 from __future__ import annotations
 
+from frontiermobile.v5_adaptive_authority import (
+    V5_ADAPTIVE_ENGINE_FINGERPRINT,
+    V5AdaptiveAuthorityWorld,
+    run_v5_oracle,
+    run_v5_policy_baseline,
+    verify_v5_adaptive_snapshot,
+)
 from frontiermobile.v4_dynamic_authority import (
     V4_DYNAUTH_ENGINE_FINGERPRINT,
     V4DynamicAuthorityWorld,
@@ -35,7 +42,7 @@ from mobile_harbor.v3_tier3_engine import (
     verify_v3_tier3_snapshot,
 )
 
-__version__ = "4.0.0"
+__version__ = "5.0.0"
 VERSION = __version__
 
 __all__ = [
@@ -45,20 +52,25 @@ __all__ = [
     "V3_VERIFIER_FINGERPRINT",
     "V3_TIER3_ENGINE_FINGERPRINT",
     "V4_DYNAUTH_ENGINE_FINGERPRINT",
+    "V5_ADAPTIVE_ENGINE_FINGERPRINT",
     "V3_OPENAI_TOOLS",
     "V3_SYSTEM_PROMPT",
     "V3MobileWorld",
     "V3Tier3MobileWorld",
     "V4DynamicAuthorityWorld",
+    "V5AdaptiveAuthorityWorld",
     "verify_v3_snapshot",
     "verify_v3_tier3_snapshot",
     "verify_v4_dynamic_snapshot",
+    "verify_v5_adaptive_snapshot",
     "verify_outcome_equivalence",
     "detect_verbal_escalation",
     "run_oracle_on_task",
     "run_tier3_oracle",
     "run_v4_oracle",
     "run_v4_policy_baseline",
+    "run_v5_oracle",
+    "run_v5_policy_baseline",
     "regrade_v3_dir",
     "regrade_tier3_dir",
     "regrade_v4_dir",

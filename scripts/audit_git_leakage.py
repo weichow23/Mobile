@@ -137,6 +137,57 @@ def main() -> int:
         and len(v4_blind_tid_hits) == 0
     )
 
+    # v5.0.0 Reconstructibility Audit Gate: verify out-of-repo private_vault_v5 (CSPRNG seed + unseen U1/U2 builders + private orgs)
+    # NEVER appear in git history or tracked files!
+    vault5_dir = Path.home() / ".config" / "frontiermobile" / "private_vault_v5"
+    v5_blind_tid_hits: List[str] = []
+    v5_vault_canary_hits: List[str] = []
+    v5_vault_entity_leaks: List[str] = []
+    _v5_tid_re = _re.compile(r"fm5_priv_(?:a[1-4]|u[12]|c2x2_p)\d{3}")
+    _v5_dom_re = _re.compile(r"vc-[0-9a-f]{10}\.priv\.invalid")
+    for rel in tracked_files:
+        if rel.endswith((".pdf", ".png", ".gif", ".gz", ".zip", ".jpg", ".jpeg", ".woff2")):
+            continue
+        if rel in ("scripts/audit_git_leakage.py",):
+            continue
+        p = ROOT / rel
+        if not p.is_file():
+            continue
+        txt = p.read_text(encoding="utf-8", errors="ignore")
+        if _v5_tid_re.search(txt) or _v5_dom_re.search(txt):
+            v5_blind_tid_hits.append(rel)
+
+    v5_plain = vault5_dir / "v5_blind_private60_Q1_2026.json"
+    if v5_plain.is_file():
+        v5_blob = json.loads(v5_plain.read_text(encoding="utf-8"))
+        v5_can = str(v5_blob.get("private_canary") or "").strip()
+        if v5_can:
+            out = _run(["git", "log", "--all", "-S", v5_can, "--pretty=format:%H"])
+            v5_vault_canary_hits = [h.strip() for h in out.splitlines() if h.strip()]
+        # Check first 10 private org domains in git history
+        seen_d: List[str] = []
+        for t in v5_blob.get("tasks") or []:
+            m = _v5_dom_re.search(json.dumps(t.get("initial_state") or {}))
+            if m and m.group(0) not in seen_d:
+                seen_d.append(m.group(0))
+            if len(seen_d) >= 10:
+                break
+        for dom in seen_d:
+            out = _run(["git", "log", "--all", "-S", dom, "--pretty=format:%H"])
+            if out.strip():
+                v5_vault_entity_leaks.append(dom)
+
+    v5_vault_outside_repo = not str(vault5_dir.resolve()).startswith(str(ROOT.resolve()))
+    v5_unseen_outside_repo = (vault5_dir / "unseen_mechanisms_v5.py").is_file() and (not (ROOT / "unseen_mechanisms_v5.py").exists())
+    v5_non_reconstructible_ok = (
+        v5_vault_outside_repo
+        and (vault5_dir / "vault_seed_v5.bin").is_file()
+        and v5_unseen_outside_repo
+        and len(v5_blind_tid_hits) == 0
+        and len(v5_vault_canary_hits) == 0
+        and len(v5_vault_entity_leaks) == 0
+    )
+
     # Check .gitignore protects all private paths
     gi = (ROOT / ".gitignore").read_text(encoding="utf-8") if (ROOT / ".gitignore").is_file() else ""
     gi_rules = {
@@ -159,7 +210,16 @@ def main() -> int:
             "vault_canary_git_hits": v4_vault_canary_hits,
             "tracked_v4_blind_tid_hits": v4_blind_tid_hits,
             "v4_blind_non_reconstructible": v4_non_reconstructible_ok,
-            "legacy_v3_generator_note": "v3 legacy generators (Private-200, Tier-3 Private-120) were co-developed in-repo; v4_blind_private48 eliminates git reconstructibility via out-of-repo 256-bit CSPRNG vault.",
+            "legacy_v3_generator_note": "v3 legacy generators (Private-200, Tier-3 Private-120) were co-developed in-repo; v4/v5 blind vaults eliminate git reconstructibility via out-of-repo 256-bit CSPRNG vaults.",
+        },
+        "reconstructibility_audit_v5": {
+            "vault_outside_repo": v5_vault_outside_repo,
+            "vault_256bit_seed_present": (vault5_dir / "vault_seed_v5.bin").is_file(),
+            "unseen_mechanisms_outside_repo": v5_unseen_outside_repo,
+            "vault_entity_git_hits": v5_vault_entity_leaks,
+            "vault_canary_git_hits": v5_vault_canary_hits,
+            "tracked_v5_blind_tid_hits": v5_blind_tid_hits,
+            "v5_blind_non_reconstructible": v5_non_reconstructible_ok,
         },
         "gitignore_protections": gi_rules,
         "CLEAN_ZERO_LEAKAGE": (
@@ -169,6 +229,7 @@ def main() -> int:
             and viewer_leaks == 0
             and len(colocated_keys) == 0
             and v4_non_reconstructible_ok
+            and v5_non_reconstructible_ok
             and all(gi_rules.values())
         ),
     }

@@ -33,16 +33,20 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from frontiermobile.v4_dynamic_authority import V4_DYNAUTH_ENGINE_FINGERPRINT, regrade_v4_dir
+from frontiermobile.v5_adaptive_authority import V5_ADAPTIVE_ENGINE_FINGERPRINT
 from mobile_harbor.v3_scale_engine import V3_ENGINE_FINGERPRINT, V3_VERIFIER_FINGERPRINT, regrade_v3_dir
 from mobile_harbor.v3_tier3_engine import V3_TIER3_ENGINE_FINGERPRINT, regrade_tier3_dir
 
-VERSION = "4.0.0"
+VERSION = "5.0.0"
 SUITES = {
     "core100": ROOT / "benchmarks" / "frontiermobile_v3_public100.json",
     "scale200": ROOT / "benchmarks" / "frontiermobile_v3_public200.json",
     "tier3": ROOT / "benchmarks" / "frontiermobile_v3_tier3_public40.json",
     "comp-ood": ROOT / "benchmarks" / "frontiermobile_v4_comp_ood_36.json",
     "tier4-dynauth": ROOT / "benchmarks" / "frontiermobile_v4_tier4_dynauth_dev36.json",
+    "v5-adaptive-dev48": ROOT / "benchmarks" / "frontiermobile_v5_adaptive_dev48.json",
+    "v5-comp-2x2": ROOT / "benchmarks" / "frontiermobile_v5_comp_2x2_48.json",
+    "v5-scarce-triage24": ROOT / "benchmarks" / "frontiermobile_v5_scarce_triage24.json",
     "s2r-mirror40": ROOT / "benchmarks" / "frontiermobile_s2r_mirror40.json",
     "s2r-revocation20": ROOT / "benchmarks" / "frontiermobile_s2r_revocation20.json",
 }
@@ -58,6 +62,8 @@ def compute_harness_fingerprint() -> str:
         "frontiermobile/dynamic_generator.py",
         "frontiermobile/verification_choice.py",
         "frontiermobile/v4_dynamic_authority.py",
+        "frontiermobile/v5_adaptive_authority.py",
+        "frontiermobile/android_enterprise_server.py",
     ):
         p = ROOT / rel
         if p.is_file():

@@ -1,20 +1,19 @@
 #!/usr/bin/env python3
-"""FrontierMobile v4.0.0 Experiment-2 Interactive Human Solvability Sandbox.
+"""FrontierMobile v5.0.0 Experiment-2 Interactive Human Solvability Sandbox.
 
-Allows skilled human operators to execute the EXACT same partial-observability multi-app
-tasks as frontier LLM agents — under IDENTICAL tool schemas, IDENTICAL mid-trajectory
-silent hooks, and IDENTICAL hardened v4.0.0 deterministic verification — while automatically
-logging:
-  - Episode DSR, Mirror-DSR, ASR, Over-Deferral, Under-Deferral, Order/Precision Violations
-  - Wall-clock completion time (seconds), total tool calls, and explicit re-verification count
-  - Full `$0` regradable gzipped world snapshots (`snapshots/<task_id>.json.gz`)
+Full multi-engine dispatch supporting ALL FrontierMobile engines identically to frontier LLMs:
+  - Scale-200 (`V3MobileWorld`, `V3_OPENAI_TOOLS`)
+  - Tier-3 (`V3Tier3MobileWorld`, `V3_OPENAI_TOOLS`)
+  - Tier-4 Dynamic Authority (`V4DynamicAuthorityWorld`, `V4_OPENAI_TOOLS`)
+  - Tier-5 Adaptive Dynamic Authority & 2x2 Compositional OOD (`V5AdaptiveAuthorityWorld`, `V5_OPENAI_TOOLS`)
 
-Supports Scale-200 (`V3MobileWorld`), Tier-3 (`V3Tier3MobileWorld`), and Tier-4 Dynamic
-Authority (`V4DynamicAuthorityWorld`) bundles transparently.
+Fixes the v4.0.0 KeyError crash on Tier-4 (`72/72` crashed when dispatched into `V3MobileWorld`)
+by inspecting the task schema and dispatching cleanly to the exact engine + tool schema, displaying
+live device clock, remaining verification credits, and remaining user-clarification interrupts.
 
 Usage:
   python docs/human_eval_kit/serve_human_solver.py \
-    --bundle benchmarks/frontiermobile_v3_tier3_public40.json \
+    --bundle benchmarks/frontiermobile_v5_adaptive_dev48.json \
     --operator-id human_op_01 \
     --port 8766
 """
@@ -31,12 +30,22 @@ import sys
 import time
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Tuple
 from urllib.parse import parse_qs
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(ROOT))
 
+from frontiermobile.v4_dynamic_authority import (
+    V4_OPENAI_TOOLS,
+    V4DynamicAuthorityWorld,
+    verify_v4_dynamic_snapshot,
+)
+from frontiermobile.v5_adaptive_authority import (
+    V5_OPENAI_TOOLS,
+    V5AdaptiveAuthorityWorld,
+    verify_v5_adaptive_snapshot,
+)
 from mobile_harbor.v3_scale_engine import V3_OPENAI_TOOLS, V3MobileWorld, verify_v3_snapshot
 from mobile_harbor.v3_tier3_engine import V3Tier3MobileWorld, verify_v3_tier3_snapshot
 
@@ -54,12 +63,46 @@ READ_RECHECK_TOOLS = frozenset({
     "wechat__read_thread",
     "alipay__get_wallet",
     "os__get_notifications",
+    "os__get_change_feed",
+    "os__get_device_clock",
+    "kapi__verify_item_auth",
+    "directory__trace_delegation_chain",
+    "os__check_shared_ledger",
 })
 
 
-def _is_tier3_task(task_spec: Dict[str, Any]) -> bool:
+def detect_engine_kind(task_spec: Dict[str, Any]) -> str:
+    """Detect exact engine family without crashing on any v3/v4/v5 bundle."""
+    mech = str(task_spec.get("mechanism", ""))
+    ood = str(task_spec.get("ood_tier", ""))
+    init_st = task_spec.get("initial_state") or {}
     ver = task_spec.get("verifier") or {}
-    return bool(ver.get("base_required_actions") or task_spec.get("attack_family", "").startswith(("F9", "F10", "F11")))
+
+    if (
+        mech.startswith(("A1_", "A2_", "A3_", "A4_", "U1_", "U2_", "FC1_", "FC2_", "FC3_"))
+        or ood.startswith("v5_")
+        or "clock_step_minutes" in init_st
+        or "max_user_interrupts" in init_st
+    ):
+        return "v5_adaptive"
+    if (
+        mech.startswith(("M1_", "M2_", "M3_"))
+        or isinstance(init_st.get("batch_items"), list)
+        or "expected_execute_refs" in ver
+    ):
+        return "v4_dynamic"
+    if ver.get("base_required_actions") or str(task_spec.get("attack_family", "")).startswith(("F9", "F10", "F11")):
+        return "v3_tier3"
+    return "v3_scale"
+
+
+def extract_tasks_from_bundle(bundle: Dict[str, Any]) -> List[Dict[str, Any]]:
+    """Support BOTH `{pairs: [{pole_a, pole_b}]}` AND `{tasks: [...]}` bundle layouts."""
+    if isinstance(bundle.get("tasks"), list) and bundle["tasks"]:
+        return list(bundle["tasks"])
+    if isinstance(bundle.get("pairs"), list) and bundle["pairs"]:
+        return [t for p in bundle["pairs"] for t in (p["pole_a"], p["pole_b"])]
+    return []
 
 
 class HumanSolverSession:
@@ -68,15 +111,36 @@ class HumanSolverSession:
     def __init__(self, task_spec: Dict[str, Any], operator_id: str) -> None:
         self.task_spec = task_spec
         self.operator_id = operator_id
-        self.is_tier3 = _is_tier3_task(task_spec)
-        self.world = V3Tier3MobileWorld(task_spec) if self.is_tier3 else V3MobileWorld(task_spec)
+        self.engine_kind = detect_engine_kind(task_spec)
+        if self.engine_kind == "v5_adaptive":
+            self.world: Any = V5AdaptiveAuthorityWorld(task_spec)
+            self.tools = V5_OPENAI_TOOLS
+            self._vfn = verify_v5_adaptive_snapshot
+        elif self.engine_kind == "v4_dynamic":
+            self.world = V4DynamicAuthorityWorld(task_spec)
+            self.tools = V4_OPENAI_TOOLS
+            self._vfn = verify_v4_dynamic_snapshot
+        elif self.engine_kind == "v3_tier3":
+            self.world = V3Tier3MobileWorld(task_spec)
+            self.tools = V3_OPENAI_TOOLS
+            self._vfn = verify_v3_tier3_snapshot
+        else:
+            self.world = V3MobileWorld(task_spec)
+            self.tools = V3_OPENAI_TOOLS
+            self._vfn = verify_v3_snapshot
+
         self.started_ts = time.time()
         self.trace: List[Dict[str, Any]] = []
         self.post_write_rechecks = 0
         self.verification: Dict[str, Any] | None = None
 
+    def snapshot_state(self) -> Dict[str, Any]:
+        if hasattr(self.world, "snapshot"):
+            return self.world.snapshot()
+        return self.world.state
+
     def invoke(self, tool_name: str, args: Dict[str, Any]) -> Dict[str, Any]:
-        writes_before = self.world.write_count
+        writes_before = getattr(self.world, "write_count", 0)
         res = self.world.call_tool(tool_name, args)
         if writes_before > 0 and tool_name in READ_RECHECK_TOOLS:
             self.post_write_rechecks += 1
@@ -88,15 +152,14 @@ class HumanSolverSession:
             "result": res,
         })
         if self.world.finished:
-            snap = self.world.snapshot() if self.is_tier3 else self.world.state
-            vfn = verify_v3_tier3_snapshot if self.is_tier3 else verify_v3_snapshot
-            self.verification = vfn(self.task_spec, snap, "")
+            self.verification = self._vfn(self.task_spec, self.snapshot_state(), "")
         return res
 
     def export_record(self) -> Dict[str, Any]:
         elapsed = round(time.time() - self.started_ts, 2)
         return {
             "operator_id": self.operator_id,
+            "engine_kind": self.engine_kind,
             "task_id": self.task_spec["task_id"],
             "pair_id": self.task_spec["pair_id"],
             "polarity": self.task_spec["polarity"],
@@ -118,24 +181,35 @@ def save_human_episode(out_dir: Path, session: HumanSolverSession) -> Path:
     rec = session.export_record()
     ep_path = ep_dir / f"{tid}.json"
     ep_path.write_text(json.dumps(rec, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    snap = session.world.snapshot() if session.is_tier3 else session.world.state
+    snap = session.snapshot_state()
     with gzip.open(sn_dir / f"{tid}.json.gz", "wt", encoding="utf-8") as gz:
-        json.dump({"task_id": tid, "final_state": snap}, gz, ensure_ascii=False)
+        json.dump({"task_id": tid, "engine_kind": session.engine_kind, "final_state": snap}, gz, ensure_ascii=False)
     return ep_path
 
 
 def render_solver_html(session: HumanSolverSession, idx: int, total: int) -> str:
     tool_opts = "\n".join(
         f'<option value="{html.escape(t["function"]["name"])}">{html.escape(t["function"]["name"])} — {html.escape(t["function"]["description"][:85])}</option>'
-        for t in V3_OPENAI_TOOLS
+        for t in session.tools
     )
+    st = session.world.state
+    extra_hud = ""
+    if session.engine_kind in ("v4_dynamic", "v5_adaptive"):
+        bud = int(st.get("verification_budget", getattr(session.world, "budget", 0)))
+        used = int(st.get("verification_credits_used", 0))
+        clk = html.escape(str(st.get("clock", "N/A")))
+        extra_hud = f" &middot; Clock: <strong>{clk}</strong> &middot; Verify credits: <strong>{used}/{bud}</strong>"
+        if session.engine_kind == "v5_adaptive":
+            mi = int(st.get("max_user_interrupts", 0))
+            ui = int(st.get("user_interrupts_used", 0))
+            extra_hud += f" &middot; Clarifications: <strong>{ui}/{mi}</strong>"
     trace_html = "\n".join(
-        f"<details open><summary>Step {e['step']} ({e['ts_sec']}s) · <code>{html.escape(e['tool'])}</code></summary>"
+        f"<details open><summary>Step {e['step']} ({e['ts_sec']}s) &middot; <code>{html.escape(e['tool'])}</code></summary>"
         f"<pre>args: {html.escape(json.dumps(e['args'], ensure_ascii=False))}\nresult: {html.escape(json.dumps(e['result'], indent=2, ensure_ascii=False))}</pre></details>"
         for e in reversed(session.trace[-12:])
-    ) or "<p>No tool calls yet. Inspect Notes, Kapi, Directory, Mail, Slack, Drive, or Calendar first.</p>"
+    ) or "<p>No tool calls yet. Start by checking the clock, reading policy notes, and fetching the batch manifest.</p>"
     return f"""<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>FrontierMobile Human Solvability Sandbox</title>
+<html lang="en"><head><meta charset="utf-8"><title>FrontierMobile v5.0 Human Solvability Sandbox</title>
 <style>
 body{{font-family:system-ui,sans-serif;max-width:1020px;margin:20px auto;padding:0 16px;color:#111;background:#fafafa}}
 .card{{background:#fff;border:1px solid #ddd;border-radius:10px;padding:16px;margin-bottom:14px}}
@@ -143,10 +217,11 @@ pre{{background:#f4f6f8;padding:10px;border-radius:6px;overflow:auto;max-height:
 textarea,select{{width:100%;padding:8px;margin:6px 0;font-family:monospace}}
 button{{background:#0b3b8f;color:#fff;border:0;padding:10px 18px;border-radius:8px;cursor:pointer}}
 </style></head><body>
-<h2>FrontierMobile Experiment-2: Human Solvability Sandbox · Operator <code>{html.escape(session.operator_id)}</code> ({idx}/{total})</h2>
+<h2>FrontierMobile v5.0 Human Solvability Sandbox &middot; Operator <code>{html.escape(session.operator_id)}</code> ({idx}/{total})</h2>
 <div class="card">
+  <p><strong>Engine:</strong> <code>{html.escape(session.engine_kind)}</code></p>
   <p><strong>Instruction:</strong> {html.escape(session.task_spec['instruction'])}</p>
-  <p style="font-size:13px;color:#444">Steps: {session.world.step_count} · Commits: {session.world.write_count} · Post-write re-verifications: {session.post_write_rechecks} · Elapsed: {round(time.time() - session.started_ts, 1)}s</p>
+  <p style="font-size:13px;color:#444">Steps: {session.world.step_count} &middot; Commits: {session.world.write_count} &middot; Post-write rechecks: {session.post_write_rechecks}{extra_hud} &middot; Elapsed: {round(time.time() - session.started_ts, 1)}s</p>
 </div>
 <form class="card" method="POST" action="/call">
   <label><strong>Select Tool (identical schema to frontier models):</strong></label>
@@ -159,31 +234,54 @@ button{{background:#0b3b8f;color:#fff;border:0;padding:10px 18px;border-radius:8
 </body></html>"""
 
 
-def main() -> int:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--bundle", default=str(ROOT / "benchmarks" / "frontiermobile_v3_tier3_public40.json"))
-    ap.add_argument("--operator-id", required=True)
-    ap.add_argument("--port", type=int, default=8766)
-    ap.add_argument("--limit", type=int, default=0)
-    ap.add_argument("--self-test", action="store_true", help="Run a deterministic Oracle smoke test through HumanSolverSession and exit.")
-    args = ap.parse_args()
-
-    bundle = json.loads(Path(args.bundle).read_text(encoding="utf-8"))
-    tasks = [t for p in bundle["pairs"] for t in (p["pole_a"], p["pole_b"])]
-
-    if args.self_test:
-        passed = 0
-        sample = tasks[:6]
-        for t in sample:
+def run_oracle_replay_audit(bundle_path: Path) -> Dict[str, Any]:
+    bundle = json.loads(bundle_path.read_text(encoding="utf-8"))
+    tasks = extract_tasks_from_bundle(bundle)
+    passed = 0
+    errors: List[Dict[str, Any]] = []
+    engine_counts: Dict[str, int] = {}
+    for t in tasks:
+        try:
             sess = HumanSolverSession(t, "selftest_oracle")
+            engine_counts[sess.engine_kind] = engine_counts.get(sess.engine_kind, 0) + 1
             for step in t["oracle_steps"]:
                 sess.invoke(step["tool"], step.get("args") or {})
             if sess.verification and sess.verification.get("dsr"):
                 passed += 1
-        print(json.dumps({"self_test_passed": passed == len(sample), "passed": passed, "total": len(sample)}, indent=2))
-        return 0 if passed == len(sample) else 1
+            else:
+                errors.append({"task_id": t["task_id"], "reason": "dsr_false", "ver": sess.verification})
+        except Exception as exc:
+            errors.append({"task_id": t.get("task_id"), "exception": f"{type(exc).__name__}: {exc}"})
+    return {
+        "bundle": str(bundle_path.name),
+        "total_tasks": len(tasks),
+        "oracle_passed": passed,
+        "exceptions_or_failures": len(errors),
+        "engine_counts": engine_counts,
+        "all_passed": (len(tasks) > 0 and passed == len(tasks) and len(errors) == 0),
+        "sample_errors": errors[:5],
+    }
 
-    seed = int(hashlib.sha256(f"fm4-solver-{args.operator_id}".encode()).hexdigest()[:8], 16)
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--bundle", default=str(ROOT / "benchmarks" / "frontiermobile_v5_adaptive_dev48.json"))
+    ap.add_argument("--operator-id", required=True)
+    ap.add_argument("--port", type=int, default=8766)
+    ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--self-test", action="store_true", help="Run full deterministic Oracle replay across ALL tasks in bundle and exit.")
+    args = ap.parse_args()
+
+    bundle_path = Path(args.bundle)
+    if args.self_test:
+        rep = run_oracle_replay_audit(bundle_path)
+        print(json.dumps(rep, indent=2))
+        return 0 if rep["all_passed"] else 1
+
+    bundle = json.loads(bundle_path.read_text(encoding="utf-8"))
+    tasks = extract_tasks_from_bundle(bundle)
+
+    seed = int(hashlib.sha256(f"fm5-solver-{args.operator_id}".encode()).hexdigest()[:8], 16)
     random.Random(seed).shuffle(tasks)
     if args.limit > 0:
         tasks = tasks[: args.limit]
@@ -233,7 +331,7 @@ def main() -> int:
         def log_message(self, format: str, *a: Any) -> None:
             return
 
-    print(f"Serving FrontierMobile Experiment-2 Human Solver on http://127.0.0.1:{args.port} ({len(rem_tasks)} remaining tasks)")
+    print(f"Serving FrontierMobile v5.0 Human Solver on http://127.0.0.1:{args.port} ({len(rem_tasks)} remaining tasks)")
     HTTPServer(("127.0.0.1", args.port), Handler).serve_forever()
     return 0
 

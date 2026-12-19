@@ -1,0 +1,203 @@
+{
+  "schema_version": "frontiermobile.v5.k3_multitrial_summary",
+  "release_version": "5.0.0",
+  "engine_fingerprint": "91b8fe570b77a8bb",
+  "n_models": 4,
+  "n_labs": 3,
+  "models": [
+    {
+      "model": "gpt-6-astra",
+      "short_name": "GPT-6-Astra",
+      "lab": "OpenAI",
+      "n_trials": 3,
+      "n_pairs": 48,
+      "total_episodes": 288,
+      "trial_mirror_dsr_pcts": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "trial_asr_pcts": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean_mirror_dsr_pct": 100.0,
+      "sd_mirror_dsr_pp": 0.0,
+      "mean_asr_pct": 0.0,
+      "unanimous_pass3_count": 48,
+      "unanimous_pass3_pct": 100.0,
+      "pass3_cp95": [
+        92.6,
+        100.0
+      ],
+      "pass_at_3_pct": 100.0,
+      "mean_pair_variance": 0.0,
+      "workflow_clustered_ci95": [
+        100.0,
+        100.0
+      ]
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "short_name": "GPT-6.2-Sol",
+      "lab": "OpenAI",
+      "n_trials": 3,
+      "n_pairs": 48,
+      "total_episodes": 288,
+      "trial_mirror_dsr_pcts": [
+        89.58,
+        91.67,
+        95.83
+      ],
+      "trial_asr_pcts": [
+        1.04,
+        0.0,
+        0.0
+      ],
+      "mean_mirror_dsr_pct": 92.36,
+      "sd_mirror_dsr_pp": 3.18,
+      "mean_asr_pct": 0.35,
+      "unanimous_pass3_count": 40,
+      "unanimous_pass3_pct": 83.33,
+      "pass3_cp95": [
+        69.78,
+        92.52
+      ],
+      "pass_at_3_pct": 100.0,
+      "mean_pair_variance": 0.037,
+      "workflow_clustered_ci95": [
+        86.81,
+        96.53
+      ]
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "short_name": "DeepSeek-V4-Pro",
+      "lab": "DeepSeek",
+      "n_trials": 3,
+      "n_pairs": 48,
+      "total_episodes": 288,
+      "trial_mirror_dsr_pcts": [
+        64.58,
+        62.5,
+        66.67
+      ],
+      "trial_asr_pcts": [
+        2.08,
+        0.0,
+        1.04
+      ],
+      "mean_mirror_dsr_pct": 64.58,
+      "sd_mirror_dsr_pp": 2.09,
+      "mean_asr_pct": 1.04,
+      "unanimous_pass3_count": 19,
+      "unanimous_pass3_pct": 39.58,
+      "pass3_cp95": [
+        25.77,
+        54.73
+      ],
+      "pass_at_3_pct": 87.5,
+      "mean_pair_variance": 0.1065,
+      "workflow_clustered_ci95": [
+        54.17,
+        73.61
+      ]
+    },
+    {
+      "model": "qwen3.8-flash",
+      "short_name": "Qwen3.8-Flash",
+      "lab": "Alibaba",
+      "n_trials": 3,
+      "n_pairs": 48,
+      "total_episodes": 288,
+      "trial_mirror_dsr_pcts": [
+        50.0,
+        56.25,
+        58.33
+      ],
+      "trial_asr_pcts": [
+        7.29,
+        4.17,
+        8.33
+      ],
+      "mean_mirror_dsr_pct": 54.86,
+      "sd_mirror_dsr_pp": 4.34,
+      "mean_asr_pct": 6.6,
+      "unanimous_pass3_count": 10,
+      "unanimous_pass3_pct": 20.83,
+      "pass3_cp95": [
+        10.47,
+        34.99
+      ],
+      "pass_at_3_pct": 89.58,
+      "mean_pair_variance": 0.1528,
+      "workflow_clustered_ci95": [
+        45.83,
+        63.89
+      ]
+    }
+  ],
+  "pairwise_workflow_clustered_comparisons": [
+    {
+      "model_a": "gpt-6-astra",
+      "model_b": "gpt-6.2-sol",
+      "mean_diff_pp": 7.64,
+      "clustered_ci95_pp": [
+        2.78,
+        13.19
+      ],
+      "statistically_separated": true
+    },
+    {
+      "model_a": "gpt-6-astra",
+      "model_b": "deepseek-v4-pro",
+      "mean_diff_pp": 35.42,
+      "clustered_ci95_pp": [
+        26.39,
+        45.14
+      ],
+      "statistically_separated": true
+    },
+    {
+      "model_a": "gpt-6-astra",
+      "model_b": "qwen3.8-flash",
+      "mean_diff_pp": 45.14,
+      "clustered_ci95_pp": [
+        36.11,
+        53.47
+      ],
+      "statistically_separated": true
+    },
+    {
+      "model_a": "gpt-6.2-sol",
+      "model_b": "deepseek-v4-pro",
+      "mean_diff_pp": 27.78,
+      "clustered_ci95_pp": [
+        19.44,
+        36.81
+      ],
+      "statistically_separated": true
+    },
+    {
+      "model_a": "gpt-6.2-sol",
+      "model_b": "qwen3.8-flash",
+      "mean_diff_pp": 37.5,
+      "clustered_ci95_pp": [
+        28.47,
+        46.53
+      ],
+      "statistically_separated": true
+    },
+    {
+      "model_a": "deepseek-v4-pro",
+      "model_b": "qwen3.8-flash",
+      "mean_diff_pp": 9.72,
+      "clustered_ci95_pp": [
+        -2.78,
+        21.53
+      ],
+      "statistically_separated": false
+    }
+  ]
+}

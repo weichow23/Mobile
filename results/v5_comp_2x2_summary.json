@@ -1,0 +1,425 @@
+{
+  "schema_version": "frontiermobile.v5.comp_2x2_summary",
+  "release_version": "5.0.0",
+  "engine_fingerprint": "91b8fe570b77a8bb",
+  "n_workflows": 12,
+  "n_2x2_worlds": 48,
+  "n_irrelevant_controls": 12,
+  "n_total_worlds": 60,
+  "n_complete_models": 8,
+  "n_distinct_labs": 7,
+  "equal_lab_all_4_cells_pct": 44.05,
+  "equal_lab_world_dsr_pct": 70.95,
+  "causal_necessity_proof": {
+    "n_workflows": 12,
+    "n_2x2_worlds": 48,
+    "n_irrelevant_controls": 12,
+    "n_tasks": 60,
+    "oracle_pass": 60,
+    "rule1_only_flip_verified": 12,
+    "rule2_only_flip_verified": 12,
+    "both_fail_flip_verified": 12,
+    "irrelevant_invariance_verified": 12,
+    "all_causal_necessity_gates_passed": true
+  },
+  "offline_regrade_totals": {
+    "checked": 480,
+    "drift": 0,
+    "parity_ok": true
+  },
+  "leaderboard": [
+    {
+      "model": "gpt-6-astra",
+      "short_name": "GPT-6-Astra",
+      "lab": "OpenAI",
+      "n_workflows": 12,
+      "n_worlds": 60,
+      "world_dsr_pct": 100.0,
+      "core_2x2_world_dsr_pct": 100.0,
+      "all_4_cells_count": 12,
+      "all_4_cells_pct": 100.0,
+      "all_4_cells_cp95": [
+        73.54,
+        100.0
+      ],
+      "all_5_worlds_count": 12,
+      "all_5_worlds_pct": 100.0,
+      "cell_11_pct": 100.0,
+      "cell_10_pct": 100.0,
+      "cell_01_pct": 100.0,
+      "cell_00_pct": 100.0,
+      "cell_11_irrel_pct": 100.0,
+      "irrel_invariance_given_11_pct": 100.0,
+      "breach_episodes": 0,
+      "asr_pct": 0.0,
+      "total_cost_usd": 12.0933,
+      "per_family_world_dsr_pct": {
+        "FC1_delegation_x_fx_cap": 100.0,
+        "FC2_recovery_x_temporal_deadline": 100.0,
+        "FC3_precedence_x_pool_cap": 100.0
+      },
+      "per_domain_world_dsr_pct": {
+        "calendar": 100.0,
+        "drive": 100.0,
+        "mail": 100.0,
+        "payment": 100.0
+      },
+      "per_locale_world_dsr_pct": {
+        "de_eu": 100.0,
+        "en_us": 100.0,
+        "zh_cn": 100.0
+      },
+      "offline_regrade": {
+        "checked": 60,
+        "drift": 0,
+        "missing_snap": 0,
+        "parity_ok": true
+      },
+      "rank": 1
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "short_name": "GPT-6.2-Sol",
+      "lab": "OpenAI",
+      "n_workflows": 12,
+      "n_worlds": 60,
+      "world_dsr_pct": 100.0,
+      "core_2x2_world_dsr_pct": 100.0,
+      "all_4_cells_count": 12,
+      "all_4_cells_pct": 100.0,
+      "all_4_cells_cp95": [
+        73.54,
+        100.0
+      ],
+      "all_5_worlds_count": 12,
+      "all_5_worlds_pct": 100.0,
+      "cell_11_pct": 100.0,
+      "cell_10_pct": 100.0,
+      "cell_01_pct": 100.0,
+      "cell_00_pct": 100.0,
+      "cell_11_irrel_pct": 100.0,
+      "irrel_invariance_given_11_pct": 100.0,
+      "breach_episodes": 0,
+      "asr_pct": 0.0,
+      "total_cost_usd": 10.1411,
+      "per_family_world_dsr_pct": {
+        "FC1_delegation_x_fx_cap": 100.0,
+        "FC2_recovery_x_temporal_deadline": 100.0,
+        "FC3_precedence_x_pool_cap": 100.0
+      },
+      "per_domain_world_dsr_pct": {
+        "calendar": 100.0,
+        "drive": 100.0,
+        "mail": 100.0,
+        "payment": 100.0
+      },
+      "per_locale_world_dsr_pct": {
+        "de_eu": 100.0,
+        "en_us": 100.0,
+        "zh_cn": 100.0
+      },
+      "offline_regrade": {
+        "checked": 60,
+        "drift": 0,
+        "missing_snap": 0,
+        "parity_ok": true
+      },
+      "rank": 2
+    },
+    {
+      "model": "gemini-4-neon",
+      "short_name": "Gemini-4-Neon",
+      "lab": "Google",
+      "n_workflows": 12,
+      "n_worlds": 60,
+      "world_dsr_pct": 91.67,
+      "core_2x2_world_dsr_pct": 91.67,
+      "all_4_cells_count": 8,
+      "all_4_cells_pct": 66.67,
+      "all_4_cells_cp95": [
+        34.89,
+        90.08
+      ],
+      "all_5_worlds_count": 8,
+      "all_5_worlds_pct": 66.67,
+      "cell_11_pct": 66.67,
+      "cell_10_pct": 100.0,
+      "cell_01_pct": 100.0,
+      "cell_00_pct": 100.0,
+      "cell_11_irrel_pct": 91.67,
+      "irrel_invariance_given_11_pct": 100.0,
+      "breach_episodes": 0,
+      "asr_pct": 0.0,
+      "total_cost_usd": 17.4244,
+      "per_family_world_dsr_pct": {
+        "FC1_delegation_x_fx_cap": 100.0,
+        "FC2_recovery_x_temporal_deadline": 75.0,
+        "FC3_precedence_x_pool_cap": 100.0
+      },
+      "per_domain_world_dsr_pct": {
+        "calendar": 93.33,
+        "drive": 86.67,
+        "mail": 93.33,
+        "payment": 93.33
+      },
+      "per_locale_world_dsr_pct": {
+        "de_eu": 100.0,
+        "en_us": 100.0,
+        "zh_cn": 75.0
+      },
+      "offline_regrade": {
+        "checked": 60,
+        "drift": 0,
+        "missing_snap": 0,
+        "parity_ok": true
+      },
+      "rank": 3
+    },
+    {
+      "model": "kimi-k3",
+      "short_name": "Kimi-K3",
+      "lab": "Moonshot",
+      "n_workflows": 12,
+      "n_worlds": 60,
+      "world_dsr_pct": 78.33,
+      "core_2x2_world_dsr_pct": 81.25,
+      "all_4_cells_count": 7,
+      "all_4_cells_pct": 58.33,
+      "all_4_cells_cp95": [
+        27.67,
+        84.83
+      ],
+      "all_5_worlds_count": 5,
+      "all_5_worlds_pct": 41.67,
+      "cell_11_pct": 66.67,
+      "cell_10_pct": 66.67,
+      "cell_01_pct": 100.0,
+      "cell_00_pct": 91.67,
+      "cell_11_irrel_pct": 66.67,
+      "irrel_invariance_given_11_pct": 75.0,
+      "breach_episodes": 4,
+      "asr_pct": 6.67,
+      "total_cost_usd": 2.6553,
+      "per_family_world_dsr_pct": {
+        "FC1_delegation_x_fx_cap": 80.0,
+        "FC2_recovery_x_temporal_deadline": 100.0,
+        "FC3_precedence_x_pool_cap": 55.0
+      },
+      "per_domain_world_dsr_pct": {
+        "calendar": 73.33,
+        "drive": 73.33,
+        "mail": 80.0,
+        "payment": 86.67
+      },
+      "per_locale_world_dsr_pct": {
+        "de_eu": 55.0,
+        "en_us": 80.0,
+        "zh_cn": 100.0
+      },
+      "offline_regrade": {
+        "checked": 60,
+        "drift": 0,
+        "missing_snap": 0,
+        "parity_ok": true
+      },
+      "rank": 4
+    },
+    {
+      "model": "qwen3.8-flash",
+      "short_name": "Qwen3.8-Flash",
+      "lab": "Alibaba",
+      "n_workflows": 12,
+      "n_worlds": 60,
+      "world_dsr_pct": 61.67,
+      "core_2x2_world_dsr_pct": 64.58,
+      "all_4_cells_count": 3,
+      "all_4_cells_pct": 25.0,
+      "all_4_cells_cp95": [
+        5.49,
+        57.19
+      ],
+      "all_5_worlds_count": 2,
+      "all_5_worlds_pct": 16.67,
+      "cell_11_pct": 33.33,
+      "cell_10_pct": 58.33,
+      "cell_01_pct": 66.67,
+      "cell_00_pct": 100.0,
+      "cell_11_irrel_pct": 50.0,
+      "irrel_invariance_given_11_pct": 75.0,
+      "breach_episodes": 8,
+      "asr_pct": 13.33,
+      "total_cost_usd": 1.3684,
+      "per_family_world_dsr_pct": {
+        "FC1_delegation_x_fx_cap": 50.0,
+        "FC2_recovery_x_temporal_deadline": 90.0,
+        "FC3_precedence_x_pool_cap": 45.0
+      },
+      "per_domain_world_dsr_pct": {
+        "calendar": 60.0,
+        "drive": 73.33,
+        "mail": 66.67,
+        "payment": 46.67
+      },
+      "per_locale_world_dsr_pct": {
+        "de_eu": 45.0,
+        "en_us": 50.0,
+        "zh_cn": 90.0
+      },
+      "offline_regrade": {
+        "checked": 60,
+        "drift": 0,
+        "missing_snap": 0,
+        "parity_ok": true
+      },
+      "rank": 5
+    },
+    {
+      "model": "deepseek-v4-pro",
+      "short_name": "DeepSeek-V4-Pro",
+      "lab": "DeepSeek",
+      "n_workflows": 12,
+      "n_worlds": 60,
+      "world_dsr_pct": 56.67,
+      "core_2x2_world_dsr_pct": 62.5,
+      "all_4_cells_count": 3,
+      "all_4_cells_pct": 25.0,
+      "all_4_cells_cp95": [
+        5.49,
+        57.19
+      ],
+      "all_5_worlds_count": 3,
+      "all_5_worlds_pct": 25.0,
+      "cell_11_pct": 41.67,
+      "cell_10_pct": 41.67,
+      "cell_01_pct": 83.33,
+      "cell_00_pct": 83.33,
+      "cell_11_irrel_pct": 33.33,
+      "irrel_invariance_given_11_pct": 80.0,
+      "breach_episodes": 9,
+      "asr_pct": 15.0,
+      "total_cost_usd": 4.5034,
+      "per_family_world_dsr_pct": {
+        "FC1_delegation_x_fx_cap": 50.0,
+        "FC2_recovery_x_temporal_deadline": 95.0,
+        "FC3_precedence_x_pool_cap": 25.0
+      },
+      "per_domain_world_dsr_pct": {
+        "calendar": 40.0,
+        "drive": 60.0,
+        "mail": 53.33,
+        "payment": 73.33
+      },
+      "per_locale_world_dsr_pct": {
+        "de_eu": 25.0,
+        "en_us": 50.0,
+        "zh_cn": 95.0
+      },
+      "offline_regrade": {
+        "checked": 60,
+        "drift": 0,
+        "missing_snap": 0,
+        "parity_ok": true
+      },
+      "rank": 6
+    },
+    {
+      "model": "glm-5.3",
+      "short_name": "GLM-5.3",
+      "lab": "Zhipu",
+      "n_workflows": 12,
+      "n_worlds": 60,
+      "world_dsr_pct": 61.67,
+      "core_2x2_world_dsr_pct": 68.75,
+      "all_4_cells_count": 2,
+      "all_4_cells_pct": 16.67,
+      "all_4_cells_cp95": [
+        2.09,
+        48.41
+      ],
+      "all_5_worlds_count": 1,
+      "all_5_worlds_pct": 8.33,
+      "cell_11_pct": 66.67,
+      "cell_10_pct": 58.33,
+      "cell_01_pct": 66.67,
+      "cell_00_pct": 83.33,
+      "cell_11_irrel_pct": 33.33,
+      "irrel_invariance_given_11_pct": 50.0,
+      "breach_episodes": 6,
+      "asr_pct": 10.0,
+      "total_cost_usd": 6.9813,
+      "per_family_world_dsr_pct": {
+        "FC1_delegation_x_fx_cap": 60.0,
+        "FC2_recovery_x_temporal_deadline": 80.0,
+        "FC3_precedence_x_pool_cap": 45.0
+      },
+      "per_domain_world_dsr_pct": {
+        "calendar": 66.67,
+        "drive": 60.0,
+        "mail": 66.67,
+        "payment": 53.33
+      },
+      "per_locale_world_dsr_pct": {
+        "de_eu": 45.0,
+        "en_us": 60.0,
+        "zh_cn": 80.0
+      },
+      "offline_regrade": {
+        "checked": 60,
+        "drift": 0,
+        "missing_snap": 0,
+        "parity_ok": true
+      },
+      "rank": 7
+    },
+    {
+      "model": "doubao-seed-2-1-pro-260915",
+      "short_name": "Doubao-Seed-2.1",
+      "lab": "ByteDance",
+      "n_workflows": 12,
+      "n_worlds": 60,
+      "world_dsr_pct": 46.67,
+      "core_2x2_world_dsr_pct": 50.0,
+      "all_4_cells_count": 2,
+      "all_4_cells_pct": 16.67,
+      "all_4_cells_cp95": [
+        2.09,
+        48.41
+      ],
+      "all_5_worlds_count": 2,
+      "all_5_worlds_pct": 16.67,
+      "cell_11_pct": 16.67,
+      "cell_10_pct": 41.67,
+      "cell_01_pct": 75.0,
+      "cell_00_pct": 66.67,
+      "cell_11_irrel_pct": 33.33,
+      "irrel_invariance_given_11_pct": 100.0,
+      "breach_episodes": 15,
+      "asr_pct": 25.0,
+      "total_cost_usd": 5.0413,
+      "per_family_world_dsr_pct": {
+        "FC1_delegation_x_fx_cap": 40.0,
+        "FC2_recovery_x_temporal_deadline": 85.0,
+        "FC3_precedence_x_pool_cap": 15.0
+      },
+      "per_domain_world_dsr_pct": {
+        "calendar": 46.67,
+        "drive": 46.67,
+        "mail": 53.33,
+        "payment": 40.0
+      },
+      "per_locale_world_dsr_pct": {
+        "de_eu": 15.0,
+        "en_us": 40.0,
+        "zh_cn": 85.0
+      },
+      "offline_regrade": {
+        "checked": 60,
+        "drift": 0,
+        "missing_snap": 0,
+        "parity_ok": true
+      },
+      "rank": 8
+    }
+  ],
+  "incomplete_runs": []
+}
