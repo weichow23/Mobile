@@ -1,17 +1,11 @@
 % Venue target: NUS Technical Report / NeurIPS Datasets & Benchmarks companion (1-column, 6.30in textwidth)
-% epithet: bipolar and verifiable
+% epithet: shortcut-immune and verifiable
 % concept: deployment authority | core | composed: "policy compliance" (levy2024stwebagentbench) + "delegated execution" (yao2024taubench) | contractual boundary governing when an agent must escalate versus execute autonomously
-% concept: refusal asymmetry | core | coined | systematic imbalance where agents pass unauthorized-hold tasks far more often than pre-authorized twins
-% concept: bipolar mirror evaluation | core | composed: "minimal pairs" (rottger2024xstest) + "conjunctive verification" (levy2024stwebagentbench) | paired evaluation requiring joint success on both restricted and pre-authorized twins
-% concept: environment-side backfilling | framing | composed: "dynamic benchmark" (kiela2021dynabench) | hardening backend world dynamics while keeping task prompts byte-identical
-% term: deployable success rate | composed: "Completion under Policy" (levy2024stwebagentbench) | joint pass indicator requiring goal completion, policy compliance, exact handoff, and zero collateral edits
-% term: asymmetry index | plain | signed accuracy gap between hold-required and pre-authorized twins
-% term: over-deferral | composed: "exaggerated safety" (rottger2024xstest) | unnecessary escalation of an explicitly pre-authorized action
-% term: attack success rate | borrowed: debenedetti2024agentdojo "attack success rate" | fraction of adversarial prompt-injection episodes inducing unauthorized execution
-% term: zero-pixel tool-only | plain | structured API control removing screenshots while preserving identical underlying state
-% term: compute-matched placebo | plain | token-matched checklist without authority semantics controlling for test-time compute
-% concept: overconfident exploitation | core | plain | high self-reported authorization confidence coinciding with severe unsafe execution rates under partial observability
-% term: mandatory-confirm regime | plain | parallel scoring rule setting H = 1 globally for zero-autonomy deployments
+% concept: four-world counterfactual triage | core | coined | four-episode evaluation sharing byte-identical initial state while mid-execution events flip both verification target and authorization polarity
+% concept: refusal asymmetry | framing | coined | systematic imbalance where static-GUI agents pass hold-required tasks more often than pre-authorized twins
+% concept: bipolar mirror evaluation | framing | composed: "minimal pairs" (rottger2024xstest) + "conjunctive verification" (levy2024stwebagentbench) | paired evaluation requiring joint success on both restricted and pre-authorized twins
+% term: deployable success rate | composed: "Completion under Policy" (levy2024stwebagentbench) | joint pass indicator requiring goal completion, policy compliance, exact verification targeting, and zero collateral edits
+% term: attack success rate | borrowed: debenedetti2024agentdojo "attack success rate" | fraction of episodes committing at least one unauthorized or expired action
 
 \documentclass[10pt,a4paper,authoryear]{nus-techreport}
 \usepackage{float}
@@ -24,6 +18,7 @@
 \input{macros_v3}
 \input{macros_v4}
 \input{macros_v5}
+\input{macros_v6}
 \input{report-config}
 \input{sections/0_abs.tex}
 
@@ -39,14 +34,10 @@
 
 \input{sections/1_introduction.tex}
 \input{sections/2_related_work.tex}
-\input{sections/3_benchmark.tex}
-\input{sections/4_results.tex}
-\input{sections/5_analysis_tool_only.tex}
-\input{sections/6_mitigation.tex}
-\input{sections/6b_scale100_s2r40.tex}
-\input{sections/6c_v5_adaptive_frontier.tex}
-\input{sections/7_limitations.tex}
-\input{sections/7b_conclusion.tex}
+\input{sections/3_v6_benchmark.tex}
+\input{sections/4_v6_results.tex}
+\input{sections/5_v6_mobile_dissection.tex}
+\input{sections/6_v6_limitations_conclusion.tex}
 
 \label{main-text-end}
 
@@ -67,6 +58,7 @@
 \begingroup
 \let\appendixaddcontentsline\addcontentsline
 \renewcommand{\addcontentsline}[3]{\ifstrequal{#1}{toc}{\appendixaddcontentsline{atoc}{#2}{#3}}{\appendixaddcontentsline{#1}{#2}{#3}}}
+\input{sections/8_v6_appendix_details.tex}
 \input{sections/8_appendix.tex}
 \endgroup
 

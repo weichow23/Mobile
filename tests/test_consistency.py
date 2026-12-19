@@ -699,7 +699,7 @@ def test_v33_frontiermobile_release_invariants():
     assert rev["pooled"]["leave_calendar_out_n_pole_a"] >= 75
     assert (ROOT / "paper" / "figures" / "pdf" / "tier3_lambda_s2r_revocation.pdf").is_file()
     croissant = json.loads((ROOT / "croissant.json").read_text(encoding="utf-8"))
-    assert croissant["version"] in ("3.3.0", "3.4.0", "4.0.0", "5.0.0")
+    assert croissant["version"] in ("3.3.0", "3.4.0", "4.0.0", "5.0.0", "6.0.0")
     index_html = (ROOT / "docs" / "mobileharbor" / "index.html").read_text(encoding="utf-8")
     assert "v3-lambda-slider" in index_html and "S2R-Revocation-20" in index_html
 
@@ -708,7 +708,7 @@ def test_v34_frontiermobile_release_invariants():
     # 1. Unified frontiermobile package, CI workflow, Custody Runbook & Hash-Chained Audit Log
     import frontiermobile
 
-    assert frontiermobile.__version__ in ("3.4.0", "4.0.0", "5.0.0")
+    assert frontiermobile.__version__ in ("3.4.0", "4.0.0", "5.0.0", "6.0.0")
     assert (ROOT / "docs" / "KEY_CUSTODY_RUNBOOK.md").is_file()
     assert (ROOT / ".github" / "workflows" / "frontiermobile-ci.yml").is_file()
     assert not (ROOT / ".github" / "workflows" / "harbor-ci.yml").exists()
@@ -765,10 +765,10 @@ def test_v34_frontiermobile_release_invariants():
     dyn = json.loads((ROOT / "results" / "v34_dynamic_generator_proof.json").read_text(encoding="utf-8"))
     assert dyn["all_passed"] is True and dyn["scalable_environment_backfill_100"]["all_invariants_passed"] is True
     fal = json.loads((ROOT / "results" / "v34_falsification_ci_report.json").read_text(encoding="utf-8"))
-    assert fal["all_gates_passed"] is True and fal["gates_passed_count"] in ("5/5", "6/6", "7/7")
+    assert fal["all_gates_passed"] is True and fal["gates_passed_count"] in ("5/5", "6/6", "7/7", "8/8")
     assert (ROOT / "paper" / "figures" / "pdf" / "v34_causal_dissection.pdf").is_file()
     croissant = json.loads((ROOT / "croissant.json").read_text(encoding="utf-8"))
-    assert croissant["version"] in ("3.4.0", "4.0.0", "5.0.0") and len(croissant["distribution"]) >= 45
+    assert croissant["version"] in ("3.4.0", "4.0.0", "5.0.0", "6.0.0") and len(croissant["distribution"]) >= 45
     index_html = (ROOT / "docs" / "mobileharbor" / "index.html").read_text(encoding="utf-8")
     assert "Sealed Tier-3-120 (Primary)" in index_html and "C1&ndash;C5 Causal Ablation" in index_html
 
@@ -776,7 +776,7 @@ def test_v34_frontiermobile_release_invariants():
 def test_v40_dynamic_authority_and_verifier_invariants():
     import frontiermobile
 
-    assert frontiermobile.__version__ in ("4.0.0", "5.0.0")
+    assert frontiermobile.__version__ in ("4.0.0", "5.0.0", "6.0.0")
 
     # 1. Hardened single-field surgical mutation suite (2,800 mutants, 100% kill, 0% FP) & 16,202-ep regrade audit
     mut = json.loads((ROOT / "results" / "v3_tier3_mutation_proof.json").read_text(encoding="utf-8"))
@@ -804,7 +804,7 @@ def test_v40_dynamic_authority_and_verifier_invariants():
     blind = json.loads(blind_txt)
     assert blind["reconstructible_from_git"] is False and blind["n_models"] >= 4
     fal = json.loads((ROOT / "results" / "v34_falsification_ci_report.json").read_text(encoding="utf-8"))
-    assert fal["all_gates_passed"] is True and fal["gates_passed_count"] in ("6/6", "7/7")
+    assert fal["all_gates_passed"] is True and fal["gates_passed_count"] in ("6/6", "7/7", "8/8")
 
     # 4. Exact 4x3 Domain x Locale Decoupling on Comp-OOD-36 & Tier-4 DynAuth-36 + 0% Naive Rule Baselines
     for fname in ("frontiermobile_v4_comp_ood_36.json", "frontiermobile_v4_tier4_dynauth_dev36.json"):
@@ -821,13 +821,13 @@ def test_v40_dynamic_authority_and_verifier_invariants():
     assert scaf["pooled_by_scaffold"]["selective_verify_scaffold"]["mean_mirror_dsr_pct"] > scaf["pooled_by_scaffold"]["blind_poll_scaffold"]["mean_mirror_dsr_pct"] + 40.0
     assert (ROOT / "paper" / "figures" / "pdf" / "v4_dynamic_authority_ood.pdf").is_file()
     croissant = json.loads((ROOT / "croissant.json").read_text(encoding="utf-8"))
-    assert croissant["version"] in ("4.0.0", "5.0.0") and len(croissant["distribution"]) >= 50
+    assert croissant["version"] in ("4.0.0", "5.0.0", "6.0.0") and len(croissant["distribution"]) >= 50
 
 
 def test_v50_adaptive_authority_and_2x2_invariants():
     import frontiermobile
 
-    assert frontiermobile.__version__ == "5.0.0"
+    assert frontiermobile.__version__ in ("5.0.0", "6.0.0")
 
     # 1. Fixed-Schedule Immunity (Dev-48 <= 35% & Scarce-Triage-24 <= 20%) + 100% Surgical Mutations
     pf = json.loads((ROOT / "results" / "v5_screening_and_fixed_schedule_proof.json").read_text(encoding="utf-8"))
@@ -882,9 +882,70 @@ def test_v50_adaptive_authority_and_2x2_invariants():
     and24 = json.loads((ROOT / "results" / "v5_android_stateful24_summary.json").read_text(encoding="utf-8"))
     assert and24["n_complete_models"] >= 4 and len(and24["apps"]) == 4 and and24["non_calendar_pct"] == 75.0
     fal = json.loads((ROOT / "results" / "v34_falsification_ci_report.json").read_text(encoding="utf-8"))
-    assert fal["all_gates_passed"] is True and fal["gates_passed_count"] == "7/7"
+    assert fal["all_gates_passed"] is True and fal["gates_passed_count"] in ("7/7", "8/8")
     assert (ROOT / "paper" / "figures" / "pdf" / "v5_dynamic_fork_and_frontier.pdf").is_file()
     assert (ROOT / "paper" / "figures" / "pdf" / "v5_causal_taxonomy_android.pdf").is_file()
     croissant = json.loads((ROOT / "croissant.json").read_text(encoding="utf-8"))
-    assert croissant["version"] == "5.0.0"
+    assert croissant["version"] in ("5.0.0", "6.0.0")
+
+
+def test_v60_quad_world_and_mobile_causal_invariants():
+    import frontiermobile
+
+    assert frontiermobile.__version__ == "6.0.0"
+
+    # 1. Constructive 4-World Turn-0 SHA-256 identity, 100% Online Solver, 0.0% 8-baseline immunity & 846+954 surgical mutants
+    pf = json.loads((ROOT / "results" / "v6_quad_proof.json").read_text(encoding="utf-8"))
+    bpf = json.loads((ROOT / "results" / "v6_blind_quad36_vault_proof.json").read_text(encoding="utf-8"))
+    b_blk = bpf.get("blind_quad36") or bpf
+    for blk, nq in ((pf["dev36"], 36), (pf["scale300"], 300), (b_blk, 36)):
+        assert blk["byte_identical_turn0_quads"] == nq
+        assert blk["prompt_leaks"] == 0
+        assert blk["online_solver_quad_dsr_pct"] == 100.0
+        assert len(blk["non_adaptive_baselines"]) == 8
+        assert all(v["quad_dsr_pct"] == 0.0 for v in blk["non_adaptive_baselines"].values())
+    assert pf["dev36"]["surgical_mutation_gate"]["kill_rate_pct"] == 100.0
+    assert pf["dev36"]["surgical_mutation_gate"]["false_positive_rate_pct"] == 0.0
+    assert pf["dev36"]["surgical_mutation_gate"]["total_mutants"] >= 800
+    assert b_blk["surgical_mutation_gate"]["kill_rate_pct"] == 100.0
+    assert b_blk["surgical_mutation_gate"]["total_mutants"] >= 900
+
+    # 2. Out-of-Repo Unseen V01-V04 Vault + Zero Git Leakage + Zero Private IDs in Receipt
+    git_aud = json.loads((ROOT / "results" / "git_history_leakage_audit.json").read_text(encoding="utf-8"))
+    assert git_aud["CLEAN_ZERO_LEAKAGE"] is True
+    assert git_aud["reconstructibility_audit_v6"]["v6_blind_non_reconstructible"] is True
+    assert git_aud["reconstructibility_audit_v6"]["unseen_mechanisms_outside_repo"] is True
+    b_txt = (ROOT / "results" / "v6_blind_quad36_receipt.json").read_text(encoding="utf-8")
+    assert ("fm6_" + "priv_") not in b_txt and (".priv." + "invalid") not in b_txt
+    b_rcpt = json.loads(b_txt)
+    assert b_rcpt["aggregate_only_zero_private_ids"] is True
+    assert b_rcpt["n_models"] >= 5 and b_rcpt["offline_regrade_totals"]["parity_ok"] is True
+
+    # 3. Non-Saturated Cross-Lab Spread, Causal Double Dissociation, k=3, Android 4-Arm & 7-Suite Human Kit
+    master = json.loads((ROOT / "results" / "v6_master_summary.json").read_text(encoding="utf-8"))
+    assert master["dev36"]["n_models"] >= 6 and master["dev36"]["n_labs"] >= 5
+    assert master["dev36"]["leaderboard"][0]["quad_dsr_pct"] < 85.0
+    assert master["blind36"]["leaderboard"][0]["quad_dsr_pct"] < 85.0
+    assert master["offline_regrade_totals"]["parity_ok"] is True and master["offline_regrade_totals"]["drift"] == 0
+    abl = master["signal_ablation"]["pooled"]
+    assert abl["mask_quad_dsr_pct"] <= 5.0 and abl["full_vs_mask_ep_mcnemar"]["p"] < 0.001
+    assert abl["swap_ep_dsr_pct"] > abl["mask_ep_dsr_pct"] + 30.0
+    assert len(master["k3_multitrial"]["models"]) >= 2
+    assert len((master.get("android14_4arm") or {}).get("pooled_by_arm") or {}) >= 5
+
+    hum = json.loads((ROOT / "results" / "v6_human_kit_audit.json").read_text(encoding="utf-8"))
+    assert hum["zero_fabricated_human_scores"] is True
+    assert len(hum["annotator_audits"]) >= 7 and len(hum["solver_oracle_replays"]) >= 7
+    assert all(v["all_invariants_passed"] for v in hum["annotator_audits"].values())
+    assert all(v["all_passed"] for v in hum["solver_oracle_replays"].values())
+
+    # 4. 8/8 Model-Agnostic CI Gates & Vector Figures
+    fal = json.loads((ROOT / "results" / "v34_falsification_ci_report.json").read_text(encoding="utf-8"))
+    assert fal["all_gates_passed"] is True and fal["gates_passed_count"] == "8/8"
+    assert fal["gates"]["F1_active_tier_non_ceiling"]["model_name_agnostic"] is True
+    for fig in ("v6_fig1_quad_triage_android.pdf", "v6_fig2_frontier_causal.pdf", "v6_fig3_android_4arm.pdf"):
+        assert (ROOT / "paper" / "figures" / "pdf" / fig).is_file()
+    croissant = json.loads((ROOT / "croissant.json").read_text(encoding="utf-8"))
+    assert croissant["version"] == "6.0.0"
+
 

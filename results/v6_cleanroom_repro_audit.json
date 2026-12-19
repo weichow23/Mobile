@@ -1,0 +1,42 @@
+{
+  "schema_version": "frontiermobile.v6.cleanroom_repro_audit",
+  "release_version": "6.0.0",
+  "commands": [
+    {
+      "cmd": "./venv/bin/python -m frontiermobile.cli info",
+      "returncode": 0,
+      "ok": true,
+      "stdout_tail": "   \"exists\": true\n    },\n    \"s2r-mirror40\": {\n      \"path\": \"benchmarks/frontiermobile_s2r_mirror40.json\",\n      \"exists\": true\n    },\n    \"s2r-revocation20\": {\n      \"path\": \"benchmarks/frontiermobile_s2r_revocation20.json\",\n      \"exists\": true\n    }\n  }\n}\n",
+      "stderr_tail": ""
+    },
+    {
+      "cmd": "./venv/bin/python -m frontiermobile.cli verify --suite v6-quad-dev36 --eval-dir results/v6_quad_dev36/gpt-6-astra",
+      "returncode": 0,
+      "ok": true,
+      "stdout_tail": "{\n  \"suite\": \"v6-quad-dev36\",\n  \"eval_dir\": \"results/v6_quad_dev36/gpt-6-astra\",\n  \"harness_fingerprint\": \"17114d541c094aa0\",\n  \"checked\": 144,\n  \"drift\": 0,\n  \"parity_ok\": true,\n  \"engine_fingerprint\": \"6bdbe8ad138f03d5\"\n}\n",
+      "stderr_tail": ""
+    },
+    {
+      "cmd": "./venv/bin/python -m frontiermobile.cli verify-custody",
+      "returncode": 0,
+      "ok": true,
+      "stdout_tail": "{\n  \"ok\": true,\n  \"n_entries\": 22,\n  \"broken_entries\": [],\n  \"head_sha256\": \"eb4277c19938d394b482f622b59dcea5b159f8876c691f20fa153031031971e2\",\n  \"colocated_keys\": [],\n  \"runbook_present\": true\n}\n",
+      "stderr_tail": ""
+    },
+    {
+      "cmd": "./venv/bin/python -m frontiermobile.cli seal-audit",
+      "returncode": 0,
+      "ok": true,
+      "stdout_tail": "_git_hits\": [],\n    \"vault_canary_git_hits\": [],\n    \"tracked_v6_blind_tid_hits\": [],\n    \"v6_blind_non_reconstructible\": true\n  },\n  \"gitignore_protections\": {\n    \"tasks_private_holdout\": true,\n    \"results_private\": true\n  },\n  \"CLEAN_ZERO_LEAKAGE\": true\n}\n",
+      "stderr_tail": ""
+    },
+    {
+      "cmd": "./venv/bin/python -m frontiermobile.cli falsification-check",
+      "returncode": 0,
+      "ok": true,
+      "stdout_tail": "ro_leak\": true,\n      \"threshold\": \"36/36+300/300+36/36 Turn-0 SHA-256 identity, 846+954 surgical mutants 100% kill/0% FP, 0 regrade drift, causal mask collapse p<0.001, 7/7 human kit suites, unseen out-of-repo V01-V04 vault\",\n      \"passed\": true\n    }\n  }\n}\n",
+      "stderr_tail": ""
+    }
+  ],
+  "all_cli_checks_passed": true
+}

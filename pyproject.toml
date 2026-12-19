@@ -1,7 +1,7 @@
 [project]
 name = "frontiermobile"
-version = "5.0.0"
-description = "FrontierMobile v5.0.0 — Fixed-Schedule-Immune Adaptive Dynamic Authority, True 2x2 OOD, Sealed Unseen-Mechanism Vault & Stateful Android-14 Mobile Benchmark"
+version = "6.0.0"
+description = "FrontierMobile v6.0.0 — 4-World Counterfactual Event-Driven Dynamic Authority, 4-Arm Stock Android-14 Causal Dissection & Out-of-Repo Sealed Blind Vault Benchmark"
 license = { file = "LICENSE" }
 requires-python = ">=3.11"
 

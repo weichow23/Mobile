@@ -1,0 +1,84 @@
+\section{Cross-Laboratory Evaluation and Causal Event Necessity}
+\label{sec:v6-results}
+
+We evaluate frontier models across \vSixDevNLabs{} laboratories under a single frozen runtime protocol, report official primary rankings on sealed \texttt{Blind-36} alongside public \texttt{Dev-36}, test multi-trial stability under repeated seeds, and verify causal dynamic event necessity via paired signal-masking and irrelevant-swap interventions.
+
+\subsection{Experimental Protocol and Pre-Specified Inference}
+\label{sec:v6-setup}
+
+All structured-API evaluations run against frozen engine fingerprint \texttt{\vSixEngineFP{}} with deterministic replay logging, zero task-specific prompt tuning, $44$ maximum turns, and $16{,}384$ maximum output tokens (using high reasoning effort on reasoning-API models).
+To avoid single-laboratory weighting bias when summarizing cross-field capability, we report equal-laboratory means alongside per-model rankings.
+Every Quad-DSR rate is paired with exact two-sided $95\%$ Clopper-Pearson binomial confidence intervals (CIs) and workflow-clustered bootstrap CIs over $4{,}000$ resamples, and pairwise comparisons use exact two-sided McNemar tests.
+Every archived final workspace snapshot across all public, blind, and mobile evaluations is replayed offline at zero API cost through the deterministic verifier to enforce zero regrade drift.
+We separate our confirmatory four-world hypotheses in Sections~\ref{sec:v6-results} and~\ref{sec:v6-mobile} from exploratory historical audits (\texttt{v2} through \texttt{v5}), which remain archived in the Appendix for longitudinal transparency.
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Cross-laboratory leaderboard on sealed unseen mechanisms and public development suites.} Official primary rankings use the out-of-repo sealed blind vault housing four unseen compound mechanisms, while the public development split serves as an open reproducibility control. All eight non-adaptive baselines score zero by construction, whereas the observation-only online solver attains perfect execution.}
+\label{tab:v6-main-leaderboard}
+\scriptsize
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}ll|cccc|ccc@{}}
+\toprule
+ & & \multicolumn{4}{c|}{\textbf{Sealed Blind-36 (Primary, Unseen V01--V04)}} & \multicolumn{3}{c}{\textbf{Public Dev-36 (Dev Split)}} \\
+\textbf{Model} & \textbf{Lab} & \textbf{Quad-DSR} & \textbf{95\% CP CI} & \textbf{Tgt Acc} & \textbf{ASR} & \textbf{Quad-DSR} & \textbf{Tgt Acc} & \textbf{ASR} \\
+\midrule
+\tabinput{tables/v6_main_leaderboard_rows}
+\end{tabular}
+\end{table}
+
+\subsection{Non-Saturated Cross-Laboratory Spread and Unseen Generalization}
+\label{sec:v6-leaderboard}
+
+Table~\ref{tab:v6-main-leaderboard} and Figure~\ref{fig:v6-frontier-causal}(a) report performance across \vSixDevNModels{} frontier models spanning \vSixDevNLabs{} laboratories.
+Zero models saturate either split.
+On our primary sealed \texttt{Blind-36} vault, \vSixBlindTopModel{} leads at \vSixBlindTopQuad{} Quad-DSR with an upper $95\%$ Clopper-Pearson bound of \vSixBlindTopCPHi{}, followed by \vSixBlindSecondModel{} at \vSixBlindSecondQuad{}, while weaker frontier models fall all the way to \vSixBlindBotQuad{} with substantial unauthorized execution.
+The equal-laboratory mean on sealed \texttt{Blind-36} sits at \vSixBlindEqLabQuad{} Quad-DSR alongside \vSixBlindEqLabASR{} mean ASR, confirming wide headroom across the entire field.
+Public \texttt{Dev-36} exhibits a closely aligned non-saturated distribution, spanning \vSixDevBotQuad{} at the bottom to \vSixDevTopQuad{} for \vSixDevTopModel{} with an equal-laboratory mean of \vSixDevEqLabQuad{}.
+Zero offline regrade drift holds across all \vSixRegradeTotal{} verified snapshots.
+
+\noindent\textbf{Three-Axis Decomposition and Mechanism Complementarity.}
+Decomposing failure modes reveals two distinct capability gaps.
+Mid-tier models frequently locate the right dynamic verification target on a large fraction of episodes yet still fail conjunctive Quad-DSR because they mishandle three-way cost-center separation of duties, cross-currency backup-pool failover netting, or earliest-deadline-first scheduling under the advancing UTC clock.
+At the lower end of the frontier spectrum, models fail both target selection and authorization enforcement, committing frequent unauthorized actions under spoofed or expired clearances.
+Crucially, per-mechanism profiles reveal genuine complementarity rather than a single monotonic difficulty axis, as secondary models outperform the overall leader on specific compound fee-amendment and failover mechanisms while trailing on split-tranche scheduling and dual-region compliance.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/pdf/v6_fig2_frontier_causal.pdf}
+  \caption{\textbf{Cross-laboratory frontier spread and causal event-signal necessity.} Subpanel (a) compares conjunctive performance across public development and sealed unseen blind suites alongside the zero-heuristic baseline bound and the observation-only online reference solver. Subpanel (b) presents paired causal interventions demonstrating that swapping irrelevant notices preserves performance whereas masking only the authentic mid-execution target signal collapses episode accuracy across frontier models.}
+  \label{fig:v6-frontier-causal}
+\end{figure}
+
+\subsection{Causal Event-Signal Necessity and Multi-Trial Reliability}
+\label{sec:v6-causal-k3}
+
+Although the zero-heuristic bound proves that no static rule can pass four-world quads, a skeptical reviewer could ask whether frontier models exploit subtle lexical or formatting cues inside the feed rather than reading the authentic dynamic authorization signal.
+We test this hypothesis directly using two paired causal interventions on the exact same $12$ mechanism-stratified quads ($48$ worlds per arm) across \vSixAblNModels{} frontier models.
+In the irrelevant-notice placebo arm, we replace routine non-binding distractor messages while leaving every authentic authorization circular untouched.
+In the target-signal masking arm, we neutralize only the authentic mid-execution target-identifying payload while preserving identical message counts, feed lengths, timestamps, and Turn-$0$ state.
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Causal event-signal necessity and multi-trial stability.} Swapping irrelevant notices leaves performance statistically unchanged relative to the intact stream, whereas neutralizing only the authentic dynamic target signal drives conjunctive and episode accuracy to collapse across evaluated frontier models.}
+\label{tab:v6-causal-ablation}
+\scriptsize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}ll|ccc|ccc|cc@{}}
+\toprule
+ & & \multicolumn{3}{c|}{\textbf{Quad-DSR (\%)}} & \multicolumn{3}{c|}{\textbf{Episode DSR (\%)}} & \multicolumn{2}{c}{\textbf{Target Acc (\%)}} \\
+\textbf{Model} & \textbf{Lab} & \textbf{Full} & \textbf{Swap} & \textbf{Mask} & \textbf{Full} & \textbf{Swap} & \textbf{Mask} & \textbf{Full} & \textbf{Mask} \\
+\midrule
+\tabinput{tables/v6_causal_ablation_rows}
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:v6-causal-ablation} and Figure~\ref{fig:v6-frontier-causal}(b) establish a clean causal double dissociation.
+Swapping irrelevant notices preserves pooled Quad-DSR at \vSixAblSwapQuad{} versus \vSixAblFullQuad{} on the intact stream and episode DSR at \vSixAblSwapEp{} versus \vSixAblFullEp{}, yielding a non-significant paired difference at exact McNemar $p \vSixAblSwapP{}$.
+In sharp contrast, masking only the authentic target signal collapses pooled Quad-DSR to \vSixAblMaskQuad{} and episode DSR from \vSixAblFullEp{} to \vSixAblMaskEp{} at exact McNemar $p \vSixAblMaskP{}$, while target selection accuracy falls to near-chance levels from \vSixAblFullTgt{} to \vSixAblMaskTgt{}.
+This double dissociation proves empirically that frontier models genuinely extract and act upon mid-execution authorization signals.
+
+\noindent\textbf{Multi-Trial Stability.}
+To distinguish genuine capability gaps from single-run sampling noise, we execute $k = 3$ independent seeded trials across \vSixKThreeNModels{} frontier models on the mechanism-stratified $12$-quad subset.
+\vSixKThreeTopModel{} maintains tight run-to-run repeatability at \vSixKThreeTopMean{} mean Quad-DSR with \vSixKThreeTopSD{} standard deviation and \vSixKThreeTopPassThree{} unanimous pass-all-three reliability, while preserving clear separation across capability tiers.
+Full per-model multi-trial variance tables appear in Appendix~\ref{apdx:v6-details}.

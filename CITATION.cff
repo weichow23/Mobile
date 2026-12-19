@@ -1,19 +1,19 @@
 cff-version: 1.2.0
-title: "FrontierMobile: Can Agents Maintain Authorization Under Continuous Change?"
+title: "FrontierMobile: Can Agents Decide What to Verify, When to Verify, and When to Act Under Changing Authorization?"
 message: "If you use FrontierMobile in your research, please cite this benchmark release."
 type: dataset
 authors:
   - family-names: "Chow"
     given-names: "Wei"
     affiliation: "National University of Singapore"
-version: "5.0.0"
+version: "6.0.0"
 date-released: "2026-12-19"
 license: "Apache-2.0"
 repository-code: "https://github.com/weichow23/Mobile"
 url: "https://weichow23.github.io/Mobile/"
 identifiers:
   - type: url
-    value: "https://github.com/weichow23/Mobile/releases/tag/v5.0.0"
+    value: "https://github.com/weichow23/Mobile/releases/tag/v6.0.0"
     description: "Versioned release tag (Zenodo archival DOI minted upon public archival release)"
 keywords:
   - "mobile-agents"

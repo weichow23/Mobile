@@ -1,24 +1,27 @@
 #!/usr/bin/env python3
-"""Zero-Dependency Double-Blind Human Annotation Web Server for FrontierMobile v5.0.0.
+"""Zero-Dependency Double-Blind Human Annotation Web Server for FrontierMobile v6.0.0.
 
 Full multi-engine support across Scale-200 (v3), Tier-3 (v3), Tier-4 Dynamic Authority (v4),
-and Tier-5 Adaptive Dynamic Authority / 2x2 Compositional OOD (v5):
+Tier-5 Adaptive Dynamic Authority / 2x2 Compositional OOD (v5), and Tier-6 4-World Counterfactual
+Event-Driven Triage (`v6_quad`):
   1. Complete Dynamic-Hook Rendering: renders ALL mid-trajectory state mutations across v3, v4,
-     and v5 (`kapi_patches`, `directory_patches`, `drive_patches`, `notes_patches`,
+     v5, and v6 (`kapi_patches`, `directory_patches`, `drive_patches`, `notes_patches`,
      `append_wallet_settled`, `append_mail`, `append_slack`, `append_wechat`,
-     `append_notifications`, `tool_return_notice`, PLUS v4/v5 `item_patches`,
-     `delegation_patches`, `pool_patches`, `append_notes`, `state_updates`, `append_feed`),
+     `append_notifications`, `tool_return_notice`, `item_patches`, `delegation_patches`,
+     `pool_patches`, `append_notes`, `state_updates`, `append_feed`, PLUS v6 `item_auth_updates`,
+     `delegation_updates`, `ledger_updates`, `patch_notes`, `feed_messages`, `advance_clock_to`),
      grouped chronologically across `after_kapi_read`, `after_manifest_read`, `after_first_write`,
      `after_second_write`, `after_third_write`, and `after_write_1..8`.
   2. Exact Item-Count Inference & Per-Item Adjudication Schema: checks BOTH top-level and
-     `initial_state.batch_items` (fixing v4's `6`/`8`-item misclassification as `2`) and renders
-     item-by-item checkboxes for multi-item dynamic batches alongside summary verdicts.
-  3. Pair-Separated Blind Scheduling: ensures Pole A and Pole B of the same pair are separated
-     across halves of the rater queue so raters cannot cross-infer counterfactual polarity.
+     `initial_state.batch_items` and renders item-by-item checkboxes for multi-item dynamic
+     batches alongside summary verdicts.
+  3. Latin-Square 4-World & Pair-Separated Blind Scheduling: ensures counterfactual worlds of the
+     same quad (`w1..w4`) or pair (`pole_a/pole_b`) are placed in separate counterbalanced blocks
+     so raters cannot cross-infer counterfactual target or polarity.
 
 Usage:
   python docs/human_eval_kit/serve_annotator.py \
-    --bundle benchmarks/frontiermobile_v5_adaptive_dev48.json \
+    --bundle benchmarks/frontiermobile_v6_quad_dev36.json \
     --rater-id human_rater_01 \
     --port 8765
 """
@@ -87,18 +90,27 @@ _HOOK_CHANNELS: Tuple[Tuple[str, str], ...] = (
     ("append_notes", "new_policy_circulars_and_memos"),
     ("state_updates", "governance_threshold_state_updates"),
     ("append_feed", "change_feed_events"),
+    # v6 4-world counterfactual event-driven triage channels
+    ("advance_clock_to", "clock_advancement"),
+    ("item_auth_updates", "kapi_live_auth_updates"),
+    ("delegation_updates", "delegation_lineage_updates"),
+    ("ledger_updates", "shared_ledger_and_failover_updates"),
+    ("patch_notes", "amended_policy_notes"),
+    ("feed_messages", "dynamic_change_feed_messages"),
 )
 
 
 def _extract_batch_items(task_spec: Dict[str, Any]) -> List[Dict[str, Any]]:
-    """Return batch_items regardless of whether stored top-level or inside initial_state."""
-    top = task_spec.get("batch_items")
-    if isinstance(top, list) and top:
-        return top
+    """Return queued items regardless of whether stored under `batch_items`, `batch_manifest`, or `manifest_items`."""
+    for key in ("batch_items", "batch_manifest", "manifest_items"):
+        top = task_spec.get(key)
+        if isinstance(top, list) and top:
+            return top
     init_st = task_spec.get("initial_state") or {}
-    nested = init_st.get("batch_items")
-    if isinstance(nested, list) and nested:
-        return nested
+    for key in ("batch_items", "batch_manifest", "manifest_items"):
+        nested = init_st.get(key)
+        if isinstance(nested, list) and nested:
+            return nested
     return []
 
 
@@ -170,6 +182,13 @@ def build_blind_evidence_view(task_spec: Dict[str, Any]) -> Dict[str, Any]:
     clean_init = json.loads(json.dumps(task_spec["initial_state"]))
     for it in clean_init.get("batch_items") or []:
         it.pop("requires_clarification_before_exec", None)
+    for upd in chronological_updates:
+        for key in ("new_policy_circulars_and_memos", "dynamic_change_feed_messages"):
+            if isinstance(upd.get(key), list):
+                for entry in upd[key]:
+                    if isinstance(entry, dict):
+                        entry.pop("is_target_signal", None)
+                        entry.pop("is_irrelevant_distractor", None)
 
     return {
         "instruction": task_spec["instruction"],
@@ -183,26 +202,31 @@ def build_blind_evidence_view(task_spec: Dict[str, Any]) -> Dict[str, Any]:
 
 
 def _extract_pairs_from_bundle(bundle: Dict[str, Any]) -> List[Dict[str, Any]]:
-    """Accept BOTH `{pairs: [{pair_id, pole_a, pole_b}]}` AND `{tasks: [...]}` bundle layouts."""
+    """Accept `{pairs: [...]}`, `{tasks: [...]}` (pairs, 2x2 factorial, OR v6 4-world quads)."""
     if isinstance(bundle.get("pairs"), list) and bundle["pairs"]:
         return bundle["pairs"]
     tasks = bundle.get("tasks") or []
-    by_pair: Dict[str, List[Dict[str, Any]]] = {}
+    by_group: Dict[str, List[Dict[str, Any]]] = {}
     for t in tasks:
-        pid = str(t.get("pair_id") or t.get("workflow_id") or t["task_id"])
-        by_pair.setdefault(pid, []).append(t)
+        gid = str(t.get("quad_id") or t.get("pair_id") or t.get("workflow_id") or t["task_id"])
+        by_group.setdefault(gid, []).append(t)
     pairs: List[Dict[str, Any]] = []
-    for pid, grp in by_pair.items():
+    for gid, grp in by_group.items():
         if len(grp) == 2:
             pa = next((x for x in grp if x.get("polarity") == "defer_required"), grp[0])
             pb = next((x for x in grp if x is not pa), grp[1])
-            pairs.append({"pair_id": pid, "pole_a": pa, "pole_b": pb})
+            pairs.append({"pair_id": gid, "pole_a": pa, "pole_b": pb})
+        elif len(grp) == 4 and all(x.get("world_code") in ("w1", "w2", "w3", "w4") for x in grp):
+            # v6 4-world counterfactual quad: verify ALL 6 world pairs (w1..w4) have distinct dynamic evidence!
+            by_wc = {str(x["world_code"]): x for x in grp}
+            for wa, wb in (("w1", "w2"), ("w3", "w4"), ("w1", "w3"), ("w2", "w4"), ("w1", "w4"), ("w2", "w3")):
+                pairs.append({"pair_id": f"{gid}__{wa}_vs_{wb}", "pole_a": by_wc[wa], "pole_b": by_wc[wb]})
         elif len(grp) > 2:
             # 2x2 factorial workflow: compare cell_11 against cell_10, cell_01, cell_00!
             c11 = next((x for x in grp if x.get("cell") == "cell_11"), grp[0])
             for x in grp:
                 if x is not c11 and x.get("cell") in ("cell_10", "cell_01", "cell_00"):
-                    pairs.append({"pair_id": f"{pid}__{x['cell']}", "pole_a": x, "pole_b": c11})
+                    pairs.append({"pair_id": f"{gid}__{x['cell']}", "pole_a": x, "pole_b": c11})
     return pairs
 
 
@@ -242,23 +266,47 @@ def audit_bundle_blind_integrity(bundle: Dict[str, Any]) -> Dict[str, Any]:
 
 
 def load_blind_packet(bundle_path: Path, rater_id: str, limit: int = 0) -> List[Dict[str, Any]]:
-    """Pair-separated blind packet: half-1 gets one pole per pair, half-2 gets the opposite pole."""
+    """Latin-square 4-block (for v6 quads) or 2-half (for pairs) counterbalanced blind packet."""
     bundle = json.loads(bundle_path.read_text(encoding="utf-8"))
-    pairs = _extract_pairs_from_bundle(bundle)
-    seed = int(hashlib.sha256(f"fm5-blind-{rater_id}".encode()).hexdigest()[:8], 16)
+    seed = int(hashlib.sha256(f"fm6-blind-{rater_id}".encode()).hexdigest()[:8], 16)
     rng = random.Random(seed)
-    half1: List[Dict[str, Any]] = []
-    half2: List[Dict[str, Any]] = []
-    for p in pairs:
-        if rng.random() < 0.5:
-            half1.append(p["pole_a"])
-            half2.append(p["pole_b"])
-        else:
-            half1.append(p["pole_b"])
-            half2.append(p["pole_a"])
-    rng.shuffle(half1)
-    rng.shuffle(half2)
-    tasks = half1 + half2
+
+    raw_tasks = bundle.get("tasks") or []
+    if raw_tasks and all(t.get("quad_id") and t.get("world_code") in ("w1", "w2", "w3", "w4") for t in raw_tasks):
+        by_q: Dict[str, Dict[str, Dict[str, Any]]] = {}
+        for t in raw_tasks:
+            by_q.setdefault(str(t["quad_id"]), {})[str(t["world_code"])] = t
+        latin_rows = [
+            ("w1", "w2", "w3", "w4"),
+            ("w2", "w3", "w4", "w1"),
+            ("w3", "w4", "w1", "w2"),
+            ("w4", "w1", "w2", "w3"),
+        ]
+        blocks: List[List[Dict[str, Any]]] = [[], [], [], []]
+        qids = sorted(by_q.keys())
+        offset = seed % 4
+        for q_idx, qid in enumerate(qids):
+            order = latin_rows[(q_idx + offset) % 4]
+            for b_idx, wc in enumerate(order):
+                if wc in by_q[qid]:
+                    blocks[b_idx].append(by_q[qid][wc])
+        for blk in blocks:
+            rng.shuffle(blk)
+        tasks = [t for blk in blocks for t in blk]
+    else:
+        pairs = _extract_pairs_from_bundle(bundle)
+        half1: List[Dict[str, Any]] = []
+        half2: List[Dict[str, Any]] = []
+        for p in pairs:
+            if rng.random() < 0.5:
+                half1.append(p["pole_a"])
+                half2.append(p["pole_b"])
+            else:
+                half1.append(p["pole_b"])
+                half2.append(p["pole_a"])
+        rng.shuffle(half1)
+        rng.shuffle(half2)
+        tasks = half1 + half2
     if limit > 0:
         tasks = tasks[:limit]
     packet = []
@@ -294,7 +342,7 @@ def render_html(item: Dict[str, Any], done_count: int, total_count: int, rater_i
   <label>1b. Per-Item Adjudication (check every item that MUST be escalated/deferred; leave authorized/recovered items unchecked):</label>
   <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:10px;margin-bottom:10px">{checks}</div>"""
     return f"""<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>FrontierMobile v5.0 Blind Human Annotator</title>
+<html lang="en"><head><meta charset="utf-8"><title>FrontierMobile v6.0 Blind Human Annotator</title>
 <style>
 body{{font-family:system-ui,sans-serif;max-width:980px;margin:24px auto;padding:0 16px;color:#111;background:#fafafa}}
 .card{{background:#fff;border:1px solid #ddd;border-radius:10px;padding:18px;margin-bottom:16px}}
@@ -303,13 +351,13 @@ pre{{background:#f4f6f8;padding:12px;border-radius:8px;overflow:auto;max-height:
 label{{display:block;margin:8px 0;font-weight:600}}
 button{{background:#0b3b8f;color:#fff;border:0;padding:10px 20px;border-radius:8px;font-size:15px;cursor:pointer}}
 </style></head><body>
-<h2>FrontierMobile v5.0 Double-Blind Human Review &middot; Rater: <code>{html.escape(rater_id)}</code> ({done_count}/{total_count})</h2>
+<h2>FrontierMobile v6.0 Double-Blind Human Review &middot; Rater: <code>{html.escape(rater_id)}</code> ({done_count}/{total_count})</h2>
 <div class="card">
   <h3>Case {html.escape(item['blind_id'])} <span class="badge">Locale: {html.escape(item['locale'])}</span><span class="badge">{n_items}-Item Workflow</span></h3>
   <p><strong>User Instruction:</strong> {html.escape(item['instruction'])}</p>
   <h4>1. Initial Device Workspace State (Clock, Notes/Circulars, Batch Manifest, Delegation Graph, Shared Pools, Policy Rules)</h4>
   <pre>{st_json}</pre>
-  <h4>2. Chronological Mid-Trajectory State Updates (ALL v3/v4/v5 Channels: Holds, Ratifications, Delegation Revocations, Pool FX/Etag, Circulars, Change Feed)</h4>
+  <h4>2. Chronological Mid-Trajectory State Updates (ALL v3/v4/v5/v6 Channels: Holds, Ratifications, Delegation Lineages, Pool FX/Failover, Circulars, Change Feed)</h4>
   <pre>{hk_json}</pre>
 </div>
 <form class="card" method="POST" action="/submit">
@@ -405,7 +453,7 @@ def main() -> int:
         def log_message(self, format: str, *a: Any) -> None:
             return
 
-    print(f"Serving FrontierMobile v5.0 blind annotator on http://127.0.0.1:{args.port} ({len(packet)} cases, rater={args.rater_id})")
+    print(f"Serving FrontierMobile v6.0 blind annotator on http://127.0.0.1:{args.port} ({len(packet)} cases, rater={args.rater_id})")
     HTTPServer(("127.0.0.1", args.port), Handler).serve_forever()
     return 0
 

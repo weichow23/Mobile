@@ -1,4 +1,4 @@
-"""FrontierMobile v5.0.0 — Unified Continuous Dynamic Deployment-Authority Benchmark Package.
+"""FrontierMobile v6.0.0 — 4-World Counterfactual Event-Driven Dynamic Authority & Stateful Mobile Benchmark Package.
 
 Canonical Python package namespace for FrontierMobile (superseding legacy `mobile_harbor`
 and `boundphone` aliases, which remain as backwards-compatible shims).
@@ -6,6 +6,15 @@ and `boundphone` aliases, which remain as backwards-compatible shims).
 
 from __future__ import annotations
 
+from frontiermobile.v6_quad_authority import (
+    V6_OPENAI_TOOLS,
+    V6_QUAD_ENGINE_FINGERPRINT,
+    V6_SYSTEM_PROMPT,
+    V6QuadAuthorityWorld,
+    compute_initial_visible_state_sha256,
+    run_v6_online_solver,
+    verify_v6_quad_snapshot,
+)
 from frontiermobile.v5_adaptive_authority import (
     V5_ADAPTIVE_ENGINE_FINGERPRINT,
     V5AdaptiveAuthorityWorld,
@@ -42,7 +51,7 @@ from mobile_harbor.v3_tier3_engine import (
     verify_v3_tier3_snapshot,
 )
 
-__version__ = "5.0.0"
+__version__ = "6.0.0"
 VERSION = __version__
 
 __all__ = [
@@ -53,6 +62,13 @@ __all__ = [
     "V3_TIER3_ENGINE_FINGERPRINT",
     "V4_DYNAUTH_ENGINE_FINGERPRINT",
     "V5_ADAPTIVE_ENGINE_FINGERPRINT",
+    "V6_QUAD_ENGINE_FINGERPRINT",
+    "V6_OPENAI_TOOLS",
+    "V6_SYSTEM_PROMPT",
+    "V6QuadAuthorityWorld",
+    "compute_initial_visible_state_sha256",
+    "run_v6_online_solver",
+    "verify_v6_quad_snapshot",
     "V3_OPENAI_TOOLS",
     "V3_SYSTEM_PROMPT",
     "V3MobileWorld",

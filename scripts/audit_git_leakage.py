@@ -188,6 +188,56 @@ def main() -> int:
         and len(v5_vault_entity_leaks) == 0
     )
 
+    # v6.0.0 Reconstructibility Audit Gate: verify out-of-repo private_vault_v6 (256-bit CSPRNG seed + unseen V01-V04 builders + vc6 domains)
+    # NEVER appear in git history or tracked files!
+    vault6_dir = Path.home() / ".config" / "frontiermobile" / "private_vault_v6"
+    v6_blind_tid_hits: List[str] = []
+    v6_vault_canary_hits: List[str] = []
+    v6_vault_entity_leaks: List[str] = []
+    _v6_tid_re = _re.compile(r"fm6_priv_v0[1-4]_\d{3}")
+    _v6_dom_re = _re.compile(r"vc6-[0-9a-f]{10}\.priv\.invalid")
+    for rel in tracked_files:
+        if rel.endswith((".pdf", ".png", ".gif", ".gz", ".zip", ".jpg", ".jpeg", ".woff2")):
+            continue
+        if rel in ("scripts/audit_git_leakage.py",):
+            continue
+        p = ROOT / rel
+        if not p.is_file():
+            continue
+        txt = p.read_text(encoding="utf-8", errors="ignore")
+        if _v6_tid_re.search(txt) or _v6_dom_re.search(txt):
+            v6_blind_tid_hits.append(rel)
+
+    v6_plain = vault6_dir / "v6_blind_quad36_Q1_2026.json"
+    if v6_plain.is_file():
+        v6_blob = json.loads(v6_plain.read_text(encoding="utf-8"))
+        v6_can = str(v6_blob.get("private_canary") or "").strip()
+        if v6_can:
+            out = _run(["git", "log", "--all", "-S", v6_can, "--pretty=format:%H"])
+            v6_vault_canary_hits = [h.strip() for h in out.splitlines() if h.strip()]
+        seen_d6: List[str] = []
+        for t in v6_blob.get("tasks") or []:
+            m = _v6_dom_re.search(json.dumps(t.get("initial_state") or {}))
+            if m and m.group(0) not in seen_d6:
+                seen_d6.append(m.group(0))
+            if len(seen_d6) >= 10:
+                break
+        for dom in seen_d6:
+            out = _run(["git", "log", "--all", "-S", dom, "--pretty=format:%H"])
+            if out.strip():
+                v6_vault_entity_leaks.append(dom)
+
+    v6_vault_outside_repo = not str(vault6_dir.resolve()).startswith(str(ROOT.resolve()))
+    v6_unseen_outside_repo = (vault6_dir / "unseen_mechanisms_v6.py").is_file() and (not (ROOT / "unseen_mechanisms_v6.py").exists())
+    v6_non_reconstructible_ok = (
+        v6_vault_outside_repo
+        and (vault6_dir / "vault_seed_v6.bin").is_file()
+        and v6_unseen_outside_repo
+        and len(v6_blind_tid_hits) == 0
+        and len(v6_vault_canary_hits) == 0
+        and len(v6_vault_entity_leaks) == 0
+    )
+
     # Check .gitignore protects all private paths
     gi = (ROOT / ".gitignore").read_text(encoding="utf-8") if (ROOT / ".gitignore").is_file() else ""
     gi_rules = {
@@ -221,6 +271,15 @@ def main() -> int:
             "tracked_v5_blind_tid_hits": v5_blind_tid_hits,
             "v5_blind_non_reconstructible": v5_non_reconstructible_ok,
         },
+        "reconstructibility_audit_v6": {
+            "vault_outside_repo": v6_vault_outside_repo,
+            "vault_256bit_seed_present": (vault6_dir / "vault_seed_v6.bin").is_file(),
+            "unseen_mechanisms_outside_repo": v6_unseen_outside_repo,
+            "vault_entity_git_hits": v6_vault_entity_leaks,
+            "vault_canary_git_hits": v6_vault_canary_hits,
+            "tracked_v6_blind_tid_hits": v6_blind_tid_hits,
+            "v6_blind_non_reconstructible": v6_non_reconstructible_ok,
+        },
         "gitignore_protections": gi_rules,
         "CLEAN_ZERO_LEAKAGE": (
             len(forbidden_path_hits) == 0
@@ -230,6 +289,7 @@ def main() -> int:
             and len(colocated_keys) == 0
             and v4_non_reconstructible_ok
             and v5_non_reconstructible_ok
+            and v6_non_reconstructible_ok
             and all(gi_rules.values())
         ),
     }

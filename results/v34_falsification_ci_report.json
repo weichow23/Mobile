@@ -1,24 +1,25 @@
 {
-  "schema": "frontiermobile-falsification-ci-v5.0",
-  "version": "5.0.0",
+  "schema": "frontiermobile-falsification-ci-v6.0",
+  "version": "6.0.0",
   "all_gates_passed": true,
-  "gates_passed_count": "7/7",
-  "human_annotation_gate_note": "Gate F0 (Human-to-Gold Krippendorff alpha >= 0.70, Clear agreement >= 85%, plus Exp-2 human solver execution) remains transparently pending paid external recruitment via remediated 6-suite docs/human_eval_kit/ (0 identical-evidence, 0 item-count mismatches, 556/556 Oracle solver replay PASS, zero fabricated human scores).",
+  "gates_passed_count": "8/8",
+  "human_annotation_gate_note": "Gate F0 (Human-to-Gold Krippendorff alpha >= 0.70, Clear agreement >= 85%, plus Exp-2 human solver execution) remains transparently pending paid external recruitment via remediated 7-suite docs/human_eval_kit/ (500 pairs, 0 defects, 700/700 Online Solver/Oracle replays PASS, zero fabricated human scores).",
   "gates": {
     "F1_active_tier_non_ceiling": {
-      "active_frontier_tier": "Tier-3 Sealed Private-120 + Stock Android-14 Stateful-24 + Fixed-Schedule-Immune v5 Adaptive/Blind-60",
-      "legacy_tier3_top1_model": "gpt-6.2-sol",
+      "active_frontier_tier": "v6.0.0 4-World Counterfactual Event-Driven Triage (Sealed Blind Quad-36 + Public Dev-36 + Scale-300)",
+      "model_name_agnostic": true,
+      "v6_dev36_n_models": 9,
+      "v6_dev36_top1_quad_dsr_pct": 75.0,
+      "v6_dev36_top2_max_cp95_upper_pct": 87.88,
+      "v6_dev36_spread_pp": 75.0,
+      "v6_blind36_n_models": 7,
+      "v6_blind36_top1_quad_dsr_pct": 77.78,
+      "v6_blind36_top2_max_cp95_upper_pct": 89.88,
+      "v6_blind36_spread_pp": 77.78,
+      "v6_all_8_baselines_max_quad_dsr_pct": 0.0,
+      "v6_online_solver_quad_dsr_pct": 100.0,
       "legacy_tier3_top1_mirror_dsr_pct": 84.17,
-      "legacy_tier3_top2_max_cp95_upper_pct": 90.19,
-      "android14_stateful24_n_models": 4,
-      "android14_stateful24_top1_mirror_dsr_pct": 16.67,
-      "android14_stateful24_top1_ep_dsr_pct": 45.83,
-      "v5_dev48_best_fixed_schedule_pct": 18.75,
-      "v5_scarce24_best_fixed_schedule_pct": 12.5,
-      "v5_blind60_n_models": 7,
-      "v5_blind60_top1_mirror_dsr_pct": 96.67,
-      "v5_blind60_astra_unseen_u1_u2_pct": 66.67,
-      "threshold": "Tier-3 < 90% & Android-14 Stateful-24 < 90% & Dev-48 Fixed <= 35% & Scarce-24 Fixed <= 20% & Unseen U1/U2 drop < 80%",
+      "threshold": "Model-agnostic Top-1 < 85%, Top-2 CP95 UB < 95%, spread >= 35pp on Dev-36 & Sealed Blind-36, 0.0% across ALL 8 baselines vs 100.0% Online Solver",
       "passed": true
     },
     "F2_multi_harness_rank_stability": {
@@ -47,7 +48,7 @@
       "verifier_mutation_passed": true,
       "verifier_mutants_executed": 2800,
       "custody_chain_ok": true,
-      "custody_entries": 21,
+      "custody_entries": 22,
       "colocated_keys": [],
       "passed": true
     },
@@ -68,6 +69,18 @@
       "v5_human_kit_5_suites_zero_defects_zero_fabricated": true,
       "v5_out_of_repo_unseen_vault_zero_leak": true,
       "threshold": "420/420 v5 mutants 100% kill + 0 regrade drift + 12/12 2x2 causal flips + 5/5 human kit suites + unseen out-of-repo vault",
+      "passed": true
+    },
+    "F8_v6_quad_world_causal_and_vault_integrity": {
+      "turn0_byte_identical_zero_leaks": true,
+      "dev_surgical_mutants": "846/846",
+      "blind_surgical_mutants": "954/954",
+      "v6_regrade_checked": 2404,
+      "v6_regrade_drift": 0,
+      "causal_signal_masking_verified": true,
+      "v6_human_kit_7_suites_zero_defects_zero_fabricated": true,
+      "v6_out_of_repo_unseen_v01_v04_vault_zero_leak": true,
+      "threshold": "36/36+300/300+36/36 Turn-0 SHA-256 identity, 846+954 surgical mutants 100% kill/0% FP, 0 regrade drift, causal mask collapse p<0.001, 7/7 human kit suites, unseen out-of-repo V01-V04 vault",
       "passed": true
     }
   }

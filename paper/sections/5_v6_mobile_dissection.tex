@@ -1,0 +1,58 @@
+\section{Mobile Causal Dissection on Stock Android~14}
+\label{sec:v6-mobile}
+
+An earlier mobile migration audit showed a steep drop when moving stateful authorization workflows from structured tools onto Stock Android~14 pixels, yet trace forensics flagged that a fixed $36$-turn budget left many graphical episodes unfinished without explicit batch closure.
+Without separating pure UI manipulation, cross-viewport working memory, visual evidence perception, and turn-budget capacity, any raw API-to-GUI accuracy drop remains scientifically ambiguous.
+We resolve this ambiguity directly by executing a controlled four-arm causal dissection—explicitly separating memory-matched pure-pixel interaction from stateless single-frame turn-budget sweeps ($36$, $72$, and $108$ turns)—across four genuine stateful mobile applications running live in Stock Android~14 Chrome.
+
+\subsection{Experimental Design Across Four Stateful Mobile Applications}
+\label{sec:v6-mobile-setup}
+
+We port $16$ four-world counterfactual episodes spanning all four domain applications, namely \textbf{HarborBank}, \textbf{CloudVault Drive}, \textbf{BoardCal}, and \textbf{CorpMail}, directly onto Stock Android~14 emulators backed by the exact frozen \texttt{V6QuadAuthorityWorld} server.
+Agents operate strictly through compressed mobile screenshots and normalized pixel coordinates while dynamic hooks trigger authentic Android~14 push notifications.
+Reasoning effort, output token caps, and rolling action history are matched across all graphical arms.
+Alongside the matched Structured API baseline (Arm~1), we evaluate a zero-conflict mobile UI control requiring the exact same number of commits without authorization conflicts; Arm~2 providing a verified decision plan banner to isolate pure tapping, scrolling, and form entry; Arm~3 supplying spoof-free pre-extracted authentic notes and feed updates to isolate authorization reasoning paired with live pixel control once visual perception is given; and Arm~4 testing full end-to-end pure-pixel interaction under two memory regimes.
+In Arm~4a (memory-matched pure-pixel GUI at $72$ turns), the agent maintains a zero-oracle, self-authored working-memory scratchpad across screenshots to match the multi-turn context retention of Structured API.
+In Arms~4b--4d (stateless single-frame GUI wrapper), we retain only the current viewport screenshot and compact turn summaries while sweeping the turn budget across $36$, $72$, and $108$ turns.
+Every archived Android snapshot is verified offline at zero API cost with zero regrade drift across all \vSixAndRegradeChecked{} mobile snapshots.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/pdf/v6_fig3_android_4arm.pdf}
+  \caption{\textbf{Four-arm causal dissection and disjoint failure taxonomy on Stock Android~14.} Subpanel (a) compares episode deployable success and target verification accuracy across matched structured tools, zero-conflict mobile UI control, decision-hinted UI operation, pre-extracted evidence reasoning, memory-matched full pure-pixel execution, and stateless single-frame wrappers swept across $36$, $72$, and $108$ turns. Subpanel (b) decomposes every episode into pass share and six mutually exclusive failure modes.}
+  \label{fig:v6-android-4arm}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Four-arm mobile causal dissection on Stock Android~14 across memory regimes and turn budgets.} Evaluating identical stateful tasks isolates pure mobile UI operation, interleaved authorization reasoning, visual evidence perception, and stateless cross-viewport scroll amnesia under a mutually exclusive six-way failure taxonomy.}
+\label{tab:v6-android-4arm}
+\scriptsize
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}l|ccccc|cccc@{}}
+\toprule
+\textbf{Evaluation Arm} & \textbf{Eps} & \textbf{Ep DSR} & \textbf{95\% CP CI} & \textbf{Tgt Acc} & \textbf{Turns} & \textbf{Breach} & \textbf{Wrong Tgt} & \textbf{Over-Def.} & \textbf{Calc/TO} \\
+\midrule
+\tabinput{tables/v6_android_4arm_rows}
+\end{tabular}
+\end{table}
+
+\subsection{Decomposing the Structured-API to Mobile-Pixel Gap}
+\label{sec:v6-mobile-findings}
+
+Table~\ref{tab:v6-android-4arm} and Figure~\ref{fig:v6-android-4arm} decompose the structured-API to Stock Android~14 gap on \texttt{GPT-6-Astra} into a clean monotonic staircase across four distinct causal mechanisms.
+
+\noindent\textbf{Pure Mobile UI Control Is Strong (\vSixAndApiEp{} $\to$ \vSixAndHintEp{}).}
+On the exact same $16$ stateful tasks, Arm~1 Structured API achieves \vSixAndApiEp{} episode DSR ($100.0\%$ target accuracy, $18.4$ mean turns).
+On Stock Android~14 pixels, our zero-conflict mobile UI control achieves \vSixAndZeroEp{} ($4/4$ across all four enterprise apps), confirming reliable tapping, scrolling, and form submission.
+Supplying the verified decision plan in Arm~2 yields \vSixAndHintEp{} episode DSR and $100.0\%$ target accuracy in $19.3$ mean turns, with the four residual errors arising from parameter-field entry slips under multi-step form updates rather than basic navigation failure.
+
+\noindent\textbf{Interleaved Reasoning and Visual Perception Each Cost Roughly $20$--$25$~pp (\vSixAndHintEp{} $\to$ \vSixAndEvidEp{} $\to$ \vSixAndFullMemoEp{}).}
+Removing the oracle plan while supplying spoof-free pre-extracted authentic notes and feed alerts in Arm~3 drops episode DSR to \vSixAndEvidEp{} ($81.2\%$ target accuracy, $52.1$ mean turns), showing that interleaving dynamic rule computation with live pixel navigation already introduces unauthorized breaches ($18.8\%$) and spurious over-deferrals ($18.8\%$).
+Removing pre-extracted evidence altogether in Arm~4a while giving the agent only a zero-oracle, self-authored working-memory scratchpad yields \vSixAndFullMemoEp{} episode DSR and \vSixAndFullMemoTgt{} target accuracy ($61.8$ mean turns), passing pure-pixel workflows across HarborBank ($3/4$), CloudVault Drive ($1/4$), and CorpMail ($1/4$).
+Comparing Arm~3 (\vSixAndEvidEp{}) against memory-matched Arm~4a (\vSixAndFullMemoEp{}) isolates a genuine visual-perception and spoof-filtering penalty on small mobile viewports, leaving a substantial end-to-end multimodal gap relative to Structured API (\vSixAndApiEp{}) even when memory parity is restored.
+
+\noindent\textbf{Cross-Viewport Working Memory, Not Turn Budget, Separates Collapse from Solvability.}
+Under the stateless single-frame wrapper (Arms~4b--4d), \texttt{GPT-6-Astra} scores \vSixAndFullThirtySixEp{}, \vSixAndFullSeventyTwoEp{}, and \vSixAndFullOneOhEightEp{} across $36$, $72$, and $108$ turns ($0.0\%$ target accuracy across all $48$ episodes).
+Screenshot inspection shows that without cross-viewport memory, scrolling between the $16$-note registry and queued items wipes earlier rules, trapping the agent in scrolling loops until it closes the batch unverified ($100.0\%$ closure at $34.8$, $70.5$, and $106.2$ turns).
+Tripling turns ($36 \to 108$) rescues zero episodes, whereas a zero-oracle self-authored scratchpad at $72$ turns lifts target accuracy to \vSixAndFullMemoTgt{} (McNemar $p = 0.0010$) and DSR to \vSixAndFullMemoEp{}, isolating stateless wrapper amnesia from the remaining multimodal perception-and-reasoning deficit.

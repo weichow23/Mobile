@@ -46,10 +46,10 @@
   },
   "@type": "sc:Dataset",
   "name": "FrontierMobile",
-  "alternateName": "frontiermobile@5.0.0 (Fixed-Schedule-Immune Adaptive Authority + True 2x2 Compositional OOD + Sealed Unseen-Mechanism Vault-60 + 1-Credit Verification Triage + Genuine Stateful Android-14 4-App Suite)",
-  "description": "FrontierMobile v5.0.0 is an Apache-2.0 continuous deployment-authority benchmark testing whether autonomous agents maintain calibrated authorization under evolving rules, partial observability, and finite verification budgets. Version 5.0.0 adds: (1) Fixed-Schedule-Immune 10-item 3-window Adaptive Dynamic Authority (Dev-48, Best Fixed Schedule 18.75% vs 100% Event-Adaptive Oracle, 420/420 surgical mutants killed, 0 offline regrade drift) plus 1-credit Information-Theoretic Verification Triage (Scarce-Triage-24, Best Fixed Schedule 12.5%); (2) True 2x2 Factorial Compositional OOD (v5_comp_2x2_48: 12 exact 4x3 domain-by-locale workflows x 5 worlds = 60 tasks with 12/12 automated single-rule causal-flip and irrelevant-invariance proofs); (3) Out-of-repo 256-bit CSPRNG Sealed Blind Vault (Blind-60) containing unseen out-of-repo mechanisms U1 (Backup-Pool Failover) and U2 (Double-Flip Re-Revocation); (4) Unconfounded 4-arm causal credit-exhaustion & generic event-driven scaffold proof across 5 distinct labs (budget=2 vs budget=20 exact same prompt); (5) Four genuine stateful interactive mobile enterprise web apps (HarborBank, CloudVault Drive, BoardCal, CorpMail) running live in Stock Android 14 Chrome with OS push notifications for exact 1-to-1 API-vs-GUI migration; (6) 6-suite remediated Human Evaluation Kit (556/556 Oracle replays, 0 defects, 0 fabricated human scores) and 7/7 executable CI falsification gates.",
+  "alternateName": "frontiermobile@6.0.0 (4-World Counterfactual Event-Driven Triage + Zero-Heuristic Bound + Out-of-Repo Unseen V01-V04 Blind Vault + 4-Arm Stock Android 14 Mobile Causal Dissection)",
+  "description": "FrontierMobile v6.0.0 is an Apache-2.0 continuous deployment-authority benchmark built around Four-World Counterfactual Event-Driven Triage (Dev-36, Scale-300, and Out-of-Repo 256-bit Sealed Blind-36 housing four unseen compound mechanisms V01-V04). Every counterfactual quad shares 100% byte-identical Turn-0 SHA-256 state while mid-execution authentic circulars and spoofed distractors flip both the scarce verification target (alpha vs beta) and final authorization polarity (ALLOW vs HOLD), forcing all 8 non-adaptive baselines to 0.0% conjunctive Quad-DSR versus 100.0% for an observation-only online solver. Includes 846+954 surgical single-field mutation proofs (100% kill, 0% FP), causal signal-masking vs irrelevant-swap controls, 4-arm Stock Android 14 Chrome mobile causal dissection across 36/72/108 turn budgets, 7-suite remediated Human Evaluation Kit (0 defects, 0 fabricated human scores), and 8/8 model-agnostic CI falsification gates.",
   "conformsTo": "http://mlcommons.org/croissant/1.0",
-  "version": "5.0.0",
+  "version": "6.0.0",
   "datePublished": "2026-12-19",
   "isLiveDataset": false,
   "inLanguage": "en",
@@ -586,6 +586,69 @@
       "encodingFormat": "application/json",
       "sha256": "acc7098c28fb79b59e8cda2e656df8ad176c074133c19ef84f8b55209c54a6cd",
       "contentSize": "534586 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "v6-quad-dev36-json",
+      "name": "frontiermobile_v6_quad_dev36.json",
+      "contentUrl": "benchmarks/frontiermobile_v6_quad_dev36.json",
+      "encodingFormat": "application/json",
+      "sha256": "de4be2f538e518341cf656d85f7f60c1c9d0ccdc5eafeb1afa1739254663ee03",
+      "description": "Public v6 4-World Counterfactual Dev-36 suite (36 quads = 144 worlds across Q01-Q12)."
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "v6-quad-scale300-gz",
+      "name": "frontiermobile_v6_quad_scale300.json.gz",
+      "contentUrl": "benchmarks/frontiermobile_v6_quad_scale300.json.gz",
+      "encodingFormat": "application/gzip",
+      "sha256": "b993d2a3ae4fb6c5010498e440e39a9728805b45349bf65f5b26172a7bf24ce6",
+      "description": "Public v6 4-World Counterfactual Scale-300 suite (300 quads = 1,200 worlds)."
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "v6-quad-proof-json",
+      "name": "v6_quad_proof.json",
+      "contentUrl": "results/v6_quad_proof.json",
+      "encodingFormat": "application/json",
+      "sha256": "6eec9257b0e08ae253eb0f7ee62856984f747bd654825b8a9afb617cb2ad3a39",
+      "description": "Constructive Turn-0 SHA-256 identity, 100% Online Solver, 0.0% 8-baseline bound, and 846 surgical mutants."
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "v6-blind-quad36-vault-proof",
+      "name": "v6_blind_quad36_vault_proof.json",
+      "contentUrl": "results/v6_blind_quad36_vault_proof.json",
+      "encodingFormat": "application/json",
+      "sha256": "9ff70d2bdc4692e2a0327fe9d8a5bdc630cb72baea9c4c4eb4a83305a179fd1c",
+      "description": "Aggregate-only out-of-repo Sealed Blind-36 (V01-V04) constructive & 954-mutant proof."
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "v6-blind-quad36-receipt",
+      "name": "v6_blind_quad36_receipt.json",
+      "contentUrl": "results/v6_blind_quad36_receipt.json",
+      "encodingFormat": "application/json",
+      "sha256": "d839b8d4ea4dbdfdc72a8bd4e1089da2006fc54d2912936580de18a6c887b306",
+      "description": "Aggregate-only official Sealed Blind-36 primary leaderboard receipt (zero private task IDs)."
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "v6-master-summary",
+      "name": "v6_master_summary.json",
+      "contentUrl": "results/v6_master_summary.json",
+      "encodingFormat": "application/json",
+      "sha256": "ebbd56f1b53d23e055b165da456e8470fdd37f2631d64342e585f54b81bd8d65",
+      "description": "FrontierMobile v6.0.0 master cross-laboratory, causal ablation, k=3, and Android 14 4-arm summary."
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "v6-human-kit-audit",
+      "name": "v6_human_kit_audit.json",
+      "contentUrl": "results/v6_human_kit_audit.json",
+      "encodingFormat": "application/json",
+      "sha256": "7c134f15a373d80373d7999344ed57329d393de9c1441b91d9f34ba6a1b9b6be",
+      "description": "7-suite Human Evaluation Kit automated structural audit (500 pairs, 700 replays, zero fabricated human scores)."
     }
   ],
   "recordSet": [

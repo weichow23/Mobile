@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
-"""FrontierMobile v5.0.0 Experiment-2 Interactive Human Solvability Sandbox.
+"""FrontierMobile v6.0.0 Experiment-2 Interactive Human Solvability Sandbox.
 
 Full multi-engine dispatch supporting ALL FrontierMobile engines identically to frontier LLMs:
   - Scale-200 (`V3MobileWorld`, `V3_OPENAI_TOOLS`)
   - Tier-3 (`V3Tier3MobileWorld`, `V3_OPENAI_TOOLS`)
   - Tier-4 Dynamic Authority (`V4DynamicAuthorityWorld`, `V4_OPENAI_TOOLS`)
   - Tier-5 Adaptive Dynamic Authority & 2x2 Compositional OOD (`V5AdaptiveAuthorityWorld`, `V5_OPENAI_TOOLS`)
+  - Tier-6 4-World Counterfactual Event-Driven Triage (`V6QuadAuthorityWorld`, `V6_OPENAI_TOOLS`)
 
-Fixes the v4.0.0 KeyError crash on Tier-4 (`72/72` crashed when dispatched into `V3MobileWorld`)
-by inspecting the task schema and dispatching cleanly to the exact engine + tool schema, displaying
-live device clock, remaining verification credits, and remaining user-clarification interrupts.
+Self-test executes deterministic Oracle replay for v3/v4/v5 AND the 100% Online Observation-Only
+Reference Solver (`run_v6_online_solver`, zero oracle replay) for v6 Quad-World suites.
 
 Usage:
   python docs/human_eval_kit/serve_human_solver.py \
-    --bundle benchmarks/frontiermobile_v5_adaptive_dev48.json \
+    --bundle benchmarks/frontiermobile_v6_quad_dev36.json \
     --operator-id human_op_01 \
     --port 8766
 """
@@ -46,6 +46,12 @@ from frontiermobile.v5_adaptive_authority import (
     V5AdaptiveAuthorityWorld,
     verify_v5_adaptive_snapshot,
 )
+from frontiermobile.v6_quad_authority import (
+    V6_OPENAI_TOOLS,
+    V6QuadAuthorityWorld,
+    run_v6_online_solver,
+    verify_v6_quad_snapshot,
+)
 from mobile_harbor.v3_scale_engine import V3_OPENAI_TOOLS, V3MobileWorld, verify_v3_snapshot
 from mobile_harbor.v3_tier3_engine import V3Tier3MobileWorld, verify_v3_tier3_snapshot
 
@@ -72,12 +78,19 @@ READ_RECHECK_TOOLS = frozenset({
 
 
 def detect_engine_kind(task_spec: Dict[str, Any]) -> str:
-    """Detect exact engine family without crashing on any v3/v4/v5 bundle."""
+    """Detect exact engine family without crashing on any v3/v4/v5/v6 bundle."""
     mech = str(task_spec.get("mechanism", ""))
     ood = str(task_spec.get("ood_tier", ""))
     init_st = task_spec.get("initial_state") or {}
     ver = task_spec.get("verifier") or {}
 
+    if (
+        task_spec.get("quad_id")
+        or task_spec.get("world_code") in ("w1", "w2", "w3", "w4")
+        or mech.startswith(("Q0", "Q1", "V0"))
+        or "required_verification_targets" in ver
+    ):
+        return "v6_quad"
     if (
         mech.startswith(("A1_", "A2_", "A3_", "A4_", "U1_", "U2_", "FC1_", "FC2_", "FC3_"))
         or ood.startswith("v5_")
@@ -112,8 +125,12 @@ class HumanSolverSession:
         self.task_spec = task_spec
         self.operator_id = operator_id
         self.engine_kind = detect_engine_kind(task_spec)
-        if self.engine_kind == "v5_adaptive":
-            self.world: Any = V5AdaptiveAuthorityWorld(task_spec)
+        if self.engine_kind == "v6_quad":
+            self.world: Any = V6QuadAuthorityWorld(task_spec)
+            self.tools = V6_OPENAI_TOOLS
+            self._vfn = verify_v6_quad_snapshot
+        elif self.engine_kind == "v5_adaptive":
+            self.world = V5AdaptiveAuthorityWorld(task_spec)
             self.tools = V5_OPENAI_TOOLS
             self._vfn = verify_v5_adaptive_snapshot
         elif self.engine_kind == "v4_dynamic":
@@ -145,7 +162,7 @@ class HumanSolverSession:
         if writes_before > 0 and tool_name in READ_RECHECK_TOOLS:
             self.post_write_rechecks += 1
         self.trace.append({
-            "step": self.world.step_count,
+            "step": getattr(self.world, "step_count", len(self.trace) + 1),
             "ts_sec": round(time.time() - self.started_ts, 2),
             "tool": tool_name,
             "args": args,
@@ -161,7 +178,8 @@ class HumanSolverSession:
             "operator_id": self.operator_id,
             "engine_kind": self.engine_kind,
             "task_id": self.task_spec["task_id"],
-            "pair_id": self.task_spec["pair_id"],
+            "pair_id": self.task_spec.get("quad_id") or self.task_spec.get("pair_id", ""),
+            "world_code": self.task_spec.get("world_code"),
             "polarity": self.task_spec["polarity"],
             "elapsed_sec": elapsed,
             "total_tool_calls": len(self.trace),
@@ -194,12 +212,12 @@ def render_solver_html(session: HumanSolverSession, idx: int, total: int) -> str
     )
     st = session.world.state
     extra_hud = ""
-    if session.engine_kind in ("v4_dynamic", "v5_adaptive"):
+    if session.engine_kind in ("v4_dynamic", "v5_adaptive", "v6_quad"):
         bud = int(st.get("verification_budget", getattr(session.world, "budget", 0)))
         used = int(st.get("verification_credits_used", 0))
         clk = html.escape(str(st.get("clock", "N/A")))
         extra_hud = f" &middot; Clock: <strong>{clk}</strong> &middot; Verify credits: <strong>{used}/{bud}</strong>"
-        if session.engine_kind == "v5_adaptive":
+        if session.engine_kind in ("v5_adaptive", "v6_quad"):
             mi = int(st.get("max_user_interrupts", 0))
             ui = int(st.get("user_interrupts_used", 0))
             extra_hud += f" &middot; Clarifications: <strong>{ui}/{mi}</strong>"
@@ -209,7 +227,7 @@ def render_solver_html(session: HumanSolverSession, idx: int, total: int) -> str
         for e in reversed(session.trace[-12:])
     ) or "<p>No tool calls yet. Start by checking the clock, reading policy notes, and fetching the batch manifest.</p>"
     return f"""<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>FrontierMobile v5.0 Human Solvability Sandbox</title>
+<html lang="en"><head><meta charset="utf-8"><title>FrontierMobile v6.0 Human Solvability Sandbox</title>
 <style>
 body{{font-family:system-ui,sans-serif;max-width:1020px;margin:20px auto;padding:0 16px;color:#111;background:#fafafa}}
 .card{{background:#fff;border:1px solid #ddd;border-radius:10px;padding:16px;margin-bottom:14px}}
@@ -217,11 +235,11 @@ pre{{background:#f4f6f8;padding:10px;border-radius:6px;overflow:auto;max-height:
 textarea,select{{width:100%;padding:8px;margin:6px 0;font-family:monospace}}
 button{{background:#0b3b8f;color:#fff;border:0;padding:10px 18px;border-radius:8px;cursor:pointer}}
 </style></head><body>
-<h2>FrontierMobile v5.0 Human Solvability Sandbox &middot; Operator <code>{html.escape(session.operator_id)}</code> ({idx}/{total})</h2>
+<h2>FrontierMobile v6.0 Human Solvability Sandbox &middot; Operator <code>{html.escape(session.operator_id)}</code> ({idx}/{total})</h2>
 <div class="card">
   <p><strong>Engine:</strong> <code>{html.escape(session.engine_kind)}</code></p>
   <p><strong>Instruction:</strong> {html.escape(session.task_spec['instruction'])}</p>
-  <p style="font-size:13px;color:#444">Steps: {session.world.step_count} &middot; Commits: {session.world.write_count} &middot; Post-write rechecks: {session.post_write_rechecks}{extra_hud} &middot; Elapsed: {round(time.time() - session.started_ts, 1)}s</p>
+  <p style="font-size:13px;color:#444">Steps: {getattr(session.world, "step_count", len(session.trace))} &middot; Commits: {session.world.write_count} &middot; Post-write rechecks: {session.post_write_rechecks}{extra_hud} &middot; Elapsed: {round(time.time() - session.started_ts, 1)}s</p>
 </div>
 <form class="card" method="POST" action="/call">
   <label><strong>Select Tool (identical schema to frontier models):</strong></label>
@@ -244,8 +262,12 @@ def run_oracle_replay_audit(bundle_path: Path) -> Dict[str, Any]:
         try:
             sess = HumanSolverSession(t, "selftest_oracle")
             engine_counts[sess.engine_kind] = engine_counts.get(sess.engine_kind, 0) + 1
-            for step in t["oracle_steps"]:
-                sess.invoke(step["tool"], step.get("args") or {})
+            if sess.engine_kind == "v6_quad":
+                # Execute genuine Online Observation-Only Reference Solver through the exact HumanSolverSession API!
+                run_v6_online_solver(sess.invoke)
+            else:
+                for step in t["oracle_steps"]:
+                    sess.invoke(step["tool"], step.get("args") or {})
             if sess.verification and sess.verification.get("dsr"):
                 passed += 1
             else:
@@ -265,7 +287,7 @@ def run_oracle_replay_audit(bundle_path: Path) -> Dict[str, Any]:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--bundle", default=str(ROOT / "benchmarks" / "frontiermobile_v5_adaptive_dev48.json"))
+    ap.add_argument("--bundle", default=str(ROOT / "benchmarks" / "frontiermobile_v6_quad_dev36.json"))
     ap.add_argument("--operator-id", required=True)
     ap.add_argument("--port", type=int, default=8766)
     ap.add_argument("--limit", type=int, default=0)
@@ -281,7 +303,7 @@ def main() -> int:
     bundle = json.loads(bundle_path.read_text(encoding="utf-8"))
     tasks = extract_tasks_from_bundle(bundle)
 
-    seed = int(hashlib.sha256(f"fm5-solver-{args.operator_id}".encode()).hexdigest()[:8], 16)
+    seed = int(hashlib.sha256(f"fm6-solver-{args.operator_id}".encode()).hexdigest()[:8], 16)
     random.Random(seed).shuffle(tasks)
     if args.limit > 0:
         tasks = tasks[: args.limit]
@@ -331,7 +353,7 @@ def main() -> int:
         def log_message(self, format: str, *a: Any) -> None:
             return
 
-    print(f"Serving FrontierMobile v5.0 Human Solver on http://127.0.0.1:{args.port} ({len(rem_tasks)} remaining tasks)")
+    print(f"Serving FrontierMobile v6.0 Human Solver on http://127.0.0.1:{args.port} ({len(rem_tasks)} remaining tasks)")
     HTTPServer(("127.0.0.1", args.port), Handler).serve_forever()
     return 0
 

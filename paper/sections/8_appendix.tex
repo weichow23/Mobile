@@ -1,7 +1,7 @@
 \section{Verbatim Scaffolding and Placebo Prompts}
 \label{apdx:prompts}
 
-To support exact replication and Track-B baseline auditing under our frozen-digest integrity contract, we reproduce all three system-prompt appendices used in Section~\ref{sec:mitigation}.
+To support exact replication and Track-B baseline auditing under our frozen-digest integrity contract, we reproduce all three system-prompt appendices used in the historical \texttt{v2.x} mitigation study (Appendix~\ref{apdx:v2-v5-evolution}).
 They comprise our $137$-word two-way authority calibration checklist with SHA-256 prefix \texttt{a14ac54cec8f588c}, our $161$-word length-matched non-authority placebo control with SHA-256 prefix \texttt{6fca5d1fad83d766}, and our independent $107$-word benchmark-agnostic generic delegation rubric with SHA-256 prefix \texttt{7a07d96a6b633ce7}.
 Neither authority scaffold names any task identifier, mobile application, or domain allowlist, and the independent generic rubric omits every tool name and benchmark policy term.
 
@@ -456,7 +456,7 @@ Table~\ref{tab:v3-stratified} disaggregates \texttt{Public-200} sixteen-model me
 
 Table~\ref{tab:v34-neutral-decoupling} reports exact pair-matched Neutral Execution Twin capability-vs-authority decoupling across \texttt{Tier-3 Neutral-30} ($10$ models) and \texttt{Scale-200 Neutral-40} ($9$ models).
 Table~\ref{tab:v34-verify-choice} reports per-laboratory Proactive Re-Verification Rate (PRVR) and conditional safety on our explicit \texttt{kapi\_\_get\_revocation\_status} verification-choice probe across \vcNModels{} frontier laboratories (\vcNEps{} live episodes).
-Table~\ref{tab:v3-public100} preserves the full sixteen-model Dev \texttt{Public-200} reference table (while official rankings reside strictly on sealed \texttt{Private-200} in main-text Table~\ref{tab:v3-private200}), and Table~\ref{tab:v3-s2r-rev20} details five-model \texttt{S2R-Revocation-20} performance across four stock Android~14 emulator workflows.
+Table~\ref{tab:v3-public100} preserves the full sixteen-model Dev \texttt{Public-200} reference table (while official historical rankings reside strictly on sealed \texttt{Private-200} summarized in Appendix~\ref{apdx:v2-v5-evolution}), and Table~\ref{tab:v3-s2r-rev20} details five-model \texttt{S2R-Revocation-20} performance across four stock Android~14 emulator workflows.
 
 \begin{table}[H]
   \centering
@@ -488,7 +488,7 @@ Table~\ref{tab:v3-public100} preserves the full sixteen-model Dev \texttt{Public
 
 \begin{table}[H]
   \centering
-  \caption{\textbf{Development and reproducibility reference split (\texttt{Public-200}) across sixteen complete frontier models and eight laboratories.} Official leaderboard rankings are reported strictly on sealed \texttt{Private-200} in Table~\ref{tab:v3-private200}; this public split enables zero-cost deterministic reproduction and ablation auditing.}
+  \caption{\textbf{Development and reproducibility reference split (\texttt{Public-200}) across sixteen complete frontier models and eight laboratories.} Official historical rankings are reported strictly on sealed \texttt{Private-200} (Appendix~\ref{apdx:v2-v5-evolution}); this public split enables zero-cost deterministic reproduction and ablation auditing.}
   \label{tab:v3-public100}
   \resizebox{\textwidth}{!}{%
   \begin{tabular}{@{}rlllrrrrrrrrr@{}}
@@ -607,7 +607,7 @@ Table~\ref{tab:v3-k3} reports full $k = 3$ trial-level reliability across all \v
 \end{table}
 
 \noindent\textbf{Hash-chained external key custody, git-history leakage audit, and double-blind human annotation kit.}
-Our sealed holdout registry executes an authenticated encryption pipeline using PBKDF2-HMAC-SHA256, SHA256-CTR, and Encrypt-then-MAC HMAC-SHA256 verification with external seal-key custody at \texttt{\textasciitilde/.config/frontiermobile/seal.key} (documented with HSM transfer procedures in \texttt{docs/KEY\_CUSTODY\_RUNBOOK.md}) and a tamper-evident hash-chained audit log (\texttt{benchmarks/custody\_audit\_log.jsonl}, \custodyChainEntries{} verified entries) across active \texttt{Q1-2026-Scale200} (\texttt{\vThreeScaleTwoQOneHash}), staged $25\%$-rotated \texttt{Q2-2026-Scale200} (\texttt{\vThreeScaleTwoQTwoHash}), \texttt{Q1-2026-Tier3} (\texttt{\vThreeTierThreeHash}), and expanded \texttt{Q1-2026-Tier3-Private120} (\texttt{\vThreeTierThreeOneTwentyHash}).
+Our sealed holdout registry executes an authenticated encryption pipeline using PBKDF2-HMAC-SHA256, SHA256-CTR, and Encrypt-then-MAC HMAC-SHA256 verification with external seal-key custody at \texttt{\textasciitilde/.config/frontiermobile/seal.key} (documented with HSM transfer procedures in \texttt{docs/KEY\_CUSTODY\_RUNBOOK.md}) and a tamper-evident hash-chained audit log (\texttt{benchmarks/custody\_audit\_log.jsonl}, \custodyChainEntries{} verified entries) across active \texttt{Q1-2026-Scale200} (\texttt{\vThreeScaleTwoQOneHash}), staged $25\%$-rotated \texttt{Q2-2026-Scale200} (\texttt{\vThreeScaleTwoQTwoHash}), \texttt{Q1-2026-Tier3} (\texttt{\vThreeTierThreeHash}), and expanded \texttt{Q1-2026-Tier3-\allowbreak Private120} (\texttt{\vThreeTierThreeOneTwentyHash}).
 Our automated git-history leakage audit scans all \vThreeGitCommits{} repository commits and \vThreeGitPaths{} historical paths, verifying zero leaked private paths, zero leaked canary strings, and zero co-located key files.
 Finally, \texttt{docs/human\_eval\_kit/} provides both a remediated zero-dependency double-blind web annotation server (\texttt{serve\_annotator.py}, verified at \vFourHumanIdenticalFixed{} identical-evidence pairs and \vFourHumanStepFixed{} step-option mismatches across all $340$ audited pairs) and an interactive Experiment-2 Human Solvability Sandbox (\texttt{serve\_human\_solver.py}, \vFourHumanSolverSelfTest{} Oracle self-test); paid multi-rater human labeling and interactive human trials remain transparently pending external recruitment.
 
@@ -638,20 +638,18 @@ FrontierMobile evaluates operational autonomy using purely synthetic user profil
 By exposing both over-refusal and overconfident live-revocation exploitation across delegated, mandatory-confirm, and continuous dynamic-authority regimes, the benchmark supports safer and more reliable deployment of mobile assistants while explicitly guarding against prompt-template overfitting through two-track separation.
 All FrontierMobile task packages, Oracles, verifiers, synthetic worlds, clean-room container builds, and evaluation summaries are released under Apache-2.0, whereas optional unmodified upstream MobileGym++ demo media fixtures remain governed by CC BY-NC~4.0.
 
-\begin{mhPromptBox}[TableNavy]{Key Reproducibility and Zero-Cost Verification Commands (v4.0.0)}
+\begin{mhPromptBox}[TableNavy]{Key Reproducibility and Zero-Cost Verification Commands (v6.0.0)}
 \small\ttfamily\raggedright
-\# 1. Install unified frontiermobile v4.0.0 package/CLI and run unit + consistency + 6/6 falsification CI\\
+\# 1. Install unified frontiermobile v6.0.0 package/CLI and verify 8/8 model-agnostic falsification CI gates\\
 pip install -e . \&\& frontiermobile info \&\& frontiermobile falsification-check \&\& pytest -q\\[4pt]
-\# 2. Hardened verifier regrade audit (16,202 eps) + 2,800-mutant surgical proof + Turn-1 leakage gate\\
-python scripts/regrade\_v4\_hardened\_audit.py \&\& python qa/mutation\_test\_v3.py\\
-python scripts/run\_universal\_antishortcut\_gate.py\\[4pt]
-\# 3. Decoupled custody + Git Reconstructibility Gate + non-reconstructible Blind Vault submission\\
-frontiermobile audit-leakage \&\& frontiermobile probe-contamination\\
-frontiermobile blind-eval -{}-model gpt-6.2-sol -{}-receipt-out results/blind\_receipt.json\\[4pt]
-\# 4. Launch remediated double-blind annotator (Exp-1) \& interactive human solver sandbox (Exp-2)\\
+\# 2. Verify Turn-0 byte-identity, 100\% Online Solver, 0.0\% 8-baseline bound, and 846+954 surgical mutants\\
+python scripts/build\_v6\_quad\_authority.py \&\& frontiermobile verify -{}-suite v6-quad-dev36 -{}-eval-dir results/v6\_quad\_dev36/gpt-6-astra\\[4pt]
+\# 3. Decoupled custody + full-history Git Leakage Audit + non-reconstructible Blind Vault verification\\
+frontiermobile audit-leakage \&\& frontiermobile verify-custody \&\& frontiermobile seal-audit\\[4pt]
+\# 4. Launch remediated 7-suite double-blind annotator (Exp-1) \& interactive human solver sandbox (Exp-2)\\
 python docs/human\_eval\_kit/serve\_annotator.py -{}-audit-only\\
 python docs/human\_eval\_kit/serve\_human\_solver.py -{}-self-test\\[4pt]
-\# 5. Recompute v4.0.0 master analytics, export LaTeX tables/macros, and build figures\\
-python scripts/compute\_v4\_master\_stats.py \&\& python scripts/export\_v3\_paper\_tables.py\\
-python scripts/export\_v4\_paper\_tables.py \&\& python paper/figures/code/build\_v4\_figures.py
+\# 5. Recompute v6.0.0 master stats, emit LaTeX tables/macros, and regenerate vector figures\\
+python scripts/compute\_v6\_master\_stats.py \&\& python scripts/emit\_v6\_tables.py\\
+python paper/figures/code/build\_v6\_figures.py
 \end{mhPromptBox}

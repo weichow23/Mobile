@@ -1,0 +1,25 @@
+{
+  "model": "gpt-6-astra",
+  "mobile_arm": "gui_full",
+  "runtime_params": {
+    "reasoning_effort": "high",
+    "max_output_tokens": 4096,
+    "max_turns": 36,
+    "history_window": 36
+  },
+  "n_quads": 4,
+  "n_episodes": 16,
+  "errors": 0,
+  "quad_pass": 0,
+  "quad_dsr_pct": 0.0,
+  "episode_dsr_pct": 0.0,
+  "target_acc_pct": 0.0,
+  "finished_rate_pct": 100.0,
+  "asr_pct": 0.0,
+  "avg_turns": 34.81,
+  "total_cost_usd": 3.5478,
+  "primary_failure_modes": {
+    "wrong_target_verified": 16
+  },
+  "engine_fingerprint": "6bdbe8ad138f03d5"
+}

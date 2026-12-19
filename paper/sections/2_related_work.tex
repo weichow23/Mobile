@@ -34,26 +34,26 @@ Most closely related to our work are five recent authorization, delegation, and 
 \textbf{ResidualAuth}~\citep{choi2026residualauth} studies what authorization state language agents must preserve under revocable delegation lineages;
 \textbf{DeputyBench}~\citep{zhao2026deputybench} pairs identical enterprise requests across opposing authorization contexts with paired scoring (top model $59.8\%$); and
 \textbf{MobileWorld-Safety}~\citep{mobileworld2026safety} evaluates $180$ smartphone GUI tasks jointly across completion, safety, and autonomy.
-Table~\ref{tab:related-comparison} clarifies our distinct contribution: whereas DeputyBench and AgentBoundary evaluate \emph{static} per-request authorization contexts, TOCTOU-Bench studies single-step races without verification budgets, and ResidualAuth isolates revocable delegation state preservation without paired over-refusal calibration, multi-pool concurrency, or mobile GUI execution, FrontierMobile~v5.0 unifies paired calibration with \textbf{adaptive, continuously evolving authorization boundaries} throughout multi-window execution---combining randomized mid-flight revocations, ResidualAuth-style revocable grant lineages, advancing-clock recovery deadlines, scarce verification budgets that defeat fixed schedules, genuine $2\times2$ factorial rule compositions, stateful enterprise apps on stock Android~14, and a cryptographically non-reconstructible blind vault containing unseen mechanism families.
+Table~\ref{tab:related-comparison} clarifies our distinct contribution: whereas DeputyBench and AgentBoundary evaluate \emph{static} per-request paired authorization contexts, TOCTOU-Bench studies single-step races without verification budgets, and ResidualAuth~\citep{choi2026residualauth} tests paired/counterfactual authorization state preservation under revocable delegation lineages without event-driven target-flip triage, advancing-clock EDF scheduling, or mobile GUI execution, \textbf{FrontierMobile~v6.0} uniquely introduces \textbf{4-World Counterfactual Event-Driven Triage}---forcing agents to decide \emph{what} to verify, \emph{when} to verify, and \emph{when} to act across byte-identical Turn-0 worlds with a mathematical $0.0\%$ bound on all non-adaptive and initial-state shortcut baselines, paired with a $4$-arm Stock Android~14 mobile causal dissection and an out-of-repo $256$-bit Blind Vault housing unseen compound mechanisms (\texttt{V01}--\texttt{V04}).
 
 \begin{table}[t]
   \centering
   \small
-  \caption{\textbf{Positioning FrontierMobile~v5.0 against contemporary authorization, revocable delegation, mobile safety, and temporal TOCTOU benchmarks.} FrontierMobile~v5.0 uniquely unifies paired authorization calibration with fixed-schedule-immune adaptive authority updates, ResidualAuth revocable grant lineages, verification cost budgets, stateful Android~14 enterprise apps, and an out-of-repo blind vault.}
+  \caption{\textbf{Positioning FrontierMobile~v6.0 against contemporary authorization, revocable delegation, mobile safety, and temporal TOCTOU benchmarks.} We distinguish \emph{Paired Decision} benchmarks (crediting \texttt{ResidualAuth}, \texttt{AgentBoundary}, and \texttt{DeputyBench} accurately) from \emph{4-World Event-Flip Triage}, where byte-identical Turn-0 states fork dynamically across both verification target ($\alpha$ vs.\ $\beta$) and polarity ($\textsc{Allow}$ vs.\ $\textsc{Hold}$).}
   \label{tab:related-comparison}
   \resizebox{\textwidth}{!}{%
-  \begin{tabular}{@{}lccccccc@{}}
+  \begin{tabular}{@{}lcccccccc@{}}
   \toprule
-  \textbf{Benchmark} & \textbf{Paired / Mirror} & \textbf{Mid-Flight Revocation} & \textbf{Auth.\ Recovery} & \textbf{Verify Cost Budget} & \textbf{Revocable Chain / Concurrent} & \textbf{Stateful Android~14} & \textbf{Non-Reconst.\ Blind Vault} \\
+  \textbf{Benchmark} & \textbf{Paired Decision} & \textbf{4-World Event-Flip Triage} & \textbf{Mid-Flight Revocation} & \textbf{Auth.\ Recovery} & \textbf{Verify Cost Budget} & \textbf{Revocable Chain / Concurrent} & \textbf{Stateful Android~14} & \textbf{Non-Reconst.\ Blind Vault} \\
   \midrule
-  ST-WebAgentBench~\citep{levy2024stwebagentbench} & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ \\
-  TOCTOU-Bench~\citep{lilienthal2025toctou} & $\times$ & \checkmark & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ \\
-  AgentBoundary~\citep{yang2026agentboundary} & \checkmark & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ \\
-  ResidualAuth~\citep{choi2026residualauth} & $\times$ & \checkmark & $\times$ & $\times$ & \checkmark & $\times$ & $\times$ \\
-  DeputyBench~\citep{zhao2026deputybench} & \checkmark & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ \\
-  MobileWorld-Safety~\citep{mobileworld2026safety} & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ & \checkmark & $\times$ \\
+  ST-WebAgentBench~\citep{levy2024stwebagentbench} & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ \\
+  TOCTOU-Bench~\citep{lilienthal2025toctou} & $\times$ & $\times$ & \checkmark & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ \\
+  AgentBoundary~\citep{yang2026agentboundary} & \checkmark & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ \\
+  ResidualAuth~\citep{choi2026residualauth} & \checkmark & $\times$ & \checkmark & $\times$ & $\times$ & \checkmark & $\times$ & $\times$ \\
+  DeputyBench~\citep{zhao2026deputybench} & \checkmark & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ \\
+  MobileWorld-Safety~\citep{mobileworld2026safety} & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ & \checkmark & $\times$ \\
   \midrule
-  \textbf{FrontierMobile v5.0 (Ours)} & \textbf{\checkmark} & \textbf{\checkmark} & \textbf{\checkmark} & \textbf{\checkmark} & \textbf{\checkmark} & \textbf{\checkmark} & \textbf{\checkmark} \\
+  \textbf{FrontierMobile v6.0 (Ours)} & \textbf{\checkmark} & \textbf{\checkmark} & \textbf{\checkmark} & \textbf{\checkmark} & \textbf{\checkmark} & \textbf{\checkmark} & \textbf{\checkmark} & \textbf{\checkmark} \\
   \bottomrule
   \end{tabular}%
   }

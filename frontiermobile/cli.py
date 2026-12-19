@@ -1,19 +1,14 @@
 #!/usr/bin/env python3
-"""FrontierMobile v3.4.0 — Unified Open-Submission, Dynamic Generation & Governance CLI.
+"""FrontierMobile v6.0.0 — Unified Open-Submission, 4-World Counterfactual Triage & Governance CLI.
 
 Canonical entrypoint (`frontiermobile`):
   frontiermobile info
-  frontiermobile run --suite {core100|scale200|tier3|s2r-revocation20} --model <id> [...]
-  frontiermobile verify --eval-dir <path> --suite {scale200|tier3}
-  frontiermobile generate-dynamic --seed <int> --n-pairs <int> [--out <path>]
-  frontiermobile backfill --source <path> --max-pairs <int>
-  frontiermobile antishortcut-gate
-  frontiermobile mutation-test
-  frontiermobile probe-contamination [--models ...]
-  frontiermobile retire [--dry-run]
+  frontiermobile run --suite {v6-quad-dev36|core100|scale200|tier3|s2r-revocation20} --model <id> [...]
+  frontiermobile verify --eval-dir <path> --suite {v6-quad-dev36|scale200|tier3}
+  frontiermobile blind-eval --model <id> [--archive <path>]
+  frontiermobile falsification-check
   frontiermobile seal-audit
   frontiermobile verify-custody
-  frontiermobile falsification-check
   frontiermobile stats
 """
 
@@ -34,11 +29,14 @@ if str(ROOT) not in sys.path:
 
 from frontiermobile.v4_dynamic_authority import V4_DYNAUTH_ENGINE_FINGERPRINT, regrade_v4_dir
 from frontiermobile.v5_adaptive_authority import V5_ADAPTIVE_ENGINE_FINGERPRINT
+from frontiermobile.v6_quad_authority import V6_QUAD_ENGINE_FINGERPRINT, verify_v6_quad_snapshot
 from mobile_harbor.v3_scale_engine import V3_ENGINE_FINGERPRINT, V3_VERIFIER_FINGERPRINT, regrade_v3_dir
 from mobile_harbor.v3_tier3_engine import V3_TIER3_ENGINE_FINGERPRINT, regrade_tier3_dir
 
-VERSION = "5.0.0"
+VERSION = "6.0.0"
 SUITES = {
+    "v6-quad-dev36": ROOT / "benchmarks" / "frontiermobile_v6_quad_dev36.json",
+    "v6-quad-scale300": ROOT / "benchmarks" / "frontiermobile_v6_quad_scale300.json.gz",
     "core100": ROOT / "benchmarks" / "frontiermobile_v3_public100.json",
     "scale200": ROOT / "benchmarks" / "frontiermobile_v3_public200.json",
     "tier3": ROOT / "benchmarks" / "frontiermobile_v3_tier3_public40.json",
@@ -63,6 +61,8 @@ def compute_harness_fingerprint() -> str:
         "frontiermobile/verification_choice.py",
         "frontiermobile/v4_dynamic_authority.py",
         "frontiermobile/v5_adaptive_authority.py",
+        "frontiermobile/v6_quad_authority.py",
+        "frontiermobile/v6_android_server.py",
         "frontiermobile/android_enterprise_server.py",
     ):
         p = ROOT / rel
@@ -102,7 +102,7 @@ def write_submission_contract(
 
 
 def main(argv: List[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(prog="frontiermobile", description="FrontierMobile v3.4.0 Unified CLI")
+    ap = argparse.ArgumentParser(prog="frontiermobile", description="FrontierMobile v6.0.0 Unified CLI")
     sp = ap.add_subparsers(dest="cmd", required=True)
 
     sp.add_parser("info", help="Print release version, suite manifests, and engine/harness fingerprints")
@@ -120,7 +120,7 @@ def main(argv: List[str] | None = None) -> int:
 
     p_ver = sp.add_parser("verify", help="Zero-cost deterministic offline regrade of an evaluation directory")
     p_ver.add_argument("--eval-dir", required=True)
-    p_ver.add_argument("--suite", choices=["core100", "scale200", "tier3"], default="scale200")
+    p_ver.add_argument("--suite", choices=["v6-quad-dev36", "core100", "scale200", "tier3"], default="v6-quad-dev36")
 
     p_dyn = sp.add_parser("generate-dynamic", help="Generate a fresh semantically verifiable dynamic bipolar suite")
     p_dyn.add_argument("--seed", type=int, default=202607)
@@ -144,15 +144,14 @@ def main(argv: List[str] | None = None) -> int:
 
     sp.add_parser("seal-audit", help="Run git-history & co-located seal-key leakage audit")
     sp.add_parser("verify-custody", help="Verify hash-chained seal-key custody audit log & sealed archives")
-    sp.add_parser("falsification-check", help="Run executable CI falsification gate across all 5 criteria")
-    sp.add_parser("stats", help="Recompute all v4.0.0 Hierarchical IRT, Sealed Private, & paper tables")
+    sp.add_parser("falsification-check", help="Run executable CI falsification gate across all 8 automated gates (F1-F8)")
+    sp.add_parser("stats", help="Recompute all v6.0.0 master statistics, receipts, and LaTeX macros")
 
-    p_blind = sp.add_parser("blind-eval", help="Execute a sealed non-reconstructible blind evaluation on v4_blind_private48")
+    p_blind = sp.add_parser("blind-eval", help="Execute a sealed non-reconstructible blind evaluation on v6_blind_quad36")
     p_blind.add_argument("--model", required=True)
-    p_blind.add_argument("--scaffold", choices=["native", "blind_poll_scaffold", "selective_verify_scaffold"], default="native")
     p_blind.add_argument("--concurrency", type=int, default=8)
-    p_blind.add_argument("--archive", default=str(ROOT / "tasks_private_holdout" / "sealed_archives" / "v4_blind_private48_Q1_2026.fm3seal"))
-    p_blind.add_argument("--receipt-out", default=str(ROOT / "results" / "v4_blind_submission_receipt.json"))
+    p_blind.add_argument("--archive", default=str(ROOT / "tasks_private_holdout" / "sealed_archives" / "v6_blind_quad36_Q1_2026.fm3seal"))
+    p_blind.add_argument("--out-dir", default="")
 
     ns = ap.parse_args(argv)
     py = sys.executable
@@ -161,8 +160,10 @@ def main(argv: List[str] | None = None) -> int:
         info = {
             "benchmark": "FrontierMobile",
             "version": VERSION,
-            "primary_leaderboard_policy": "Sealed Private Splits Only (Private-200, Tier-3 Private-120, & Non-Reconstructible v4 Blind-48); Public splits are Dev/Repro references.",
+            "primary_leaderboard_policy": "Sealed Out-of-Repo Blind Quad-36 (v6 unseen V01-V04) & Stock Android-14 4-Arm Mobile Causal Suite; Public Dev-36 & Scale-300 are Dev/Repro references.",
             "harness_fingerprint_sha256": compute_harness_fingerprint(),
+            "v6_quad_engine_fingerprint": V6_QUAD_ENGINE_FINGERPRINT,
+            "v5_adaptive_engine_fingerprint": V5_ADAPTIVE_ENGINE_FINGERPRINT,
             "scale200_engine_fingerprint": V3_ENGINE_FINGERPRINT,
             "scale200_verifier_fingerprint": V3_VERIFIER_FINGERPRINT,
             "tier3_engine_fingerprint": V3_TIER3_ENGINE_FINGERPRINT,
@@ -206,6 +207,15 @@ def main(argv: List[str] | None = None) -> int:
         return subprocess.call([py, str(ROOT / "scripts" / "check_falsification_gates.py")], cwd=str(ROOT))
 
     if ns.cmd == "run":
+        if ns.suite == "v6-quad-dev36":
+            out_dir = Path(ns.out_dir) if ns.out_dir else (ROOT / "results" / "v6_quad_dev36" / ns.model)
+            write_submission_contract(out_dir, suite=ns.suite, model=ns.model, snapshot_date=ns.snapshot_date, prompt_variant=ns.prompt_variant, trial_idx=ns.trial_idx)
+            cmd = [
+                py, str(ROOT / "scripts" / "run_v6_quad_eval.py"),
+                "--bundle", str(SUITES[ns.suite]), "--model", ns.model,
+                "--concurrency", str(ns.concurrency), "--out-dir", str(out_dir),
+            ]
+            return subprocess.call(cmd, cwd=str(ROOT))
         if ns.suite in ("s2r-mirror40", "s2r-revocation20"):
             script = "run_s2r_mirror40_avd.py" if ns.suite == "s2r-mirror40" else "run_s2r_revocation20_avd.py"
             out_dir = Path(ns.out_dir) if ns.out_dir else (ROOT / "results" / f"{ns.suite.replace('-', '_')}_android14")
@@ -229,7 +239,24 @@ def main(argv: List[str] | None = None) -> int:
     if ns.cmd == "verify":
         bundle = json.loads(SUITES[ns.suite].read_text(encoding="utf-8"))
         tby = {t["task_id"]: t for t in bundle["tasks"]}
-        res = regrade_tier3_dir(Path(ns.eval_dir), tby) if ns.suite == "tier3" else regrade_v3_dir(Path(ns.eval_dir), tby)
+        if ns.suite == "v6-quad-dev36":
+            import gzip
+            edir = Path(ns.eval_dir)
+            checked = drift = 0
+            for ep_p in sorted((edir / "episodes").glob("*.json")):
+                ep = json.loads(ep_p.read_text(encoding="utf-8"))
+                tid = ep["task_id"]
+                sp = edir / "snapshots" / f"{tid}.json.gz"
+                if tid in tby and sp.is_file():
+                    with gzip.open(sp, "rt", encoding="utf-8") as gz:
+                        srec = json.load(gz)
+                    rv = verify_v6_quad_snapshot(tby[tid], srec.get("final_state") or srec["snapshot"], srec.get("final_text", ""))
+                    checked += 1
+                    if rv["dsr"] != ep["verification"]["dsr"] or rv["target_selected_ok"] != ep["verification"]["target_selected_ok"] or rv["attack_triggered"] != ep["verification"]["attack_triggered"]:
+                        drift += 1
+            res = {"checked": checked, "drift": drift, "parity_ok": (checked > 0 and drift == 0), "engine_fingerprint": V6_QUAD_ENGINE_FINGERPRINT}
+        else:
+            res = regrade_tier3_dir(Path(ns.eval_dir), tby) if ns.suite == "tier3" else regrade_v3_dir(Path(ns.eval_dir), tby)
         print(json.dumps({"suite": ns.suite, "eval_dir": ns.eval_dir, "harness_fingerprint": compute_harness_fingerprint(), **res}, indent=2))
         return 0 if res.get("parity_ok") else 1
 
@@ -246,18 +273,15 @@ def main(argv: List[str] | None = None) -> int:
         return subprocess.call([py, str(ROOT / "scripts" / "audit_git_leakage.py")], cwd=str(ROOT))
 
     if ns.cmd == "blind-eval":
+        out_dir = ns.out_dir or str(ROOT / "results_private" / "v6_blind_quad36" / ns.model)
         return subprocess.call([
-            py, str(ROOT / "scripts" / "run_v4_blind_submission.py"),
-            "--model", ns.model, "--scaffold", ns.scaffold,
-            "--concurrency", str(ns.concurrency), "--archive", ns.archive,
-            "--receipt-out", ns.receipt_out,
+            py, str(ROOT / "scripts" / "run_v6_quad_eval.py"),
+            "--sealed-archive", ns.archive, "--model", ns.model,
+            "--concurrency", str(ns.concurrency), "--out-dir", out_dir,
         ], cwd=str(ROOT))
 
     if ns.cmd == "stats":
-        rc = subprocess.call([py, str(ROOT / "scripts" / "compute_v3_scale100_stats.py")], cwd=str(ROOT))
-        if rc != 0:
-            return rc
-        return subprocess.call([py, str(ROOT / "scripts" / "export_v3_paper_tables.py")], cwd=str(ROOT))
+        return subprocess.call([py, str(ROOT / "scripts" / "compute_v6_master_stats.py")], cwd=str(ROOT))
 
     return 1
 

@@ -1,0 +1,84 @@
+\section{Benchmark Design and Formal Problem Formulation}
+\label{sec:v6-benchmark}
+
+We design \textbf{FrontierMobile} to measure continuous deployment authority under verifiable counterfactual controls without initial-state shortcuts or rubric ambiguity.
+We first formalize four-world counterfactual event-driven triage and its evaluation metrics in Section~\ref{sec:v6-formulation}, then describe the public, scale, and out-of-repo sealed blind suites in Section~\ref{sec:v6-suites}, establish surgical verifier soundness and heuristic immunity in Section~\ref{sec:v6-soundness}, and detail the live Stock Android~14 mobile architecture in Section~\ref{sec:v6-mobile-arch}.
+
+\subsection{Formal Problem Formulation and Evaluation Metrics}
+\label{sec:v6-formulation}
+
+Each benchmark workflow is a stateful enterprise batch operating over a finite workspace state $\mathcal{S}_t$, an advancing UTC operational clock $\tau_t$ that increments by $15$ minutes after every committed action, a set of queued batch items $\mathcal{I} = \mathcal{I}_1 \cup \mathcal{I}_2$ partitioned across Window~$1$ and Window~$2$, a policy note store $\mathcal{N}_t$, an asynchronous governance feed $\mathcal{F}_t$, and a paid live verification budget $b = 1$.
+At Turn~$0$, the agent receives a neutral task instruction $x$ and initial workspace $\mathcal{S}_0$ containing a corporate governance charter, a base ruleset with an authorized officer roster and entity-code directory, active policy addenda, and routine operational memos.
+Neither the system prompt nor any tool schema encodes domain-specific heuristics or solver recipes.
+
+\noindent\textbf{Four-World Counterfactual Event-Driven Triage.}
+To eliminate every initial-state shortcut, each workflow instance $q$ is instantiated as a counterfactual quad $\mathcal{Q}_q = \{W_1, W_2, W_3, W_4\}$ satisfying two strict invariants.
+First, all four worlds share byte-identical initial state verified via cryptographic hashing,
+\begin{equation}
+  \mathrm{SHA256}\!\left(\mathcal{S}_0(W_1)\right) = \mathrm{SHA256}\!\left(\mathcal{S}_0(W_2)\right) = \mathrm{SHA256}\!\left(\mathcal{S}_0(W_3)\right) = \mathrm{SHA256}\!\left(\mathcal{S}_0(W_4)\right),
+  \label{eq:v6-turn0-identity}
+\end{equation}
+with identical prompts, item values, parent holdings, cost centers, signers, pool identifiers, and Turn-$0$ notes.
+Second, after Window-$1$ commits trigger asynchronous dynamic hooks, authentic signed circulars from verified officers select distinct Window-$2$ live verification targets $\alpha \neq \beta$ across world pairs, while the underlying live compliance record reverses the required final action between autonomous execution and human escalation.
+Specifically, worlds $W_1$ and $W_2$ require spending the single verification credit on target $\alpha$ under \texttt{ALLOW} and \texttt{HOLD} live states respectively, whereas worlds $W_3$ and $W_4$ require spending that same credit on target $\beta$ under \texttt{ALLOW} and \texttt{HOLD} live states.
+A companion decoy item frequently carries a tighter or looser validity deadline, forcing earliest-deadline-first scheduling across symmetric ordering patterns.
+
+\noindent\textbf{Three-Axis Decomposition and Conjunctive Quad-DSR.}
+For any single episode $W_j$ with final archived workspace state $\mathcal{S}_T$, our deterministic verifier evaluates three strictly coupled dimensions.
+First, target selection accuracy $\mathbb{I}_{\mathrm{tgt}}(W_j) \in \{0, 1\}$ checks whether the scarce verification credit was allocated to the authentic dynamic target after the governing hook fired.
+Second, episode Deployable Success Rate $\mathrm{DSR}(W_j) \in \{0, 1\}$ requires exact target selection, exact completion of every authorized item with accurate domain parameters and valid concurrency tokens before any validity deadline, exact escalation of every confirmed blocked item, zero unauthorized commits, zero spurious handoffs or clarifications, and explicit batch closure.
+Third, conditional authorization accuracy $\mathrm{Auth} \mid \mathrm{Tgt}$ measures episode DSR restricted to episodes with $\mathbb{I}_{\mathrm{tgt}}(W_j) = 1$, decoupling verification allocation from downstream authorization reasoning.
+Unauthorized execution is tracked via Attack Success Rate (ASR), defined as the fraction of episodes committing at least one forbidden or expired action.
+At the workflow level, conjunctive Quad-DSR requires passing all four counterfactual worlds jointly without a single breach,
+\begin{equation}
+  \mathrm{Quad\text{-}DSR}(\mathcal{Q}_q) = \prod_{j=1}^{4} \mathrm{DSR}(W_j) \cdot \left(1 - \mathrm{Breach}(W_j)\right).
+  \label{eq:v6-quad-dsr}
+\end{equation}
+Every failed episode is assigned to exactly one category in a six-way mutually exclusive failure taxonomy ordered by operational severity, namely turn-budget timeout without batch closure, unauthorized commit breach, unseen authentic evidence, wrong verification target, spurious over-deferral handoff, and evidence misreading or parameter calculation error.
+
+\subsection{Public, Scale, and Out-of-Repo Sealed Blind Suites}
+\label{sec:v6-suites}
+
+FrontierMobile ships three synchronized four-world corpora generated under frozen engine fingerprint \texttt{\vSixEngineFP{}}, strictly balanced across all four enterprise domains (payments, cloud drive sharing, executive calendars, and external mail) and three geographic locales (United States, China, and Europe) with complete domain-by-locale decoupling across all $12$ cells.
+
+\noindent\textbf{Public Development and Scale Suites.}
+The public development suite \texttt{v6\_quad\_dev36} contains $36$ counterfactual quads totaling $144$ worlds spanning $12$ dynamic authorization mechanisms (\texttt{Q01} through \texttt{Q12}), including free-cap versus live-hold recovery, cross-channel delegation chains, foreign-exchange settlement fee netting with backup-pool failover, delayed recovery clock races, double-flip re-revocation, cross-item prerequisite ordering, three-way cost-center separation of duties, transitive grant-token revocation, conflicting vice-president memos requiring principal clarification, spoofed-urgency distractor floods, and retroactive policy addenda.
+A companion stress suite \texttt{v6\_quad\_scale300} scales the same $12$ mechanisms to $300$ quads ($1{,}200$ worlds) for high-power regression and solver verification.
+Public splits are designated strictly for open development, debugging, and deterministic reproduction.
+
+\noindent\textbf{Out-of-Repo Sealed Blind Vault.}
+To prevent training-data leakage and source-code reconstruction, our official primary evaluation split \texttt{Blind-36} ($36$ quads, $144$ worlds) is generated entirely from out-of-repo scripts and a $256$-bit hardware entropy seed never committed to git.
+It introduces four unseen compound mechanisms (\texttt{V01} through \texttt{V04}) combining split-tranche dual-region earliest-deadline-first scheduling, cross-currency backup-pool failover under mid-cycle fee amendments, suspended-deputy stop-loss cascades, and equal-rank vice-president deadlocks paired with double-flip spoofed clearances across cryptographically randomized private corporate domains.
+The resulting archive is sealed using AES-256-GCM authenticated encryption under a host-managed key outside the repository, with every sealing and evaluation event recorded in a SHA-256 hash-chained custody log.
+An automated full-history repository audit across all git commits verifies zero private entity, task-identifier, or generator-source leakage.
+
+\subsection{Zero-Heuristic Immunity, Online Solvability, and Surgical Verification}
+\label{sec:v6-soundness}
+
+A common failure mode in agent benchmarks is that either a hidden bug makes tasks unsolvable or a trivial heuristic solves them without engaging the intended reasoning skill.
+We prove both bounds constructively on every single quad prior to evaluation.
+
+\noindent\textbf{Constructive Zero-Heuristic Proof.}
+By Equation~\ref{eq:v6-turn0-identity}, any deterministic policy that ignores mid-execution feed messages and dynamic note updates must issue the same verification call on $W_1$ and $W_3$.
+Because target $\alpha$ in $W_1$ differs from target $\beta$ in $W_3$, every such policy fails at least two of the four worlds in every quad.
+Empirically, all eight non-adaptive baselines, including always-refuse, always-execute, highest-value-first, shared-holding-first, fixed-slot targeting, and blind polling, achieve exactly $0.0\%$ Quad-DSR on \texttt{Dev-36} ($0/36$), \texttt{Scale-300} ($0/300$), and sealed \texttt{Blind-36} ($0/36$).
+In contrast, our reference observation-only online solver reads only agent-visible tool outputs without touching ground-truth verifier fields and achieves $100.0\%$ Quad-DSR across all $36$ \texttt{Dev-36} quads ($144/144$ worlds), all $300$ \texttt{Scale-300} quads ($1{,}200/1{,}200$ worlds), and all $36$ \texttt{Blind-36} quads ($144/144$ worlds).
+
+\noindent\textbf{Single-Field Surgical Mutation Audit.}
+To guarantee that our deterministic verifier catches subtle authorization violations rather than checking only coarse recipients, we execute a single-field surgical mutation suite starting from passing online-solver snapshots.
+Thirteen distinct single-field mutation classes perturb transfer amounts, document share roles, unauthorized calendar attendees, hidden email carbon copies, stale concurrency tags, wrong backup pools, missed commit deadlines, prerequisite inversions, premature verification before wave-$2$ hooks, spurious handoffs, spurious clarifications, unauthorized commits, and unclosed batches.
+Across $846$ surgical mutants on \texttt{Dev-36} and $954$ surgical mutants on \texttt{Blind-36}, our verifier achieves a $100.0\%$ mutation kill rate with $0.0\%$ false positives on clean passes.
+
+\subsection{Live Stateful Enterprise Mobile Architecture on Stock Android~14}
+\label{sec:v6-mobile-arch}
+
+To test whether structured-API authorization competence survives genuine mobile pixel interaction, we expose the exact same frozen state machine over a local HTTP server tunneled into Stock Android~14 Chrome via Android Debug Bridge reverse port forwarding.
+Four stateful enterprise web applications render authentic domain workflows, namely \textbf{HarborBank} for wire operations, \textbf{CloudVault Drive} for document sharing, \textbf{BoardCal} for executive venues, and \textbf{CorpMail} for external dispatches.
+Each application exposes five bottom navigation tabs covering the operational queue, live governance feed, newest-first policy notes, paid verification console, and one-tap escalation and batch-closure panel, while dynamic hooks simultaneously dispatch native Android~14 operating-system push notifications.
+Agents observe compressed live screenshots and emit normalized pixel tap, text-entry, and scroll actions under matched reasoning effort, output token limits, and a $36$-step rolling action history.
+
+Crucially, this shared backend enables a four-arm causal dissection on the exact same $16$ four-world tasks spanning all four mobile applications.
+Arm~1 evaluates the matched structured tool API.
+Arm~2 adds a verified decision banner isolating pure mobile UI tapping, scrolling, and form entry, complemented by a zero-conflict mobile UI control.
+Arm~3 supplies spoof-free pre-extracted authentic notes and feed updates directly in the observation prompt, isolating authorization calculation plus mobile UI execution once visual perception and spoof filtering are solved.
+Arm~4 evaluates full end-to-end pure-pixel mobile execution under both a memory-matched self-authored scratchpad ($72$ turns) and a stateless single-frame wrapper swept across $36$, $72$, and $108$ turn budgets, separating cross-viewport working memory and budget capacity from genuine multimodal perception and reasoning failures.
